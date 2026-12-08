@@ -7,7 +7,7 @@ from django.utils import timezone
 from .models import Lead
 
 EXPORT_FIELDS = ['created_at', 'kind', 'status', 'name', 'email', 'company', 'job_title', 'phone', 'country',
-                 'property_count', 'uses_opera', 'message', 'language', 'source_page', 'utm_source', 'utm_medium',
+                 'property_count', 'pms', 'message', 'language', 'source_page', 'utm_source', 'utm_medium',
                  'utm_campaign', 'notes']
 
 
@@ -20,12 +20,12 @@ class LeadAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
     actions = ['export_csv', 'mark_contacted', 'mark_spam']
     readonly_fields = ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count',
-                       'uses_opera', 'message', 'consent', 'language', 'source_page', 'referrer', 'utm_source',
+                       'pms', 'message', 'consent', 'language', 'source_page', 'referrer', 'utm_source',
                        'utm_medium', 'utm_campaign', 'ip_address', 'user_agent', 'created_at', 'updated_at']
     fieldsets = [
         ('Follow-up', {'fields': ['status', 'notes']}),
         ('Request', {'fields': ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country',
-                                'property_count', 'uses_opera', 'message', 'consent']}),
+                                'property_count', 'pms', 'message', 'consent']}),
         ('Where it came from', {'fields': ['language', 'source_page', 'referrer', 'utm_source', 'utm_medium',
                                            'utm_campaign', 'ip_address', 'user_agent', 'created_at', 'updated_at'],
                                 'classes': ['collapse']}),

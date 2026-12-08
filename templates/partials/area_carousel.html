@@ -1,0 +1,16 @@
+{% load i18n site_tags %}{# Carousel of report areas with team filter. Needs: areas, teams, link (page with the full list, "" = this page). #}
+<div data-carousel>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="{% translate 'Filter by team' %}">
+      <button type="button" class="team-chip" data-team="" aria-pressed="true">{% translate "All teams" %}</button>
+      {% for key, label in teams %}<button type="button" class="team-chip" data-team="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+    </div>
+    <div class="flex gap-2">
+      <button type="button" class="carousel-btn" data-prev aria-label="{% translate 'Previous' %}">{% icon 'prev' 'h-5 w-5 flip-rtl' '2' %}</button>
+      <button type="button" class="carousel-btn" data-next aria-label="{% translate 'Next' %}">{% icon 'prev' 'h-5 w-5 rotate-180 flip-rtl' '2' %}</button>
+    </div>
+  </div>
+  <div class="carousel-track mt-6" data-track tabindex="0" role="region" aria-label="{% translate 'Report areas' %}">
+    {% for a in areas %}{% include 'partials/area_card.html' %}{% endfor %}
+  </div>
+</div>

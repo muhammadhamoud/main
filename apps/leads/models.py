@@ -21,7 +21,7 @@ class Lead(models.Model):
     phone = models.CharField(max_length=40, blank=True)
     country = models.CharField(max_length=80, blank=True)
     property_count = models.CharField(max_length=10, choices=PROPERTY_COUNTS, blank=True)
-    uses_opera = models.CharField(max_length=10, blank=True, help_text='yes / no / unsure')
+    pms = models.CharField('PMS', max_length=80, blank=True, help_text='The property management system they use.')
     message = models.TextField(blank=True)
     consent = models.BooleanField(default=False, help_text='Agreed to be contacted about Zyenth.')
 

@@ -28,7 +28,7 @@ def _list(request, category=None):
         request, 'blog/list.html',
         title=title,
         description=(category.description if category and category.description else
-                     _('Revenue management, hotel data and Opera, explained without jargon.')),
+                     _('Revenue management, hotel data and PMS, explained without jargon.')),
         crumbs=crumbs, page_obj=page, posts=page.object_list, category=category, q=q,
         categories=Category.objects.filter(posts__in=Post.listed()).distinct(),
         featured=None if (category or q or page.number > 1) else next((p for p in page.object_list if p.featured), None),
@@ -105,7 +105,7 @@ class LatestPostsFeed(Feed):
         return reverse('blog:list')
 
     def description(self):
-        return _('Revenue management, hotel data and Opera, explained without jargon.')
+        return _('Revenue management, hotel data and PMS, explained without jargon.')
 
     def items(self):
         return Post.published().filter(language=translation.get_language(), noindex=False)[:20]

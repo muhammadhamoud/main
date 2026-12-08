@@ -11,7 +11,7 @@ PLATFORM = [
     _item(_('Dashboard'), 'web:platform', 'dashboard', _('Revenue, RevPAR, occupancy and ADR against budget and last year.'), 'gauge'),
     _item(_('Power BI reports'), 'web:platform', 'reports', _('Stay, booking, mix and reservation reports, embedded.'), 'chart'),
     _item(_('Budget & forecast'), 'web:platform', 'forecast', _('System forecast, your own versions, budget by month.'), 'trend'),
-    _item(_('Code mappings'), 'web:platform', 'mappings', _('Opera codes mapped to one standard across hotels.'), 'layers'),
+    _item(_('Code mappings'), 'web:platform', 'mappings', _('PMS codes mapped to one standard across hotels.'), 'layers'),
     _item(_('Data health'), 'web:platform', 'data', _('Every daily file checked, every gap flagged.'), 'pulse'),
     _item(_('Users & access'), 'web:platform', 'access', _('Roles per property, clusters and portfolios.'), 'shield'),
 ]
@@ -23,7 +23,7 @@ SOLUTIONS = [
 ]
 
 RESOURCES = [
-    _item(_('Blog'), 'blog:list', '', _('Revenue management, data and Opera, in plain words.'), 'book'),
+    _item(_('Blog'), 'blog:list', '', _('Revenue management, hotel data and PMS, in plain words.'), 'book'),
     _item(_('Security'), 'web:security', '', _('How your data is collected, stored and protected.'), 'lock'),
     _item(_('Contact'), 'leads:contact', '', _('Questions about the platform or a partnership.'), 'mail'),
 ]

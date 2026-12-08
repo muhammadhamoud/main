@@ -8,7 +8,7 @@ from django.views.decorators.http import require_GET
 
 from apps.blog.models import Post
 
-from . import copy
+from . import catalog, copy
 from .models import CustomerLogo, Faq, Page, Testimonial
 
 public = cache_control(public=True, max_age=300)
@@ -29,18 +29,23 @@ def render_page(request, template, *, title, description, faq_page=None, crumbs=
     return render(request, template, ctx, status=status)
 
 
+def _catalog():
+    return {'areas': catalog.areas(), 'teams': catalog.TEAMS, 'report_count': catalog.report_count()}
+
+
 @require_GET
 @public
 def home(request):
     return render_page(
         request, 'pages/home.html',
-        title=_('Revenue intelligence for Opera hotels'),
-        description=_('Zyenth turns your daily Opera PMS extract into dashboards, forecasts and Power BI reports '
+        title=_('Revenue intelligence for hotels, on any PMS'),
+        description=_('Zyenth turns the daily extract from your PMS into dashboards, forecasts and Power BI reports '
                       'for one hotel or a whole portfolio. Read-only, no PMS changes.'),
         faq_page='home', is_home=True,
         posts=Post.listed()[:3],
         testimonials=Testimonial.current()[:3],
         logos=list(CustomerLogo.objects.filter(is_active=True)),
+        **_catalog(),
     )
 
 
@@ -51,7 +56,7 @@ def platform(request):
         request, 'pages/platform.html',
         title=_('The platform'),
         description=_('Dashboard, Power BI reports, budget and forecast, code mappings, data health and access '
-                      'control: everything Zyenth does with your Opera data.'),
+                      'control: everything Zyenth does with your PMS data.'),
         faq_page='platform', crumbs=[(_('Platform'), None)], sections=copy.PLATFORM, also=copy.ALSO,
     )
 
@@ -63,8 +68,9 @@ def reports(request):
         request, 'pages/reports.html',
         title=_('Reports'),
         description=_('See the reports: performance dashboard, stay performance, booking behaviour, mix and sources, '
-                      'and reservation detail, refreshed from Opera every day.'),
+                      'and reservation detail, refreshed from your PMS every day.'),
         crumbs=[(_('Reports'), None)], reports=copy.REPORTS,
+        **_catalog(),
     )
 
 
@@ -86,7 +92,7 @@ def security(request):
     return render_page(
         request, 'pages/security.html',
         title=_('Security'),
-        description=_('Read-only collection from Opera, encrypted transfer, access by role and property, and a full '
+        description=_('Read-only collection from your PMS, encrypted transfer, access by role and property, and a full '
                       'record of who opened what.'),
         faq_page='security', crumbs=[(_('Security'), None)],
     )

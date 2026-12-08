@@ -37,7 +37,7 @@ def _notify(lead):
     to = list(dict.fromkeys([*settings.LEADS_NOTIFY, s.sales_email]))
     lines = [f'{lead.get_kind_display()} from {lead.name} <{lead.email}>', '']
     for label, value in (('Company', lead.company), ('Job title', lead.job_title), ('Phone', lead.phone),
-                         ('Country', lead.country), ('Hotels', lead.property_count), ('Uses Opera', lead.uses_opera),
+                         ('Country', lead.country), ('Hotels', lead.property_count), ('PMS', lead.pms),
                          ('Language', lead.language), ('Page', lead.source_page), ('Campaign', lead.utm_campaign)):
         if value:
             lines.append(f'{label}: {value}')
@@ -81,7 +81,7 @@ def _handle(request, form_class, kind, template, title, description, faq_page=No
 @never_cache
 def demo(request):
     return _handle(request, DemoForm, Lead.DEMO, 'pages/demo.html', _('Book a demo'),
-                   _('See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with Opera.'),
+                   _('See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with your PMS.'),
                    faq_page='demo')
 
 

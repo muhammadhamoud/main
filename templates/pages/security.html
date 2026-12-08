@@ -7,7 +7,7 @@
 <section class="section">
   <div class="wrap">
     <ol class="grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line md:grid-cols-4">
-      <li class="bg-card p-8"><p class="index">01</p><p class="mt-6 text-brand-700">{% icon 'server' 'h-7 w-7' %}</p><h2 class="h3 mt-4">{% translate "Opera exports" %}</h2><p class="mt-2 text-[.95rem] leading-relaxed text-ink-2">{% translate "A scheduled job in your Opera database writes one XML file a day. No agent, no plug-in." %}</p></li>
+      <li class="bg-card p-8"><p class="index">01</p><p class="mt-6 text-brand-700">{% icon 'server' 'h-7 w-7' %}</p><h2 class="h3 mt-4">{% translate "Your PMS exports" %}</h2><p class="mt-2 text-[.95rem] leading-relaxed text-ink-2">{% translate "A scheduled export from your PMS delivers one file a day. No agent, no plug-in." %}</p></li>
       <li class="bg-card p-8"><p class="index">02</p><p class="mt-6 text-brand-700">{% icon 'lock' 'h-7 w-7' %}</p><h2 class="h3 mt-4">{% translate "Encrypted pickup" %}</h2><p class="mt-2 text-[.95rem] leading-relaxed text-ink-2">{% translate "The file moves over SFTP. Our loader can only list and download: it never deletes, renames or uploads." %}</p></li>
       <li class="bg-card p-8"><p class="index">03</p><p class="mt-6 text-brand-700">{% icon 'layers' 'h-7 w-7' %}</p><h2 class="h3 mt-4">{% translate "Separate storage" %}</h2><p class="mt-2 text-[.95rem] leading-relaxed text-ink-2">{% translate "Hotel data is kept in its own database, apart from user accounts, and every row is tagged with its property." %}</p></li>
       <li class="bg-card p-8"><p class="index">04</p><p class="mt-6 text-brand-700">{% icon 'eye' 'h-7 w-7' %}</p><h2 class="h3 mt-4">{% translate "Filtered access" %}</h2><p class="mt-2 text-[.95rem] leading-relaxed text-ink-2">{% translate "Every page and report is filtered to the properties the user is granted. HTTPS only." %}</p></li>
@@ -16,7 +16,7 @@
     <div class="mt-20 grid gap-12 lg:grid-cols-12">
       <h2 class="h2 lg:col-span-4">{% translate "The details." %}</h2>
       <dl class="divide-y divide-line border-y border-line lg:col-span-8">
-        <div class="grid gap-2 py-6 sm:grid-cols-3"><dt class="font-semibold">{% translate "Write access to Opera" %}</dt><dd class="text-ink-2 sm:col-span-2">{% translate "None. We never connect to Opera directly; we read the file it exports." %}</dd></div>
+        <div class="grid gap-2 py-6 sm:grid-cols-3"><dt class="font-semibold">{% translate "Write access to your PMS" %}</dt><dd class="text-ink-2 sm:col-span-2">{% translate "None. We never connect to your PMS directly; we read the file it exports." %}</dd></div>
         <div class="grid gap-2 py-6 sm:grid-cols-3"><dt class="font-semibold">{% translate "Personal data" %}</dt><dd class="text-ink-2 sm:col-span-2">{% translate "The extract is built for revenue reporting. Fields can be removed from it before go-live, on request." %}</dd></div>
         <div class="grid gap-2 py-6 sm:grid-cols-3"><dt class="font-semibold">{% translate "Sign-in" %}</dt><dd class="text-ink-2 sm:col-span-2">{% translate "Personal accounts, strong passwords, and a log of every sign-in and failed attempt." %}</dd></div>
         <div class="grid gap-2 py-6 sm:grid-cols-3"><dt class="font-semibold">{% translate "Roles" %}</dt><dd class="text-ink-2 sm:col-span-2">{% translate "Owner and Admin can change settings on their properties. Manager, Operator and Viewer can only view." %}</dd></div>

@@ -1,14 +1,14 @@
 {% autoescape off %}# Zyenth
 
-> Zyenth is a revenue intelligence platform for hotels that run Oracle OPERA PMS. It loads each property's daily Opera extract (read-only, over SFTP) and turns it into a performance dashboard, embedded Power BI reports, budget and forecast tools, standard code mappings and data-health monitoring, for one hotel or a whole portfolio.
+> Zyenth is a revenue intelligence platform for hotels on any property management system (PMS), including Oracle OPERA. It loads each property's daily PMS extract (read-only, over SFTP) and turns it into a performance dashboard, embedded Power BI reports, budget and forecast tools, standard code mappings and data-health monitoring, for one hotel or a whole portfolio.
 
 Key facts:
-- Data source: a daily XML extract produced by a scheduled query in each Opera database, collected read-only over SFTP. Nothing is installed in Opera and nothing is written back.
+- Data source: a daily extract produced by a scheduled export from each property's PMS (for Oracle OPERA, a scheduled query writing an XML file), collected read-only over SFTP. Nothing is installed in the PMS and nothing is written back.
 - Data loaded: configuration, reservations and stay nights, packages, group blocks (allotments), out-of-order rooms, pace, guest profile links and exchange rates.
 - Dashboard: room revenue, RevPAR, occupancy and ADR for any period, compared with budget, forecast and last year, like for like (only properties with data for the whole period count).
 - Reports (Microsoft Power BI, embedded): Dashboard, Stay Performance, Booking Behaviour, Mix & Sources, Reservation Detail.
 - Planning: monthly budget (Excel import), a system forecast rebuilt from the latest data and back-tested, and user forecast versions.
-- Code mappings: Opera market, source, rate, package and other codes mapped per property to short standard codes based on USALI, so hotels can be compared.
+- Code mappings: PMS market, source, rate, package and other codes mapped per property to short standard codes based on USALI, so hotels can be compared.
 - Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; reports are subscribed per property; usage report of page views, reports opened and sign-ins.
 - Languages of the website: English, Arabic, French. The app: English.
 - Pricing: on request. Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/

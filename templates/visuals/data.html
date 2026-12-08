@@ -1,9 +1,9 @@
 {% load site_tags %}{% demo 'data' as d %}
-<div class="frame" dir="ltr" lang="en" role="img" aria-label="Data management: the daily Opera file of each property, loaded, late or missing (sample data)">
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Data management: the daily PMS file of each property, loaded, late or missing (sample data)">
   <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Data Management</span><span class="frame-url">app.zyenth.com/dataops</span></div>
   <div class="frame-body">
     <div class="ui-card">
-      <div class="flex items-center justify-between"><p class="ui-label">Daily Opera file · last 7 business dates</p>
+      <div class="flex items-center justify-between"><p class="ui-label">Daily PMS file · last 7 business dates</p>
         <p class="flex gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-good"></i>Loaded</span><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-amber"></i>Late</span><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-bad"></i>Missing</span></p></div>
       <table class="ui-table mt-2">
         <thead><tr><th>Property</th>{% for day in d.days %}<th class="text-center">{{ day }}</th>{% endfor %}</tr></thead>

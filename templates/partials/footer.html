@@ -7,7 +7,7 @@
           {% include 'partials/logo.html' with size='h-8 w-8' color='text-white' %}
           <span class="text-xl font-semibold tracking-tight">Zyenth</span>
         </a>
-        <p class="mt-5 max-w-xs text-[.95rem] leading-relaxed text-white/65">{% translate "Revenue intelligence for hotels on Oracle OPERA. Built for the morning meeting." %}</p>
+        <p class="mt-5 max-w-xs text-[.95rem] leading-relaxed text-white/65">{% translate "Revenue intelligence for hotels, on any PMS. Built for the morning meeting." %}</p>
         {% if site.social_links %}
         <div class="mt-6 flex gap-2">
           {% for name, url in site.social_links %}<a href="{{ url }}" rel="noopener me" target="_blank" class="grid h-10 w-10 place-items-center rounded-full bg-white/5 text-white/70 ring-1 ring-white/10 hover:text-white" aria-label="{{ name }}">{% if name == 'LinkedIn' %}{% icon 'linkedin' %}{% elif name == 'X' %}{% icon 'x' 'h-4 w-4' %}{% else %}{% icon 'youtube' %}{% endif %}</a>{% endfor %}

@@ -39,15 +39,15 @@ class BaseLeadForm(forms.ModelForm):
 class DemoForm(BaseLeadForm):
     class Meta:
         model = Lead
-        fields = ['name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count', 'uses_opera', 'message', 'consent']
+        fields = ['name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count', 'pms', 'message', 'consent']
         labels = {
             'name': _('Full name'), 'email': _('Work e-mail'), 'company': _('Hotel or company'),
             'job_title': _('Job title'), 'phone': _('Phone (optional)'), 'country': _('Country'),
-            'property_count': _('Number of hotels'), 'uses_opera': _('Do you use Opera PMS?'),
+            'property_count': _('Number of hotels'), 'pms': _('Which PMS do you use? (optional)'),
             'message': _('What would you like to see? (optional)'),
         }
         widgets = {
-            'uses_opera': forms.Select(choices=[('', '—'), ('yes', _('Yes')), ('no', _('No')), ('unsure', _('Not sure'))]),
+            'pms': forms.TextInput(attrs={'placeholder': _('e.g. OPERA Cloud')}),
             'message': forms.Textarea(attrs={'rows': 3}),
         }
 

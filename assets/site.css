@@ -196,6 +196,33 @@
   .prose-site .table-wrap { @apply overflow-x-auto; }
   .prose-site img { @apply rounded-2xl ring-1 ring-line; }
   [dir="rtl"] .prose-site { line-height: 1.95; }
+
+  /* report catalogue: area carousel (full bleed, aligned with .wrap) and the searchable list */
+  [dir="rtl"] .link-arrow svg, [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+  .carousel-track { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scrollbar-width: none; padding: .5rem max(1.25rem, calc((100% - 1200px) / 2 + 2rem)) 1.5rem;
+    scroll-padding-inline: max(1.25rem, calc((100% - 1200px) / 2 + 2rem)); }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: -2px; }
+  .carousel-track > * { scroll-snap-align: start; flex: 0 0 min(19.5rem, 84%); }
+  .carousel-btn { @apply grid h-11 w-11 place-items-center rounded-full bg-white text-ink ring-1 ring-line transition hover:ring-ink/30 disabled:cursor-default disabled:opacity-35 disabled:hover:ring-line; }
+  .team-chip { @apply rounded-full px-3.5 py-1.5 text-sm font-medium text-ink-2 ring-1 ring-line transition hover:text-ink hover:ring-ink/25; }
+  .team-chip[aria-pressed="true"] { @apply bg-ink text-white ring-ink; }
+  .area-card { @apply relative flex flex-col rounded-2xl bg-card p-6 ring-1 ring-line transition duration-300; }
+  .area-card::before { content: ""; @apply absolute inset-x-6 top-0 h-[3px] rounded-b-full; background: var(--tone); }
+  .area-card:hover { @apply -translate-y-0.5 shadow-[0_24px_50px_-30px_rgb(7_26_43/.35)]; }
+  .area-icon { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl; background: var(--soft); color: var(--tone); }
+  .source-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[.72rem] font-semibold; }
+  .source-pms { @apply bg-brand-50 text-brand-800; }
+  .source-extra { @apply bg-amber-soft text-[#7A4E0E]; }
+  .area-block { @apply rounded-2xl bg-card ring-1 ring-line transition; scroll-margin-top: 6rem; }
+  .area-block[open] { @apply shadow-[0_24px_50px_-34px_rgb(7_26_43/.35)]; }
+  .area-block > summary { @apply flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6; }
+  .area-block > summary::-webkit-details-marker { display: none; }
+  .area-block > summary .chev { @apply ms-auto mt-1 h-5 w-5 shrink-0 text-ink-3 transition-transform; }
+  .area-block[open] > summary .chev { transform: rotate(180deg); }
+  .report-item { @apply rounded-xl bg-paper/70 px-4 py-3.5 ring-1 ring-line/70; }
+  .report-item mark { @apply rounded bg-sky/60 px-0.5 text-ink; }
 }
 
 /* ---------------------------------------------------------------- 5. motion */

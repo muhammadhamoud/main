@@ -1,6 +1,6 @@
 /* Zyenth website: the only script (loaded with defer, no libraries).
    Header shadow, mega menus, mobile drawer, product-tour tabs (panels after the first are <template>s,
-   inserted on first open), reveal on scroll, and campaign fields on lead forms. */
+   inserted on first open), reveal on scroll, report-area carousel, catalogue search, and campaign fields on lead forms. */
 (function () {
   'use strict';
   var d = document;
@@ -97,6 +97,90 @@
         if (n) { e.preventDefault(); select(n, true); }
       });
     });
+  });
+
+  /* team chips: one pressed at a time; calls onPick(team) with "" for all */
+  function chips(root, onPick) {
+    var all = root.querySelectorAll('[data-team]');
+    all.forEach(function (c) {
+      c.addEventListener('click', function () {
+        all.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        onPick(c.getAttribute('data-team'));
+      });
+    });
+  }
+  function hasTeam(el, team) { return !team || (' ' + el.getAttribute('data-teams') + ' ').indexOf(' ' + team + ' ') > -1; }
+
+  /* report-area carousel: native scroll-snap; buttons move one card; works in RTL */
+  d.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('[data-track]');
+    var prev = box.querySelector('[data-prev]'), next = box.querySelector('[data-next]');
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step() {
+      var card = track.querySelector('.area-card:not([hidden])');
+      return card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+    }
+    function update() {
+      var pos = Math.abs(track.scrollLeft), max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = pos <= 2;
+      next.disabled = pos >= max;
+    }
+    function move(dir) { track.scrollBy({ left: dir * step() * (rtl ? -1 : 1), behavior: reduced ? 'auto' : 'smooth' }); }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); move(rtl ? -1 : 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); move(rtl ? 1 : -1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    chips(box, function (team) {
+      track.querySelectorAll('.area-card').forEach(function (c) { c.hidden = !hasTeam(c, team); });
+      track.scrollLeft = 0;
+      update();
+    });
+    update();
+  });
+
+  /* report catalogue: search and team filter; #area-… opens that area */
+  d.querySelectorAll('[data-catalog]').forEach(function (box) {
+    var input = box.querySelector('[data-catalog-search]');
+    var status = box.querySelector('[data-catalog-status]');
+    var empty = box.querySelector('[data-catalog-empty]');
+    var areas = Array.prototype.slice.call(box.querySelectorAll('details[data-teams]'));
+    var team = '';
+    var fold = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ْ]/g, ''); };
+    areas.forEach(function (a) {
+      a._text = fold(a.querySelector('summary').textContent);
+      a.querySelectorAll('[data-report]').forEach(function (r) { r._text = fold(r.textContent); });
+    });
+    function apply() {
+      var words = fold(input.value).trim().split(/\s+/).filter(Boolean);
+      var match = function (t) { return words.every(function (w) { return t.indexOf(w) > -1; }); };
+      var shown = 0, areasShown = 0;
+      areas.forEach(function (a) {
+        var reports = a.querySelectorAll('[data-report]');
+        var areaHit = words.length && match(a._text);
+        var n = 0;
+        reports.forEach(function (r) { var on = !words.length || areaHit || match(r._text); r.hidden = !on; if (on) n++; });
+        var visible = hasTeam(a, team) && n > 0;
+        a.hidden = !visible;
+        if (visible) { shown += n; areasShown++; }
+        if (words.length) a.open = visible;
+      });
+      empty.classList.toggle('hidden', areasShown > 0);
+      status.textContent = (words.length || team) ? shown + ' ' + status.getAttribute('data-label') : '';
+    }
+    var timer;
+    input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
+    chips(box, function (t) { team = t; apply(); });
+    function openHash() {
+      var el = location.hash && d.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS' && box.contains(el)) { el.hidden = false; el.open = true; el.scrollIntoView({ block: 'start' }); }
+    }
+    window.addEventListener('hashchange', openHash);
+    openHash();
   });
 
   /* lead forms: page, referrer and campaign (utm_*) travel with the request */

@@ -12,6 +12,24 @@ register = template.Library()
 
 # 24 x 24 line icons, stroke = currentColor. Drawn for this site; kept small on purpose.
 ICONS = {
+    # report areas (catalogue)
+    'clipboard': '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/>',
+    'trophy': '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/>',
+    'coins': '<ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.5 2.9 2.5 5.5 2.5 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.6-2.1-3.9-2.4"/>',
+    'receipt': '<path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21V3z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    'network': '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.4M12 12l6 5.4"/>',
+    'megaphone': '<path d="M4 10v4h3l8 4V6L7 10H4z"/><path d="M7 14l1.2 5H10"/><path d="M18 9.5a3 3 0 0 1 0 5"/>',
+    'users': '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17 14.4A6 6 0 0 1 21 20"/>',
+    'crown': '<path d="M4 8l4 4 4-7 4 7 4-4-1.5 10h-13L4 8z"/><path d="M6 21h12"/>',
+    'award': '<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.5 5 2.5-1.6-7.6"/>',
+    'leaf': '<path d="M5 19c0-8 5-13 15-14-.5 9.5-6 15-13 15"/><path d="M5 19c3-4 6-6.5 10-8"/>',
+    'bed': '<path d="M3 19V6M3 15h18v4"/><path d="M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+    'sliders': '<path d="M5 4v6M5 14v6M12 4v3M12 11v9M19 4v9M19 17v3"/><path d="M3 12h4M10 9h4M17 15h4"/>',
+    'glass': '<path d="M7 3h10l-1 6a4 4 0 0 1-8 0L7 3z"/><path d="M12 13v8M8.5 21h7"/>',
+    'ban': '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+    'utensils': '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+    'search': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+    'prev': '<path d="M15 6l-6 6 6 6"/>',
     'gauge': '<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.2"/>',
     'chart': '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     'trend': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -90,7 +108,7 @@ def structured_data(context):
     org = {
         '@type': 'Organization', '@id': org_id, 'name': 'Zyenth', 'url': site_url,
         'logo': {'@type': 'ImageObject', 'url': site_url + static('img/icons/icon-512.png'), 'width': 512, 'height': 512},
-        'description': 'Revenue intelligence for hotels on Oracle OPERA PMS: dashboards, Power BI reports, budget and forecast.',
+        'description': 'Revenue intelligence for hotels on any PMS: dashboards, Power BI reports, budget and forecast.',
     }
     if s:
         if s.legal_name:
@@ -110,7 +128,7 @@ def structured_data(context):
             '@type': 'SoftwareApplication', 'name': 'Zyenth', 'applicationCategory': 'BusinessApplication',
             'applicationSubCategory': 'Hotel revenue management and business intelligence',
             'operatingSystem': 'Web browser', 'url': settings.APP_URL, 'publisher': {'@id': org_id},
-            'featureList': ['Performance dashboard', 'Power BI reports', 'Budget and forecast', 'Opera code mappings',
+            'featureList': ['Performance dashboard', 'Power BI reports', 'Budget and forecast', 'PMS code mappings',
                             'Daily data health monitoring', 'Role-based access per property'],
             'offers': {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'price': '0',
                        'priceCurrency': 'USD', 'description': 'Pricing on request'},

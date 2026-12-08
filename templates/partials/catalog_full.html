@@ -1,0 +1,61 @@
+{% load i18n site_tags %}{# Every report, by area, with search and team filter. All text is in the page (indexed); JS only filters. #}
+<section id="catalogue" class="section border-t border-line bg-paper-2/50" data-catalog style="content-visibility:visible">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow reveal">{% translate "Report catalogue" %}</p>
+        <h2 class="h2 reveal mt-5"><span class="num">{{ report_count }}</span> {% translate "reports," %} <em>{% translate "one place to find them." %}</em></h2>
+      </div>
+      <p class="lead reveal lg:col-span-5">{% translate "Search by what you need to know, or filter by team. Open an area to see every report in it." %}</p>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <label class="relative block w-full lg:max-w-md">
+        <span class="sr-only">{% translate "Search reports" %}</span>
+        {% icon 'search' 'pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-3' %}
+        <input type="search" data-catalog-search autocomplete="off" placeholder="{% translate 'Search reports, e.g. pickup, owner, cancellations' %}"
+               class="block w-full rounded-full border-0 bg-white py-3.5 pe-5 ps-12 text-[.95rem] text-ink ring-1 ring-line placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="{% translate 'Filter by team' %}">
+        <button type="button" class="team-chip" data-team="" aria-pressed="true">{% translate "All teams" %}</button>
+        {% for key, label in teams %}<button type="button" class="team-chip" data-team="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-ink-3" aria-live="polite" data-catalog-status data-label="{% translate 'reports match' %}"></p>
+
+    <div class="mt-6 space-y-3">
+      {% for a in areas %}
+      <details class="area-block" id="area-{{ a.slug }}" data-teams="{{ a.teams }}" style="--tone:{{ a.tone }};--soft:{{ a.soft }}">
+        <summary>
+          <span class="area-icon">{% icon a.icon 'h-[22px] w-[22px]' %}</span>
+          <span class="min-w-0">
+            <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span class="text-lg font-semibold tracking-tight text-ink">{{ a.name }}</span>
+              <span class="text-sm text-ink-3"><span class="num">{{ a.count }}</span> {% translate "reports" %}</span>
+              {% if a.source %}<span class="source-chip source-extra" title="{% translate 'Also needs a feed from another system' %}">PMS + {{ a.source }}</span>{% endif %}
+            </span>
+            <span class="mt-1 block text-[.95rem] leading-relaxed text-ink-2">{{ a.description }}</span>
+            <span class="mt-2 block text-xs text-ink-3">{{ a.team_names|join:" · " }}</span>
+          </span>
+          {% icon 'chevron' 'chev' %}
+        </summary>
+        <ul class="grid gap-3 px-5 pb-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+          {% for r in a.reports %}
+          <li class="report-item" id="report-{{ r.slug }}" data-report>
+            <h3 class="font-semibold text-ink" data-name>{{ r.name }}</h3>
+            {% if r.description %}<p class="mt-1 text-[.9rem] leading-relaxed text-ink-2" data-desc>{{ r.description }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+    </div>
+    <p class="mt-6 hidden rounded-2xl bg-card p-6 text-center text-ink-2 ring-1 ring-line" data-catalog-empty>
+      {% translate "No report matches that search." %} <a class="link" href="{% url 'leads:contact' %}">{% translate "Tell us what you need" %}</a>
+    </p>
+    <p class="mt-8 flex items-start gap-2 text-sm text-ink-3">
+      <span class="source-chip source-extra shrink-0">PMS +</span>
+      {% translate "These areas also need a feed from another system, such as your finance system or a benchmark subscription. Everything else runs on your daily PMS extract and the budgets and forecasts kept in the portal." %}
+    </p>
+  </div>
+</section>
