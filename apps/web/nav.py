@@ -1,40 +1,38 @@
-"""The menus. One place for the header (mega menu), the mobile drawer and the footer."""
+"""The menus. One place for the header (mega menu), the mobile drawer, the footer and the JSON-LD site navigation
+(which helps search engines show sitelinks under the home page result)."""
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-
-def _item(label, url_name, anchor='', desc='', icon=''):
-    return {'label': label, 'url_name': url_name, 'anchor': anchor, 'desc': desc, 'icon': icon}
+from . import copy
 
 
-PLATFORM = [
-    _item(_('Dashboard'), 'web:platform', 'dashboard', _('Revenue, RevPAR, occupancy and ADR against budget and last year.'), 'gauge'),
-    _item(_('Power BI reports'), 'web:platform', 'reports', _('Stay, booking, mix and reservation reports, embedded.'), 'chart'),
-    _item(_('Budget & forecast'), 'web:platform', 'forecast', _('System forecast, your own versions, budget by month.'), 'trend'),
-    _item(_('Code mappings'), 'web:platform', 'mappings', _('PMS codes mapped to one standard across hotels.'), 'layers'),
-    _item(_('Data health'), 'web:platform', 'data', _('Every daily file checked, every gap flagged.'), 'pulse'),
-    _item(_('Users & access'), 'web:platform', 'access', _('Roles per property, clusters and portfolios.'), 'shield'),
-]
+def _item(label, url_name, desc='', icon='', args=None):
+    return {'label': label, 'url_name': url_name, 'desc': desc, 'icon': icon, 'args': args or []}
 
-SOLUTIONS = [
-    _item(_('Hotels'), 'web:solutions', 'hotels', _('One property, every number in one place.'), 'building'),
-    _item(_('Hotel groups'), 'web:solutions', 'groups', _('Compare properties like for like.'), 'grid'),
-    _item(_('Owners & asset managers'), 'web:solutions', 'owners', _('Portfolio performance without the spreadsheets.'), 'briefcase'),
-]
+
+PLATFORM = [_item(f['label'], 'web:feature', f['short'], f['icon'], [f['slug']]) for f in copy.FEATURES]
+
+SOLUTIONS = [_item(s['label'], 'web:solution', s['short'], s['icon'], [s['slug']]) for s in copy.SOLUTIONS]
 
 RESOURCES = [
-    _item(_('Blog'), 'blog:list', '', _('Revenue management, hotel data and PMS, in plain words.'), 'book'),
-    _item(_('Security'), 'web:security', '', _('How your data is collected, stored and protected.'), 'lock'),
-    _item(_('Contact'), 'leads:contact', '', _('Questions about the platform or a partnership.'), 'mail'),
+    _item(_('Blog'), 'blog:list', _('Revenue management, hotel data and PMS, in plain words.'), 'book'),
+    _item(_('Integrations'), 'web:integrations', _('PMS, POS, finance and more. Connected in one day.'), 'network'),
+    _item(_('Data we collect'), 'web:data', _('Exactly what we collect. No guest PII.'), 'eye'),
+    _item(_('Security'), 'web:security', _('How your data is collected, stored and protected.'), 'lock'),
+    _item(_('About'), 'web:about', _('Who we are and what we are building.'), 'building'),
+    _item(_('Contact'), 'leads:contact', _('Questions about the platform or a partnership.'), 'mail'),
+]
+
+# The main sections, in order: header links and the sitelinks hint (SiteNavigationElement).
+MAIN = [
+    _item(_('Platform'), 'web:platform'), _item(_('Reports'), 'web:reports'), _item(_('Solutions'), 'web:solutions'),
+    _item(_('Integrations'), 'web:integrations'), _item(_('Pricing'), 'web:pricing'), _item(_('Blog'), 'blog:list'),
+    _item(_('Book a demo'), 'leads:demo'),
 ]
 
 
 def resolve(items):
-    out = []
-    for it in items:
-        url = reverse(it['url_name']) + (f"#{it['anchor']}" if it['anchor'] else '')
-        out.append({**it, 'url': url})
-    return out
+    return [{**it, 'url': reverse(it['url_name'], args=it['args'])} for it in items]
 
 
 def menus():
@@ -42,4 +40,5 @@ def menus():
         'platform': resolve(PLATFORM),
         'solutions': resolve(SOLUTIONS),
         'resources': resolve(RESOURCES),
+        'main': resolve(MAIN),
     }

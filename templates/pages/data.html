@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{% translate "Data we collect" as eyebrow %}{% translate "Clear data. <em>No guest PII.</em>" as heading %}{% translate "Here is exactly what we collect, what we never collect, and how it becomes your reports." as lead %}
+{% include 'partials/page_hero.html' %}
+
+<section class="section !pt-16">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <div class="card p-7">
+          <p class="flex items-center gap-2 text-lg font-semibold">{% icon 'ban' 'h-6 w-6 text-bad' %} {% translate "We never collect" %}</p>
+          <ul class="mt-5 space-y-2.5 text-ink-2">
+            {% for x in not_collected %}<li class="flex items-center gap-2.5">{% icon 'close' 'h-4 w-4 shrink-0 text-bad' '2.2' %}{{ x }}</li>{% endfor %}
+          </ul>
+          <p class="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-2">{% translate "Guests appear only as internal profile numbers. If your policy needs it, any field can be removed from the export before go-live." %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <h2 class="h2 reveal !text-[2rem] sm:!text-[2.4rem]">{% translate "What we collect" %}</h2>
+      <p class="lead reveal mt-4 !text-lg">{% translate "From your PMS, once a day, read-only:" %}</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2" data-stagger>
+        {% for icon_name, title, text in datasets %}
+        <div class="reveal card p-6">
+          <p class="flex items-center gap-3 font-semibold"><span class="mega-icon !h-9 !w-9">{% icon icon_name 'h-[18px] w-[18px]' %}</span>{{ title }}</p>
+          <p class="mt-3 text-[.95rem] leading-relaxed text-ink-2">{{ text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="mt-6 text-sm text-ink-3">{% translate "Restaurant POS, finance and other feeds are added only when you connect them, and carry business figures only." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section border-y border-line bg-paper-2/40">
+  <div class="wrap">
+    <h2 class="h2 reveal max-w-3xl">{% translate "How it becomes" %} <em>{% translate "your reports." %}</em></h2>
+    <p class="lead reveal mt-5 max-w-2xl">{% translate "Every report slices the same measures by the same dimensions, on the same standard codes." %}</p>
+    <div class="mt-12 grid gap-6 lg:grid-cols-2" data-stagger>
+      <div class="reveal card p-8">
+        <h3 class="flex items-center gap-2 text-lg font-semibold">{% icon 'grid' 'h-5 w-5 text-brand-700' %} {% translate "Dimensions: how you slice" %}</h3>
+        <ul class="mt-5 flex flex-wrap gap-2">{% for x in dimensions %}<li class="chip !bg-card !text-sm">{{ x }}</li>{% endfor %}</ul>
+      </div>
+      <div class="reveal card p-8">
+        <h3 class="flex items-center gap-2 text-lg font-semibold">{% icon 'chart' 'h-5 w-5 text-brand-700' %} {% translate "Measures: what you count" %}</h3>
+        <ul class="mt-5 flex flex-wrap gap-2">{% for x in measures %}<li class="chip !bg-card !text-sm">{{ x }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <a href="{% url 'web:reports' %}" class="link-arrow mt-10">{% translate "See every report" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-3" data-stagger>
+    <div class="reveal flex gap-4">{% icon 'eye' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "Read-only" %}</h3><p class="mt-1 text-ink-2">{% translate "We read the export. We never connect to your systems to change anything." %}</p></div></div>
+    <div class="reveal flex gap-4">{% icon 'lock' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "Encrypted" %}</h3><p class="mt-1 text-ink-2">{% translate "SFTP in, HTTPS out." %}</p></div></div>
+    <div class="reveal flex gap-4">{% icon 'shield' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "Yours" %}</h3><p class="mt-1 text-ink-2">{% translate "Your data is never sold or shared." %} <a class="link" href="{% url 'web:security' %}">{% translate "Security details" %}</a></p></div></div>
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

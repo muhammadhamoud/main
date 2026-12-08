@@ -30,6 +30,12 @@ ICONS = {
     'utensils': '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
     'search': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
     'prev': '<path d="M15 6l-6 6 6 6"/>',
+    'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+    'moon': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    'instagram': '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    'facebook': '<path d="M14 21v-7.5h2.6l.4-3H14V8.6c0-.9.3-1.5 1.6-1.5H17V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.3H8.5v3H11V21"/>',
+    'tag': '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+    'database': '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/><path d="M4.5 11.5v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6"/>',
     'gauge': '<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.2"/>',
     'chart': '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     'trend': '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -108,7 +114,7 @@ def structured_data(context):
     org = {
         '@type': 'Organization', '@id': org_id, 'name': 'Zyenth', 'url': site_url,
         'logo': {'@type': 'ImageObject', 'url': site_url + static('img/icons/icon-512.png'), 'width': 512, 'height': 512},
-        'description': 'Revenue intelligence for hotels on any PMS: dashboards, Power BI reports, budget and forecast.',
+        'description': 'Hospitality data in one place, on any PMS: dashboards, business intelligence reports, AI forecasting, budget and forecast.',
     }
     if s:
         if s.legal_name:
@@ -126,13 +132,17 @@ def structured_data(context):
     if context.get('is_home'):
         graph.append({
             '@type': 'SoftwareApplication', 'name': 'Zyenth', 'applicationCategory': 'BusinessApplication',
-            'applicationSubCategory': 'Hotel revenue management and business intelligence',
+            'applicationSubCategory': 'Hospitality revenue management and business intelligence',
             'operatingSystem': 'Web browser', 'url': settings.APP_URL, 'publisher': {'@id': org_id},
-            'featureList': ['Performance dashboard', 'Power BI reports', 'Budget and forecast', 'PMS code mappings',
+            'featureList': ['Performance dashboard', 'Business intelligence reporting', 'AI and machine learning forecasting', 'PMS code mappings',
                             'Daily data health monitoring', 'Role-based access per property'],
-            'offers': {'@type': 'Offer', 'availability': 'https://schema.org/InStock', 'price': '0',
-                       'priceCurrency': 'USD', 'description': 'Pricing on request'},
         })
+        # The main sections: a hint for the sitelinks search engines show under the home page result.
+        main = (context.get('menus') or {}).get('main') or []
+        if main:
+            graph.append({'@type': 'ItemList', 'name': 'Main navigation', 'itemListElement': [
+                {'@type': 'SiteNavigationElement', 'position': i, 'name': str(it['label']), 'url': site_url + it['url']}
+                for i, it in enumerate(main, start=1)]})
     crumbs = context.get('crumbs') or []
     if crumbs:
         items = [{'@type': 'ListItem', 'position': 1, 'name': _('Home'), 'item': site_url + reverse('web:home')}]

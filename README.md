@@ -21,9 +21,10 @@ python -m venv .venv
 
 | Command | What it does |
 |---|---|
-| `python manage.py seed_site` | Creates blog categories (EN/AR/FR names), the `zyenth-team` author and the FAQs in three languages, then runs `import_content`. Safe to re-run. |
+| `python manage.py seed_site` | Creates blog categories (EN/AR/FR names), the `zyenth-team` author, the pricing plans (Starter, Essentials, Enterprise) and the FAQs from `apps/web/faq_content.py`, then runs `import_content`. Safe to re-run: existing plans and FAQs are left alone. |
+| `python manage.py seed_site --refresh-faqs` | Deletes and recreates the FAQs from `faq_content.py`. Overwrites FAQ edits made in the admin. |
 | `python manage.py import_content` | Imports `content/blog/<lang>/*.md` and `content/pages/<lang>/*.md`. Idempotent: a file is only re-imported when its hash changes. |
-| `python manage.py test` | 20 tests: every page in every language, SEO files, blog rules, lead form and anti-spam. |
+| `python manage.py test` | 27 tests: every page in every language (including each feature, solution and report-area page), unknown slugs 404, pricing plans, FAQ language rules, sitemap, no "Power BI" wording, SEO files, blog rules, lead form and anti-spam. |
 | `npm install` then `npm run build:css` | Rebuilds `static/css/site.css` from `assets/site.css`. `npm run dev:css` watches. |
 | `python scripts/i18n.py extract` | Collects strings from templates (`{% translate %}`) and Python `_()` into `locale/<lang>/LC_MESSAGES/django.po`. |
 | `python scripts/i18n.py missing` / `fill <lang> <file.json>` / `compile` | Lists untranslated strings, fills them from a JSON map, writes the `.mo` files. No gettext install needed. |
@@ -32,13 +33,18 @@ python -m venv .venv
 
 | URL | Page |
 |---|---|
-| `/` | Home: hero, product tour (lazy-loaded tabs), reports, FAQ |
-| `/platform/`, `/reports/`, `/solutions/`, `/security/` | Product pages |
+| `/` | Home: hero, "works with" strip, positioning band, product tour (lazy-loaded tabs), report carousel, AI forecast, connected in one day, pricing teaser, blog, FAQ |
+| `/platform/` and `/platform/<slug>/` | Platform overview and one page per feature: `dashboard`, `bi-reporting`, `ai-forecasting`, `code-mappings`, `data-health`, `users-access` (copy in `apps/web/copy.py`) |
+| `/reports/` and `/reports/<slug>/` | Full catalogue (143 reports in 27 areas, search and team filter) and one page per report area, with generated FAQs (`apps/web/catalog.py`) |
+| `/solutions/` and `/solutions/<slug>/` | `hotels`, `hotel-groups`, `owners`, `restaurants` |
+| `/integrations/`, `/pricing/`, `/data-we-collect/`, `/about/`, `/security/` | Other product pages. Every page has its own FAQ set |
 | `/demo/`, `/contact/`, `/thanks/` | Lead forms |
 | `/blog/`, `/blog/category/<slug>/`, `/blog/<slug>/`, `/blog/<slug>.md`, `/blog/feed/` | Blog, raw Markdown, RSS |
 | `/legal/<slug>/` | Markdown pages (privacy, terms, cookies) |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/.well-known/security.txt`, `/site.webmanifest`, `/healthz` | Machine files (not language-prefixed) |
 | `/manage/` | Admin (`ADMIN_PATH`) |
+
+Light and dark themes: the toggle in the header stores the choice in `localStorage`; without a choice the site follows the system setting. Product pictures (`.frame`) always stay light.
 
 Product pictures are HTML/SVG drawn in the portal's style with **fictional data** (`apps/web/demo_data.py`, `templates/visuals/`). No real hotel data is shown anywhere on the site.
 
@@ -48,11 +54,12 @@ Everything is managed in the admin at `/manage/`:
 
 | Admin section | Use |
 |---|---|
-| Site settings | Announcement bar (per language), default OG image, search-console verification codes, Plausible domain |
+| Site settings | Company details (address, registration) and social links shown in the footer, announcement bar (per language), default OG image, search-console verification codes, Plausible domain |
+| Plans | Pricing plans: name, tagline, price (empty shows "Talk to us"), currency, period, features (one per line), button; Arabic and French fields; order, active, highlighted |
 | Posts | Write or edit posts, publish/unpublish, schedule (`published_at` in the future), feature, noindex, preview drafts |
 | Posts → Import Markdown | Upload one or more `.md` files (for example drafted with AI and reviewed) |
 | Categories, Authors | Blog taxonomy |
-| FAQs | Per page and language; English is the fallback |
+| FAQs | Per page and language. No English fallback: an Arabic or French page with no FAQs in its language shows none |
 | Pages | Legal pages in Markdown |
 | SEO overrides | Custom title/description for any path and language |
 | Customer logos, Testimonials | Hidden on the site until at least one is added |
@@ -82,7 +89,8 @@ Put the file in `content/blog/<lang>/` and run `import_content`, or upload it in
 ## 5. SEO and AI search
 
 - Canonical, hreflang (with `x-default`), Open Graph and Twitter tags on every page.
-- JSON-LD graph: Organization, WebSite, WebPage, SoftwareApplication (home), BreadcrumbList, FAQPage, BlogPosting.
+- One page per topic with keyword URLs (features, solutions, report areas, integrations, pricing, data), all in the sitemap.
+- JSON-LD graph: Organization, WebSite, WebPage, SoftwareApplication (home), an ItemList of SiteNavigationElement (home, a hint for Google sitelinks, which can't be forced), BreadcrumbList, FAQPage, BlogPosting.
 - Sitemap with language alternates, always on `SITE_URL` whatever host served the request.
 - `robots.txt` explicitly allows AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and others) and hides the admin.
 - `llms.txt` (summary and links) and `llms-full.txt` (full text of pages and posts) for AI assistants; every post is also served as raw Markdown.
@@ -112,7 +120,11 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 | Real customer logos and testimonials | Waiting for approval from customers |
 | Legal pages reviewed by a lawyer | To do before launch |
 | AI drafting in the admin (generate a post draft from a brief, saved as draft for review) | Not built |
-| Arabic and French versions of all posts and legal pages | Partly done (one post) |
+| Separate SEO pages, pricing plans, dark theme, report catalogue, 7 blog posts | Done |
+| Plan prices, company details and social links | Fill in the admin |
+| Arabic and French versions of all posts, legal pages and report descriptions | Partly done (one post; report descriptions are English only) |
+| Arabic and French FAQs for feature, solution and report-area pages | To do (EN only today) |
+| Confirm claims: one-day connection, 30-day money back, ML forecast, POS and finance feeds | To do before launch |
 | Analytics (Plausible) | Setting exists; add the domain when the account is ready |
 | Case studies section | Later, once customers agree |
 
@@ -120,4 +132,6 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | Dark theme in the portal's glass style, gradient headlines, softer motion. Separate pages for each feature, solution and report area, plus integrations, pricing (plans from the admin), data we collect and about. FAQs on every page (92 seeded). No "Power BI" wording; any PMS, not only OPERA. Footer with company and social links. Six new posts. 600 new strings in AR and FR. 27 tests. |
+| 2026-12-09 | Plus Jakarta Sans headlines; report catalogue (143 reports, carousel, search, area pages); lead field `uses_opera` renamed to `pms`. |
 | 2026-12-09 | First version: replaces `zyenos_build` (accounts, API, payments and contracting removed). Pages, blog, leads, SEO/AI files, EN/AR/FR, 20 tests. |

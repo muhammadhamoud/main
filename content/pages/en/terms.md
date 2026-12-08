@@ -12,7 +12,7 @@ The information on this website describes Zyenth in general terms. Figures in pr
 
 ## Intellectual property
 
-The Zyenth name, logo, text and design of this website belong to Zyenth. Oracle and OPERA are trademarks of Oracle Corporation; Microsoft and Power BI are trademarks of Microsoft Corporation. They are named only to describe compatibility.
+The Zyenth name, logo, text and design of this website belong to Zyenth. Oracle and OPERA are trademarks of Oracle Corporation. They are named only to describe compatibility.
 
 ## Acceptable use
 

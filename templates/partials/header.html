@@ -3,24 +3,27 @@
   <div class="wrap relative flex h-[72px] items-center gap-6">
     <a href="{% url 'web:home' %}" class="flex items-center gap-2.5 text-ink" aria-label="Zyenth, {% translate 'home' %}">
       {% include 'partials/logo.html' with size='h-8 w-8' %}
-      <span class="text-[1.32rem] font-semibold tracking-[-.02em]">Zyenth</span>
+      <span class="text-[1.32rem] font-semibold tracking-[-.02em]" style="font-family:var(--font-display)">Zyenth</span>
     </a>
 
-    <nav class="ms-4 hidden items-center gap-0.5 lg:flex" aria-label="{% translate 'Main' %}">
+    <nav class="ms-2 hidden items-center gap-0.5 lg:flex" aria-label="{% translate 'Main' %}">
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-platform" data-mega="mega-platform">
         {% translate "Platform" %} {% icon 'chevron' 'h-4 w-4 transition-transform' %}
       </button>
-      <a class="nav-link" href="{% url 'web:reports' %}">{% translate "Reports" %}</a>
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-solutions" data-mega="mega-solutions">
         {% translate "Solutions" %} {% icon 'chevron' 'h-4 w-4 transition-transform' %}
       </button>
-      <a class="nav-link" href="{% url 'blog:list' %}">{% translate "Blog" %}</a>
+      <a class="nav-link" href="{% url 'web:reports' %}">{% translate "Reports" %}</a>
+      <a class="nav-link" href="{% url 'web:pricing' %}">{% translate "Pricing" %}</a>
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-resources" data-mega="mega-resources">
-        {% translate "Company" %} {% icon 'chevron' 'h-4 w-4 transition-transform' %}
+        {% translate "Resources" %} {% icon 'chevron' 'h-4 w-4 transition-transform' %}
       </button>
     </nav>
 
     <div class="ms-auto hidden items-center gap-1 lg:flex">
+      <button type="button" class="nav-link theme-btn !px-2.5" data-theme-toggle aria-label="{% translate 'Dark mode' %}" title="{% translate 'Dark mode' %}">
+        {% icon 'sun' 'i-sun h-[18px] w-[18px]' %}{% icon 'moon' 'i-moon h-[18px] w-[18px]' %}
+      </button>
       <div class="relative">
         <button class="nav-link" type="button" aria-expanded="false" aria-controls="lang-menu" data-mega="lang-menu" aria-label="{% translate 'Language' %}">
           {% icon 'globe' 'h-[18px] w-[18px]' %} <span class="text-sm">{% for l in languages %}{% if l.current %}{{ l.code|upper }}{% endif %}{% endfor %}</span>
@@ -35,9 +38,14 @@
       <a class="btn-primary ms-1" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a>
     </div>
 
-    <button class="btn-ghost ms-auto lg:hidden" type="button" aria-expanded="false" aria-controls="drawer" data-drawer-open aria-label="{% translate 'Open menu' %}">
-      {% icon 'menu' 'h-6 w-6' %}
-    </button>
+    <div class="ms-auto flex items-center gap-1 lg:hidden">
+      <button type="button" class="btn-ghost theme-btn" data-theme-toggle aria-label="{% translate 'Dark mode' %}">
+        {% icon 'sun' 'i-sun h-5 w-5' %}{% icon 'moon' 'i-moon h-5 w-5' %}
+      </button>
+      <button class="btn-ghost" type="button" aria-expanded="false" aria-controls="drawer" data-drawer-open aria-label="{% translate 'Open menu' %}">
+        {% icon 'menu' 'h-6 w-6' %}
+      </button>
+    </div>
 
     {# ---------------------------------------------------------------- mega menus #}
     <div id="mega-platform" class="mega" data-mega-panel>
@@ -49,18 +57,19 @@
             <span><span class="block text-[.95rem] font-semibold">{{ it.label }}</span><span class="mt-0.5 block text-sm leading-snug text-ink-2">{{ it.desc }}</span></span>
           </a>
           {% endfor %}
+          <a href="{% url 'web:platform' %}" class="link-arrow col-span-2 mt-1 px-3 py-2 text-sm">{% translate "Everything the platform does" %} {% icon 'arrow' 'h-4 w-4' %}</a>
         </div>
-        <a href="{% url 'web:reports' %}" class="dark-band group col-span-4 flex flex-col justify-between p-6">
+        <a href="{% url 'web:integrations' %}" class="dark-band group col-span-4 flex flex-col justify-between p-6">
           <div>
-            <p class="eyebrow eyebrow-plain !text-sky">{% translate "Report gallery" %}</p>
-            <p class="mt-3 text-xl font-semibold leading-snug">{% translate "See the reports hotel teams open every morning." %}</p>
+            <p class="eyebrow eyebrow-plain !text-sky">{% translate "Integrations" %}</p>
+            <p class="mt-3 text-xl font-semibold leading-snug">{% translate "Any PMS, POS and finance system. Connected in one day." %}</p>
           </div>
-          <div class="mt-6" aria-hidden="true">
-            <div class="flex h-20 items-end gap-1.5">
-              <span class="w-full rounded-t bg-sky/30" style="height:38%"></span><span class="w-full rounded-t bg-sky/40" style="height:52%"></span><span class="w-full rounded-t bg-sky/40" style="height:45%"></span><span class="w-full rounded-t bg-sky/50" style="height:64%"></span><span class="w-full rounded-t bg-sky/50" style="height:58%"></span><span class="w-full rounded-t bg-sky/60" style="height:72%"></span><span class="w-full rounded-t bg-sky/70" style="height:66%"></span><span class="w-full rounded-t bg-sky/80" style="height:84%"></span><span class="w-full rounded-t bg-sky" style="height:92%"></span>
-            </div>
-            <span class="link-arrow mt-4 !text-white">{% translate "Open the gallery" %} {% icon 'arrow' 'h-4 w-4' %}</span>
-          </div>
+          <ul class="mt-6 space-y-2 text-sm text-white/75">
+            <li class="flex items-center gap-2">{% icon 'server' 'h-4 w-4 text-sky' %} {% translate "Property management systems" %}</li>
+            <li class="flex items-center gap-2">{% icon 'utensils' 'h-4 w-4 text-sky' %} {% translate "Restaurant POS" %}</li>
+            <li class="flex items-center gap-2">{% icon 'coins' 'h-4 w-4 text-sky' %} {% translate "Finance and ERP" %}</li>
+          </ul>
+          <span class="link-arrow mt-6 !text-white">{% translate "See integrations" %} {% icon 'arrow' 'h-4 w-4' %}</span>
         </a>
       </div>
     </div>
@@ -75,29 +84,32 @@
           </a>
           {% endfor %}
         </div>
-        <div class="col-span-5 border-s border-line bg-paper p-6">
-          <p class="eyebrow eyebrow-plain">{% translate "Works with" %}</p>
-          <ul class="mt-4 space-y-3 text-sm text-ink-2">
-            <li class="flex gap-2">{% icon 'check' 'h-5 w-5 text-brand-700 shrink-0' %} {% translate "Any hotel PMS, including Oracle OPERA" %}</li>
-            <li class="flex gap-2">{% icon 'check' 'h-5 w-5 text-brand-700 shrink-0' %} {% translate "Microsoft Power BI" %}</li>
-            <li class="flex gap-2">{% icon 'check' 'h-5 w-5 text-brand-700 shrink-0' %} {% translate "USALI-based standard codes" %}</li>
-            <li class="flex gap-2">{% icon 'check' 'h-5 w-5 text-brand-700 shrink-0' %} {% translate "Excel import and export" %}</li>
-          </ul>
-        </div>
+        <a href="{% url 'web:reports' %}" class="col-span-5 flex flex-col justify-between border-s border-line bg-paper p-6">
+          <div>
+            <p class="eyebrow eyebrow-plain">{% translate "Report catalogue" %}</p>
+            <p class="mt-3 text-lg font-semibold leading-snug">{% translate "143 reports for revenue, sales, finance and operations." %}</p>
+          </div>
+          <div class="mt-6" aria-hidden="true">
+            <div class="flex h-16 items-end gap-1.5">
+              <span class="w-full rounded-t bg-brand-200" style="height:38%"></span><span class="w-full rounded-t bg-brand-200" style="height:52%"></span><span class="w-full rounded-t bg-brand-300" style="height:45%"></span><span class="w-full rounded-t bg-brand-300" style="height:64%"></span><span class="w-full rounded-t bg-brand-400" style="height:58%"></span><span class="w-full rounded-t bg-brand-500" style="height:72%"></span><span class="w-full rounded-t bg-brand-600" style="height:84%"></span><span class="w-full rounded-t bg-brand-700" style="height:92%"></span>
+            </div>
+            <span class="link-arrow mt-4">{% translate "Browse the catalogue" %} {% icon 'arrow' 'h-4 w-4' %}</span>
+          </div>
+        </a>
       </div>
     </div>
 
     <div id="mega-resources" class="mega" data-mega-panel>
-      <div class="mega-panel ms-auto grid max-w-[640px] grid-cols-12">
-        <div class="col-span-7 grid gap-1 p-4">
+      <div class="mega-panel ms-auto grid max-w-[760px] grid-cols-12">
+        <div class="col-span-8 grid grid-cols-2 gap-1 p-4">
           {% for it in menus.resources %}
           <a href="{{ it.url }}" class="mega-item">
             <span class="mega-icon">{% icon it.icon %}</span>
-            <span><span class="block text-[.95rem] font-semibold">{{ it.label }}</span><span class="mt-0.5 block text-sm text-ink-2">{{ it.desc }}</span></span>
+            <span><span class="block text-[.95rem] font-semibold">{{ it.label }}</span><span class="mt-0.5 block text-sm leading-snug text-ink-2">{{ it.desc }}</span></span>
           </a>
           {% endfor %}
         </div>
-        <div class="col-span-5 flex flex-col justify-between border-s border-line bg-paper p-6">
+        <div class="col-span-4 flex flex-col justify-between border-s border-line bg-paper p-6">
           <div>
             <p class="eyebrow eyebrow-plain">{% translate "Already a client?" %}</p>
             <p class="mt-3 text-sm text-ink-2">{% translate "Your dashboards and reports are in the Zyenth app." %}</p>
@@ -110,7 +122,7 @@
 
   {# ---------------------------------------------------------------- mobile drawer #}
   <div id="drawer" class="fixed inset-0 z-50 hidden lg:hidden" data-drawer role="dialog" aria-modal="true" aria-label="{% translate 'Menu' %}">
-    <div class="absolute inset-0 bg-night/40" data-drawer-close></div>
+    <div class="absolute inset-0 bg-night/50 backdrop-blur-sm" data-drawer-close></div>
     <div class="absolute inset-y-0 end-0 flex w-full max-w-sm flex-col overflow-y-auto bg-paper shadow-2xl">
       <div class="flex h-[72px] items-center justify-between px-5">
         <span class="flex items-center gap-2.5">{% include 'partials/logo.html' with size='h-8 w-8' %}<span class="text-xl font-semibold tracking-tight">Zyenth</span></span>
@@ -119,14 +131,14 @@
       <nav class="flex-1 px-5 pb-6" aria-label="{% translate 'Main' %}">
         <p class="eyebrow eyebrow-plain mt-2">{% translate "Platform" %}</p>
         <ul class="mt-2">{% for it in menus.platform %}<li><a class="flex items-center gap-3 border-b border-line py-3 font-medium" href="{{ it.url }}" data-drawer-link><span class="text-brand-700">{% icon it.icon %}</span>{{ it.label }}</a></li>{% endfor %}</ul>
-        <ul class="mt-2">
+        <p class="eyebrow eyebrow-plain mt-6">{% translate "Solutions" %}</p>
+        <ul class="mt-2">{% for it in menus.solutions %}<li><a class="flex items-center gap-3 border-b border-line py-3 font-medium" href="{{ it.url }}" data-drawer-link><span class="text-brand-700">{% icon it.icon %}</span>{{ it.label }}</a></li>{% endfor %}</ul>
+        <ul class="mt-6">
           <li><a class="block border-b border-line py-3 font-medium" href="{% url 'web:reports' %}" data-drawer-link>{% translate "Reports" %}</a></li>
-          <li><a class="block border-b border-line py-3 font-medium" href="{% url 'web:solutions' %}" data-drawer-link>{% translate "Solutions" %}</a></li>
-          <li><a class="block border-b border-line py-3 font-medium" href="{% url 'blog:list' %}" data-drawer-link>{% translate "Blog" %}</a></li>
-          <li><a class="block border-b border-line py-3 font-medium" href="{% url 'web:security' %}" data-drawer-link>{% translate "Security" %}</a></li>
-          <li><a class="block border-b border-line py-3 font-medium" href="{% url 'leads:contact' %}" data-drawer-link>{% translate "Contact" %}</a></li>
+          <li><a class="block border-b border-line py-3 font-medium" href="{% url 'web:pricing' %}" data-drawer-link>{% translate "Pricing" %}</a></li>
+          {% for it in menus.resources %}<li><a class="block border-b border-line py-3 font-medium" href="{{ it.url }}" data-drawer-link>{{ it.label }}</a></li>{% endfor %}
         </ul>
-        <div class="mt-6 flex gap-2">{% for l in languages %}<a href="{{ l.url }}" hreflang="{{ l.code }}" class="chip {% if l.current %}!bg-ink !text-white{% endif %}">{{ l.name }}</a>{% endfor %}</div>
+        <div class="mt-6 flex gap-2">{% for l in languages %}<a href="{{ l.url }}" hreflang="{{ l.code }}" class="chip {% if l.current %}!bg-ink !text-paper{% endif %}">{{ l.name }}</a>{% endfor %}</div>
       </nav>
       <div class="sticky bottom-0 grid gap-2 border-t border-line bg-paper p-5">
         <a class="btn-primary btn-lg" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a>

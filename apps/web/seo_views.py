@@ -35,6 +35,12 @@ def robots_txt(request):
     return _text('\n'.join(lines))
 
 
+def _facts():
+    from . import catalog, copy
+    return {'features': copy.FEATURES, 'solutions': copy.SOLUTIONS, 'areas': catalog.areas(),
+            'report_count': catalog.report_count(), 'datasets': copy.DATASETS, 'not_collected': copy.NOT_COLLECTED}
+
+
 @require_GET
 @cache_control(public=True, max_age=3600)
 def llms_txt(request):
@@ -43,6 +49,7 @@ def llms_txt(request):
             'SITE_URL': settings.SITE_URL, 'APP_URL': settings.APP_URL, 'site': SiteSettings.load(),
             'posts': Post.published().filter(language='en', noindex=False)[:50],
             'pages': Page.objects.filter(is_published=True, language='en'),
+            **_facts(),
         })
     return _text(body)
 
@@ -55,6 +62,8 @@ def llms_full_txt(request):
         body = render_to_string('seo/llms-full.txt', {
             'SITE_URL': settings.SITE_URL, 'APP_URL': settings.APP_URL, 'site': SiteSettings.load(),
             'posts': Post.published().filter(language='en', noindex=False),
+            'pages': Page.objects.filter(is_published=True, language='en'),
+            **_facts(),
         })
     return _text(body)
 

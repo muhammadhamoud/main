@@ -181,3 +181,53 @@ class LeadTests(TestCase):
             r = self.client.post('/demo/', self._data())
         self.assertEqual(r.status_code, 302)
         self.assertEqual(Lead.objects.count(), 1)
+
+
+class NewPagesTests(TestCase):
+    def test_every_new_page_in_every_language(self):
+        from apps.web.catalog import GROUPS
+        from apps.web.copy import FEATURES, SOLUTIONS
+        paths = ['/integrations/', '/pricing/', '/data-we-collect/', '/about/']
+        paths += [f'/platform/{f["slug"]}/' for f in FEATURES]
+        paths += [f'/solutions/{s["slug"]}/' for s in SOLUTIONS]
+        paths += [f'/reports/{g["slug"]}/' for g in GROUPS]
+        for prefix in ('', '/ar', '/fr'):
+            for path in paths:
+                with self.subTest(path=prefix + path):
+                    self.assertEqual(self.client.get(prefix + path).status_code, 200)
+
+    def test_unknown_slugs_are_404(self):
+        for path in ('/platform/nope/', '/solutions/nope/', '/reports/nope/'):
+            self.assertEqual(self.client.get(path).status_code, 404)
+
+    def test_report_area_lists_its_reports_and_faq(self):
+        html = self.client.get('/reports/owner-reporting/').content.decode()
+        self.assertIn('Owner Monthly Pack', html)
+        self.assertIn('"@type": "FAQPage"', html)
+        self.assertIn('"@type": "BreadcrumbList"', html)
+
+    def test_pricing_shows_active_plans_only(self):
+        from apps.web.models import Plan
+        Plan.objects.create(slug='starter', name='Starter', order=1, features='Dashboard\nReports')
+        Plan.objects.create(slug='hidden', name='Hidden plan', order=2, is_active=False)
+        Plan.objects.create(slug='pro', name='Pro', name_ar='احترافي', order=3, price=99, currency='USD')
+        html = self.client.get('/pricing/').content.decode()
+        self.assertIn('Starter', html)
+        self.assertIn('Dashboard', html)
+        self.assertNotIn('Hidden plan', html)
+        self.assertIn('احترافي', self.client.get('/ar/pricing/').content.decode())
+
+    def test_faqs_do_not_fall_back_to_english(self):
+        Faq.objects.create(page='pricing', question='English only question?', answer='A.')
+        self.assertContains(self.client.get('/pricing/'), 'English only question?')
+        self.assertNotContains(self.client.get('/ar/pricing/'), 'English only question?')
+
+    def test_sitemap_has_new_pages(self):
+        body = self.client.get('/sitemap.xml').content.decode()
+        for path in ('/pricing/', '/integrations/', '/data-we-collect/', '/about/',
+                     '/platform/ai-forecasting/', '/solutions/restaurants/', '/reports/owner-reporting/'):
+            self.assertIn('https://zyenth.com' + path, body)
+
+    def test_no_power_bi_wording(self):
+        for path in ('/', '/platform/bi-reporting/', '/reports/', '/llms.txt'):
+            self.assertNotIn('Power BI', self.client.get(path).content.decode())

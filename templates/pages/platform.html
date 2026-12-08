@@ -1,28 +1,22 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-{% translate "The platform" as eyebrow %}{% translate "Everything you need to read a hotel. <em>Nothing you don't.</em>" as heading %}{% translate "Six areas, one login, built on the data your PMS already holds." as lead %}
+{% translate "The platform" as eyebrow %}{% translate "Everything you need to read your business. <em>Nothing you don't.</em>" as heading %}{% translate "Six parts, one login, built on the data your systems already hold." as lead %}
 {% include 'partials/page_hero.html' %}
 
-{# sticky area index #}
-<div class="sticky top-[72px] z-30 border-b border-line bg-paper/90 backdrop-blur">
-  <nav class="wrap flex gap-1 overflow-x-auto py-2.5 text-sm [scrollbar-width:none]" aria-label="{% translate 'Platform areas' %}">
-    {% for s in sections %}<a href="#{{ s.id }}" class="shrink-0 rounded-full px-3.5 py-1.5 font-medium text-ink-2 hover:bg-ink/5 hover:text-ink">{{ s.eyebrow }}</a>{% endfor %}
-  </nav>
-</div>
-
-{% for s in sections %}
-<section id="{{ s.id }}" class="section {% if forloop.counter|divisibleby:2 %}bg-paper-2/50 border-y border-line{% endif %}">
+{% for f in features %}
+<section class="section {% if forloop.counter|divisibleby:2 %}border-y border-line bg-paper-2/40{% endif %}">
   <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-5 {% if forloop.counter|divisibleby:2 %}lg:order-2{% endif %}">
-      <p class="eyebrow reveal"><span class="index !text-brand-700">0{{ forloop.counter }}</span> {{ s.eyebrow }}</p>
-      <h2 class="h2 reveal mt-5 !text-[2.2rem] sm:!text-[2.8rem]">{{ s.title }}</h2>
-      <p class="lead reveal mt-5 !text-lg">{{ s.text }}</p>
+      <p class="eyebrow reveal"><span class="index !text-brand-700">0{{ forloop.counter }}</span> {{ f.label }}</p>
+      <h2 class="h2 reveal mt-5 !text-[2.1rem] sm:!text-[2.6rem]">{{ f.h1|safe }}</h2>
+      <p class="lead reveal mt-5 !text-lg">{{ f.lead }}</p>
       <ul class="reveal mt-7 space-y-3 text-ink-2">
-        {% for b in s.bullets %}<li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %}<span>{{ b }}</span></li>{% endfor %}
+        {% for title, text in f.blocks|slice:":3" %}<li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %}<span><b class="text-ink">{{ title }}.</b> {{ text }}</span></li>{% endfor %}
       </ul>
+      <a href="{% url 'web:feature' f.slug %}" class="link-arrow reveal mt-8">{% translate "Learn more" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
-    <div class="reveal lg:col-span-7" style="--d:100ms">{% include 'visuals/'|add:s.visual|add:'.html' %}</div>
+    <div class="reveal lg:col-span-7" style="--d:100ms">{% if forloop.first %}{% include 'visuals/'|add:f.visual|add:'.html' %}{% else %}<template data-lazy-view>{% include 'visuals/'|add:f.visual|add:'.html' %}</template>{% endif %}</div>
   </div>
 </section>
 {% endfor %}
@@ -30,9 +24,9 @@
 <section class="section dark-band">
   <div class="wrap">
     <h2 class="h2 max-w-2xl text-white">{% translate "Also included." %}</h2>
-    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
       {% for icon_name, title, text in also %}
-      <div class="bg-night p-8">
+      <div class="reveal bg-night/60 p-8">
         <span class="text-sky">{% icon icon_name 'h-6 w-6' %}</span>
         <h3 class="mt-5 flex items-center gap-2 text-lg font-semibold">{{ title }}{% if icon_name == 'sparkle' %} <span class="tag-soon">{% translate "Coming soon" %}</span>{% endif %}</h3>
         <p class="mt-2 leading-relaxed text-white/60">{{ text }}</p>

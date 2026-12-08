@@ -37,7 +37,7 @@ Opera codes are translated to standard codes (see [One language for every hotel]
 
 ## 5. The dashboard and reports refresh
 
-The dashboard reads the loaded data directly, and Power BI reports refresh after the load. By the time the team opens the app, the figures include yesterday.
+The dashboard reads the loaded data directly, and the business intelligence reports refresh after the load. By the time the team opens the app, the figures include yesterday.
 
 ## 6. Data health is visible
 

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{% translate "Integrations" as eyebrow %}{% translate "All your hospitality data. <em>Connected in one day.</em>" as heading %}{% translate "Any PMS, restaurant POS, finance system or spreadsheet. We read it, we never write back." as lead %}
+{% include 'partials/page_hero.html' %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {% for icon_name, title, text in integrations %}
+      <div class="reveal card card-hover flex flex-col p-7">
+        <span class="mega-icon">{% icon icon_name %}</span>
+        <h2 class="mt-6 text-lg font-semibold tracking-tight">{{ title }}</h2>
+        <p class="mt-2 leading-relaxed text-ink-2">{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="mt-8 text-ink-2">{% translate "Using something not listed here?" %} <a class="link" href="{% url 'leads:contact' %}">{% translate "Tell us, we will connect it." %}</a></p>
+  </div>
+</section>
+
+<section class="section dark-band">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow reveal !text-sky">{% translate "Your first day" %}</p>
+        <h2 class="h2 reveal mt-5 text-white">{% translate "From first call" %} <em>{% translate "to first report." %}</em></h2>
+      </div>
+      <p class="lead reveal !text-white/70 lg:col-span-5 lg:col-start-8 lg:pt-10">{% translate "No project plan, no consultants, no changes to your systems." %}</p>
+    </div>
+    <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8" data-stagger>
+      {% for when, what in one_day %}
+      <li class="reveal relative border-t border-white/15 pt-8">
+        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-amber{% else %}bg-sky{% endif %}"></span>
+        <p class="font-mono text-xs {% if forloop.last %}text-amber{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
+        <p class="mt-4 text-lg leading-relaxed text-white/80">{{ what }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-3" data-stagger>
+    <div class="reveal flex gap-4">{% icon 'eye' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "Read-only" %}</h3><p class="mt-1 text-ink-2">{% translate "We read exports. Nothing is installed in your systems and nothing is written back." %}</p></div></div>
+    <div class="reveal flex gap-4">{% icon 'lock' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "Encrypted" %}</h3><p class="mt-1 text-ink-2">{% translate "Files arrive over SFTP. The app is served over HTTPS only." %}</p></div></div>
+    <div class="reveal flex gap-4">{% icon 'users' 'h-7 w-7 shrink-0 text-brand-700' %}<div><h3 class="font-semibold">{% translate "No guest PII" %}</h3><p class="mt-1 text-ink-2">{% translate "No names, e-mails or phone numbers." %} <a class="link" href="{% url 'web:data' %}">{% translate "See what we collect" %}</a></p></div></div>
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

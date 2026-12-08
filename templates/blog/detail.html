@@ -30,7 +30,7 @@
           {% if post.author.photo %}<img src="{{ post.author.photo.url }}" alt="" class="h-10 w-10 rounded-full object-cover" loading="lazy">{% else %}<span class="grid h-10 w-10 place-items-center rounded-full bg-brand-700 text-white">{% include 'partials/logo.html' with size='h-5 w-5' color='text-white' %}</span>{% endif %}
           <span><span class="block font-semibold">{{ post.author.name|default:"Zyenth" }}</span>{% if post.author.role %}<span class="block text-ink-3">{{ post.author.role }}</span>{% endif %}</span>
         </p>
-        {% if translations %}<p class="flex items-center gap-2 text-sm text-ink-3">{% icon 'globe' 'h-4 w-4' %}{% for t in translations %}<a class="chip hover:!bg-white" href="{{ t.get_absolute_url }}" hreflang="{{ t.language }}" lang="{{ t.language }}">{{ t.get_language_display }}</a>{% endfor %}</p>{% endif %}
+        {% if translations %}<p class="flex items-center gap-2 text-sm text-ink-3">{% icon 'globe' 'h-4 w-4' %}{% for t in translations %}<a class="chip hover:!bg-card" href="{{ t.get_absolute_url }}" hreflang="{{ t.language }}" lang="{{ t.language }}">{{ t.get_language_display }}</a>{% endfor %}</p>{% endif %}
       </div>
     </div>
   </header>

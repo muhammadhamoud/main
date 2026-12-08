@@ -24,6 +24,9 @@ Marketing site for zyenth.com. [README.md](README.md) is the full reference (com
 - **RTL:** use logical utilities (`ms-`, `me-`, `ps-`, `start-`, `end-`), not `ml-`/`left-`. Product pictures keep `dir="ltr" lang="en"`.
 - **CSS:** after template changes that add classes, run `npm run build:css` and commit `static/css/site.css`. Tailwind v4 can't `@apply` custom classes.
 - **Keep it light:** no JS libraries, lazy-load tour panels (`<template data-lazy>`) and images.
+- **Wording:** say "business intelligence reporting", never "Power BI"; say "any PMS", not only OPERA (a test checks for "Power BI").
+- **Dark mode:** colours come from the `--color-*` variables in `assets/site.css` (`:root` and `.dark`). Don't hard-code light colours; product pictures (`.frame`) stay light.
+- **New page:** add the view, URL, nav entry (`nav.py`), sitemap item, a `Faq.PAGES` key with FAQs in `faq_content.py`, and a test.
 - **No browser dialogs** (`confirm()`/`alert()`).
 - Never print or commit `.env`.
 

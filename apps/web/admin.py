@@ -2,14 +2,15 @@ from django.contrib import admin
 from django.shortcuts import redirect
 from django.urls import reverse
 
-from .models import CustomerLogo, Faq, Page, SeoOverride, SiteSettings, Testimonial
+from .models import CustomerLogo, Faq, Page, Plan, SeoOverride, SiteSettings, Testimonial
 
 
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets = [
-        ('Company', {'fields': ['company_name', 'legal_name', 'contact_email', 'sales_email', 'phone', 'address']}),
-        ('Social', {'fields': ['linkedin_url', 'x_url', 'youtube_url']}),
+        ('Company (shown in the footer)', {'fields': ['company_name', 'legal_name', 'registration', 'contact_email',
+                                                      'sales_email', 'phone', 'address']}),
+        ('Social links (empty = hidden)', {'fields': ['linkedin_url', 'x_url', 'instagram_url', 'facebook_url', 'youtube_url']}),
         ('Announcement bar', {'fields': ['announcement_en', 'announcement_ar', 'announcement_fr', 'announcement_url']}),
         ('Search engines and analytics', {'fields': ['default_og_image', 'google_site_verification',
                                                      'bing_site_verification', 'plausible_domain']}),
@@ -61,3 +62,21 @@ class TestimonialAdmin(admin.ModelAdmin):
     list_display = ['name', 'company', 'language', 'order', 'is_active']
     list_editable = ['order', 'is_active']
     list_filter = ['language', 'is_active']
+
+
+@admin.register(Plan)
+class PlanAdmin(admin.ModelAdmin):
+    list_display = ['name', 'slug', 'price', 'currency', 'period', 'highlighted', 'order', 'is_active']
+    list_editable = ['order', 'is_active', 'highlighted']
+    prepopulated_fields = {'slug': ['name']}
+    fieldsets = [
+        (None, {'fields': ['name', 'slug', 'tagline', 'order', 'is_active', 'highlighted']}),
+        ('Price', {'fields': [('price', 'currency', 'period'), 'price_unit', 'price_note'],
+                   'description': 'Leave the price empty to show the price note instead (for example "Talk to us").'}),
+        ('Features', {'fields': ['features']}),
+        ('Button', {'fields': ['cta_label', 'cta_url']}),
+        ('Arabic (empty = English)', {'classes': ['collapse'], 'fields': ['name_ar', 'tagline_ar', 'price_unit_ar',
+                                                                          'price_note_ar', 'features_ar', 'cta_label_ar']}),
+        ('French (empty = English)', {'classes': ['collapse'], 'fields': ['name_fr', 'tagline_fr', 'price_unit_fr',
+                                                                          'price_note_fr', 'features_fr', 'cta_label_fr']}),
+    ]

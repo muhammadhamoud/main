@@ -5,24 +5,26 @@
 {# ================================================================ hero #}
 <section class="relative overflow-hidden">
   <div class="grid-bg pointer-events-none absolute inset-0 -top-24" aria-hidden="true"></div>
+  <span class="orb -top-24 end-[8%] h-80 w-80 bg-sky/50 dark:bg-sky/20" aria-hidden="true"></span>
+  <span class="orb top-1/2 -start-24 h-72 w-72 bg-brand-300/40 dark:bg-brand-500/20" style="animation-delay:-8s" aria-hidden="true"></span>
   <div class="wrap relative grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-28">
     <div class="lg:col-span-6">
-      <p class="eyebrow reveal">{% translate "Revenue intelligence for hotels, on any PMS" %}</p>
-      <h1 class="h1 reveal mt-6" style="--d:60ms">{% translate "Hotel performance," %} <em>{% translate "clear by morning." %}</em></h1>
-      <p class="lead reveal mt-6 max-w-xl" style="--d:120ms">{% translate "Zyenth reads a daily extract from your PMS and turns it into dashboards, forecasts and Power BI reports, for one hotel or the whole portfolio." %}</p>
+      <p class="eyebrow reveal">{% translate "Hospitality intelligence, on any PMS" %}</p>
+      <h1 class="h1 reveal mt-6" style="--d:60ms">{% translate "Hospitality performance," %} <em class="shine">{% translate "clear by morning." %}</em></h1>
+      <p class="lead reveal mt-6 max-w-xl" style="--d:120ms">{% translate "Your hotel, restaurant and finance data in one place. Dashboards, AI forecasts and business intelligence reports, for one property or the whole portfolio." %}</p>
       <div class="reveal mt-9 flex flex-wrap gap-3" style="--d:180ms">
         <a class="btn-primary btn-lg" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
         <a class="btn-light btn-lg" href="{% url 'web:reports' %}">{% translate "See the reports" %}</a>
       </div>
       <ul class="reveal mt-9 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2" style="--d:240ms">
-        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "Read-only" %}</li>
-        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "Nothing installed in your PMS" %}</li>
-        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "On any device" %}</li>
+        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "Connected in one day" %}</li>
+        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "No guest PII" %}</li>
+        <li class="flex items-center gap-1.5">{% icon 'check' 'h-4 w-4 text-brand-700' '2' %} {% translate "30-day money-back guarantee" %}</li>
       </ul>
     </div>
     <div class="reveal relative lg:col-span-6 lg:-me-20 xl:-me-36" style="--d:150ms">
-      {% include 'visuals/dashboard.html' %}
-      <div class="absolute -bottom-10 -start-6 hidden w-56 rounded-2xl bg-card p-4 ring-1 ring-line shadow-[0_24px_50px_-24px_rgb(7_26_43/.45)] sm:block" aria-hidden="true">
+      <div class="float-soft">{% include 'visuals/dashboard.html' %}</div>
+      <div class="card absolute -bottom-10 -start-6 hidden w-56 p-4 sm:block" aria-hidden="true">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{% translate "Refreshed" %}</p>
         <p class="mt-1 flex items-center gap-2 text-sm font-semibold"><span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-good opacity-50 motion-reduce:hidden"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-good"></span></span>{% translate "Today, before 7:00" %}</p>
         <p class="mt-1 text-xs text-ink-2">{% translate "3 of 3 properties loaded" %}</p>
@@ -32,54 +34,69 @@
 </section>
 
 {# ================================================================ works with / customers #}
-<section class="border-y border-line bg-paper-2/50">
+<section class="border-y border-line bg-paper-2/40">
   <div class="wrap flex flex-col items-center gap-x-12 gap-y-5 py-7 text-sm text-ink-2 md:flex-row md:justify-between">
     {% if logos %}
       <p class="shrink-0 font-medium text-ink">{% translate "Trusted by" %}</p>
       <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        {% for l in logos %}<img src="{{ l.logo.url }}" alt="{{ l.name }}" loading="lazy" decoding="async" class="h-7 w-auto opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">{% endfor %}
+        {% for l in logos %}<img src="{{ l.logo.url }}" alt="{{ l.name }}" loading="lazy" decoding="async" class="h-7 w-auto opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 dark:invert">{% endfor %}
       </div>
     {% else %}
-      <p class="shrink-0 font-medium text-ink">{% translate "Built on the tools you already run" %}</p>
+      <p class="shrink-0 font-medium text-ink">{% translate "Works with what you already run" %}</p>
       <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-medium">
         <li class="flex items-center gap-2">{% icon 'server' 'h-5 w-5 text-ink-3' %} {% translate "Any hotel PMS" %}</li>
-        <li class="flex items-center gap-2">{% icon 'chart' 'h-5 w-5 text-ink-3' %} Microsoft Power BI</li>
-        <li class="flex items-center gap-2">{% icon 'layers' 'h-5 w-5 text-ink-3' %} {% translate "USALI-based codes" %}</li>
+        <li class="flex items-center gap-2">{% icon 'utensils' 'h-5 w-5 text-ink-3' %} {% translate "Restaurant POS" %}</li>
+        <li class="flex items-center gap-2">{% icon 'coins' 'h-5 w-5 text-ink-3' %} {% translate "Finance systems" %}</li>
         <li class="flex items-center gap-2">{% icon 'download' 'h-5 w-5 text-ink-3' %} Excel</li>
       </ul>
     {% endif %}
   </div>
 </section>
 
-{# ================================================================ three promises #}
+{# ================================================================ one version of the numbers #}
 <section class="section">
   <div class="wrap">
     <div class="grid gap-6 lg:grid-cols-12">
-      <h2 class="h2 reveal lg:col-span-6">{% translate "One version of the numbers," %} <em>{% translate "for every hotel." %}</em></h2>
-      <p class="lead reveal lg:col-span-5 lg:col-start-8 lg:pt-3" style="--d:80ms">{% translate "Revenue teams lose hours reconciling exports. Zyenth loads your PMS data every day, applies one set of rules, and gives everyone the same answer." %}</p>
+      <h2 class="h2 reveal lg:col-span-6">{% translate "One version of the numbers," %} <em>{% translate "for every property." %}</em></h2>
+      <p class="lead reveal lg:col-span-5 lg:col-start-8 lg:pt-3" style="--d:80ms">{% translate "Teams lose hours reconciling exports. Zyenth loads your data every day, applies one set of rules, and gives everyone the same answer." %}</p>
     </div>
-    <div class="mt-16 grid gap-px overflow-hidden rounded-2xl bg-line ring-1 ring-line md:grid-cols-3">
-      <div class="reveal bg-paper p-8 sm:p-10">
-        <p class="index">01</p>
+    <div class="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
+      <div class="reveal card card-hover p-8 sm:p-10">
+        <span class="mega-icon">{% icon 'calendar' %}</span>
         <h3 class="h3 mt-8 text-xl">{% translate "Loaded every day" %}</h3>
-        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Stays, bookings, groups, packages, out-of-order rooms and exchange rates, straight from the daily extract of your PMS." %}</p>
+        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Stays, bookings, groups, packages, outlets and exchange rates, straight from your systems." %}</p>
       </div>
-      <div class="reveal bg-paper p-8 sm:p-10" style="--d:80ms">
-        <p class="index">02</p>
+      <div class="reveal card card-hover p-8 sm:p-10">
+        <span class="mega-icon">{% icon 'layers' %}</span>
         <h3 class="h3 mt-8 text-xl">{% translate "Like for like, always" %}</h3>
-        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Comparisons with budget, forecast and last year only count hotels with data for the whole period. No flattering gaps." %}</p>
+        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Comparisons with budget, forecast and last year only count properties with data for the whole period. No flattering gaps." %}</p>
       </div>
-      <div class="reveal bg-paper p-8 sm:p-10" style="--d:160ms">
-        <p class="index">03</p>
-        <h3 class="h3 mt-8 text-xl">{% translate "From one hotel to the group" %}</h3>
+      <div class="reveal card card-hover p-8 sm:p-10">
+        <span class="mega-icon">{% icon 'grid' %}</span>
+        <h3 class="h3 mt-8 text-xl">{% translate "From one property to the group" %}</h3>
         <p class="mt-3 leading-relaxed text-ink-2">{% translate "Switch between a property, a cluster, a portfolio or everything you manage, in one click." %}</p>
       </div>
     </div>
   </div>
 </section>
 
-{# ================================================================ product tour (tabs; panels after the first load on demand) #}
-<section class="section bg-paper-2/60 border-y border-line" id="tour">
+{# ================================================================ the message #}
+<section class="section dark-band relative overflow-hidden">
+  <div class="pointer-events-none absolute -end-32 -top-32 h-[520px] w-[520px] opacity-[.06]" aria-hidden="true">{% include 'partials/logo.html' with size='h-full w-full' color='text-white' %}</div>
+  <div class="wrap relative grid gap-12 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="eyebrow reveal !text-sky">{% translate "Why Zyenth" %}</p>
+      <h2 class="h2 reveal mt-5 text-white">{% translate "Not another BI giant." %} <em>{% translate "Your commercial setup, done right." %}</em></h2>
+    </div>
+    <div class="reveal lg:col-span-5">
+      <p class="text-lg leading-relaxed text-white/75">{% translate "We are not here to compete with the big BI companies. We are here to give you the best commercial setup, whether you run one property or an enterprise. Built for what's next." %}</p>
+      <a href="{% url 'web:about' %}" class="link-arrow mt-6 !text-sky">{% translate "Why we built Zyenth" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    </div>
+  </div>
+</section>
+
+{# ================================================================ product tour #}
+<section class="section border-b border-line" id="tour">
   <div class="wrap">
     <div class="max-w-2xl">
       <p class="eyebrow reveal">{% translate "Inside the platform" %}</p>
@@ -89,7 +106,7 @@
       <div class="lg:col-span-4" role="tablist" aria-label="{% translate 'Platform areas' %}" aria-orientation="vertical">
         {% translate "Stay performance" as t1 %}{% translate "Occupancy, ADR and revenue by stay date and property, so you see which nights need attention." as d1 %}
         {% translate "Booking behaviour" as t2 %}{% translate "Pace against last year, lead time and channel, so you see demand forming before it arrives." as d2 %}
-        {% translate "Budget & forecast" as t3 %}{% translate "A system forecast that updates daily, your own versions on top, and the budget by month." as d3 %}
+        {% translate "AI forecast" as t3 %}{% translate "A machine-learning forecast that learns every night, your own versions on top, and the budget by month." as d3 %}
         {% translate "Code mappings" as t4 %}{% translate "Every market, source, rate and package code from your PMS mapped to one standard, so hotels compare cleanly." as d4 %}
         {% translate "Data health" as t5 %}{% translate "Each property's daily file checked and loaded. Gaps are flagged before anyone reads a wrong number." as d5 %}
         <button type="button" role="tab" id="tab-stay" aria-controls="panel-stay" aria-selected="true" class="tour-tab group" data-tab>
@@ -129,65 +146,108 @@
     </div>
     <div class="reveal lg:col-span-5">
       <p class="lead">{% translate "Revenue, sales, finance and operations each get their own reports, built on the same numbers." %}</p>
-      <a href="{% url 'web:reports' %}#catalogue" class="link-arrow mt-4">{% translate "Browse the full catalogue" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+      <a href="{% url 'web:reports' %}" class="link-arrow mt-4">{% translate "Browse the full catalogue" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
   </div>
   <div class="mt-10">{% url 'web:reports' as reports_url %}{% include 'partials/area_carousel.html' with link=reports_url %}</div>
 </section>
 
-{# ================================================================ how it works #}
-<section class="section dark-band">
-  <div class="wrap">
-    <div class="grid gap-6 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="eyebrow reveal !text-sky">{% translate "How it works" %}</p>
-        <h2 class="h2 reveal mt-5 text-white">{% translate "No project. No PMS changes." %}</h2>
-      </div>
-      <p class="lead reveal !text-white/70 lg:col-span-5 lg:col-start-8 lg:pt-10">{% translate "Your PMS already holds the data. We collect it, clean it and keep it, so your team can work with it." %}</p>
+{# ================================================================ AI forecasting #}
+<section class="section border-y border-line bg-paper-2/40">
+  <div class="wrap grid items-center gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "AI and machine learning" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "A forecast that" %} <em>{% translate "learns every night." %}</em></h2>
+      <p class="lead reveal mt-6">{% translate "Machine-learning models read your booking history, pace and events, then forecast every night of the year ahead. Your team adds its own view on top." %}</p>
+      <ul class="reveal mt-8 space-y-3 text-ink-2">
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Retrained every day on the latest bookings" %}</li>
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Tested on your own history, accuracy shown" %}</li>
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Your forecast versions and budget alongside" %}</li>
+      </ul>
+      <a href="{% url 'web:feature' 'ai-forecasting' %}" class="link-arrow reveal mt-8">{% translate "How the AI forecast works" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
-    <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-      <li class="reveal relative border-t border-white/15 pt-8">
-        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full bg-sky"></span>
-        <p class="font-mono text-xs text-sky">01 · {% translate "Connect" %}</p>
-        <h3 class="mt-4 text-xl font-semibold">{% translate "Your PMS sends one file a day" %}</h3>
-        <p class="mt-3 leading-relaxed text-white/65">{% translate "A scheduled extract drops into a secure SFTP folder. We only read it; nothing runs inside your PMS." %}</p>
-      </li>
-      <li class="reveal relative border-t border-white/15 pt-8" style="--d:100ms">
-        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full bg-sky"></span>
-        <p class="font-mono text-xs text-sky">02 · {% translate "Standardise" %}</p>
-        <h3 class="mt-4 text-xl font-semibold">{% translate "Codes mapped once" %}</h3>
-        <p class="mt-3 leading-relaxed text-white/65">{% translate "Market, source, rate and package codes are mapped to standard codes with your team, then kept up to date." %}</p>
-      </li>
-      <li class="reveal relative border-t border-white/15 pt-8" style="--d:200ms">
-        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full bg-amber"></span>
-        <p class="font-mono text-xs text-amber">03 · {% translate "Decide" %}</p>
-        <h3 class="mt-4 text-xl font-semibold">{% translate "Reports ready each morning" %}</h3>
-        <p class="mt-3 leading-relaxed text-white/65">{% translate "Dashboards, Power BI reports and forecasts refresh before the team starts. On any device." %}</p>
-      </li>
-    </ol>
-    <dl class="mt-20 grid grid-cols-2 gap-y-10 border-t border-white/10 pt-10 md:grid-cols-4">
-      <div><dt class="text-sm text-white/55">{% translate "PMS data sets loaded" %}</dt><dd class="h2 mt-2 text-white num">8</dd></div>
-      <div><dt class="text-sm text-white/55">{% translate "Comparisons on every KPI" %}</dt><dd class="h2 mt-2 text-white num">3</dd></div>
-      <div><dt class="text-sm text-white/55">{% translate "Report views" %}</dt><dd class="h2 mt-2 text-white num">5+</dd></div>
-      <div><dt class="text-sm text-white/55">{% translate "Languages" %}</dt><dd class="h2 mt-2 text-white num">3</dd></div>
-    </dl>
+    <div class="reveal lg:col-span-7" style="--d:100ms"><template data-lazy-view>{% include 'visuals/forecast.html' %}</template></div>
   </div>
 </section>
 
-{# ================================================================ portfolio + access #}
+{# ================================================================ connected in one day #}
+<section class="section dark-band">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow reveal !text-sky">{% translate "How it works" %}</p>
+        <h2 class="h2 reveal mt-5 text-white">{% translate "Connected in one day." %} <em>{% translate "No project." %}</em></h2>
+      </div>
+      <p class="lead reveal !text-white/70 lg:col-span-5 lg:col-start-8 lg:pt-10">{% translate "Your systems already hold the data. We collect it read-only, clean it and keep it, so your team can work with it." %}</p>
+    </div>
+    <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8" data-stagger>
+      {% for when, what in one_day %}
+      <li class="reveal relative border-t border-white/15 pt-8">
+        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-amber{% else %}bg-sky{% endif %}"></span>
+        <p class="font-mono text-xs {% if forloop.last %}text-amber{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
+        <p class="mt-4 text-lg leading-relaxed text-white/80">{{ what }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="mt-14 flex flex-wrap gap-3">
+      <a class="btn-on-dark" href="{% url 'web:integrations' %}">{% translate "See integrations" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
+    </div>
+  </div>
+</section>
+
+{# ================================================================ platform features (internal links) #}
+<section class="section">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow reveal">{% translate "The platform" %}</p><h2 class="h2 reveal mt-5">{% translate "Everything in one login." %}</h2></div>
+      <a href="{% url 'web:platform' %}" class="link-arrow">{% translate "Explore the platform" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {% for it in menus.platform %}
+      <a href="{{ it.url }}" class="reveal card card-hover group flex flex-col p-7">
+        <span class="mega-icon">{% icon it.icon %}</span>
+        <h3 class="mt-6 text-lg font-semibold tracking-tight">{{ it.label }}</h3>
+        <p class="mt-2 leading-relaxed text-ink-2">{{ it.desc }}</p>
+        <span class="link-arrow mt-auto pt-6 text-sm">{% translate "Learn more" %} {% icon 'arrow' 'h-4 w-4' %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================================================================ pricing teaser #}
+<section class="section border-y border-line bg-paper-2/40">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "Pricing" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Pay for what you need." %} <em>{% translate "Nothing more." %}</em></h2>
+      <p class="lead reveal mt-6">{% translate "Start with a plan, then add any report area or data feed. You are never boxed into a package." %}</p>
+      <a href="{% url 'web:pricing' %}" class="btn-primary reveal mt-8">{% translate "See pricing" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7" data-stagger>
+      <div class="reveal card p-7">
+        <span class="mega-icon">{% icon 'shield' %}</span>
+        <h3 class="mt-6 text-lg font-semibold">{% translate "30-day money-back guarantee" %}</h3>
+        <p class="mt-2 text-ink-2">{% translate "Not happy in the first 30 days? You get your money back." %}</p>
+      </div>
+      <div class="reveal card p-7">
+        <span class="mega-icon">{% icon 'sliders' %}</span>
+        <h3 class="mt-6 text-lg font-semibold">{% translate "Not restricted by a plan" %}</h3>
+        <p class="mt-2 text-ink-2">{% translate "Add any report area to any plan, for one property or hundreds." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================================================================ access #}
 <section class="section">
   <div class="wrap grid items-center gap-14 lg:grid-cols-12">
-    <div class="reveal lg:col-span-6 lg:order-2">{% include 'visuals/access.html' %}</div>
+    <div class="reveal lg:col-span-6 lg:order-2"><template data-lazy-view>{% include 'visuals/access.html' %}</template></div>
     <div class="lg:col-span-5 lg:order-1">
       <p class="eyebrow reveal">{% translate "For groups and owners" %}</p>
-      <h2 class="h2 reveal mt-5">{% translate "Everyone sees their hotels." %} <em>{% translate "Nobody sees more." %}</em></h2>
+      <h2 class="h2 reveal mt-5">{% translate "Everyone sees their properties." %} <em>{% translate "Nobody sees more." %}</em></h2>
       <p class="lead reveal mt-6">{% translate "Give each person a role on the properties they work with. Group clusters and portfolios together, without granting extra access." %}</p>
-      <ul class="reveal mt-8 space-y-3 text-ink-2">
-        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Owner, Admin, Manager, Operator and Viewer roles" %}</li>
-        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Reports are subscribed per property, not per person" %}</li>
-        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "A usage report shows who opened what" %}</li>
-      </ul>
-      <a href="{% url 'web:solutions' %}#groups" class="link-arrow reveal mt-8">{% translate "Solutions for hotel groups" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+      <a href="{% url 'web:solution' 'hotel-groups' %}" class="link-arrow reveal mt-8">{% translate "Solutions for hotel groups" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
   </div>
 </section>
@@ -205,14 +265,14 @@
 </section>
 {% endif %}
 
-{# ================================================================ security strip #}
-<section class="border-y border-line bg-card">
+{# ================================================================ data strip #}
+<section class="border-y border-line bg-card/60">
   <div class="wrap grid gap-8 py-14 md:grid-cols-4 md:items-center">
     <div class="md:col-span-1">
-      <p class="h3 text-xl">{% translate "Your data stays yours." %}</p>
-      <a href="{% url 'web:security' %}" class="link-arrow mt-3 text-sm">{% translate "How we protect it" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+      <p class="h3 text-xl">{% translate "No guest PII. Ever." %}</p>
+      <a href="{% url 'web:data' %}" class="link-arrow mt-3 text-sm">{% translate "What we collect" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
-    <div class="flex gap-3 text-sm text-ink-2">{% icon 'eye' 'h-6 w-6 shrink-0 text-brand-700' %}<p><b class="text-ink">{% translate "Read-only collection." %}</b> {% translate "We never write to your PMS." %}</p></div>
+    <div class="flex gap-3 text-sm text-ink-2">{% icon 'eye' 'h-6 w-6 shrink-0 text-brand-700' %}<p><b class="text-ink">{% translate "Read-only collection." %}</b> {% translate "We never write to your systems." %}</p></div>
     <div class="flex gap-3 text-sm text-ink-2">{% icon 'lock' 'h-6 w-6 shrink-0 text-brand-700' %}<p><b class="text-ink">{% translate "Encrypted transfer." %}</b> {% translate "SFTP in, HTTPS out." %}</p></div>
     <div class="flex gap-3 text-sm text-ink-2">{% icon 'shield' 'h-6 w-6 shrink-0 text-brand-700' %}<p><b class="text-ink">{% translate "Access by property." %}</b> {% translate "Every view is filtered by role." %}</p></div>
   </div>
@@ -225,7 +285,7 @@
       <div><p class="eyebrow reveal">{% translate "From the blog" %}</p><h2 class="h2 reveal mt-5">{% translate "Notes on revenue and data" %}</h2></div>
       <a href="{% url 'blog:list' %}" class="link-arrow">{% translate "All articles" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-3">{% for post in posts %}{% include 'blog/_card.html' %}{% endfor %}</div>
+    <div class="mt-12 grid gap-6 md:grid-cols-3" data-stagger>{% for post in posts %}{% include 'blog/_card.html' %}{% endfor %}</div>
   </div>
 </section>
 {% endif %}

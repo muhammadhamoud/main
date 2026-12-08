@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+<section class="area-tone relative overflow-hidden border-b border-line" style="--t:{{ area.tone }};--s:{{ area.soft }}">
+  <div class="grid-bg pointer-events-none absolute inset-0 -top-24 opacity-70" aria-hidden="true"></div>
+  <div class="wrap relative pb-16 pt-10 sm:pb-20 sm:pt-14">
+    {% include 'partials/crumbs.html' %}
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <span class="area-icon reveal !h-14 !w-14">{% icon area.icon 'h-7 w-7' %}</span>
+        <h1 class="h1 reveal mt-6" style="--d:60ms">{% if LANG == "en" %}{{ area.name }} <em>reports</em>{% else %}<em>{% translate "Reports" %}</em> {{ area.name }}{% endif %}</h1>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="lead reveal" style="--d:120ms">{{ area.description }}</p>
+        <p class="reveal mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-3" style="--d:160ms">
+          <span><span class="num font-semibold text-ink">{{ area.count }}</span> {% translate "reports" %}</span> ·
+          <span>{{ area.team_names|join:" · " }}</span>
+          {% if area.source %}<span class="source-chip source-extra">PMS + {{ area.source }}</span>{% else %}<span class="source-chip source-pms">{% translate "From your PMS data" %}</span>{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section !pt-16">
+  <div class="wrap">
+    <ol class="grid gap-5 md:grid-cols-2" data-stagger>
+      {% for r in area.reports %}
+      <li class="reveal card card-hover p-7" id="report-{{ r.slug }}">
+        <p class="index !text-brand-700">{{ forloop.counter|stringformat:"02d" }}</p>
+        <h2 class="mt-4 text-xl font-semibold tracking-tight">{{ r.name }}</h2>
+        {% if r.description %}<p class="mt-2 leading-relaxed text-ink-2">{{ r.description }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% if area.source %}
+    <p class="mt-8 flex items-start gap-2 text-sm text-ink-3"><span class="source-chip source-extra shrink-0">PMS +</span>
+      {% translate "This area also needs a feed from another system. We connect it with your team during setup." %}</p>
+    {% endif %}
+    <div class="mt-12 flex flex-wrap gap-3">
+      <a class="btn-primary" href="{% url 'leads:demo' %}">{% translate "See these reports in a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
+      <a class="btn-light" href="{% url 'web:reports' %}#catalogue">{% translate "All report areas" %}</a>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section overflow-hidden border-t border-line bg-paper-2/40">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Related areas" %}</p>
+    <h2 class="h2 reveal mt-5">{% translate "Teams that use these reports also open" %}</h2>
+  </div>
+  <div class="carousel-track mt-10" tabindex="0" role="region" aria-label="{% translate 'Related areas' %}">
+    {% for a in related %}{% include 'partials/area_card.html' %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

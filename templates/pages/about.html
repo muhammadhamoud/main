@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{% translate "About" as eyebrow %}{% translate "Not another BI giant. <em>Built for what's next.</em>" as heading %}{% translate "We help hospitality businesses build the best commercial setup, for one property or an enterprise." as lead %}
+{% include 'partials/page_hero.html' %}
+
+<section class="section">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="prose-site prose prose-lg reveal">
+        <p class="!text-2xl !leading-snug !text-ink" style="font-family:var(--font-display)">{% translate "We are not here to compete with the big BI companies." %}</p>
+        <p>{% translate "They build tools for everyone. We build one thing for hospitality: a commercial setup that works the morning after you sign." %}</p>
+        <p>{% translate "Your PMS, your restaurants and your finance system already hold the answers. They just don't talk to each other. We bring them into one place, put every property on the same codes, and give your team the numbers before the first meeting." %}</p>
+        <p>{% translate "One property or an enterprise, the platform is the same. You pay for what you use, and you can leave in the first 30 days with your money back." %}</p>
+        <p>{% translate "AI forecasting is here today. More data sources and smarter insights are on the way. We are building for what's next, with you." %}</p>
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <div class="grid gap-4" data-stagger>
+        {% for icon_name, title, text in promises %}
+        <div class="reveal card flex gap-4 p-6">
+          <span class="mega-icon">{% icon icon_name %}</span>
+          <div><h2 class="font-semibold">{{ title }}</h2><p class="mt-1 text-ink-2">{{ text }}</p></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line bg-paper-2/40">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow">{% translate "Company" %}</p>
+      <h2 class="h2 mt-5">{% translate "Talk to us." %}</h2>
+      <p class="lead mt-5">{% translate "Questions, partnerships or a demo. Write to us." %}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn-primary" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a>
+        <a class="btn-light" href="{% url 'leads:contact' %}">{% translate "Contact us" %}</a>
+      </div>
+    </div>
+    <dl class="card grid gap-6 p-8 sm:grid-cols-2 lg:col-span-7">
+      <div><dt class="text-sm text-ink-3">{% translate "Company" %}</dt><dd class="mt-1 font-semibold">{{ site.legal_name|default:site.company_name }}</dd></div>
+      <div><dt class="text-sm text-ink-3">{% translate "E-mail" %}</dt><dd class="mt-1 font-semibold"><a class="link" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div>
+      {% if site.phone %}<div><dt class="text-sm text-ink-3">{% translate "Phone" %}</dt><dd class="num mt-1 font-semibold" dir="ltr"><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></dd></div>{% endif %}
+      {% if site.address %}<div><dt class="text-sm text-ink-3">{% translate "Address" %}</dt><dd class="mt-1 font-semibold">{{ site.address }}</dd></div>{% endif %}
+      {% if site.registration %}<div><dt class="text-sm text-ink-3">{% translate "Registration" %}</dt><dd class="mt-1 font-semibold">{{ site.registration }}</dd></div>{% endif %}
+      <div><dt class="text-sm text-ink-3">{% translate "Languages" %}</dt><dd class="mt-1 font-semibold">English · العربية · Français</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

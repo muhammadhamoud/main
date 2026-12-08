@@ -25,17 +25,24 @@ class StaticSitemap(Sitemap):
     alternates = True
     x_default = True
     changefreq = 'weekly'
-    PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:reports': 0.9, 'leads:demo': 0.8}
+    PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:reports': 0.9, 'web:pricing': 0.9, 'leads:demo': 0.8,
+                'web:feature': 0.8, 'web:solution': 0.8, 'web:report_area': 0.7}
 
     def items(self):
-        return ['web:home', 'web:platform', 'web:reports', 'web:solutions', 'web:security',
-                'leads:demo', 'leads:contact', 'blog:list']
+        from . import catalog, copy
+        names = ['web:home', 'web:platform', 'web:reports', 'web:solutions', 'web:integrations', 'web:pricing',
+                 'web:data', 'web:security', 'web:about', 'leads:demo', 'leads:contact', 'blog:list']
+        return ([(n, None) for n in names]
+                + [('web:feature', f['slug']) for f in copy.FEATURES]
+                + [('web:solution', s['slug']) for s in copy.SOLUTIONS]
+                + [('web:report_area', g['slug']) for g in catalog.GROUPS])
 
     def location(self, item):
-        return reverse(item)
+        name, arg = item
+        return reverse(name, args=[arg] if arg else [])
 
     def priority(self, item):
-        return self.PRIORITY.get(item, 0.6)
+        return self.PRIORITY.get(item[0], 0.6)
 
 
 class PostSitemap(Sitemap):

@@ -14,7 +14,7 @@
         <span class="sr-only">{% translate "Search reports" %}</span>
         {% icon 'search' 'pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-3' %}
         <input type="search" data-catalog-search autocomplete="off" placeholder="{% translate 'Search reports, e.g. pickup, owner, cancellations' %}"
-               class="block w-full rounded-full border-0 bg-white py-3.5 pe-5 ps-12 text-[.95rem] text-ink ring-1 ring-line placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+               class="block w-full rounded-full border-0 bg-card py-3.5 pe-5 ps-12 text-[.95rem] text-ink ring-1 ring-line placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
       </label>
       <div class="flex flex-wrap gap-2" role="group" aria-label="{% translate 'Filter by team' %}">
         <button type="button" class="team-chip" data-team="" aria-pressed="true">{% translate "All teams" %}</button>
@@ -25,7 +25,7 @@
 
     <div class="mt-6 space-y-3">
       {% for a in areas %}
-      <details class="area-block" id="area-{{ a.slug }}" data-teams="{{ a.teams }}" style="--tone:{{ a.tone }};--soft:{{ a.soft }}">
+      <details class="area-block" id="area-{{ a.slug }}" data-teams="{{ a.teams }}" style="--t:{{ a.tone }};--s:{{ a.soft }}">
         <summary>
           <span class="area-icon">{% icon a.icon 'h-[22px] w-[22px]' %}</span>
           <span class="min-w-0">
@@ -35,7 +35,8 @@
               {% if a.source %}<span class="source-chip source-extra" title="{% translate 'Also needs a feed from another system' %}">PMS + {{ a.source }}</span>{% endif %}
             </span>
             <span class="mt-1 block text-[.95rem] leading-relaxed text-ink-2">{{ a.description }}</span>
-            <span class="mt-2 block text-xs text-ink-3">{{ a.team_names|join:" · " }}</span>
+            <span class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-3">{{ a.team_names|join:" · " }}
+              <a href="{% url 'web:report_area' a.slug %}" class="link-arrow text-xs">{% translate "Open the page" %} {% icon 'arrow' 'h-3.5 w-3.5' %}</a></span>
           </span>
           {% icon 'chevron' 'chev' %}
         </summary>

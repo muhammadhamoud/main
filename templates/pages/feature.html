@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{% include 'partials/page_hero.html' with eyebrow=f.label heading=f.h1 lead=f.lead %}
+
+<section class="section !pt-16">
+  <div class="wrap">
+    <div class="reveal mx-auto max-w-5xl">{% include 'visuals/'|add:f.visual|add:'.html' %}</div>
+    <div class="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {% for title, text in f.blocks %}
+      <div class="reveal card card-hover p-7">
+        <p class="index !text-brand-700">0{{ forloop.counter }}</p>
+        <h2 class="mt-5 text-lg font-semibold tracking-tight">{{ title }}</h2>
+        <p class="mt-2 leading-relaxed text-ink-2">{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if f.slug == 'bi-reporting' %}
+<section class="section overflow-hidden border-t border-line">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Report catalogue" %}</p>
+    <h2 class="h2 reveal mt-5"><span class="num">{{ report_count }}</span> {% translate "reports." %} <em>{% translate "One for every question." %}</em></h2>
+  </div>
+  <div class="mt-10">{% include 'partials/area_carousel.html' %}</div>
+</section>
+{% endif %}
+
+<section class="section border-t border-line bg-paper-2/40">
+  <div class="wrap">
+    <h2 class="h2 reveal max-w-2xl">{% translate "More of the platform" %}</h2>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
+      {% for o in others %}
+      <a href="{% url 'web:feature' o.slug %}" class="reveal card card-hover flex flex-col p-6">
+        <span class="mega-icon">{% icon o.icon %}</span>
+        <h3 class="mt-5 font-semibold tracking-tight">{{ o.label }}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{{ o.short }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

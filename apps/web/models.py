@@ -24,6 +24,9 @@ class SiteSettings(models.Model):
     linkedin_url = models.URLField(blank=True)
     x_url = models.URLField('X (Twitter) URL', blank=True)
     youtube_url = models.URLField(blank=True)
+    instagram_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True)
+    registration = models.CharField(max_length=160, blank=True, help_text='Trade licence or company number, shown in the footer.')
 
     announcement_en = models.CharField('Announcement (English)', max_length=160, blank=True,
                                        help_text='A thin bar above the menu. Empty = no bar.')
@@ -62,13 +65,19 @@ class SiteSettings(models.Model):
 
     @property
     def social_links(self):
-        return [(name, url) for name, url in (('LinkedIn', self.linkedin_url), ('X', self.x_url), ('YouTube', self.youtube_url)) if url]
+        return [(name, url) for name, url in (('LinkedIn', self.linkedin_url), ('X', self.x_url), ('Instagram', self.instagram_url),
+                                              ('Facebook', self.facebook_url), ('YouTube', self.youtube_url)) if url]
 
 
 class Faq(models.Model):
-    PAGES = [('home', 'Home'), ('platform', 'Platform'), ('security', 'Security'), ('demo', 'Book a demo')]
+    PAGES = [('home', 'Home'), ('platform', 'Platform'), ('reports', 'Reports'), ('solutions', 'Solutions'),
+             ('integrations', 'Integrations'), ('pricing', 'Pricing'), ('data', 'Data we collect'), ('security', 'Security'),
+             ('about', 'About'), ('demo', 'Book a demo'), ('contact', 'Contact'),
+             *[(f'platform-{s}', f'Platform: {s}') for s in ('dashboard', 'bi-reporting', 'ai-forecasting', 'code-mappings',
+                                                              'data-health', 'users-access')],
+             *[(f'solutions-{s}', f'Solutions: {s}') for s in ('hotels', 'hotel-groups', 'owners', 'restaurants')]]
     language = models.CharField(max_length=5, choices=LANGUAGE_CHOICES, default='en')
-    page = models.CharField(max_length=20, choices=PAGES, default='home')
+    page = models.CharField(max_length=40, choices=PAGES, default='home')
     question = models.CharField(max_length=200)
     answer = models.TextField(help_text='Markdown. Keep it to two or three sentences.')
     order = models.PositiveSmallIntegerField(default=10)
@@ -87,9 +96,9 @@ class Faq(models.Model):
 
     @classmethod
     def for_page(cls, page):
-        lang = translation.get_language() or 'en'
-        rows = list(cls.objects.filter(page=page, is_active=True, language=lang))
-        return rows or list(cls.objects.filter(page=page, is_active=True, language='en'))
+        """The page's FAQs in the visitor's language. No fallback to English: a page never mixes languages."""
+        lang = (translation.get_language() or 'en').split('-')[0]
+        return list(cls.objects.filter(page=page, is_active=True, language=lang))
 
 
 class Page(models.Model):
@@ -199,3 +208,79 @@ class Testimonial(models.Model):
         lang = translation.get_language() or 'en'
         rows = list(cls.objects.filter(is_active=True, language=lang))
         return rows or list(cls.objects.filter(is_active=True, language='en'))
+
+
+class Plan(models.Model):
+    """A pricing plan on /pricing/. English fields are required; Arabic and French fall back to English when empty.
+    Leave the price empty to show the price note instead (for example "Talk to us")."""
+    PERIODS = [('month', 'per month'), ('year', 'per year'), ('once', 'one-off')]
+    slug = models.SlugField(max_length=40, unique=True)
+    order = models.PositiveSmallIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+    highlighted = models.BooleanField(default=False, help_text='Shown as the recommended plan.')
+    name = models.CharField(max_length=60)
+    name_ar = models.CharField(max_length=60, blank=True)
+    name_fr = models.CharField(max_length=60, blank=True)
+    tagline = models.CharField(max_length=140, blank=True)
+    tagline_ar = models.CharField(max_length=140, blank=True)
+    tagline_fr = models.CharField(max_length=140, blank=True)
+    price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    currency = models.CharField(max_length=3, default='USD')
+    period = models.CharField(max_length=8, choices=PERIODS, default='month')
+    price_unit = models.CharField(max_length=60, blank=True, help_text='e.g. "per property". Shown after the period.')
+    price_unit_ar = models.CharField(max_length=60, blank=True)
+    price_unit_fr = models.CharField(max_length=60, blank=True)
+    price_note = models.CharField(max_length=60, blank=True, help_text='Shown instead of a price when the price is empty.')
+    price_note_ar = models.CharField(max_length=60, blank=True)
+    price_note_fr = models.CharField(max_length=60, blank=True)
+    features = models.TextField(blank=True, help_text='One feature per line.')
+    features_ar = models.TextField(blank=True)
+    features_fr = models.TextField(blank=True)
+    cta_label = models.CharField(max_length=40, blank=True, help_text='Button text. Empty = "Book a demo".')
+    cta_label_ar = models.CharField(max_length=40, blank=True)
+    cta_label_fr = models.CharField(max_length=40, blank=True)
+    cta_url = models.CharField(max_length=240, blank=True, help_text='Empty = the demo form.')
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.name
+
+    def tr(self, field):
+        lang = (translation.get_language() or 'en').split('-')[0]
+        return (getattr(self, f'{field}_{lang}', '') if lang != 'en' else '') or getattr(self, field)
+
+    @property
+    def label(self):
+        return self.tr('name')
+
+    @property
+    def tagline_text(self):
+        return self.tr('tagline')
+
+    @property
+    def unit_text(self):
+        return self.tr('price_unit')
+
+    @property
+    def note_text(self):
+        return self.tr('price_note')
+
+    @property
+    def period_text(self):
+        from django.utils.translation import gettext as _
+        return {'month': _('per month'), 'year': _('per year'), 'once': _('one-off')}[self.period]
+
+    @property
+    def cta_text(self):
+        from django.utils.translation import gettext as _
+        return self.tr('cta_label') or _('Book a demo')
+
+    @property
+    def cta_href(self):
+        return self.cta_url or reverse('leads:demo')
+
+    @property
+    def feature_list(self):
+        return [line.strip(' -•') for line in self.tr('features').splitlines() if line.strip(' -•')]

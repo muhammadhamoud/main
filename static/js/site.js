@@ -61,6 +61,22 @@
     drawer.querySelectorAll('[data-drawer-close], [data-drawer-link]').forEach(function (el) { el.addEventListener('click', closeDrawer); });
   }
 
+  /* theme: light / dark toggle, remembered; follows the system until the visitor chooses */
+  d.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dark = !d.documentElement.classList.contains('dark');
+      d.documentElement.classList.toggle('dark', dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { /* storage blocked */ }
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    });
+    btn.setAttribute('aria-pressed', d.documentElement.classList.contains('dark') ? 'true' : 'false');
+  });
+
+  /* stagger: children of [data-stagger] reveal one after another */
+  d.querySelectorAll('[data-stagger]').forEach(function (box) {
+    Array.prototype.forEach.call(box.querySelectorAll('.reveal'), function (el, i) { el.style.setProperty('--d', Math.min(i, 8) * 90 + 'ms'); });
+  });
+
   /* reveal on scroll */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -69,6 +85,24 @@
     root.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) { if (io) io.observe(el); else el.classList.add('is-in'); });
   }
   watch(d);
+
+  /* lazy pictures: <template data-lazy-view> is filled in shortly before it scrolls into view */
+  function fillTemplate(tpl) { var box = tpl.parentNode; box.insertBefore(tpl.content.cloneNode(true), tpl); tpl.remove(); watch(box); }
+  var lazyIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      lazyIo.unobserve(en.target);
+      var tpl = en.target._tpl; en.target.remove(); fillTemplate(tpl);
+    });
+  }, { rootMargin: '600px 0px' }) : null;
+  d.querySelectorAll('template[data-lazy-view]').forEach(function (tpl) {
+    if (!lazyIo) { fillTemplate(tpl); return; }
+    var marker = d.createElement('span');
+    marker.style.display = 'block';
+    marker._tpl = tpl;
+    tpl.parentNode.insertBefore(marker, tpl);
+    lazyIo.observe(marker);
+  });
 
   /* tabs (product tour): lazy panels, arrow keys */
   d.querySelectorAll('[data-tabs]').forEach(function (box) {

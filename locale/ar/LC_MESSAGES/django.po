@@ -43,8 +43,8 @@ msgid "Notes on revenue,"
 msgstr "ملاحظات عن الإيرادات"
 
 #: templates/blog/list.html
-msgid "data and Opera."
-msgstr "والبيانات وOpera."
+msgid "data and hotel systems."
+msgstr "البيانات وأنظمة الفنادق."
 
 #: templates/blog/list.html
 msgid "Search articles"
@@ -102,6 +102,74 @@ msgstr "الذهاب إلى الصفحة الرئيسية"
 msgid "Read the blog"
 msgstr "اقرأ المدونة"
 
+#: templates/pages/about.html
+msgid "About"
+msgstr "من نحن"
+
+#: templates/pages/about.html
+msgid "Not another BI giant. <em>Built for what's next.</em>"
+msgstr "لسنا عملاقًا آخر في ذكاء الأعمال. <em>مبني لما هو قادم.</em>"
+
+#: templates/pages/about.html
+msgid "We help hospitality businesses build the best commercial setup, for one property or an enterprise."
+msgstr "نساعد شركات الضيافة على بناء أفضل منظومة تجارية، لعقار واحد أو لمؤسسة كاملة."
+
+#: templates/pages/about.html
+msgid "We are not here to compete with the big BI companies."
+msgstr "لسنا هنا لننافس شركات ذكاء الأعمال الكبرى."
+
+#: templates/pages/about.html
+msgid "They build tools for everyone. We build one thing for hospitality: a commercial setup that works the morning after you sign."
+msgstr "هم يبنون أدوات للجميع. نحن نبني شيئًا واحدًا للضيافة: منظومة تجارية تعمل من صباح اليوم التالي للتوقيع."
+
+#: templates/pages/about.html
+msgid "Your PMS, your restaurants and your finance system already hold the answers. They just don't talk to each other. We bring them into one place, put every property on the same codes, and give your team the numbers before the first meeting."
+msgstr "نظام إدارة الفندق ومطاعمك ونظامك المالي تملك الإجابات بالفعل، لكنها لا تتحدث مع بعضها. نجمعها في مكان واحد، ونوحّد رموز كل عقار، ونعطي فريقك الأرقام قبل أول اجتماع."
+
+#: templates/pages/about.html
+msgid "One property or an enterprise, the platform is the same. You pay for what you use, and you can leave in the first 30 days with your money back."
+msgstr "عقار واحد أو مؤسسة كاملة، المنصة نفسها. تدفع مقابل ما تستخدمه، ويمكنك المغادرة خلال أول 30 يومًا واسترداد أموالك."
+
+#: templates/pages/about.html
+msgid "AI forecasting is here today. More data sources and smarter insights are on the way. We are building for what's next, with you."
+msgstr "التوقّعات بالذكاء الاصطناعي متاحة اليوم. ومصادر بيانات أكثر ورؤى أذكى في الطريق. نبني لما هو قادم، معك."
+
+#: templates/pages/about.html
+msgid "Company"
+msgstr "الشركة"
+
+#: templates/pages/about.html
+msgid "Talk to us."
+msgstr "تحدّث إلينا."
+
+#: templates/pages/about.html
+msgid "Questions, partnerships or a demo. Write to us."
+msgstr "أسئلة أو شراكات أو عرض توضيحي. اكتب لنا."
+
+#: templates/pages/about.html
+msgid "Contact us"
+msgstr "تواصل معنا"
+
+#: templates/pages/about.html
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+#: templates/pages/about.html
+msgid "Phone"
+msgstr "الهاتف"
+
+#: templates/pages/about.html
+msgid "Address"
+msgstr "العنوان"
+
+#: templates/pages/about.html
+msgid "Registration"
+msgstr "السجل التجاري"
+
+#: templates/pages/about.html
+msgid "Languages"
+msgstr "اللغات"
+
 #: templates/pages/contact.html
 msgid "Contact"
 msgstr "تواصل معنا"
@@ -115,16 +183,8 @@ msgid "Questions about the platform, partnerships or press. We reply within one 
 msgstr "أسئلة عن المنصة أو الشراكات أو الصحافة. نردّ خلال يوم عمل واحد."
 
 #: templates/pages/contact.html
-msgid "E-mail"
-msgstr "البريد الإلكتروني"
-
-#: templates/pages/contact.html
 msgid "Sales"
 msgstr "المبيعات"
-
-#: templates/pages/contact.html
-msgid "Phone"
-msgstr "الهاتف"
 
 #: templates/pages/contact.html
 msgid "Already a client?"
@@ -138,6 +198,90 @@ msgstr "سجّل الدخول إلى التطبيق"
 msgid "Send message"
 msgstr "إرسال الرسالة"
 
+#: templates/pages/data.html
+msgid "Data we collect"
+msgstr "البيانات التي نجمعها"
+
+#: templates/pages/data.html
+msgid "Clear data. <em>No guest PII.</em>"
+msgstr "بيانات واضحة. <em>بلا بيانات شخصية للنزلاء.</em>"
+
+#: templates/pages/data.html
+msgid "Here is exactly what we collect, what we never collect, and how it becomes your reports."
+msgstr "هذا بالضبط ما نجمعه، وما لا نجمعه أبدًا، وكيف يتحوّل إلى تقاريرك."
+
+#: templates/pages/data.html
+msgid "We never collect"
+msgstr "لا نجمع أبدًا"
+
+#: templates/pages/data.html
+msgid "Guests appear only as internal profile numbers. If your policy needs it, any field can be removed from the export before go-live."
+msgstr "يظهر النزلاء كأرقام ملفات داخلية فقط. وإذا تطلّبت سياستك، يمكن حذف أي حقل من التصدير قبل التشغيل."
+
+#: templates/pages/data.html
+msgid "What we collect"
+msgstr "ما نجمعه"
+
+#: templates/pages/data.html
+msgid "From your PMS, once a day, read-only:"
+msgstr "من نظام إدارة الفندق، مرة يوميًا، للقراءة فقط:"
+
+#: templates/pages/data.html
+msgid "Restaurant POS, finance and other feeds are added only when you connect them, and carry business figures only."
+msgstr "تُضاف بيانات نقاط البيع في المطاعم والأنظمة المالية وغيرها فقط عند ربطها، وتحمل أرقامًا تجارية فقط."
+
+#: templates/pages/data.html
+msgid "How it becomes"
+msgstr "كيف تتحوّل إلى"
+
+#: templates/pages/data.html
+msgid "your reports."
+msgstr "تقاريرك."
+
+#: templates/pages/data.html
+msgid "Every report slices the same measures by the same dimensions, on the same standard codes."
+msgstr "كل تقرير يقسّم المقاييس نفسها حسب الأبعاد نفسها، وبالرموز الموحّدة نفسها."
+
+#: templates/pages/data.html
+msgid "Dimensions: how you slice"
+msgstr "الأبعاد: كيف تقسّم"
+
+#: templates/pages/data.html
+msgid "Measures: what you count"
+msgstr "المقاييس: ما تحسبه"
+
+#: templates/pages/data.html
+msgid "See every report"
+msgstr "اطّلع على كل التقارير"
+
+#: templates/pages/data.html
+msgid "Read-only"
+msgstr "قراءة فقط"
+
+#: templates/pages/data.html
+msgid "We read the export. We never connect to your systems to change anything."
+msgstr "نقرأ التصدير. لا نتصل بأنظمتك أبدًا لتغيير أي شيء."
+
+#: templates/pages/data.html
+msgid "Encrypted"
+msgstr "مشفّرة"
+
+#: templates/pages/data.html
+msgid "SFTP in, HTTPS out."
+msgstr "‏SFTP للاستلام، وHTTPS للعرض."
+
+#: templates/pages/data.html
+msgid "Yours"
+msgstr "ملكك"
+
+#: templates/pages/data.html
+msgid "Your data is never sold or shared."
+msgstr "بياناتك لا تُباع ولا تُشارك أبدًا."
+
+#: templates/pages/data.html
+msgid "Security details"
+msgstr "تفاصيل الأمان"
+
 #: templates/pages/demo.html
 msgid "30 minutes."
 msgstr "30 دقيقة."
@@ -147,16 +291,16 @@ msgid "Your questions."
 msgstr "وأسئلتك."
 
 #: templates/pages/demo.html
-msgid "We show the dashboard and reports with sample hotel data, then talk through what connecting your Opera takes."
-msgstr "نعرض لوحة المتابعة والتقارير ببيانات فندقية تجريبية، ثم نشرح ما يتطلبه ربط نظام Opera لديك."
+msgid "We show the dashboard and reports with sample hotel data, then talk through what connecting your PMS takes."
+msgstr "نعرض لوحة المتابعة والتقارير ببيانات فندقية تجريبية، ثم نشرح ما يتطلبه ربط نظام إدارة الفندق لديك."
 
 #: templates/pages/demo.html
 msgid "Tell us about your hotels"
 msgstr "أخبرنا عن فنادقك"
 
 #: templates/pages/demo.html
-msgid "Number of properties, Opera version, the reports you use today."
-msgstr "عدد الفنادق، وإصدار Opera، والتقارير التي تستخدمها اليوم."
+msgid "Number of properties, your PMS, the reports you use today."
+msgstr "عدد العقارات، ونظام إدارة الفندق لديك، والتقارير التي تستخدمها اليوم."
 
 #: templates/pages/demo.html
 msgid "We reply within one working day"
@@ -178,37 +322,53 @@ msgstr "دون أي التزام، ودون رسائل تسويقية متلاح
 msgid "Request my demo"
 msgstr "اطلب العرض"
 
-#: templates/pages/home.html
-msgid "Revenue intelligence for Opera hotels"
-msgstr "ذكاء الإيرادات لفنادق Opera"
+#: templates/pages/feature.html
+msgid "Report catalogue"
+msgstr "دليل التقارير"
+
+#: templates/pages/feature.html
+msgid "reports."
+msgstr "تقريرًا."
+
+#: templates/pages/feature.html
+msgid "One for every question."
+msgstr "تقرير لكل سؤال."
+
+#: templates/pages/feature.html
+msgid "More of the platform"
+msgstr "المزيد من المنصة"
 
 #: templates/pages/home.html
-msgid "Hotel performance,"
-msgstr "أداء الفندق،"
+msgid "Hospitality intelligence, on any PMS"
+msgstr "ذكاء الضيافة، على أي نظام لإدارة الفنادق"
+
+#: templates/pages/home.html
+msgid "Hospitality performance,"
+msgstr "أداء الضيافة،"
 
 #: templates/pages/home.html
 msgid "clear by morning."
 msgstr "واضح كل صباح."
 
 #: templates/pages/home.html
-msgid "Zyenth reads your daily Opera extract and turns it into dashboards, forecasts and Power BI reports, for one hotel or the whole portfolio."
-msgstr "يقرأ Zyenth ملف Opera اليومي ويحوّله إلى لوحات متابعة وتوقعات وتقارير Power BI، لفندق واحد أو لمحفظة كاملة."
+msgid "Your hotel, restaurant and finance data in one place. Dashboards, AI forecasts and business intelligence reports, for one property or the whole portfolio."
+msgstr "بيانات فندقك ومطاعمك وأنظمتك المالية في مكان واحد. لوحات متابعة وتوقّعات بالذكاء الاصطناعي وتقارير ذكاء أعمال، لعقار واحد أو للمحفظة كاملة."
 
 #: templates/pages/home.html
 msgid "See the reports"
 msgstr "شاهد التقارير"
 
 #: templates/pages/home.html
-msgid "Read-only"
-msgstr "قراءة فقط"
+msgid "Connected in one day"
+msgstr "ربط في يوم واحد"
 
 #: templates/pages/home.html
-msgid "Nothing installed in Opera"
-msgstr "لا شيء يُثبَّت في Opera"
+msgid "No guest PII"
+msgstr "بلا بيانات شخصية للنزلاء"
 
 #: templates/pages/home.html
-msgid "On any device"
-msgstr "على أي جهاز"
+msgid "30-day money-back guarantee"
+msgstr "ضمان استرداد المال خلال 30 يومًا"
 
 #: templates/pages/home.html
 msgid "Refreshed"
@@ -227,48 +387,76 @@ msgid "Trusted by"
 msgstr "يثق بنا"
 
 #: templates/pages/home.html
-msgid "Built on the tools you already run"
-msgstr "مبني على الأدوات التي تستخدمها بالفعل"
+msgid "Works with what you already run"
+msgstr "يعمل مع ما تستخدمه بالفعل"
 
 #: templates/pages/home.html
-msgid "USALI-based codes"
-msgstr "رموز مبنية على USALI"
+msgid "Any hotel PMS"
+msgstr "أي نظام لإدارة الفنادق"
+
+#: templates/pages/home.html
+msgid "Restaurant POS"
+msgstr "نقاط البيع في المطاعم"
+
+#: templates/pages/home.html
+msgid "Finance systems"
+msgstr "الأنظمة المالية"
 
 #: templates/pages/home.html
 msgid "One version of the numbers,"
 msgstr "نسخة واحدة من الأرقام"
 
 #: templates/pages/home.html
-msgid "for every hotel."
-msgstr "لكل فندق."
+msgid "for every property."
+msgstr "لكل عقار."
 
 #: templates/pages/home.html
-msgid "Revenue teams lose hours reconciling exports. Zyenth loads Opera every day, applies one set of rules, and gives everyone the same answer."
-msgstr "تخسر فرق الإيرادات ساعات في مطابقة الملفات المصدّرة. يحمّل Zyenth بيانات Opera يوميًا، ويطبّق مجموعة واحدة من القواعد، ويعطي الجميع الإجابة نفسها."
+msgid "Teams lose hours reconciling exports. Zyenth loads your data every day, applies one set of rules, and gives everyone the same answer."
+msgstr "تضيع الفرق ساعات في مطابقة الملفات المصدّرة. يحمّل Zyenth بياناتك كل يوم، ويطبّق قواعد واحدة، ويعطي الجميع الإجابة نفسها."
 
 #: templates/pages/home.html
 msgid "Loaded every day"
 msgstr "تحميل يومي"
 
 #: templates/pages/home.html
-msgid "Stays, bookings, groups, packages, out-of-order rooms and exchange rates, straight from Opera's daily extract."
-msgstr "الإقامات والحجوزات والمجموعات والباقات والغرف الخارجة عن الخدمة وأسعار الصرف، مباشرةً من ملف Opera اليومي."
+msgid "Stays, bookings, groups, packages, outlets and exchange rates, straight from your systems."
+msgstr "الإقامات والحجوزات والمجموعات والباقات والمنافذ وأسعار الصرف، مباشرة من أنظمتك."
 
 #: templates/pages/home.html
 msgid "Like for like, always"
 msgstr "مقارنة متكافئة دائمًا"
 
 #: templates/pages/home.html
-msgid "Comparisons with budget, forecast and last year only count hotels with data for the whole period. No flattering gaps."
-msgstr "المقارنات بالميزانية والتوقعات والعام الماضي لا تحتسب إلا الفنادق التي تتوفر بياناتها عن الفترة كاملة. لا فجوات تُجمّل الأرقام."
+msgid "Comparisons with budget, forecast and last year only count properties with data for the whole period. No flattering gaps."
+msgstr "المقارنة مع الميزانية والتوقّعات والعام الماضي تحتسب فقط العقارات التي لديها بيانات للفترة كاملة. لا فجوات مضلِّلة."
 
 #: templates/pages/home.html
-msgid "From one hotel to the group"
-msgstr "من فندق واحد إلى المجموعة"
+msgid "From one property to the group"
+msgstr "من عقار واحد إلى المجموعة"
 
 #: templates/pages/home.html
 msgid "Switch between a property, a cluster, a portfolio or everything you manage, in one click."
 msgstr "انتقل بين فندق أو مجموعة فنادق أو محفظة أو كل ما تديره، بنقرة واحدة."
+
+#: templates/pages/home.html
+msgid "Why Zyenth"
+msgstr "لماذا Zyenth"
+
+#: templates/pages/home.html
+msgid "Not another BI giant."
+msgstr "لسنا عملاقًا آخر في ذكاء الأعمال."
+
+#: templates/pages/home.html
+msgid "Your commercial setup, done right."
+msgstr "منظومتك التجارية، كما يجب."
+
+#: templates/pages/home.html
+msgid "We are not here to compete with the big BI companies. We are here to give you the best commercial setup, whether you run one property or an enterprise. Built for what's next."
+msgstr "لسنا هنا لننافس شركات ذكاء الأعمال الكبرى. نحن هنا لنعطيك أفضل منظومة تجارية، سواء كنت تدير عقارًا واحدًا أو مؤسسة كاملة. مبني لما هو قادم."
+
+#: templates/pages/home.html
+msgid "Why we built Zyenth"
+msgstr "لماذا بنينا Zyenth"
 
 #: templates/pages/home.html
 msgid "Inside the platform"
@@ -299,20 +487,20 @@ msgid "Pace against last year, lead time and channel, so you see demand forming 
 msgstr "وتيرة الحجز مقارنة بالعام الماضي، والمدة المسبقة للحجز، والقناة، لترى الطلب يتشكّل قبل وصوله."
 
 #: templates/pages/home.html
-msgid "Budget & forecast"
-msgstr "الميزانية والتوقعات"
+msgid "AI forecast"
+msgstr "توقّعات الذكاء الاصطناعي"
 
 #: templates/pages/home.html
-msgid "A system forecast that updates daily, your own versions on top, and the budget by month."
-msgstr "توقعات آلية تتحدّث يوميًا، ونسخك الخاصة فوقها، والميزانية شهرًا بشهر."
+msgid "A machine-learning forecast that learns every night, your own versions on top, and the budget by month."
+msgstr "توقّعات بالتعلّم الآلي تتعلّم كل ليلة، مع نسخك الخاصة، والميزانية حسب الشهر."
 
 #: templates/pages/home.html
 msgid "Code mappings"
 msgstr "ربط الرموز"
 
 #: templates/pages/home.html
-msgid "Every Opera market, source, rate and package code mapped to one standard, so hotels compare cleanly."
-msgstr "كل رموز الأسواق والمصادر والأسعار والباقات في Opera مربوطة بمعيار واحد، لتُقارَن الفنادق بوضوح."
+msgid "Every market, source, rate and package code from your PMS mapped to one standard, so hotels compare cleanly."
+msgstr "كل رمز سوق ومصدر وسعر وباقة من نظام إدارة الفندق مربوط بمعيار واحد، لتُقارن الفنادق بوضوح."
 
 #: templates/pages/home.html
 msgid "Data health"
@@ -327,76 +515,120 @@ msgid "Everything the platform does"
 msgstr "كل ما تقدّمه المنصة"
 
 #: templates/pages/home.html
+msgid "Revenue, sales, finance and operations each get their own reports, built on the same numbers."
+msgstr "لكل من الإيرادات والمبيعات والمالية والعمليات تقاريره الخاصة، مبنية على الأرقام نفسها."
+
+#: templates/pages/home.html
+msgid "Browse the full catalogue"
+msgstr "تصفّح الدليل كاملًا"
+
+#: templates/pages/home.html
+msgid "AI and machine learning"
+msgstr "الذكاء الاصطناعي والتعلّم الآلي"
+
+#: templates/pages/home.html
+msgid "A forecast that"
+msgstr "توقّعات"
+
+#: templates/pages/home.html
+msgid "learns every night."
+msgstr "تتعلّم كل ليلة."
+
+#: templates/pages/home.html
+msgid "Machine-learning models read your booking history, pace and events, then forecast every night of the year ahead. Your team adds its own view on top."
+msgstr "تقرأ نماذج التعلّم الآلي سجل حجوزاتك ووتيرتها والفعاليات، ثم تتوقّع كل ليلة من العام المقبل. ويضيف فريقك رؤيته فوقها."
+
+#: templates/pages/home.html
+msgid "Retrained every day on the latest bookings"
+msgstr "يُعاد تدريبها كل يوم على أحدث الحجوزات"
+
+#: templates/pages/home.html
+msgid "Tested on your own history, accuracy shown"
+msgstr "مختبرة على سجلك أنت، مع إظهار الدقة"
+
+#: templates/pages/home.html
+msgid "Your forecast versions and budget alongside"
+msgstr "نسخ توقّعاتك والميزانية إلى جانبها"
+
+#: templates/pages/home.html
+msgid "How the AI forecast works"
+msgstr "كيف تعمل توقّعات الذكاء الاصطناعي"
+
+#: templates/pages/home.html
 msgid "How it works"
 msgstr "كيف تعمل"
 
 #: templates/pages/home.html
-msgid "No project. No PMS changes."
-msgstr "دون مشروع. ودون تغييرات في نظام إدارة الفندق."
+msgid "Connected in one day."
+msgstr "ربط في يوم واحد."
 
 #: templates/pages/home.html
-msgid "Opera already produces the data. We collect it, clean it and keep it, so your team can work with it."
-msgstr "نظام Opera ينتج البيانات بالفعل. نحن نجمعها وننظّفها ونحفظها ليعمل بها فريقك."
+msgid "No project."
+msgstr "بلا مشروع."
 
 #: templates/pages/home.html
-msgid "Connect"
-msgstr "الربط"
+msgid "Your systems already hold the data. We collect it read-only, clean it and keep it, so your team can work with it."
+msgstr "أنظمتك تملك البيانات بالفعل. نجمعها للقراءة فقط، وننظّفها ونحفظها، ليعمل بها فريقك."
 
 #: templates/pages/home.html
-msgid "Opera sends one file a day"
-msgstr "يرسل Opera ملفًا واحدًا يوميًا"
+msgid "See integrations"
+msgstr "اطّلع على التكاملات"
 
 #: templates/pages/home.html
-msgid "A scheduled extract drops into a secure SFTP folder. We only read it; nothing runs inside your PMS."
-msgstr "يُحفظ ملف مجدول في مجلد SFTP آمن. نحن نقرؤه فقط، ولا يعمل أي شيء داخل نظامك."
+msgid "The platform"
+msgstr "المنصة"
 
 #: templates/pages/home.html
-msgid "Standardise"
-msgstr "التوحيد"
+msgid "Everything in one login."
+msgstr "كل شيء بتسجيل دخول واحد."
 
 #: templates/pages/home.html
-msgid "Codes mapped once"
-msgstr "ربط الرموز مرة واحدة"
+msgid "Explore the platform"
+msgstr "استكشف المنصة"
 
 #: templates/pages/home.html
-msgid "Market, source, rate and package codes are mapped to standard codes with your team, then kept up to date."
-msgstr "تُربط رموز الأسواق والمصادر والأسعار والباقات برموز موحّدة بالتعاون مع فريقك، ثم تُحدَّث باستمرار."
+msgid "Learn more"
+msgstr "اعرف المزيد"
 
 #: templates/pages/home.html
-msgid "Decide"
-msgstr "القرار"
+msgid "Pricing"
+msgstr "الأسعار"
 
 #: templates/pages/home.html
-msgid "Reports ready each morning"
-msgstr "تقارير جاهزة كل صباح"
+msgid "Pay for what you need."
+msgstr "ادفع مقابل ما تحتاجه."
 
 #: templates/pages/home.html
-msgid "Dashboards, Power BI reports and forecasts refresh before the team starts. On any device."
-msgstr "تتحدّث لوحات المتابعة وتقارير Power BI والتوقعات قبل بدء يوم العمل. على أي جهاز."
+msgid "Nothing more."
+msgstr "لا أكثر."
 
 #: templates/pages/home.html
-msgid "Opera data sets loaded"
-msgstr "مجموعات بيانات Opera المحمّلة"
+msgid "Start with a plan, then add any report area or data feed. You are never boxed into a package."
+msgstr "ابدأ بخطة، ثم أضف أي مجال تقارير أو مصدر بيانات. لن تُحصر في باقة أبدًا."
 
 #: templates/pages/home.html
-msgid "Comparisons on every KPI"
-msgstr "مقارنات لكل مؤشر أداء"
+msgid "See pricing"
+msgstr "اطّلع على الأسعار"
 
 #: templates/pages/home.html
-msgid "Report views"
-msgstr "طرق عرض التقارير"
+msgid "Not happy in the first 30 days? You get your money back."
+msgstr "لست راضيًا خلال أول 30 يومًا؟ تستعيد أموالك."
 
 #: templates/pages/home.html
-msgid "Languages"
-msgstr "اللغات"
+msgid "Not restricted by a plan"
+msgstr "غير مقيّد بخطة"
+
+#: templates/pages/home.html
+msgid "Add any report area to any plan, for one property or hundreds."
+msgstr "أضف أي مجال تقارير إلى أي خطة، لعقار واحد أو لمئات العقارات."
 
 #: templates/pages/home.html
 msgid "For groups and owners"
 msgstr "للمجموعات والمالكين"
 
 #: templates/pages/home.html
-msgid "Everyone sees their hotels."
-msgstr "كلٌّ يرى فنادقه."
+msgid "Everyone sees their properties."
+msgstr "كل شخص يرى عقاراته."
 
 #: templates/pages/home.html
 msgid "Nobody sees more."
@@ -407,44 +639,24 @@ msgid "Give each person a role on the properties they work with. Group clusters 
 msgstr "امنح كل شخص دورًا على الفنادق التي يعمل عليها. واجمع الفنادق في مجموعات ومحافظ دون منح صلاحيات إضافية."
 
 #: templates/pages/home.html
-msgid "Owner, Admin, Manager, Operator and Viewer roles"
-msgstr "أدوار المالك والمسؤول والمدير والمشغّل والمشاهد"
-
-#: templates/pages/home.html
-msgid "Reports are subscribed per property, not per person"
-msgstr "الاشتراك في التقارير لكل فندق، لا لكل شخص"
-
-#: templates/pages/home.html
-msgid "A usage report shows who opened what"
-msgstr "تقرير استخدام يوضّح من فتح ماذا"
-
-#: templates/pages/home.html
 msgid "Solutions for hotel groups"
 msgstr "حلول المجموعات الفندقية"
 
 #: templates/pages/home.html
-msgid "Your data stays yours."
-msgstr "بياناتك تبقى ملكك."
-
-#: templates/pages/home.html
-msgid "How we protect it"
-msgstr "كيف نحميها"
+msgid "No guest PII. Ever."
+msgstr "بلا بيانات شخصية للنزلاء. أبدًا."
 
 #: templates/pages/home.html
 msgid "Read-only collection."
 msgstr "جمع بالقراءة فقط."
 
 #: templates/pages/home.html
-msgid "We never write to Opera."
-msgstr "لا نكتب أي شيء في Opera."
+msgid "We never write to your systems."
+msgstr "لا نكتب في أنظمتك أبدًا."
 
 #: templates/pages/home.html
 msgid "Encrypted transfer."
 msgstr "نقل مشفّر."
-
-#: templates/pages/home.html
-msgid "SFTP in, HTTPS out."
-msgstr "‏SFTP للاستلام، وHTTPS للعرض."
 
 #: templates/pages/home.html
 msgid "Access by property."
@@ -466,21 +678,69 @@ msgstr "ملاحظات عن الإيرادات والبيانات"
 msgid "All articles"
 msgstr "كل المقالات"
 
+#: templates/pages/integrations.html
+msgid "Integrations"
+msgstr "التكاملات"
+
+#: templates/pages/integrations.html
+msgid "All your hospitality data. <em>Connected in one day.</em>"
+msgstr "كل بيانات الضيافة لديك. <em>مربوطة في يوم واحد.</em>"
+
+#: templates/pages/integrations.html
+msgid "Any PMS, restaurant POS, finance system or spreadsheet. We read it, we never write back."
+msgstr "أي نظام لإدارة الفنادق أو نقاط بيع أو نظام مالي أو جدول بيانات. نقرأه ولا نكتب فيه أبدًا."
+
+#: templates/pages/integrations.html
+msgid "Using something not listed here?"
+msgstr "تستخدم شيئًا غير مذكور هنا؟"
+
+#: templates/pages/integrations.html
+msgid "Tell us, we will connect it."
+msgstr "أخبرنا وسنربطه."
+
+#: templates/pages/integrations.html
+msgid "Your first day"
+msgstr "يومك الأول"
+
+#: templates/pages/integrations.html
+msgid "From first call"
+msgstr "من أول مكالمة"
+
+#: templates/pages/integrations.html
+msgid "to first report."
+msgstr "إلى أول تقرير."
+
+#: templates/pages/integrations.html
+msgid "No project plan, no consultants, no changes to your systems."
+msgstr "بلا خطة مشروع، ولا مستشارين، ولا تغييرات في أنظمتك."
+
+#: templates/pages/integrations.html
+msgid "We read exports. Nothing is installed in your systems and nothing is written back."
+msgstr "نقرأ الملفات المصدّرة. لا يُثبَّت شيء في أنظمتك ولا يُكتب فيها شيء."
+
+#: templates/pages/integrations.html
+msgid "Files arrive over SFTP. The app is served over HTTPS only."
+msgstr "تصل الملفات عبر SFTP. والتطبيق يعمل عبر HTTPS فقط."
+
+#: templates/pages/integrations.html
+msgid "No names, e-mails or phone numbers."
+msgstr "لا أسماء ولا بريد إلكتروني ولا أرقام هواتف."
+
+#: templates/pages/integrations.html
+msgid "See what we collect"
+msgstr "اطّلع على ما نجمعه"
+
 #: templates/pages/markdown_page.html
 msgid "Last updated"
 msgstr "آخر تحديث"
 
 #: templates/pages/platform.html
-msgid "The platform"
-msgstr "المنصة"
+msgid "Everything you need to read your business. <em>Nothing you don't.</em>"
+msgstr "كل ما تحتاجه لقراءة أعمالك. <em>ولا شيء زائد.</em>"
 
 #: templates/pages/platform.html
-msgid "Everything you need to read a hotel. <em>Nothing you don't.</em>"
-msgstr "كل ما تحتاجه لقراءة أداء الفندق. <em>ولا شيء زائد.</em>"
-
-#: templates/pages/platform.html
-msgid "Six areas, one login, built on the data Opera already produces."
-msgstr "ستة أقسام، وتسجيل دخول واحد، مبنية على البيانات التي ينتجها Opera أصلًا."
+msgid "Six parts, one login, built on the data your systems already hold."
+msgstr "ستة أجزاء، وتسجيل دخول واحد، مبنية على البيانات الموجودة في أنظمتك."
 
 #: templates/pages/platform.html
 msgid "Also included."
@@ -489,6 +749,58 @@ msgstr "مشمول أيضًا."
 #: templates/pages/platform.html
 msgid "Coming soon"
 msgstr "قريبًا"
+
+#: templates/pages/pricing.html
+msgid "Pay for what you need. <em>Nothing more.</em>"
+msgstr "ادفع مقابل ما تحتاجه. <em>لا أكثر.</em>"
+
+#: templates/pages/pricing.html
+msgid "Pick a plan to start. Add any report area or data feed whenever you need it. 30-day money-back guarantee."
+msgstr "اختر خطة للبدء. أضف أي مجال تقارير أو مصدر بيانات متى احتجت. ضمان استرداد المال خلال 30 يومًا."
+
+#: templates/pages/pricing.html
+msgid "Most popular"
+msgstr "الأكثر طلبًا"
+
+#: templates/pages/pricing.html
+msgid "Pricing depends on the properties and reports you need."
+msgstr "يعتمد السعر على العقارات والتقارير التي تحتاجها."
+
+#: templates/pages/pricing.html
+msgid "Get a quote"
+msgstr "اطلب عرض سعر"
+
+#: templates/pages/report_area.html
+msgid "Reports"
+msgstr "التقارير"
+
+#: templates/pages/report_area.html
+msgid "reports"
+msgstr "تقارير"
+
+#: templates/pages/report_area.html
+msgid "From your PMS data"
+msgstr "من بيانات نظام إدارة الفندق"
+
+#: templates/pages/report_area.html
+msgid "This area also needs a feed from another system. We connect it with your team during setup."
+msgstr "يحتاج هذا المجال أيضًا إلى بيانات من نظام آخر. نربطه مع فريقك أثناء الإعداد."
+
+#: templates/pages/report_area.html
+msgid "See these reports in a demo"
+msgstr "شاهد هذه التقارير في عرض توضيحي"
+
+#: templates/pages/report_area.html
+msgid "All report areas"
+msgstr "كل مجالات التقارير"
+
+#: templates/pages/report_area.html
+msgid "Related areas"
+msgstr "مجالات ذات صلة"
+
+#: templates/pages/report_area.html
+msgid "Teams that use these reports also open"
+msgstr "الفرق التي تستخدم هذه التقارير تفتح أيضًا"
 
 #: templates/pages/reports.html
 msgid "Report gallery"
@@ -499,8 +811,52 @@ msgid "The reports, <em>as your team sees them.</em>"
 msgstr "التقارير <em>كما يراها فريقك.</em>"
 
 #: templates/pages/reports.html
-msgid "Refreshed from Opera every morning, filtered to the hotels each person may see. Figures below are sample data."
-msgstr "تتحدّث من Opera كل صباح، ومُصفّاة حسب الفنادق المسموح لكل شخص برؤيتها. الأرقام أدناه بيانات تجريبية."
+msgid "Refreshed from your PMS every morning, filtered to the hotels each person may see. Figures below are sample data."
+msgstr "تُحدَّث من نظام إدارة الفندق كل صباح، ومصفّاة على الفنادق التي يحق لكل شخص رؤيتها. الأرقام أدناه بيانات تجريبية."
+
+#: templates/pages/reports.html
+msgid "Reports in the catalogue"
+msgstr "تقارير في الدليل"
+
+#: templates/pages/reports.html
+msgid "Report areas"
+msgstr "مجالات التقارير"
+
+#: templates/pages/reports.html
+msgid "Teams served"
+msgstr "فرق مخدومة"
+
+#: templates/pages/reports.html
+msgid "Refreshed from your PMS"
+msgstr "تُحدَّث من نظام إدارة الفندق"
+
+#: templates/pages/reports.html
+msgid "Daily"
+msgstr "يوميًا"
+
+#: templates/pages/reports.html
+msgid "Browse by area"
+msgstr "تصفّح حسب المجال"
+
+#: templates/pages/reports.html
+msgid "Bring the question."
+msgstr "أحضر السؤال."
+
+#: templates/pages/reports.html
+msgid "There is a report for it."
+msgstr "هناك تقرير له."
+
+#: templates/pages/reports.html
+msgid "From the morning briefing to the owner pack, every area your team works in has its own set of reports."
+msgstr "من الإيجاز الصباحي إلى حزمة الملاك، لكل مجال يعمل فيه فريقك مجموعة تقارير خاصة به."
+
+#: templates/pages/reports.html
+msgid "Up close"
+msgstr "عن قرب"
+
+#: templates/pages/reports.html
+msgid "The reports your team opens first."
+msgstr "التقارير التي يفتحها فريقك أولًا."
 
 #: templates/pages/reports.html
 msgid "Answers questions like"
@@ -511,8 +867,8 @@ msgid "Daily refresh."
 msgstr "تحديث يومي."
 
 #: templates/pages/reports.html
-msgid "Reports follow each morning's Opera load."
-msgstr "تتبع التقارير تحميل بيانات Opera كل صباح."
+msgid "Reports follow each morning's PMS load."
+msgstr "تتبع التقارير تحميل نظام إدارة الفندق كل صباح."
 
 #: templates/pages/reports.html
 msgid "Row-level access."
@@ -543,12 +899,12 @@ msgid "We collect a daily extract, read-only. Here is exactly what happens to it
 msgstr "نجمع ملفًا يوميًا بالقراءة فقط. وهذا بالضبط ما يحدث له."
 
 #: templates/pages/security.html
-msgid "Opera exports"
-msgstr "التصدير من Opera"
+msgid "Your PMS exports"
+msgstr "نظام إدارة الفندق يصدّر"
 
 #: templates/pages/security.html
-msgid "A scheduled job in your Opera database writes one XML file a day. No agent, no plug-in."
-msgstr "مهمة مجدولة في قاعدة بيانات Opera تكتب ملف XML واحدًا يوميًا. دون برامج وسيطة أو إضافات."
+msgid "A scheduled export from your PMS delivers one file a day. No agent, no plug-in."
+msgstr "تصدير مجدول من نظام إدارة الفندق يرسل ملفًا واحدًا يوميًا. بلا برامج وسيطة ولا إضافات."
 
 #: templates/pages/security.html
 msgid "Encrypted pickup"
@@ -579,12 +935,12 @@ msgid "The details."
 msgstr "التفاصيل."
 
 #: templates/pages/security.html
-msgid "Write access to Opera"
-msgstr "صلاحية الكتابة في Opera"
+msgid "Write access to your PMS"
+msgstr "صلاحية الكتابة في نظام إدارة الفندق"
 
 #: templates/pages/security.html
-msgid "None. We never connect to Opera directly; we read the file it exports."
-msgstr "لا توجد. لا نتصل بنظام Opera مباشرةً، بل نقرأ الملف الذي يصدّره."
+msgid "None. We never connect to your PMS directly; we read the file it exports."
+msgstr "لا شيء. لا نتصل بنظامك مباشرة أبدًا؛ نقرأ الملف الذي يصدّره."
 
 #: templates/pages/security.html
 msgid "Personal data"
@@ -626,29 +982,57 @@ msgstr "الاستضافة"
 msgid "Agreed with your IT team before go-live."
 msgstr "يُتفق عليها مع فريق تقنية المعلومات لديك قبل التشغيل."
 
+#: templates/pages/solution.html
+msgid "What you get"
+msgstr "ما تحصل عليه"
+
+#: templates/pages/solution.html
+msgid "Reports to start with"
+msgstr "تقارير للبدء"
+
+#: templates/pages/solution.html
+msgid "The report areas teams like yours open first."
+msgstr "مجالات التقارير التي تفتحها فرق مثل فريقك أولًا."
+
+#: templates/pages/solution.html
+msgid "Browse all reports"
+msgstr "تصفّح كل التقارير"
+
+#: templates/pages/solution.html
+msgid "Other solutions"
+msgstr "حلول أخرى"
+
 #: templates/pages/solutions.html
 msgid "Solutions"
 msgstr "الحلول"
 
 #: templates/pages/solutions.html
-msgid "One platform, <em>three ways to use it.</em>"
-msgstr "منصة واحدة، <em>وثلاث طرق لاستخدامها.</em>"
+msgid "One platform, <em>built for hospitality.</em>"
+msgstr "منصة واحدة، <em>مبنية للضيافة.</em>"
 
 #: templates/pages/solutions.html
-msgid "Whether you run one hotel, a group or own the assets, Zyenth starts from the same daily Opera data."
-msgstr "سواء كنت تدير فندقًا واحدًا أو مجموعة أو تملك الأصول، يبدأ Zyenth من بيانات Opera اليومية نفسها."
+msgid "Hotels, groups, owners and restaurants. Same platform, same numbers, the view each one needs."
+msgstr "فنادق ومجموعات وملاك ومطاعم. المنصة نفسها، والأرقام نفسها، والعرض الذي يحتاجه كل منهم."
+
+#: templates/pages/solutions.html
+msgid "See how it works"
+msgstr "اطّلع على طريقة العمل"
 
 #: templates/pages/solutions.html
 msgid "Portfolio view"
 msgstr "عرض المحفظة"
 
 #: templates/pages/solutions.html
-msgid "From one property to fifty, the same screen."
-msgstr "من فندق واحد إلى خمسين، الشاشة نفسها."
+msgid "From one property to fifty,"
+msgstr "من عقار واحد إلى خمسين،"
 
 #: templates/pages/solutions.html
-msgid "Pick a hotel, a cluster, a portfolio or all of them. Every figure recalculates, like for like."
-msgstr "اختر فندقًا أو مجموعة أو محفظة أو الكل، وكل رقم يُعاد حسابه بمقارنة متكافئة."
+msgid "the same screen."
+msgstr "الشاشة نفسها."
+
+#: templates/pages/solutions.html
+msgid "Pick a property, a cluster, a portfolio or all of them. Every figure recalculates, like for like."
+msgstr "اختر عقارًا أو مجموعة أو محفظة أو كلها. يُعاد حساب كل رقم، بمقارنة متكافئة."
 
 #: templates/pages/thanks.html
 msgid "Request received."
@@ -666,6 +1050,78 @@ msgstr "سنردّ خلال يوم عمل واحد. وفي الأثناء:"
 msgid "Browse the reports"
 msgstr "تصفّح التقارير"
 
+#: templates/partials/area_card.html
+msgid "more"
+msgstr "أخرى"
+
+#: templates/partials/area_card.html
+msgid "Also needs a feed from another system"
+msgstr "يحتاج أيضًا إلى بيانات من نظام آخر"
+
+#: templates/partials/area_card.html
+msgid "See all reports"
+msgstr "اطّلع على كل التقارير"
+
+#: templates/partials/area_card.html
+msgid "See all"
+msgstr "عرض الكل"
+
+#: templates/partials/area_carousel.html
+msgid "Filter by team"
+msgstr "تصفية حسب الفريق"
+
+#: templates/partials/area_carousel.html
+msgid "All teams"
+msgstr "كل الفرق"
+
+#: templates/partials/area_carousel.html
+msgid "Previous"
+msgstr "السابق"
+
+#: templates/partials/area_carousel.html
+msgid "Next"
+msgstr "التالي"
+
+#: templates/partials/catalog_full.html
+msgid "reports,"
+msgstr "تقريرًا،"
+
+#: templates/partials/catalog_full.html
+msgid "one place to find them."
+msgstr "ومكان واحد للعثور عليها."
+
+#: templates/partials/catalog_full.html
+msgid "Search by what you need to know, or filter by team. Open an area to see every report in it."
+msgstr "ابحث بما تريد معرفته، أو صفِّ حسب الفريق. افتح مجالًا لترى كل تقاريره."
+
+#: templates/partials/catalog_full.html
+msgid "Search reports"
+msgstr "ابحث في التقارير"
+
+#: templates/partials/catalog_full.html
+msgid "Search reports, e.g. pickup, owner, cancellations"
+msgstr "ابحث في التقارير، مثل: الالتقاط، الملاك، الإلغاءات"
+
+#: templates/partials/catalog_full.html
+msgid "reports match"
+msgstr "تقريرًا مطابقًا"
+
+#: templates/partials/catalog_full.html
+msgid "Open the page"
+msgstr "افتح الصفحة"
+
+#: templates/partials/catalog_full.html
+msgid "No report matches that search."
+msgstr "لا يوجد تقرير يطابق هذا البحث."
+
+#: templates/partials/catalog_full.html
+msgid "Tell us what you need"
+msgstr "أخبرنا بما تحتاجه"
+
+#: templates/partials/catalog_full.html
+msgid "These areas also need a feed from another system, such as your finance system or a benchmark subscription. Everything else runs on your daily PMS extract and the budgets and forecasts kept in the portal."
+msgstr "تحتاج هذه المجالات أيضًا إلى بيانات من نظام آخر، مثل نظامك المالي أو اشتراك بيانات المقارنة المعيارية. كل ما عدا ذلك يعمل على التصدير اليومي من نظام إدارة الفندق والميزانيات والتوقّعات المحفوظة في المنصة."
+
 #: templates/partials/crumbs.html
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
@@ -675,12 +1131,16 @@ msgid "Home"
 msgstr "الرئيسية"
 
 #: templates/partials/cta.html
-msgid "See your own hotels in Zyenth."
-msgstr "شاهد فنادقك في Zyenth."
+msgid "See your own data in Zyenth."
+msgstr "شاهد بياناتك في Zyenth."
 
 #: templates/partials/cta.html
-msgid "A 30-minute walkthrough with sample data, and straight answers about connecting Opera."
-msgstr "جولة مدتها 30 دقيقة ببيانات تجريبية، وإجابات واضحة عن ربط Opera."
+msgid "In 30 minutes."
+msgstr "خلال 30 دقيقة."
+
+#: templates/partials/cta.html
+msgid "A 30-minute walkthrough with sample data, and straight answers about connecting your PMS."
+msgstr "جولة مدتها 30 دقيقة ببيانات تجريبية، وإجابات مباشرة عن ربط نظام إدارة الفندق لديك."
 
 #: templates/partials/cta.html
 msgid "Ask a question"
@@ -691,28 +1151,32 @@ msgid "Questions"
 msgstr "أسئلة"
 
 #: templates/partials/faq.html
-msgid "Asked before every demo."
-msgstr "تُطرح قبل كل عرض."
+msgid "Straight answers."
+msgstr "إجابات مباشرة."
+
+#: templates/partials/faq.html
+msgid "Still unsure?"
+msgstr "ما زلت مترددًا؟"
+
+#: templates/partials/faq.html
+msgid "Ask us anything"
+msgstr "اسألنا أي شيء"
 
 #: templates/partials/footer.html
-msgid "Revenue intelligence for hotels on Oracle OPERA. Built for the morning meeting."
-msgstr "ذكاء الإيرادات للفنادق التي تعمل بنظام Oracle OPERA. مصمَّم لاجتماع الصباح."
+msgid "Hospitality data in one place. Any PMS, any size, built for what's next."
+msgstr "بيانات الضيافة في مكان واحد. أي نظام، أي حجم، مبني لما هو قادم."
 
 #: templates/partials/footer.html
 msgid "Platform"
 msgstr "المنصة"
 
 #: templates/partials/footer.html
-msgid "Company"
-msgstr "الشركة"
+msgid "Client sign in"
+msgstr "دخول العملاء"
 
 #: templates/partials/footer.html
-msgid "Clients"
-msgstr "العملاء"
-
-#: templates/partials/footer.html
-msgid "Sign in"
-msgstr "تسجيل الدخول"
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
 
 #: templates/partials/header.html
 msgid "home"
@@ -723,44 +1187,44 @@ msgid "Main"
 msgstr "القائمة الرئيسية"
 
 #: templates/partials/header.html
-msgid "Reports"
-msgstr "التقارير"
+msgid "Resources"
+msgstr "الموارد"
+
+#: templates/partials/header.html
+msgid "Dark mode"
+msgstr "الوضع الداكن"
 
 #: templates/partials/header.html
 msgid "Language"
 msgstr "اللغة"
 
 #: templates/partials/header.html
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: templates/partials/header.html
 msgid "Open menu"
 msgstr "فتح القائمة"
 
 #: templates/partials/header.html
-msgid "See the reports hotel teams open every morning."
-msgstr "شاهد التقارير التي تفتحها فرق الفنادق كل صباح."
+msgid "Any PMS, POS and finance system. Connected in one day."
+msgstr "أي نظام لإدارة الفنادق أو نقاط البيع أو نظام مالي. مربوط في يوم واحد."
 
 #: templates/partials/header.html
-msgid "Open the gallery"
-msgstr "افتح المعرض"
+msgid "Property management systems"
+msgstr "أنظمة إدارة الفنادق"
 
 #: templates/partials/header.html
-msgid "Works with"
-msgstr "يعمل مع"
+msgid "Finance and ERP"
+msgstr "المالية وتخطيط الموارد"
 
 #: templates/partials/header.html
-msgid "Oracle OPERA PMS (V5 and Cloud)"
-msgstr "Oracle OPERA PMS (‏V5 وCloud)"
+msgid "143 reports for revenue, sales, finance and operations."
+msgstr "143 تقريرًا للإيرادات والمبيعات والمالية والعمليات."
 
 #: templates/partials/header.html
-msgid "Microsoft Power BI"
-msgstr "Microsoft Power BI"
-
-#: templates/partials/header.html
-msgid "USALI-based standard codes"
-msgstr "رموز موحّدة مبنية على USALI"
-
-#: templates/partials/header.html
-msgid "Excel import and export"
-msgstr "استيراد وتصدير Excel"
+msgid "Browse the catalogue"
+msgstr "تصفّح الدليل"
 
 #: templates/partials/header.html
 msgid "Your dashboards and reports are in the Zyenth app."
@@ -783,8 +1247,8 @@ msgid "Zyenth blog"
 msgstr "مدونة Zyenth"
 
 #: apps/blog/views.py
-msgid "Revenue management, hotel data and Opera, explained without jargon."
-msgstr "إدارة الإيرادات وبيانات الفنادق ونظام Opera، بشرح خالٍ من المصطلحات المعقدة."
+msgid "Revenue management, hotel data and PMS, explained without jargon."
+msgstr "إدارة الإيرادات وبيانات الفنادق وأنظمة إدارتها، بلا مصطلحات معقّدة."
 
 #: apps/leads/forms.py
 msgid "I agree to be contacted about Zyenth. No newsletters unless I ask."
@@ -819,8 +1283,8 @@ msgid "Number of hotels"
 msgstr "عدد الفنادق"
 
 #: apps/leads/forms.py
-msgid "Do you use Opera PMS?"
-msgstr "هل تستخدم نظام Opera؟"
+msgid "Which PMS do you use? (optional)"
+msgstr "ما نظام إدارة الفندق الذي تستخدمه؟ (اختياري)"
 
 #: apps/leads/forms.py
 msgid "What would you like to see? (optional)"
@@ -835,24 +1299,12 @@ msgid "Message"
 msgstr "الرسالة"
 
 #: apps/leads/forms.py
-msgid "Yes"
-msgstr "نعم"
-
-#: apps/leads/forms.py
-msgid "No"
-msgstr "لا"
-
-#: apps/leads/forms.py
-msgid "Not sure"
-msgstr "لست متأكدًا"
+msgid "e.g. OPERA Cloud"
+msgstr "مثال: OPERA Cloud"
 
 #: apps/leads/views.py
-msgid "See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with Opera."
-msgstr "شاهد Zyenth ببيانات فندقية تجريبية خلال 30 دقيقة، واحصل على إجابات واضحة عن الإعداد مع Opera."
-
-#: apps/leads/views.py
-msgid "Contact us"
-msgstr "تواصل معنا"
+msgid "See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with your PMS."
+msgstr "شاهد Zyenth ببيانات فندقية تجريبية خلال 30 دقيقة، واحصل على إجابات مباشرة عن الإعداد مع نظام إدارة الفندق لديك."
 
 #: apps/leads/views.py
 msgid "Questions about Zyenth, partnerships or press. We reply within one working day."
@@ -866,73 +1318,1117 @@ msgstr "شكرًا لك"
 msgid "Too many messages from your network. Please try again in an hour or e-mail us."
 msgstr "رسائل كثيرة من شبكتك. يرجى المحاولة بعد ساعة أو مراسلتنا بالبريد الإلكتروني."
 
-#: apps/web/copy.py
-msgid "Dashboard"
-msgstr "لوحة المتابعة"
+#: apps/web/catalog.py
+msgid "benchmark data"
+msgstr "بيانات المقارنة المعيارية"
+
+#: apps/web/catalog.py
+msgid "finance system"
+msgstr "النظام المالي"
+
+#: apps/web/catalog.py
+msgid "web & campaign data"
+msgstr "بيانات الموقع والحملات"
+
+#: apps/web/catalog.py
+msgid "review & audit data"
+msgstr "بيانات التقييمات والتدقيق"
+
+#: apps/web/catalog.py
+msgid "meter & utility data"
+msgstr "بيانات العدادات والمرافق"
+
+#: apps/web/catalog.py
+msgid "payroll & rostering"
+msgstr "الرواتب وجدولة المناوبات"
+
+#: apps/web/catalog.py
+msgid "sales & catering system"
+msgstr "نظام المبيعات والتموين"
+
+#: apps/web/catalog.py
+msgid "housekeeping system"
+msgstr "نظام التدبير الفندقي"
+
+#: apps/web/catalog.py
+msgid "rate-shopping data"
+msgstr "بيانات رصد الأسعار"
+
+#: apps/web/catalog.py
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#: apps/web/catalog.py
+msgid "Sales & marketing"
+msgstr "المبيعات والتسويق"
+
+#: apps/web/catalog.py
+msgid "Finance & owners"
+msgstr "المالية والملاك"
+
+#: apps/web/catalog.py
+msgid "Operations"
+msgstr "العمليات"
+
+#: apps/web/catalog.py
+msgid "Executive Overview"
+msgstr "النظرة التنفيذية"
+
+#: apps/web/catalog.py
+msgid "The whole business on one page: where you stand, where you are heading and what needs you today."
+msgstr "العمل كله في صفحة واحدة: أين تقف، وإلى أين تتجه، وما الذي يحتاجك اليوم."
+
+#: apps/web/catalog.py
+msgid "Weekly Commercial Meeting"
+msgstr "الاجتماع التجاري الأسبوعي"
+
+#: apps/web/catalog.py
+msgid "Your weekly meeting, ready to present: one report per agenda item, in the order you discuss them."
+msgstr "اجتماعك الأسبوعي جاهز للعرض: تقرير لكل بند في جدول الأعمال، بترتيب مناقشته."
+
+#: apps/web/catalog.py
+msgid "Strategies & Activities"
+msgstr "الاستراتيجيات والأنشطة"
+
+#: apps/web/catalog.py
+msgid "From decision to result: what the team agreed, the strategies behind it and the activities that delivered it."
+msgstr "من القرار إلى النتيجة: ما اتفق عليه الفريق، والاستراتيجيات خلفه، والأنشطة التي حققته."
+
+#: apps/web/catalog.py
+msgid "Owner & Asset Reporting"
+msgstr "تقارير الملاك والأصول"
+
+#: apps/web/catalog.py
+msgid "Board-ready packs for owners and asset managers: performance, outlook and the story behind them."
+msgstr "حزم جاهزة لمجالس الإدارة للملاك ومديري الأصول: الأداء والتوقّعات والقصة خلف الأرقام."
+
+#: apps/web/catalog.py
+msgid "Benchmarking"
+msgstr "المقارنة المعيارية"
+
+#: apps/web/catalog.py
+msgid "How you perform against your competitors and the market, from the industry's benchmark sources, and whether you are winning your fair share."
+msgstr "كيف تؤدي مقارنة بمنافسيك والسوق، من مصادر المقارنة المعيارية في القطاع، وهل تحصل على حصتك العادلة."
+
+#: apps/web/catalog.py
+msgid "Booking Pace & Pickup"
+msgstr "وتيرة الحجوزات والالتقاط"
+
+#: apps/web/catalog.py
+msgid "Watch demand build night by night and act while there is still time to change the outcome."
+msgstr "راقب نمو الطلب ليلة بليلة وتصرّف ما دام هناك وقت لتغيير النتيجة."
+
+#: apps/web/catalog.py
+msgid "Forecast & Budget"
+msgstr "التوقّعات والميزانية"
+
+#: apps/web/catalog.py
+msgid "Look ahead with confidence: forecasts, budgets and the business on the books in one forward view."
+msgstr "انظر إلى الأمام بثقة: التوقّعات والميزانيات والأعمال المحجوزة في عرض مستقبلي واحد."
+
+#: apps/web/catalog.py
+msgid "Profitability & Cost"
+msgstr "الربحية والتكاليف"
+
+#: apps/web/catalog.py
+msgid "Revenue is only half the story. See what each hotel, department and guest really leaves on the bottom line."
+msgstr "الإيرادات نصف القصة فقط. اعرف ما يتركه كل فندق وقسم ونزيل فعلًا في صافي الربح."
+
+#: apps/web/catalog.py
+msgid "Finance & Receivables"
+msgstr "المالية والذمم المدينة"
+
+#: apps/web/catalog.py
+msgid "Turn revenue into cash: who owes you, how long they take and where money is at risk."
+msgstr "حوّل الإيرادات إلى نقد: من يدين لك، وكم يستغرق السداد، وأين الأموال معرّضة للخطر."
+
+#: apps/web/catalog.py
+msgid "Business Mix"
+msgstr "مزيج الأعمال"
+
+#: apps/web/catalog.py
+msgid "The mix behind the numbers: who is staying, at what price, and what that mix is really worth."
+msgstr "المزيج خلف الأرقام: من يقيم، وبأي سعر، وكم يساوي هذا المزيج فعلًا."
+
+#: apps/web/catalog.py
+msgid "Distribution & Channels"
+msgstr "التوزيع والقنوات"
+
+#: apps/web/catalog.py
+msgid "Know which doors your guests come through, what each one really costs and where to push next."
+msgstr "اعرف من أي الأبواب يأتي نزلاؤك، وكم يكلّف كل باب فعلًا، وأين تدفع بعد ذلك."
+
+#: apps/web/catalog.py
+msgid "Marketing & Digital"
+msgstr "التسويق والقنوات الرقمية"
+
+#: apps/web/catalog.py
+msgid "Prove what marketing earns: which campaigns, offers and digital channels turn attention into stays."
+msgstr "أثبت ما يحققه التسويق: أي الحملات والعروض والقنوات الرقمية تحوّل الاهتمام إلى إقامات."
+
+#: apps/web/catalog.py
+msgid "Accounts & Partners"
+msgstr "الحسابات والشركاء"
+
+#: apps/web/catalog.py
+msgid "Turn account data into negotiating power: who produces, who is slipping and who deserves a better deal."
+msgstr "حوّل بيانات الحسابات إلى قوة تفاوض: من ينتج، ومن يتراجع، ومن يستحق صفقة أفضل."
+
+#: apps/web/catalog.py
+msgid "Guest Insights"
+msgstr "رؤى النزلاء"
+
+#: apps/web/catalog.py
+msgid "Meet your guests: who they are, how they travel and what brings them back."
+msgstr "تعرّف على نزلائك: من هم، وكيف يسافرون، وما الذي يعيدهم."
+
+#: apps/web/catalog.py
+msgid "Loyalty & Membership"
+msgstr "الولاء والعضوية"
+
+#: apps/web/catalog.py
+msgid "See what your members are worth, how each tier behaves and who is about to drift away."
+msgstr "اعرف قيمة أعضائك، وكيف يتصرف كل مستوى، ومن على وشك الابتعاد."
+
+#: apps/web/catalog.py
+msgid "Quality & Reputation"
+msgstr "الجودة والسمعة"
+
+#: apps/web/catalog.py
+msgid "What guests say and what inspectors find, side by side with the numbers, so quality becomes a revenue lever."
+msgstr "ما يقوله النزلاء وما يجده المفتشون، جنبًا إلى جنب مع الأرقام، لتصبح الجودة رافعة للإيرادات."
+
+#: apps/web/catalog.py
+msgid "Sustainability & ESG"
+msgstr "الاستدامة والحوكمة البيئية والاجتماعية"
+
+#: apps/web/catalog.py
+msgid "Prove your progress to owners, brands and guests: the footprint of every stay, measured and falling."
+msgstr "أثبت تقدّمك للملاك والعلامات والنزلاء: بصمة كل إقامة، مقاسة ومتراجعة."
+
+#: apps/web/catalog.py
+msgid "Source Markets"
+msgstr "الأسواق المصدّرة"
+
+#: apps/web/catalog.py
+msgid "Know where your guests come from today and where the next ones will."
+msgstr "اعرف من أين يأتي نزلاؤك اليوم ومن أين سيأتي القادمون."
+
+#: apps/web/catalog.py
+msgid "Rooms & Inventory"
+msgstr "الغرف والمخزون"
+
+#: apps/web/catalog.py
+msgid "Keep every sellable room working: availability, upgrades, occupancy and rooms out of service."
+msgstr "اجعل كل غرفة قابلة للبيع تعمل: التوفّر والترقيات والإشغال والغرف خارج الخدمة."
+
+#: apps/web/catalog.py
+msgid "Operations & Housekeeping"
+msgstr "العمليات والتدبير الفندقي"
+
+#: apps/web/catalog.py
+msgid "Run tomorrow before it starts: the workload ahead, the rooms you cannot sell and how fast they come back."
+msgstr "أدِر الغد قبل أن يبدأ: حجم العمل القادم، والغرف التي لا يمكنك بيعها، ومدى سرعة عودتها."
+
+#: apps/web/catalog.py
+msgid "Labour & Productivity"
+msgstr "العمالة والإنتاجية"
+
+#: apps/web/catalog.py
+msgid "Match every shift to the business on the books. The right team for the day, with no money left on the table."
+msgstr "طابِق كل مناوبة مع الأعمال المحجوزة. الفريق المناسب لليوم، دون هدر."
+
+#: apps/web/catalog.py
+msgid "Pricing Intelligence"
+msgstr "ذكاء التسعير"
+
+#: apps/web/catalog.py
+msgid "Price every night with evidence: recommendations, parity and how guests react to each move."
+msgstr "سعِّر كل ليلة بالأدلة: التوصيات والتكافؤ وكيف يتفاعل النزلاء مع كل تغيير."
+
+#: apps/web/catalog.py
+msgid "Groups & Blocks"
+msgstr "المجموعات والحصص"
+
+#: apps/web/catalog.py
+msgid "Every group block under control: what is contracted, what is picked up and what will come back."
+msgstr "كل حصة مجموعة تحت السيطرة: ما تم التعاقد عليه، وما تم التقاطه، وما سيعود."
+
+#: apps/web/catalog.py
+msgid "Events & Catering"
+msgstr "الفعاليات والتموين"
+
+#: apps/web/catalog.py
+msgid "Meetings, weddings and banquets in one view: the pipeline, the space and the total value each event brings."
+msgstr "الاجتماعات والأعراس والولائم في عرض واحد: الفرص والمساحات والقيمة الكاملة لكل فعالية."
+
+#: apps/web/catalog.py
+msgid "Cancellations & No-Shows"
+msgstr "الإلغاءات وعدم الحضور"
+
+#: apps/web/catalog.py
+msgid "Protect the business you thought you had: who cancels, when, why and what it costs."
+msgstr "احمِ الأعمال التي ظننت أنها لديك: من يلغي، ومتى، ولماذا، وكم يكلّف ذلك."
+
+#: apps/web/catalog.py
+msgid "Ancillary & Packages"
+msgstr "الخدمات الإضافية والباقات"
+
+#: apps/web/catalog.py
+msgid "Grow the spend beyond the room: dining, packages and every extra a guest buys."
+msgstr "زِد الإنفاق خارج الغرفة: المطاعم والباقات وكل إضافة يشتريها النزيل."
+
+#: apps/web/catalog.py
+msgid "Demand & Portfolio Share"
+msgstr "الطلب وحصة المحفظة"
+
+#: apps/web/catalog.py
+msgid "Read demand early and see how each hotel wins its share within your own portfolio."
+msgstr "اقرأ الطلب مبكرًا واعرف كيف يكسب كل فندق حصته داخل محفظتك."
+
+#: apps/web/catalog.py
+msgid "Executive Summary"
+msgstr "الملخص التنفيذي"
+
+#: apps/web/catalog.py
+msgid "Daily Flash"
+msgstr "اللمحة اليومية"
+
+#: apps/web/catalog.py
+msgid "Actual vs Budget"
+msgstr "الفعلي مقابل الميزانية"
+
+#: apps/web/catalog.py
+msgid "Year-to-Date Scorecard"
+msgstr "بطاقة أداء منذ بداية العام"
+
+#: apps/web/catalog.py
+msgid "Department Mix"
+msgstr "مزيج الأقسام"
+
+#: apps/web/catalog.py
+msgid "Portfolio Leaderboard"
+msgstr "ترتيب المحفظة"
+
+#: apps/web/catalog.py
+msgid "Constant-Currency View"
+msgstr "عرض بعملة ثابتة"
+
+#: apps/web/catalog.py
+msgid "Week in Review"
+msgstr "مراجعة الأسبوع"
+
+#: apps/web/catalog.py
+msgid "The Next 90 Days"
+msgstr "الأيام التسعون القادمة"
+
+#: apps/web/catalog.py
+msgid "Hot & Cold Dates"
+msgstr "التواريخ الساخنة والباردة"
+
+#: apps/web/catalog.py
+msgid "Segment & Channel Movers"
+msgstr "تحرّكات القطاعات والقنوات"
+
+#: apps/web/catalog.py
+msgid "Accounts & Groups Update"
+msgstr "مستجدات الحسابات والمجموعات"
+
+#: apps/web/catalog.py
+msgid "Forecast Change Log"
+msgstr "سجل تغييرات التوقّعات"
+
+#: apps/web/catalog.py
+msgid "Pricing Actions Review"
+msgstr "مراجعة إجراءات التسعير"
+
+#: apps/web/catalog.py
+msgid "Meeting Minutes"
+msgstr "محاضر الاجتماعات"
+
+#: apps/web/catalog.py
+msgid "Strategies"
+msgstr "الاستراتيجيات"
+
+#: apps/web/catalog.py
+msgid "Activities"
+msgstr "الأنشطة"
+
+#: apps/web/catalog.py
+msgid "Owner Monthly Pack"
+msgstr "حزمة الملاك الشهرية"
+
+#: apps/web/catalog.py
+msgid "Owner Scorecard"
+msgstr "بطاقة أداء الملاك"
+
+#: apps/web/catalog.py
+msgid "Outlook & Risks"
+msgstr "التوقّعات والمخاطر"
+
+#: apps/web/catalog.py
+msgid "Owner Portfolio Summary"
+msgstr "ملخص محفظة المالك"
+
+#: apps/web/catalog.py
+msgid "Business Mix Review"
+msgstr "مراجعة مزيج الأعمال"
+
+#: apps/web/catalog.py
+msgid "Market Share vs Comp Set"
+msgstr "الحصة السوقية مقابل المنافسين"
+
+#: apps/web/catalog.py
+msgid "Market Share Goals"
+msgstr "أهداف الحصة السوقية"
+
+#: apps/web/catalog.py
+msgid "Fair Share Opportunity"
+msgstr "فرصة الحصة العادلة"
+
+#: apps/web/catalog.py
+msgid "Market Forward View"
+msgstr "النظرة المستقبلية للسوق"
+
+#: apps/web/catalog.py
+msgid "Comp Set Forward Pace"
+msgstr "وتيرة المنافسين المستقبلية"
+
+#: apps/web/catalog.py
+msgid "Channel Share vs Market"
+msgstr "حصة القنوات مقابل السوق"
+
+#: apps/web/catalog.py
+msgid "Segment Share vs Market"
+msgstr "حصة القطاعات مقابل السوق"
+
+#: apps/web/catalog.py
+msgid "Source Market Share"
+msgstr "حصة الأسواق المصدّرة"
+
+#: apps/web/catalog.py
+msgid "Rate Position vs Comp Set"
+msgstr "موقع السعر مقابل المنافسين"
+
+#: apps/web/catalog.py
+msgid "Reputation vs Comp Set"
+msgstr "السمعة مقابل المنافسين"
+
+#: apps/web/catalog.py
+msgid "Pickup Monitor"
+msgstr "مراقبة الالتقاط"
+
+#: apps/web/catalog.py
+msgid "Pace vs Last Year"
+msgstr "الوتيرة مقابل العام الماضي"
+
+#: apps/web/catalog.py
+msgid "On-the-Books Time Machine"
+msgstr "آلة زمن الحجوزات"
+
+#: apps/web/catalog.py
+msgid "Booking Heatmap"
+msgstr "خريطة الحجوزات الحرارية"
+
+#: apps/web/catalog.py
+msgid "Booking Window"
+msgstr "نافذة الحجز"
+
+#: apps/web/catalog.py
+msgid "Length of Stay & Arrival Day"
+msgstr "مدة الإقامة ويوم الوصول"
+
+#: apps/web/catalog.py
+msgid "Daily Forecast"
+msgstr "التوقّعات اليومية"
+
+#: apps/web/catalog.py
+msgid "Monthly Outlook"
+msgstr "النظرة الشهرية"
+
+#: apps/web/catalog.py
+msgid "System vs Team Forecast"
+msgstr "توقّعات النظام مقابل الفريق"
+
+#: apps/web/catalog.py
+msgid "Forecast Accuracy"
+msgstr "دقة التوقّعات"
+
+#: apps/web/catalog.py
+msgid "Budget Tracker"
+msgstr "متابعة الميزانية"
+
+#: apps/web/catalog.py
+msgid "Events & Holidays Impact"
+msgstr "أثر الفعاليات والعطلات"
+
+#: apps/web/catalog.py
+msgid "GOP & Flow-Through"
+msgstr "إجمالي ربح التشغيل ونسبة التدفق"
+
+#: apps/web/catalog.py
+msgid "Departmental P&L"
+msgstr "الأرباح والخسائر حسب القسم"
+
+#: apps/web/catalog.py
+msgid "Cost per Occupied Room"
+msgstr "التكلفة لكل غرفة مشغولة"
+
+#: apps/web/catalog.py
+msgid "Net Revenue by Channel"
+msgstr "صافي الإيرادات حسب القناة"
+
+#: apps/web/catalog.py
+msgid "Segment Profitability"
+msgstr "ربحية القطاعات"
+
+#: apps/web/catalog.py
+msgid "Cost Variance Watch"
+msgstr "مراقبة انحراف التكاليف"
+
+#: apps/web/catalog.py
+msgid "Receivables Ageing"
+msgstr "أعمار الذمم المدينة"
+
+#: apps/web/catalog.py
+msgid "Days to Cash"
+msgstr "أيام التحصيل"
+
+#: apps/web/catalog.py
+msgid "Deposits & Prepayments"
+msgstr "الودائع والدفعات المسبقة"
+
+#: apps/web/catalog.py
+msgid "Payment Mix"
+msgstr "مزيج وسائل الدفع"
+
+#: apps/web/catalog.py
+msgid "Credit Exposure"
+msgstr "التعرّض الائتماني"
+
+#: apps/web/catalog.py
+msgid "Segment Mix"
+msgstr "مزيج القطاعات"
+
+#: apps/web/catalog.py
+msgid "Segment Value Ladder"
+msgstr "سلّم قيمة القطاعات"
+
+#: apps/web/catalog.py
+msgid "Rate Plan Performance"
+msgstr "أداء خطط الأسعار"
+
+#: apps/web/catalog.py
+msgid "Purpose of Stay"
+msgstr "الغرض من الإقامة"
+
+#: apps/web/catalog.py
+msgid "Mix Shift Over Time"
+msgstr "تحوّل المزيج عبر الزمن"
+
+#: apps/web/catalog.py
+msgid "Channel Contribution"
+msgstr "مساهمة القنوات"
+
+#: apps/web/catalog.py
+msgid "Direct vs Intermediaries"
+msgstr "المباشر مقابل الوسطاء"
+
+#: apps/web/catalog.py
+msgid "Net Value After Commission"
+msgstr "صافي القيمة بعد العمولة"
+
+#: apps/web/catalog.py
+msgid "Source & Origin"
+msgstr "المصدر والأصل"
+
+#: apps/web/catalog.py
+msgid "Channel Shift"
+msgstr "تحوّل القنوات"
+
+#: apps/web/catalog.py
+msgid "Website & Booking Engine"
+msgstr "الموقع ومحرك الحجز"
+
+#: apps/web/catalog.py
+msgid "Campaign Return"
+msgstr "عائد الحملات"
+
+#: apps/web/catalog.py
+msgid "Search & Metasearch"
+msgstr "البحث ومحركات المقارنة"
+
+#: apps/web/catalog.py
+msgid "Offers & Promotions"
+msgstr "العروض والترويج"
+
+#: apps/web/catalog.py
+msgid "Email & CRM Campaigns"
+msgstr "حملات البريد وإدارة العملاء"
+
+#: apps/web/catalog.py
+msgid "Audience Builder"
+msgstr "منشئ الجماهير"
+
+#: apps/web/catalog.py
+msgid "Social Media"
+msgstr "وسائل التواصل الاجتماعي"
+
+#: apps/web/catalog.py
+msgid "Marketing Attribution"
+msgstr "إسناد التسويق"
+
+#: apps/web/catalog.py
+msgid "Top Accounts"
+msgstr "أهم الحسابات"
+
+#: apps/web/catalog.py
+msgid "Corporate Accounts"
+msgstr "حسابات الشركات"
+
+#: apps/web/catalog.py
+msgid "Contract Delivery"
+msgstr "تنفيذ العقود"
+
+#: apps/web/catalog.py
+msgid "Travel Agents & TMCs"
+msgstr "وكلاء السفر وشركات إدارة السفر"
+
+#: apps/web/catalog.py
+msgid "Industry Verticals"
+msgstr "القطاعات الصناعية"
+
+#: apps/web/catalog.py
+msgid "Account Growth & Churn"
+msgstr "نمو الحسابات وفقدانها"
+
+#: apps/web/catalog.py
+msgid "Guest Profile"
+msgstr "ملف النزيل"
+
+#: apps/web/catalog.py
+msgid "Repeat Guests"
+msgstr "النزلاء المتكررون"
+
+#: apps/web/catalog.py
+msgid "Guest Lifetime Value"
+msgstr "القيمة الدائمة للنزيل"
+
+#: apps/web/catalog.py
+msgid "Families & Children"
+msgstr "العائلات والأطفال"
+
+#: apps/web/catalog.py
+msgid "Loyalty Contribution"
+msgstr "مساهمة الولاء"
+
+#: apps/web/catalog.py
+msgid "Tier Behaviour"
+msgstr "سلوك المستويات"
+
+#: apps/web/catalog.py
+msgid "Members at Risk"
+msgstr "أعضاء معرّضون للفقدان"
+
+#: apps/web/catalog.py
+msgid "Redemptions"
+msgstr "الاستبدالات"
+
+#: apps/web/catalog.py
+msgid "Redemption Impact"
+msgstr "أثر الاستبدال"
+
+#: apps/web/catalog.py
+msgid "Online Reputation"
+msgstr "السمعة الإلكترونية"
+
+#: apps/web/catalog.py
+msgid "Quality Audit"
+msgstr "تدقيق الجودة"
+
+#: apps/web/catalog.py
+msgid "Brand Standard Audit"
+msgstr "تدقيق معايير العلامة"
+
+#: apps/web/catalog.py
+msgid "Energy per Occupied Room"
+msgstr "الطاقة لكل غرفة مشغولة"
+
+#: apps/web/catalog.py
+msgid "Water & Waste"
+msgstr "المياه والنفايات"
+
+#: apps/web/catalog.py
+msgid "Carbon Footprint"
+msgstr "البصمة الكربونية"
+
+#: apps/web/catalog.py
+msgid "ESG Scorecard"
+msgstr "بطاقة الحوكمة البيئية والاجتماعية"
+
+#: apps/web/catalog.py
+msgid "Source Market Map"
+msgstr "خريطة الأسواق المصدّرة"
+
+#: apps/web/catalog.py
+msgid "Nationality & Residence"
+msgstr "الجنسية والإقامة"
+
+#: apps/web/catalog.py
+msgid "Feeder Cities"
+msgstr "المدن المصدّرة"
+
+#: apps/web/catalog.py
+msgid "Emerging & Declining Markets"
+msgstr "الأسواق الناشئة والمتراجعة"
+
+#: apps/web/catalog.py
+msgid "Room Type Availability"
+msgstr "توفّر أنواع الغرف"
+
+#: apps/web/catalog.py
+msgid "Room Type Performance"
+msgstr "أداء أنواع الغرف"
+
+#: apps/web/catalog.py
+msgid "Premium Rooms Performance"
+msgstr "أداء الغرف المميزة"
+
+#: apps/web/catalog.py
+msgid "Rooms Sold vs Upgraded"
+msgstr "الغرف المباعة مقابل المرقّاة"
+
+#: apps/web/catalog.py
+msgid "Paid Upsell"
+msgstr "الترقية المدفوعة"
+
+#: apps/web/catalog.py
+msgid "Sell-Out Sequence"
+msgstr "تسلسل نفاد الغرف"
+
+#: apps/web/catalog.py
+msgid "Guests per Room"
+msgstr "النزلاء لكل غرفة"
+
+#: apps/web/catalog.py
+msgid "Out-of-Order Impact"
+msgstr "أثر الغرف خارج الخدمة"
+
+#: apps/web/catalog.py
+msgid "Day Use"
+msgstr "الاستخدام النهاري"
+
+#: apps/web/catalog.py
+msgid "Daily Workload Planner"
+msgstr "مخطط حجم العمل اليومي"
+
+#: apps/web/catalog.py
+msgid "Out-of-Order Rooms"
+msgstr "الغرف خارج الخدمة"
+
+#: apps/web/catalog.py
+msgid "Room Turnaround"
+msgstr "تجهيز الغرف"
+
+#: apps/web/catalog.py
+msgid "Maintenance Impact"
+msgstr "أثر الصيانة"
+
+#: apps/web/catalog.py
+msgid "Early Arrivals & Late Departures"
+msgstr "الوصول المبكر والمغادرة المتأخرة"
+
+#: apps/web/catalog.py
+msgid "Labour Cost Ratio"
+msgstr "نسبة تكلفة العمالة"
+
+#: apps/web/catalog.py
+msgid "Hours per Occupied Room"
+msgstr "الساعات لكل غرفة مشغولة"
+
+#: apps/web/catalog.py
+msgid "Staffing vs Demand"
+msgstr "التوظيف مقابل الطلب"
+
+#: apps/web/catalog.py
+msgid "Overtime & Agency Use"
+msgstr "العمل الإضافي والعمالة المؤقتة"
+
+#: apps/web/catalog.py
+msgid "Smart Pricing Recommendations"
+msgstr "توصيات التسعير الذكي"
+
+#: apps/web/catalog.py
+msgid "Rate Parity Monitor"
+msgstr "مراقبة تكافؤ الأسعار"
+
+#: apps/web/catalog.py
+msgid "Rate Ladder"
+msgstr "سلّم الأسعار"
+
+#: apps/web/catalog.py
+msgid "Price Response"
+msgstr "استجابة السعر"
+
+#: apps/web/catalog.py
+msgid "Displacement Analysis"
+msgstr "تحليل الإزاحة"
+
+#: apps/web/catalog.py
+msgid "Group Pace & Pickup"
+msgstr "وتيرة المجموعات والالتقاط"
+
+#: apps/web/catalog.py
+msgid "Cut-off Watch"
+msgstr "مراقبة مواعيد الإفراج"
+
+#: apps/web/catalog.py
+msgid "Group vs Transient"
+msgstr "المجموعات مقابل الأفراد"
+
+#: apps/web/catalog.py
+msgid "Block Change History"
+msgstr "سجل تغييرات الحصص"
+
+#: apps/web/catalog.py
+msgid "Event Pipeline"
+msgstr "فرص الفعاليات"
+
+#: apps/web/catalog.py
+msgid "Function Space Utilisation"
+msgstr "استغلال قاعات الفعاليات"
+
+#: apps/web/catalog.py
+msgid "Catering & Banquet Revenue"
+msgstr "إيرادات التموين والولائم"
+
+#: apps/web/catalog.py
+msgid "Total Event Value"
+msgstr "القيمة الكاملة للفعالية"
+
+#: apps/web/catalog.py
+msgid "Event Type Mix"
+msgstr "مزيج أنواع الفعاليات"
+
+#: apps/web/catalog.py
+msgid "Lost & Turned-Away Events"
+msgstr "الفعاليات المفقودة والمرفوضة"
+
+#: apps/web/catalog.py
+msgid "Cancellation Patterns"
+msgstr "أنماط الإلغاء"
+
+#: apps/web/catalog.py
+msgid "Cancellation Reasons"
+msgstr "أسباب الإلغاء"
+
+#: apps/web/catalog.py
+msgid "No-Show Tracker"
+msgstr "متابعة عدم الحضور"
+
+#: apps/web/catalog.py
+msgid "Wash Analysis"
+msgstr "تحليل التآكل"
+
+#: apps/web/catalog.py
+msgid "Guarantee & Payment Risk"
+msgstr "مخاطر الضمان والدفع"
+
+#: apps/web/catalog.py
+msgid "Package Performance"
+msgstr "أداء الباقات"
+
+#: apps/web/catalog.py
+msgid "Dining Capture"
+msgstr "استقطاب المطاعم"
+
+#: apps/web/catalog.py
+msgid "Spend per Stay"
+msgstr "الإنفاق لكل إقامة"
+
+#: apps/web/catalog.py
+msgid "Demand Calendar"
+msgstr "تقويم الطلب"
+
+#: apps/web/catalog.py
+msgid "Capacity & Supply"
+msgstr "السعة والعرض"
+
+#: apps/web/catalog.py
+msgid "Portfolio Share Benchmark"
+msgstr "مقارنة حصة المحفظة"
 
 #: apps/web/copy.py
-msgid "The four numbers that matter, with context."
-msgstr "الأرقام الأربعة المهمة، مع سياقها."
+msgid "Guest names"
+msgstr "أسماء النزلاء"
 
 #: apps/web/copy.py
-msgid "Room revenue, RevPAR, occupancy and ADR for any period, each compared with budget, forecast and last year."
-msgstr "إيرادات الغرف وRevPAR والإشغال ومتوسط سعر الغرفة لأي فترة، وكلٌّ منها مقارَن بالميزانية والتوقعات والعام الماضي."
+msgid "E-mail addresses"
+msgstr "عناوين البريد الإلكتروني"
 
 #: apps/web/copy.py
-msgid "Power BI reports"
-msgstr "تقارير Power BI"
+msgid "Phone numbers"
+msgstr "أرقام الهواتف"
 
 #: apps/web/copy.py
-msgid "Your report library, inside the app."
-msgstr "مكتبة تقاريرك داخل التطبيق."
+msgid "Street addresses"
+msgstr "العناوين السكنية"
 
 #: apps/web/copy.py
-msgid "Power BI reports are embedded and grouped by subject. A property subscribes to report groups; its users see them."
-msgstr "تقارير Power BI مدمجة ومجمّعة حسب الموضوع. يشترك الفندق في مجموعات التقارير، فيراها مستخدموه."
+msgid "Passport or ID numbers"
+msgstr "أرقام الجوازات أو الهويات"
 
 #: apps/web/copy.py
-msgid "Plan against a forecast that updates itself."
-msgstr "خطّط وفق توقعات تُحدِّث نفسها."
+msgid "Card or payment details"
+msgstr "بيانات البطاقات أو الدفع"
 
 #: apps/web/copy.py
-msgid "A system forecast is rebuilt from the latest data and tested against past months. Add your own versions on top."
-msgstr "تُعاد بناء التوقعات الآلية من أحدث البيانات وتُختبر على الأشهر السابقة. وأضف نسخك الخاصة فوقها."
+msgid "Dates of birth"
+msgstr "تواريخ الميلاد"
 
 #: apps/web/copy.py
-msgid "Every hotel speaks the same language."
-msgstr "كل الفنادق تتحدث اللغة نفسها."
+msgid "Stay date"
+msgstr "تاريخ الإقامة"
 
 #: apps/web/copy.py
-msgid "Opera codes differ from hotel to hotel. Map them once to short standard codes based on USALI, and compare cleanly."
-msgstr "تختلف رموز Opera من فندق إلى آخر. اربطها مرة واحدة برموز موحّدة قصيرة مبنية على USALI، وقارن بوضوح."
+msgid "Booking date"
+msgstr "تاريخ الحجز"
 
 #: apps/web/copy.py
-msgid "Know the data is complete before you trust it."
-msgstr "تأكد من اكتمال البيانات قبل أن تعتمد عليها."
+msgid "Snapshot date"
+msgstr "تاريخ اللقطة"
 
 #: apps/web/copy.py
-msgid "Every property's daily file is tracked: received, loaded, late or missing. Gaps are flagged and reloads requested in one click."
-msgstr "يُتابَع الملف اليومي لكل فندق: مستلَم، محمَّل، متأخر أو مفقود. تُرصد الفجوات ويُطلب إعادة التحميل بنقرة واحدة."
+msgid "Property, cluster and portfolio"
+msgstr "العقار والمجموعة والمحفظة"
+
+#: apps/web/copy.py
+msgid "Room type and class"
+msgstr "نوع الغرفة وفئتها"
+
+#: apps/web/copy.py
+msgid "Rate code"
+msgstr "رمز السعر"
+
+#: apps/web/copy.py
+msgid "Market segment"
+msgstr "قطاع السوق"
+
+#: apps/web/copy.py
+msgid "Source and origin"
+msgstr "المصدر والأصل"
+
+#: apps/web/copy.py
+msgid "Channel"
+msgstr "القناة"
+
+#: apps/web/copy.py
+msgid "Company and travel agent"
+msgstr "الشركة ووكيل السفر"
+
+#: apps/web/copy.py
+msgid "Country and nationality"
+msgstr "الدولة والجنسية"
+
+#: apps/web/copy.py
+msgid "Package"
+msgstr "الباقة"
+
+#: apps/web/copy.py
+msgid "Group block"
+msgstr "حصة المجموعة"
+
+#: apps/web/copy.py
+msgid "Currency"
+msgstr "العملة"
+
+#: apps/web/copy.py
+msgid "Room nights"
+msgstr "الليالي المباعة"
+
+#: apps/web/copy.py
+msgid "Arrivals and departures"
+msgstr "الوصول والمغادرة"
+
+#: apps/web/copy.py
+msgid "Room revenue"
+msgstr "إيرادات الغرف"
+
+#: apps/web/copy.py
+msgid "F&B revenue"
+msgstr "إيرادات الأطعمة والمشروبات"
+
+#: apps/web/copy.py
+msgid "Other revenue"
+msgstr "إيرادات أخرى"
+
+#: apps/web/copy.py
+msgid "Total revenue"
+msgstr "إجمالي الإيرادات"
+
+#: apps/web/copy.py
+msgid "ADR"
+msgstr "متوسط السعر اليومي"
+
+#: apps/web/copy.py
+msgid "Occupancy"
+msgstr "الإشغال"
+
+#: apps/web/copy.py
+msgid "RevPAR"
+msgstr "الإيراد لكل غرفة متاحة"
+
+#: apps/web/copy.py
+msgid "Cancellations"
+msgstr "الإلغاءات"
+
+#: apps/web/copy.py
+msgid "No-shows"
+msgstr "عدم الحضور"
+
+#: apps/web/copy.py
+msgid "Pickup"
+msgstr "الالتقاط"
+
+#: apps/web/copy.py
+msgid "Performance dashboard"
+msgstr "لوحة متابعة الأداء"
+
+#: apps/web/copy.py
+msgid "Revenue, RevPAR, occupancy and ADR against budget and last year."
+msgstr "الإيرادات وRevPAR والإشغال ومتوسط سعر الغرفة مقارنة بالميزانية والعام الماضي."
+
+#: apps/web/copy.py
+msgid "Hotel performance dashboard"
+msgstr "لوحة متابعة أداء الفندق"
+
+#: apps/web/copy.py
+msgid "Every morning, <em>the numbers you need.</em>"
+msgstr "كل صباح، <em>الأرقام التي تحتاجها.</em>"
+
+#: apps/web/copy.py
+msgid "Revenue, RevPAR, occupancy and ADR for every property, against budget, forecast and last year. Ready before the first meeting."
+msgstr "الإيرادات والإيراد لكل غرفة متاحة والإشغال ومتوسط السعر لكل عقار، مقابل الميزانية والتوقّعات والعام الماضي. جاهزة قبل أول اجتماع."
+
+#: apps/web/copy.py
+msgid "A hotel performance dashboard: revenue, RevPAR, occupancy and ADR for one property or a portfolio, against budget, forecast and last year, refreshed every morning."
+msgstr "لوحة متابعة أداء الفندق: الإيرادات والإيراد لكل غرفة متاحة والإشغال ومتوسط السعر لعقار واحد أو لمحفظة، مقابل الميزانية والتوقّعات والعام الماضي، تُحدَّث كل صباح."
+
+#: apps/web/copy.py
+msgid "BI reporting"
+msgstr "تقارير ذكاء الأعمال"
+
+#: apps/web/copy.py
+msgid "143 business intelligence reports in 27 areas."
+msgstr "143 تقريرًا لذكاء الأعمال في 27 مجالًا."
+
+#: apps/web/copy.py
+msgid "Business intelligence reporting for hospitality"
+msgstr "تقارير ذكاء الأعمال للضيافة"
+
+#: apps/web/copy.py
+msgid "Your reports, <em>ready when you are.</em>"
+msgstr "تقاريرك، <em>جاهزة متى كنت جاهزًا.</em>"
+
+#: apps/web/copy.py
+msgid "143 business intelligence reports in 27 areas, on clean data, filtered to the properties each person may see."
+msgstr "143 تقريرًا لذكاء الأعمال في 27 مجالًا، على بيانات نظيفة، ومصفّاة على العقارات التي يحق لكل شخص رؤيتها."
+
+#: apps/web/copy.py
+msgid "Business intelligence reporting for hotels and restaurants: 143 ready reports on pace, pickup, mix, forecast, owners and more, filtered by property and role."
+msgstr "تقارير ذكاء الأعمال للفنادق والمطاعم: 143 تقريرًا جاهزًا عن الوتيرة والالتقاط والمزيج والتوقّعات والملاك وغيرها، مصفّاة حسب العقار والدور."
+
+#: apps/web/copy.py
+msgid "AI forecasting"
+msgstr "توقّعات الذكاء الاصطناعي"
+
+#: apps/web/copy.py
+msgid "Machine-learning forecast for every night, rebuilt daily."
+msgstr "توقّعات بالتعلّم الآلي لكل ليلة، تُبنى من جديد يوميًا."
+
+#: apps/web/copy.py
+msgid "AI and machine learning forecasting for hotels"
+msgstr "توقّعات الفنادق بالذكاء الاصطناعي والتعلّم الآلي"
+
+#: apps/web/copy.py
+msgid "A forecast that <em>learns every night.</em>"
+msgstr "توقّعات <em>تتعلّم كل ليلة.</em>"
+
+#: apps/web/copy.py
+msgid "AI and machine learning hotel forecasting: a forecast for every night of the year ahead, retrained daily on your booking history and pace, with your own versions on top."
+msgstr "توقّعات فندقية بالذكاء الاصطناعي والتعلّم الآلي: توقّع لكل ليلة من العام المقبل، يُعاد تدريبه يوميًا على سجل حجوزاتك ووتيرتها، مع نسخك الخاصة فوقه."
+
+#: apps/web/copy.py
+msgid "Every property's codes mapped to one standard."
+msgstr "رموز كل عقار مربوطة بمعيار واحد."
+
+#: apps/web/copy.py
+msgid "Standard code mappings for hotel portfolios"
+msgstr "ربط الرموز الموحّدة لمحافظ الفنادق"
+
+#: apps/web/copy.py
+msgid "Every property <em>speaks the same language.</em>"
+msgstr "كل عقار <em>يتحدث اللغة نفسها.</em>"
+
+#: apps/web/copy.py
+msgid "Market, source, rate and package codes differ from property to property. Map them once to one standard, based on USALI, and compare cleanly."
+msgstr "تختلف رموز الأسواق والمصادر والأسعار والباقات من عقار لآخر. اربطها مرة واحدة بمعيار واحد مبني على USALI، وقارن بوضوح."
+
+#: apps/web/copy.py
+msgid "Map market, source, rate and package codes from every property to one USALI-based standard, so a hotel portfolio compares like for like."
+msgstr "اربط رموز الأسواق والمصادر والأسعار والباقات من كل عقار بمعيار واحد مبني على USALI، لتُقارن محفظة الفنادق بشكل متكافئ."
+
+#: apps/web/copy.py
+msgid "Every daily file checked, every gap flagged."
+msgstr "كل ملف يومي مفحوص، وكل فجوة مرصودة."
+
+#: apps/web/copy.py
+msgid "Hotel data quality and daily load monitoring"
+msgstr "جودة بيانات الفنادق ومراقبة التحميل اليومي"
+
+#: apps/web/copy.py
+msgid "Know the data is complete <em>before you trust it.</em>"
+msgstr "تأكّد أن البيانات مكتملة <em>قبل أن تثق بها.</em>"
+
+#: apps/web/copy.py
+msgid "Every property's daily file is tracked: received, loaded, late or missing. Gaps are flagged before anyone reads a wrong number."
+msgstr "يُتابَع الملف اليومي لكل عقار: مستلم، محمّل، متأخر أو مفقود. وتُرصد الفجوات قبل أن يقرأ أحد رقمًا خاطئًا."
+
+#: apps/web/copy.py
+msgid "Daily data health for every property: each file tracked as received, loaded, late or missing, with gaps flagged and reloads in one click."
+msgstr "سلامة البيانات اليومية لكل عقار: كل ملف يُتابَع كمستلم أو محمّل أو متأخر أو مفقود، مع رصد الفجوات وإعادة التحميل بنقرة واحدة."
 
 #: apps/web/copy.py
 msgid "Users & access"
 msgstr "المستخدمون والصلاحيات"
 
 #: apps/web/copy.py
-msgid "Access that follows your organisation."
-msgstr "صلاحيات تتبع هيكل مؤسستك."
+msgid "Roles per property, clusters and portfolios."
+msgstr "أدوار لكل فندق، ومجموعات ومحافظ."
 
 #: apps/web/copy.py
-msgid "Organisations, clusters and portfolios mirror how you run your hotels. Roles decide who can view and who can change."
-msgstr "المؤسسات والمجموعات والمحافظ تعكس طريقة إدارتك لفنادقك، والأدوار تحدد من يعرض ومن يعدّل."
+msgid "User roles and property-level access"
+msgstr "أدوار المستخدمين والوصول حسب العقار"
+
+#: apps/web/copy.py
+msgid "Access that follows <em>your organisation.</em>"
+msgstr "وصول يتبع <em>تنظيم مؤسستك.</em>"
+
+#: apps/web/copy.py
+msgid "Organisations, clusters and portfolios mirror how you run your business. Roles decide who can view and who can change."
+msgstr "المؤسسات والمجموعات والمحافظ تعكس طريقة إدارتك لأعمالك. والأدوار تحدد من يطّلع ومن يعدّل."
+
+#: apps/web/copy.py
+msgid "Property-level access for hospitality teams: organisations, clusters and portfolios, five roles, and a usage report of who opened what."
+msgstr "وصول حسب العقار لفرق الضيافة: مؤسسات ومجموعات ومحافظ، وخمسة أدوار، وتقرير استخدام يبيّن من فتح ماذا."
 
 #: apps/web/copy.py
 msgid "Exchange rates"
 msgstr "أسعار الصرف"
 
 #: apps/web/copy.py
-msgid "Daily rates from Opera, to report a mixed-currency portfolio in one currency."
-msgstr "أسعار يومية من Opera لعرض محفظة متعددة العملات بعملة واحدة."
+msgid "Report a mixed-currency portfolio in one currency, at your own rates."
+msgstr "اعرض محفظة متعددة العملات بعملة واحدة، بأسعارك الخاصة."
 
 #: apps/web/copy.py
 msgid "Notifications"
@@ -975,10 +2471,6 @@ msgid "Plain-language explanations of what changed and why."
 msgstr "شرح بلغة بسيطة لما تغيّر ولماذا."
 
 #: apps/web/copy.py
-msgid "Performance dashboard"
-msgstr "لوحة متابعة الأداء"
-
-#: apps/web/copy.py
 msgid "The first screen of the day: revenue, RevPAR, occupancy and ADR against budget, forecast and last year."
 msgstr "أول شاشة في اليوم: الإيرادات وRevPAR والإشغال ومتوسط سعر الغرفة مقارنة بالميزانية والتوقعات والعام الماضي."
 
@@ -1011,96 +2503,272 @@ msgid "Hotels"
 msgstr "الفنادق"
 
 #: apps/web/copy.py
-msgid "Stop rebuilding the same spreadsheet every morning."
-msgstr "توقّف عن إعادة بناء جدول البيانات نفسه كل صباح."
+msgid "One property, every number in one place."
+msgstr "فندق واحد، وكل الأرقام في مكان واحد."
+
+#: apps/web/copy.py
+msgid "Revenue and performance reporting for hotels"
+msgstr "تقارير الإيرادات والأداء للفنادق"
+
+#: apps/web/copy.py
+msgid "One hotel. <em>Every number in one place.</em>"
+msgstr "فندق واحد. <em>كل رقم في مكان واحد.</em>"
+
+#: apps/web/copy.py
+msgid "Stop rebuilding the same spreadsheet every morning. Zyenth has it ready before the meeting starts."
+msgstr "توقّف عن إعادة بناء جدول البيانات نفسه كل صباح. Zyenth يجهّزه قبل بدء الاجتماع."
+
+#: apps/web/copy.py
+msgid "Hotel performance reporting without spreadsheets: dashboard, pace and pickup, machine-learning forecast and budget, from your PMS every morning."
+msgstr "تقارير أداء الفندق بلا جداول بيانات: لوحة متابعة، ووتيرة والتقاط، وتوقّعات بالتعلّم الآلي، وميزانية، من نظام إدارة الفندق كل صباح."
 
 #: apps/web/copy.py
 msgid "Hotel groups"
 msgstr "المجموعات الفندقية"
 
 #: apps/web/copy.py
-msgid "Compare properties fairly, from one place."
-msgstr "قارن الفنادق بإنصاف، من مكان واحد."
+msgid "Compare properties like for like."
+msgstr "قارن الفنادق مقارنة متكافئة."
+
+#: apps/web/copy.py
+msgid "Portfolio reporting for hotel groups and management companies"
+msgstr "تقارير المحافظ لمجموعات الفنادق وشركات الإدارة"
+
+#: apps/web/copy.py
+msgid "Many properties. <em>One version of the truth.</em>"
+msgstr "عقارات كثيرة. <em>نسخة واحدة من الحقيقة.</em>"
+
+#: apps/web/copy.py
+msgid "Every property mapped to the same codes, every number on the same rules. Compare fairly, from one place."
+msgstr "كل عقار مربوط بالرموز نفسها، وكل رقم بالقواعد نفسها. قارن بإنصاف، من مكان واحد."
+
+#: apps/web/copy.py
+msgid "Portfolio reporting for hotel groups: one set of standard codes across every property, clusters and portfolios, and like-for-like comparisons."
+msgstr "تقارير المحافظ لمجموعات الفنادق: رموز موحّدة لكل العقارات، ومجموعات ومحافظ، ومقارنات متكافئة."
 
 #: apps/web/copy.py
 msgid "Owners & asset managers"
 msgstr "المالكون ومديرو الأصول"
 
 #: apps/web/copy.py
-msgid "See how your assets perform, without asking for reports."
-msgstr "اطّلع على أداء أصولك دون أن تطلب التقارير."
+msgid "Portfolio performance without the spreadsheets."
+msgstr "أداء المحفظة دون جداول بيانات."
 
 #: apps/web/copy.py
-msgid "Periods: this month, MTD, YTD, last year, 12 months or your own dates"
-msgstr "الفترات: هذا الشهر، منذ بداية الشهر، منذ بداية العام، العام الماضي، 12 شهرًا أو تواريخ تختارها"
+msgid "Hotel owner and asset manager reporting"
+msgstr "تقارير ملاك الفنادق ومديري الأصول"
 
 #: apps/web/copy.py
-msgid "Like for like: only hotels with data for the whole period count"
-msgstr "مقارنة متكافئة: لا تُحتسب إلا الفنادق التي تتوفر بياناتها عن الفترة كاملة"
+msgid "Know how your assets perform, <em>without asking.</em>"
+msgstr "اعرف أداء أصولك، <em>دون أن تسأل.</em>"
 
 #: apps/web/copy.py
-msgid "Shows which property is behind on data, right on the page"
-msgstr "يوضّح على الصفحة نفسها أي فندق تأخرت بياناته"
+msgid "Read-only access to the properties you own, with owner packs, outlook and the story behind the numbers."
+msgstr "وصول للقراءة فقط إلى العقارات التي تملكها، مع حزم الملاك والتوقّعات والقصة خلف الأرقام."
 
 #: apps/web/copy.py
-msgid "Stay performance, booking behaviour, mix and sources, reservation detail"
-msgstr "أداء الإقامات، سلوك الحجز، المزيج والمصادر، تفاصيل الحجوزات"
+msgid "Reporting for hotel owners and asset managers: owner monthly packs, scorecards, outlook and risks, across every asset you own."
+msgstr "تقارير لملاك الفنادق ومديري الأصول: حزم شهرية، وبطاقات أداء، وتوقّعات ومخاطر، لكل أصل تملكه."
 
 #: apps/web/copy.py
-msgid "Filtered to the hotels each user may see"
-msgstr "مُصفّاة حسب الفنادق المسموح لكل مستخدم برؤيتها"
+msgid "Restaurants & F&B"
+msgstr "المطاعم والأطعمة والمشروبات"
 
 #: apps/web/copy.py
-msgid "No Power BI licence needed for viewers"
-msgstr "لا يحتاج المشاهدون إلى ترخيص Power BI"
+msgid "Outlets, covers and spend next to the rooms."
+msgstr "المنافذ وعدد الأغطية والإنفاق بجانب الغرف."
 
 #: apps/web/copy.py
-msgid "Budget by month, imported from Excel"
-msgstr "الميزانية شهرًا بشهر، مستوردة من Excel"
+msgid "Restaurant and F&B performance reporting"
+msgstr "تقارير أداء المطاعم والأطعمة والمشروبات"
 
 #: apps/web/copy.py
-msgid "User forecast versions; the one in force feeds the dashboard"
-msgstr "نسخ توقعات للمستخدمين، والنسخة المعتمدة تغذّي لوحة المتابعة"
+msgid "Covers, checks and spend, <em>next to the rooms.</em>"
+msgstr "الأغطية والفواتير والإنفاق، <em>بجانب الغرف.</em>"
 
 #: apps/web/copy.py
-msgid "Actuals brought into the plan from Opera"
-msgstr "الأرقام الفعلية تُضاف إلى الخطة من Opera"
+msgid "Restaurants, bars and outlets in the same place as your rooms data. F&B becomes part of the commercial picture."
+msgstr "المطاعم والبارات والمنافذ في المكان نفسه مع بيانات الغرف. تصبح الأطعمة والمشروبات جزءًا من الصورة التجارية."
 
 #: apps/web/copy.py
-msgid "New Opera codes appear automatically, flagged to map"
-msgstr "تظهر رموز Opera الجديدة تلقائيًا مع تنبيه لربطها"
+msgid "Restaurant and F&B reporting for hotels and standalone restaurants: revenue by outlet and meal period, covers, spend per guest and capture rate."
+msgstr "تقارير المطاعم والأطعمة والمشروبات للفنادق والمطاعم المستقلة: الإيرادات حسب المنفذ والوجبة، وعدد الأغطية، والإنفاق لكل ضيف، ونسبة الاستقطاب."
 
 #: apps/web/copy.py
-msgid "Bulk map and copy mappings between properties"
-msgstr "ربط جماعي ونسخ الربط بين الفنادق"
+msgid "Any hotel PMS: reservations, stays, groups, packages, out-of-order rooms and codes. For example Oracle OPERA, V5 and Cloud."
+msgstr "أي نظام لإدارة الفنادق: الحجوزات والإقامات والمجموعات والباقات والغرف خارج الخدمة والرموز. مثل Oracle OPERA بإصداري V5 وCloud."
 
 #: apps/web/copy.py
-msgid "Export to Excel, edit, import back"
-msgstr "صدّر إلى Excel، وعدّل، ثم استورد"
+msgid "Outlet sales: covers, checks and revenue by outlet, meal period and item group."
+msgstr "مبيعات المنافذ: الأغطية والفواتير والإيرادات حسب المنفذ والوجبة ومجموعة الأصناف."
 
 #: apps/web/copy.py
-msgid "Status per property and business date"
-msgstr "الحالة لكل فندق وتاريخ عمل"
+msgid "P&L, cost centres and receivables, for profit, cost and cash reports."
+msgstr "الأرباح والخسائر ومراكز التكلفة والذمم المدينة، لتقارير الربح والتكلفة والنقد."
 
 #: apps/web/copy.py
-msgid "Latest Opera business date on the dashboard"
-msgstr "آخر تاريخ عمل في Opera على لوحة المتابعة"
+msgid "Payroll and rostering"
+msgstr "الرواتب وجدولة المناوبات"
 
 #: apps/web/copy.py
-msgid "A file loaded twice never counts twice"
-msgstr "الملف المحمَّل مرتين لا يُحتسب مرتين أبدًا"
+msgid "Hours and labour cost, set against the business on the books."
+msgstr "ساعات العمل وتكلفة العمالة، مقابل الأعمال المحجوزة."
 
 #: apps/web/copy.py
-msgid "Owner, Admin, Manager, Operator, Viewer"
-msgstr "المالك، المسؤول، المدير، المشغّل، المشاهد"
+msgid "Benchmark data"
+msgstr "بيانات المقارنة المعيارية"
 
 #: apps/web/copy.py
-msgid "Portfolios group hotels without granting access"
-msgstr "المحافظ تجمع الفنادق دون منح صلاحيات"
+msgid "Comp-set share and forward market demand from your benchmark subscription."
+msgstr "حصة مجموعة المنافسين والطلب المستقبلي في السوق من اشتراكك في بيانات المقارنة."
 
 #: apps/web/copy.py
-msgid "Usage report: page views, sign-ins, reports opened"
-msgstr "تقرير الاستخدام: مشاهدات الصفحات، تسجيلات الدخول، التقارير المفتوحة"
+msgid "Rate shopping and reviews"
+msgstr "رصد الأسعار والتقييمات"
+
+#: apps/web/copy.py
+msgid "Competitor rates and review scores, next to your own price and demand."
+msgstr "أسعار المنافسين ودرجات التقييم، بجانب سعرك وطلبك."
+
+#: apps/web/copy.py
+msgid "Budgets in Excel"
+msgstr "الميزانيات في Excel"
+
+#: apps/web/copy.py
+msgid "Budgets, forecasts and property setup as Excel workbooks, in and out."
+msgstr "الميزانيات والتوقّعات وإعداد العقارات كمصنّفات Excel، إدخالًا وإخراجًا."
+
+#: apps/web/copy.py
+msgid "Web and campaign data"
+msgstr "بيانات الموقع والحملات"
+
+#: apps/web/copy.py
+msgid "Website, campaign and CRM results joined to the stays they produced."
+msgstr "نتائج الموقع والحملات وإدارة العملاء مربوطة بالإقامات التي حققتها."
+
+#: apps/web/copy.py
+msgid "Morning"
+msgstr "صباحًا"
+
+#: apps/web/copy.py
+msgid "We set up a read-only daily export with your team. Nothing is installed in your systems."
+msgstr "نجهّز تصديرًا يوميًا للقراءة فقط مع فريقك. لا يُثبَّت شيء في أنظمتك."
+
+#: apps/web/copy.py
+msgid "Afternoon"
+msgstr "بعد الظهر"
+
+#: apps/web/copy.py
+msgid "The first file is loaded and your codes are mapped to the standard."
+msgstr "يُحمَّل أول ملف وتُربط رموزك بالمعيار."
+
+#: apps/web/copy.py
+msgid "Next morning"
+msgstr "صباح اليوم التالي"
+
+#: apps/web/copy.py
+msgid "Your dashboard and reports open on your own data."
+msgstr "تفتح لوحة متابعتك وتقاريرك على بياناتك أنت."
+
+#: apps/web/copy.py
+msgid "Reservations and stays"
+msgstr "الحجوزات والإقامات"
+
+#: apps/web/copy.py
+msgid "One row per reservation per night: stay date, room type, rate code, rate, market segment, source, channel, company or travel agent, adults and children, revenue by department and tax, status, booking and cancellation dates."
+msgstr "صف لكل حجز في كل ليلة: تاريخ الإقامة، نوع الغرفة، رمز السعر، السعر، قطاع السوق، المصدر، القناة، الشركة أو وكيل السفر، البالغون والأطفال، الإيرادات حسب القسم والضريبة، الحالة، وتاريخا الحجز والإلغاء."
+
+#: apps/web/copy.py
+msgid "Guest profile, without identity"
+msgstr "ملف النزيل، دون هوية"
+
+#: apps/web/copy.py
+msgid "Country and city of residence, nationality, gender and loyalty tier, for mix reports. Guests appear as internal profile numbers, never by name."
+msgstr "دولة ومدينة الإقامة، والجنسية، والجنس، ومستوى الولاء، لتقارير المزيج. يظهر النزلاء كأرقام ملفات داخلية، وليس بأسمائهم أبدًا."
+
+#: apps/web/copy.py
+msgid "Packages"
+msgstr "الباقات"
+
+#: apps/web/copy.py
+msgid "Package code, dates, quantity and price, per reservation."
+msgstr "رمز الباقة، والتواريخ، والكمية، والسعر، لكل حجز."
+
+#: apps/web/copy.py
+msgid "Group blocks"
+msgstr "حصص المجموعات"
+
+#: apps/web/copy.py
+msgid "Block dates, contracted, picked-up and released rooms per night and room type, cut-off dates and rates."
+msgstr "تواريخ الحصة، والغرف المتعاقد عليها والملتقطة والمُفرج عنها لكل ليلة ونوع غرفة، ومواعيد الإفراج والأسعار."
+
+#: apps/web/copy.py
+msgid "On-the-books snapshots"
+msgstr "لقطات الأعمال المحجوزة"
+
+#: apps/web/copy.py
+msgid "A daily snapshot of the business on the books for every future night, kept for pace and pickup."
+msgstr "لقطة يومية للأعمال المحجوزة لكل ليلة مستقبلية، تُحفظ للوتيرة والالتقاط."
+
+#: apps/web/copy.py
+msgid "Out-of-order rooms"
+msgstr "الغرف خارج الخدمة"
+
+#: apps/web/copy.py
+msgid "Rooms out of order or out of service, per date and room type."
+msgstr "الغرف المعطّلة أو خارج الخدمة، حسب التاريخ ونوع الغرفة."
+
+#: apps/web/copy.py
+msgid "Daily rates per currency, to report in one currency."
+msgstr "أسعار يومية لكل عملة، للعرض بعملة واحدة."
+
+#: apps/web/copy.py
+msgid "Reference codes"
+msgstr "الرموز المرجعية"
+
+#: apps/web/copy.py
+msgid "Room types, rate codes, market codes, sources, channels, transaction codes, revenue groups, currencies and countries."
+msgstr "أنواع الغرف، ورموز الأسعار، ورموز الأسواق، والمصادر، والقنوات، ورموز المعاملات، ومجموعات الإيرادات، والعملات، والدول."
+
+#: apps/web/copy.py
+msgid "Pay for what you need"
+msgstr "ادفع مقابل ما تحتاجه"
+
+#: apps/web/copy.py
+msgid "Plans are a starting point. Add any report area or data feed to any plan. You are not locked into a package."
+msgstr "الخطط نقطة بداية. أضف أي مجال تقارير أو مصدر بيانات إلى أي خطة. لست مقيّدًا بباقة."
+
+#: apps/web/copy.py
+msgid "One property or hundreds"
+msgstr "عقار واحد أو مئات"
+
+#: apps/web/copy.py
+msgid "The same platform for a single hotel and a full portfolio. Grow without switching tools."
+msgstr "المنصة نفسها لفندق واحد ولمحفظة كاملة. انمُ دون تغيير الأدوات."
+
+#: apps/web/copy.py
+msgid "Straight numbers"
+msgstr "أرقام واضحة"
+
+#: apps/web/copy.py
+msgid "One set of rules, one answer, for every property."
+msgstr "قواعد واحدة، وإجابة واحدة، لكل عقار."
+
+#: apps/web/copy.py
+msgid "Private by design"
+msgstr "الخصوصية في التصميم"
+
+#: apps/web/copy.py
+msgid "Read-only collection. No guest names, e-mails or phone numbers."
+msgstr "جمع للقراءة فقط. بلا أسماء نزلاء ولا بريد إلكتروني ولا أرقام هواتف."
+
+#: apps/web/copy.py
+msgid "Built for what's next"
+msgstr "مبني لما هو قادم"
+
+#: apps/web/copy.py
+msgid "AI forecasting today, more data sources tomorrow. The platform grows with you."
+msgstr "توقّعات الذكاء الاصطناعي اليوم، ومصادر بيانات أكثر غدًا. المنصة تنمو معك."
 
 #: apps/web/copy.py
 msgid "Are we ahead of budget this month?"
@@ -1167,16 +2835,20 @@ msgid "A dashboard ready before the morning meeting"
 msgstr "لوحة متابعة جاهزة قبل اجتماع الصباح"
 
 #: apps/web/copy.py
-msgid "Pace and pickup without exporting from Opera"
-msgstr "وتيرة الحجز والحجوزات الجديدة دون تصدير من Opera"
+msgid "Pace and pickup without exporting from your PMS"
+msgstr "الوتيرة والالتقاط دون التصدير من نظام إدارة الفندق"
 
 #: apps/web/copy.py
 msgid "A forecast you can adjust, and a budget you can track"
 msgstr "توقعات يمكنك تعديلها، وميزانية يمكنك متابعتها"
 
 #: apps/web/copy.py
-msgid "One set of standard codes across every hotel"
-msgstr "مجموعة واحدة من الرموز الموحّدة لكل الفنادق"
+msgid "Reports for revenue, sales, finance and operations"
+msgstr "تقارير للإيرادات والمبيعات والمالية والعمليات"
+
+#: apps/web/copy.py
+msgid "One set of standard codes across every property"
+msgstr "رموز موحّدة لكل العقارات"
 
 #: apps/web/copy.py
 msgid "Clusters and portfolios that match your organisation"
@@ -1187,8 +2859,12 @@ msgid "Like-for-like comparisons that ignore incomplete data"
 msgstr "مقارنات متكافئة تتجاهل البيانات الناقصة"
 
 #: apps/web/copy.py
-msgid "Read-only access to the hotels you own"
-msgstr "وصول بالقراءة فقط إلى الفنادق التي تملكها"
+msgid "A leaderboard so your best property sets the bar"
+msgstr "ترتيب يجعل أفضل عقار لديك المعيار"
+
+#: apps/web/copy.py
+msgid "Read-only access to the properties you own"
+msgstr "وصول للقراءة فقط إلى العقارات التي تملكها"
 
 #: apps/web/copy.py
 msgid "Performance against budget and last year"
@@ -1198,78 +2874,330 @@ msgstr "الأداء مقارنة بالميزانية والعام الماضي
 msgid "Portfolio totals, and every property behind them"
 msgstr "إجماليات المحفظة، وكل فندق وراءها"
 
-#: apps/web/nav.py
-msgid "Revenue, RevPAR, occupancy and ADR against budget and last year."
-msgstr "الإيرادات وRevPAR والإشغال ومتوسط سعر الغرفة مقارنة بالميزانية والعام الماضي."
+#: apps/web/copy.py
+msgid "Monthly packs you can send as they are"
+msgstr "حزم شهرية يمكنك إرسالها كما هي"
+
+#: apps/web/copy.py
+msgid "Revenue by outlet and meal period"
+msgstr "الإيرادات حسب المنفذ والوجبة"
+
+#: apps/web/copy.py
+msgid "Covers, average check and spend per guest"
+msgstr "الأغطية ومتوسط الفاتورة والإنفاق لكل ضيف"
+
+#: apps/web/copy.py
+msgid "Dining capture from in-house guests"
+msgstr "استقطاب المطاعم من النزلاء المقيمين"
+
+#: apps/web/copy.py
+msgid "Standalone restaurants too: same dashboards, same reports"
+msgstr "والمطاعم المستقلة أيضًا: اللوحات نفسها والتقارير نفسها"
+
+#: apps/web/copy.py
+msgid "Any period"
+msgstr "أي فترة"
+
+#: apps/web/copy.py
+msgid "This month, month to date, year to date, last year, the last 12 months or your own dates."
+msgstr "هذا الشهر، أو منذ بداية الشهر، أو منذ بداية السنة، أو العام الماضي، أو آخر 12 شهرًا، أو تواريخ تختارها بنفسك."
+
+#: apps/web/copy.py
+msgid "Like for like"
+msgstr "مقارنة متكافئة"
+
+#: apps/web/copy.py
+msgid "Only properties with data for the whole period count. Comparisons stay fair."
+msgstr "لا تُحتسب إلا العقارات التي لديها بيانات للفترة كاملة، فتبقى المقارنات عادلة."
+
+#: apps/web/copy.py
+msgid "One property or all"
+msgstr "عقار واحد أو الجميع"
+
+#: apps/web/copy.py
+msgid "Switch between a property, a cluster, a portfolio or the whole group."
+msgstr "انتقل بين عقار أو مجموعة عقارات أو محفظة أو المجموعة كاملة."
+
+#: apps/web/copy.py
+msgid "Data you can trust"
+msgstr "بيانات يمكنك الوثوق بها"
+
+#: apps/web/copy.py
+msgid "If a property's data is late, the dashboard tells you."
+msgstr "إذا تأخرت بيانات أحد العقارات، تُعلمك اللوحة بذلك."
+
+#: apps/web/copy.py
+msgid "Grouped by subject"
+msgstr "مُجمّعة حسب الموضوع"
+
+#: apps/web/copy.py
+msgid "A property subscribes to report groups. Its users see those reports, nothing else."
+msgstr "يشترك العقار في مجموعات تقارير، ويرى مستخدموه تلك التقارير فقط."
+
+#: apps/web/copy.py
+msgid "Filtered by access"
+msgstr "مُصفّاة حسب الصلاحيات"
+
+#: apps/web/copy.py
+msgid "Everyone sees their own properties. Nobody sees more."
+msgstr "يرى كل شخص عقاراته فقط، ولا أحد يرى أكثر من ذلك."
+
+#: apps/web/copy.py
+msgid "Same numbers everywhere"
+msgstr "الأرقام نفسها في كل مكان"
+
+#: apps/web/copy.py
+msgid "Reports and dashboard read the same data and the same codes."
+msgstr "تقرأ التقارير واللوحة البيانات نفسها والرموز نفسها."
+
+#: apps/web/copy.py
+msgid "Built for you"
+msgstr "مصمّمة لك"
+
+#: apps/web/copy.py
+msgid "Need a report we don't have? We build report groups for your team."
+msgstr "تحتاج تقريرًا غير موجود لدينا؟ نبني مجموعات تقارير لفريقك."
+
+#: apps/web/copy.py
+msgid "Retrained every day"
+msgstr "إعادة تدريب كل يوم"
+
+#: apps/web/copy.py
+msgid "The models learn from the latest bookings, cancellations and pace every night."
+msgstr "تتعلّم النماذج كل ليلة من أحدث الحجوزات والإلغاءات ووتيرة الحجز."
+
+#: apps/web/copy.py
+msgid "Tested on your history"
+msgstr "مُختبرة على تاريخك"
+
+#: apps/web/copy.py
+msgid "Each forecast is checked against past months, so you see how accurate it is."
+msgstr "تُقارن كل توقعات بالأشهر الماضية، فترى مدى دقتها."
+
+#: apps/web/copy.py
+msgid "Your call on top"
+msgstr "القرار الأخير لك"
+
+#: apps/web/copy.py
+msgid "Keep your own forecast versions. The one in force feeds the dashboard."
+msgstr "احتفظ بنسخ توقعاتك الخاصة، والنسخة المعتمدة هي التي تغذي اللوحة."
+
+#: apps/web/copy.py
+msgid "Budget alongside"
+msgstr "الميزانية جنبًا إلى جنب"
+
+#: apps/web/copy.py
+msgid "Import the budget from Excel and track it night by night."
+msgstr "استورد الميزانية من Excel وتابعها ليلة بليلة."
+
+#: apps/web/copy.py
+msgid "New codes flagged"
+msgstr "تنبيه بالرموز الجديدة"
+
+#: apps/web/copy.py
+msgid "A new code in your PMS shows up straight away, waiting to be mapped."
+msgstr "يظهر أي رمز جديد في نظام إدارة الفندق فورًا بانتظار ربطه."
+
+#: apps/web/copy.py
+msgid "Map in bulk"
+msgstr "ربط جماعي"
+
+#: apps/web/copy.py
+msgid "Map many codes at once, or copy mappings from one property to another."
+msgstr "اربط رموزًا كثيرة دفعة واحدة، أو انسخ الربط من عقار إلى آخر."
+
+#: apps/web/copy.py
+msgid "Export to Excel, edit, import back."
+msgstr "صدّر إلى Excel، وعدّل، ثم استورد من جديد."
+
+#: apps/web/copy.py
+msgid "One standard"
+msgstr "معيار واحد"
+
+#: apps/web/copy.py
+msgid "Short standard codes, based on USALI, the same for every property."
+msgstr "رموز معيارية قصيرة مبنية على USALI، موحّدة لكل العقارات."
+
+#: apps/web/copy.py
+msgid "Status per day"
+msgstr "الحالة لكل يوم"
+
+#: apps/web/copy.py
+msgid "See every property and business date at a glance."
+msgstr "شاهد كل عقار وكل تاريخ عمل بنظرة واحدة."
+
+#: apps/web/copy.py
+msgid "Latest date shown"
+msgstr "عرض أحدث تاريخ"
+
+#: apps/web/copy.py
+msgid "The dashboard shows the latest business date loaded for each property."
+msgstr "تعرض اللوحة أحدث تاريخ عمل محمّل لكل عقار."
+
+#: apps/web/copy.py
+msgid "No double counting"
+msgstr "لا احتساب مزدوج"
+
+#: apps/web/copy.py
+msgid "A file loaded twice never counts twice."
+msgstr "الملف المحمّل مرتين لا يُحتسب مرتين أبدًا."
+
+#: apps/web/copy.py
+msgid "Reload in one click"
+msgstr "إعادة التحميل بنقرة واحدة"
+
+#: apps/web/copy.py
+msgid "Ask for a missing day again without calling anyone."
+msgstr "اطلب يومًا ناقصًا من جديد دون الاتصال بأحد."
+
+#: apps/web/copy.py
+msgid "Five roles"
+msgstr "خمسة أدوار"
+
+#: apps/web/copy.py
+msgid "Owner, Admin, Manager, Operator and Viewer."
+msgstr "مالك، ومسؤول، ومدير، ومشغّل، ومشاهد."
+
+#: apps/web/copy.py
+msgid "Portfolios"
+msgstr "المحافظ"
+
+#: apps/web/copy.py
+msgid "Group properties for reporting without granting extra access."
+msgstr "جمّع العقارات للتقارير دون منح صلاحيات إضافية."
+
+#: apps/web/copy.py
+msgid "Usage report"
+msgstr "تقرير الاستخدام"
+
+#: apps/web/copy.py
+msgid "Page views, sign-ins and reports opened, per person."
+msgstr "مشاهدات الصفحات وعمليات تسجيل الدخول والتقارير المفتوحة، لكل شخص."
+
+#: apps/web/copy.py
+msgid "Every view filtered"
+msgstr "كل عرض مُصفّى"
+
+#: apps/web/copy.py
+msgid "Each person sees only the properties they are given."
+msgstr "يرى كل شخص العقارات الممنوحة له فقط."
+
+#: apps/web/models.py
+msgid "per month"
+msgstr "شهريًا"
+
+#: apps/web/models.py
+msgid "per year"
+msgstr "سنويًا"
+
+#: apps/web/models.py
+msgid "one-off"
+msgstr "مرة واحدة"
 
 #: apps/web/nav.py
-msgid "Stay, booking, mix and reservation reports, embedded."
-msgstr "تقارير الإقامات والحجز والمزيج والحجوزات، مدمجة."
+msgid "Revenue management, hotel data and PMS, in plain words."
+msgstr "إدارة الإيرادات وبيانات الفنادق وأنظمة إدارة الفنادق، بكلمات بسيطة."
 
 #: apps/web/nav.py
-msgid "System forecast, your own versions, budget by month."
-msgstr "توقعات آلية، ونسخك الخاصة، والميزانية شهريًا."
+msgid "PMS, POS, finance and more. Connected in one day."
+msgstr "أنظمة إدارة الفنادق ونقاط البيع والمالية وغيرها. ربط في يوم واحد."
 
 #: apps/web/nav.py
-msgid "Opera codes mapped to one standard across hotels."
-msgstr "رموز Opera مربوطة بمعيار واحد لكل الفنادق."
-
-#: apps/web/nav.py
-msgid "Every daily file checked, every gap flagged."
-msgstr "كل ملف يومي مفحوص، وكل فجوة مرصودة."
-
-#: apps/web/nav.py
-msgid "Roles per property, clusters and portfolios."
-msgstr "أدوار لكل فندق، ومجموعات ومحافظ."
-
-#: apps/web/nav.py
-msgid "One property, every number in one place."
-msgstr "فندق واحد، وكل الأرقام في مكان واحد."
-
-#: apps/web/nav.py
-msgid "Compare properties like for like."
-msgstr "قارن الفنادق مقارنة متكافئة."
-
-#: apps/web/nav.py
-msgid "Portfolio performance without the spreadsheets."
-msgstr "أداء المحفظة دون جداول بيانات."
-
-#: apps/web/nav.py
-msgid "Revenue management, data and Opera, in plain words."
-msgstr "إدارة الإيرادات والبيانات وOpera بكلمات بسيطة."
+msgid "Exactly what we collect. No guest PII."
+msgstr "ما نجمعه بالضبط. لا بيانات شخصية للضيوف."
 
 #: apps/web/nav.py
 msgid "How your data is collected, stored and protected."
 msgstr "كيف تُجمع بياناتك وتُخزَّن وتُحمى."
 
 #: apps/web/nav.py
+msgid "Who we are and what we are building."
+msgstr "من نحن وما الذي نبنيه."
+
+#: apps/web/nav.py
 msgid "Questions about the platform or a partnership."
 msgstr "أسئلة عن المنصة أو الشراكة."
 
 #: apps/web/views.py
-msgid "Zyenth turns your daily Opera PMS extract into dashboards, forecasts and Power BI reports for one hotel or a whole portfolio. Read-only, no PMS changes."
-msgstr "يحوّل Zyenth ملف Opera اليومي إلى لوحات متابعة وتوقعات وتقارير Power BI لفندق واحد أو لمحفظة كاملة. بالقراءة فقط ودون تغييرات في نظام الفندق."
+msgid "Hospitality data and revenue intelligence, on any PMS"
+msgstr "بيانات الضيافة وذكاء الإيرادات، على أي نظام لإدارة الفنادق"
 
 #: apps/web/views.py
-msgid "Dashboard, Power BI reports, budget and forecast, code mappings, data health and access control: everything Zyenth does with your Opera data."
-msgstr "لوحة المتابعة وتقارير Power BI والميزانية والتوقعات وربط الرموز وسلامة البيانات والتحكم في الصلاحيات: كل ما يفعله Zyenth ببيانات Opera لديك."
+msgid "Hotel, restaurant and finance data in one place: dashboards, AI forecasting and business intelligence reports for one property or a whole portfolio. Connected in one day."
+msgstr "بيانات الفنادق والمطاعم والمالية في مكان واحد: لوحات وتوقعات بالذكاء الاصطناعي وتقارير ذكاء الأعمال لعقار واحد أو لمحفظة كاملة. ربط في يوم واحد."
 
 #: apps/web/views.py
-msgid "See the reports: performance dashboard, stay performance, booking behaviour, mix and sources, and reservation detail, refreshed from Opera every day."
-msgstr "شاهد التقارير: لوحة متابعة الأداء، وأداء الإقامات، وسلوك الحجز، والمزيج والمصادر، وتفاصيل الحجوزات، محدّثة من Opera يوميًا."
+msgid "One platform for hospitality data: performance dashboard, business intelligence reporting, AI forecasting, code mappings, data health and access by property."
+msgstr "منصة واحدة لبيانات الضيافة: لوحة الأداء، وتقارير ذكاء الأعمال، والتوقعات بالذكاء الاصطناعي، وربط الرموز، وصحة البيانات، والوصول حسب العقار."
 
 #: apps/web/views.py
-msgid "Solutions for hotels, groups and owners"
-msgstr "حلول للفنادق والمجموعات والمالكين"
+msgid "Hotel reports catalogue"
+msgstr "كتالوج تقارير الفنادق"
 
 #: apps/web/views.py
-msgid "How hotels, hotel groups and owners use Zyenth to read performance, compare properties like for like and plan budgets."
-msgstr "كيف تستخدم الفنادق والمجموعات الفندقية والمالكون Zyenth لقراءة الأداء ومقارنة الفنادق بشكل متكافئ وتخطيط الميزانيات."
+msgid "Browse 143 hospitality reports in 27 areas: performance, pace and pickup, forecast, mix, distribution, owners, groups, F&B and more. Search by what you need to know."
+msgstr "تصفّح 143 تقريرًا للضيافة في 27 مجالًا: الأداء، والوتيرة والالتقاط، والتوقعات، والمزيج، والتوزيع، والملاك، والمجموعات، والأغذية والمشروبات وغيرها. ابحث بحسب ما تريد معرفته."
 
 #: apps/web/views.py
-msgid "Read-only collection from Opera, encrypted transfer, access by role and property, and a full record of who opened what."
-msgstr "جمع بالقراءة فقط من Opera، ونقل مشفّر، وصلاحيات حسب الدور والفندق، وسجل كامل لمن فتح ماذا."
+msgid "Solutions for hotels, groups, owners and restaurants"
+msgstr "حلول للفنادق والمجموعات والملاك والمطاعم"
+
+#: apps/web/views.py
+msgid "How hotels, hotel groups, owners and restaurants use Zyenth to read performance, compare properties like for like and plan ahead."
+msgstr "كيف تستخدم الفنادق ومجموعات الفنادق والملاك والمطاعم Zyenth لقراءة الأداء ومقارنة العقارات بشكل متكافئ والتخطيط للمستقبل."
+
+#: apps/web/views.py
+msgid "Integrations: PMS, POS, finance and more"
+msgstr "التكاملات: أنظمة إدارة الفنادق ونقاط البيع والمالية وغيرها"
+
+#: apps/web/views.py
+msgid "Zyenth connects to any hotel PMS, restaurant POS, finance and payroll systems, benchmark data and Excel. Read-only, connected in one day."
+msgstr "يتصل Zyenth بأي نظام لإدارة الفنادق، وبأنظمة نقاط البيع في المطاعم، وأنظمة المالية والرواتب، وبيانات المقارنة المعيارية، وExcel. قراءة فقط، والربط في يوم واحد."
+
+#: apps/web/views.py
+msgid "Simple plans for one property or a whole portfolio. Pay for what you need, add any report area to any plan, with a 30-day money-back guarantee."
+msgstr "خطط بسيطة لعقار واحد أو لمحفظة كاملة. ادفع مقابل ما تحتاجه، وأضف أي مجال تقارير إلى أي خطة، مع ضمان استرداد المال خلال 30 يومًا."
+
+#: apps/web/views.py
+msgid "What data we collect"
+msgstr "ما البيانات التي نجمعها"
+
+#: apps/web/views.py
+msgid "Exactly what hotel data Zyenth collects: reservations, stays, packages, blocks and codes. No guest names, e-mails, phone numbers or card details."
+msgstr "ما يجمعه Zyenth من بيانات الفنادق بالضبط: الحجوزات والإقامات والباقات والكتل والرموز. لا أسماء ضيوف ولا عناوين بريد إلكتروني ولا أرقام هواتف ولا بيانات بطاقات."
+
+#: apps/web/views.py
+msgid "About Zyenth"
+msgstr "عن Zyenth"
+
+#: apps/web/views.py
+msgid "Zyenth is not here to compete with the big BI companies. We help you build the best commercial setup, for one property or an enterprise. Built for what's next."
+msgstr "Zyenth ليس هنا لينافس شركات ذكاء الأعمال الكبرى. نساعدك على بناء أفضل إعداد تجاري، لعقار واحد أو لمؤسسة كاملة. مبني لما هو قادم."
+
+#: apps/web/views.py
+msgid "Read-only collection from your PMS, encrypted transfer, access by role and property, and a full record of who opened what."
+msgstr "جمع للقراءة فقط من نظام إدارة الفندق، ونقل مشفّر، ووصول حسب الدور والعقار، وسجل كامل بمن فتح ماذا."
 
 #: apps/web/views.py
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
+
+#: apps/web/views.py
+msgid "Only your daily PMS extract and the budgets and forecasts kept in the platform."
+msgstr "فقط مستخرج نظام إدارة الفندق اليومي، والميزانيات والتوقعات المحفوظة في المنصة."
+
+#: apps/web/views.py
+msgid "%(area)s reports"
+msgstr "تقارير %(area)s"
+
+#: apps/web/views.py
+msgid "What does the %(report)s report show?"
+msgstr "ماذا يعرض تقرير %(report)s؟"
+
+#: apps/web/views.py
+msgid "What data do %(area)s reports need?"
+msgstr "ما البيانات التي تحتاجها تقارير %(area)s؟"
+
+#: apps/web/views.py
+msgid "Your daily PMS extract, plus a feed from your %(source)s."
+msgstr "مستخرج نظام إدارة الفندق اليومي، بالإضافة إلى تغذية من %(source)s."

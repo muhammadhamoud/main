@@ -1,24 +1,34 @@
 {% autoescape off %}# Zyenth
 
-> Zyenth is a revenue intelligence platform for hotels on any property management system (PMS), including Oracle OPERA. It loads each property's daily PMS extract (read-only, over SFTP) and turns it into a performance dashboard, embedded Power BI reports, budget and forecast tools, standard code mappings and data-health monitoring, for one hotel or a whole portfolio.
+> Zyenth brings hospitality data into one place: hotel PMS data (any property management system, for example Oracle OPERA), restaurant POS, finance and other feeds. It turns them into a performance dashboard, {{ report_count }} business intelligence reports, an AI and machine learning forecast, standard code mappings and data-health monitoring, for one property or a whole portfolio. Connected in one day, read-only, no guest PII.
 
 Key facts:
-- Data source: a daily extract produced by a scheduled export from each property's PMS (for Oracle OPERA, a scheduled query writing an XML file), collected read-only over SFTP. Nothing is installed in the PMS and nothing is written back.
-- Data loaded: configuration, reservations and stay nights, packages, group blocks (allotments), out-of-order rooms, pace, guest profile links and exchange rates.
-- Dashboard: room revenue, RevPAR, occupancy and ADR for any period, compared with budget, forecast and last year, like for like (only properties with data for the whole period count).
-- Reports (Microsoft Power BI, embedded): Dashboard, Stay Performance, Booking Behaviour, Mix & Sources, Reservation Detail.
-- Planning: monthly budget (Excel import), a system forecast rebuilt from the latest data and back-tested, and user forecast versions.
-- Code mappings: PMS market, source, rate, package and other codes mapped per property to short standard codes based on USALI, so hotels can be compared.
-- Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; reports are subscribed per property; usage report of page views, reports opened and sign-ins.
-- Languages of the website: English, Arabic, French. The app: English.
-- Pricing: on request. Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/
+- Who it is for: hotels, hotel groups and management companies, owners and asset managers, restaurants and F&B outlets.
+- Positioning: Zyenth does not compete with general BI vendors. It gives hospitality businesses a complete commercial setup, for one property or an enterprise.
+- Data source: a daily read-only export from each property's PMS (for Oracle OPERA, a scheduled query writing an XML file), collected over SFTP. Nothing is installed in the PMS and nothing is written back. POS, finance, payroll and benchmark feeds are added when connected.
+- Data collected:{% for icon, title, text in datasets %} {{ title }} ({{ text }}){% if not forloop.last %};{% endif %}{% endfor %}.
+- Never collected:{% for x in not_collected %} {{ x }}{% if not forloop.last %},{% endif %}{% endfor %}. Guests appear only as internal profile numbers.
+- Dashboard: revenue, RevPAR, occupancy and ADR for any period, compared with budget, forecast and last year, like for like.
+- Forecast: machine-learning models retrained daily on booking history, pace and events, forecasting every night of the year ahead, back-tested on past months; user forecast versions and budget alongside.
+- Code mappings: market, source, rate, package and other codes mapped per property to short standard codes based on USALI.
+- Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; usage report.
+- Pricing: plans (Starter, Essentials, Enterprise) as a starting point; any report area or data feed can be added to any plan; 30-day money-back guarantee. {{ SITE_URL }}/pricing/
+- Languages of the website: English, Arabic, French.
+- Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/
 
 ## Pages
 - [Home]({{ SITE_URL }}/): what Zyenth does, in one page
-- [Platform]({{ SITE_URL }}/platform/): dashboard, Power BI reports, budget and forecast, code mappings, data health, users and access
-- [Report gallery]({{ SITE_URL }}/reports/): each report and the questions it answers
-- [Solutions]({{ SITE_URL }}/solutions/): for hotels, hotel groups, owners and asset managers
+- [Platform]({{ SITE_URL }}/platform/): every part of the platform
+{% for f in features %}- [{{ f.label }}]({{ SITE_URL }}/platform/{{ f.slug }}/): {{ f.description }}
+{% endfor %}- [Report catalogue]({{ SITE_URL }}/reports/): {{ report_count }} reports in {{ areas|length }} areas
+{% for a in areas %}- [{{ a.name }} reports]({{ SITE_URL }}/reports/{{ a.slug }}/): {{ a.description }} Reports: {% for r in a.reports %}{{ r.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.
+{% endfor %}- [Solutions]({{ SITE_URL }}/solutions/)
+{% for s in solutions %}- [{{ s.label }}]({{ SITE_URL }}/solutions/{{ s.slug }}/): {{ s.description }}
+{% endfor %}- [Integrations]({{ SITE_URL }}/integrations/): PMS, POS, finance, payroll, benchmark data, Excel; connected in one day
+- [Pricing]({{ SITE_URL }}/pricing/)
+- [Data we collect]({{ SITE_URL }}/data-we-collect/): exactly what is collected, no guest PII
 - [Security]({{ SITE_URL }}/security/): how data is collected, stored and protected
+- [About]({{ SITE_URL }}/about/)
 - [Book a demo]({{ SITE_URL }}/demo/)
 - [Contact]({{ SITE_URL }}/contact/)
 

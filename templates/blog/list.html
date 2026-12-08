@@ -16,8 +16,8 @@
     </div>
     {% if categories %}
     <nav class="mt-10 flex flex-wrap gap-2" aria-label="{% translate 'Categories' %}">
-      <a href="{% url 'blog:list' %}" class="chip {% if not category %}!bg-ink !text-white !ring-ink{% endif %}">{% translate "All" %}</a>
-      {% for c in categories %}<a href="{% url 'blog:category' c.slug %}" class="chip {% if category.pk == c.pk %}!bg-ink !text-white !ring-ink{% endif %}">{{ c.label }}</a>{% endfor %}
+      <a href="{% url 'blog:list' %}" class="chip {% if not category %}!bg-ink !text-paper !ring-ink{% endif %}">{% translate "All" %}</a>
+      {% for c in categories %}<a href="{% url 'blog:category' c.slug %}" class="chip {% if category.pk == c.pk %}!bg-ink !text-paper !ring-ink{% endif %}">{{ c.label }}</a>{% endfor %}
     </nav>
     {% endif %}
   </div>

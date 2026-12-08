@@ -1,5 +1,5 @@
-{% load i18n site_tags %}{# One report area in the carousel. `link` is the page the "see all" link points to ("" = this page). #}
-<article class="area-card" data-teams="{{ a.teams }}" style="--tone:{{ a.tone }};--soft:{{ a.soft }}">
+{% load i18n site_tags %}{# One report area in the carousel; "see all" opens the area's own page. #}
+<article class="area-card" data-teams="{{ a.teams }}" style="--t:{{ a.tone }};--s:{{ a.soft }}">
   <div class="flex items-center justify-between gap-3">
     <span class="area-icon">{% icon a.icon 'h-[22px] w-[22px]' %}</span>
     <span class="text-sm text-ink-3"><b class="num text-ink">{{ a.count }}</b> {% translate "reports" %}</span>
@@ -13,6 +13,6 @@
   <div class="mt-auto flex items-center justify-between gap-3 pt-6">
     {% if a.source %}<span class="source-chip source-extra" title="{% translate 'Also needs a feed from another system' %}">PMS + {{ a.source }}</span>
     {% else %}<span class="source-chip source-pms">{% translate "From your PMS data" %}</span>{% endif %}
-    <a href="{{ link }}#area-{{ a.slug }}" class="link-arrow text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    <a href="{% url 'web:report_area' a.slug %}" class="link-arrow text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
   </div>
 </article>

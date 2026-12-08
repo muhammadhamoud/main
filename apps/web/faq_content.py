@@ -1,0 +1,192 @@
+"""Starting FAQs for every page, loaded by `python manage.py seed_site` (edit them afterwards in the admin).
+Short, direct answers in Markdown. Keys are Faq.page values. A page with no FAQs in the visitor's language shows none.
+
+Report-area pages also get questions built from the catalogue (apps/web/views.py, report_area)."""
+
+FAQS = {
+    'en': {
+        'home': [
+            ('Do you work with my PMS?', 'Yes. Zyenth works with any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud. Tell us yours and we will confirm on the call.'),
+            ('How long does it take to connect?', 'One day. We set up the daily export with your team in the morning, load the first file in the afternoon, and your reports open the next morning.'),
+            ('Do you collect guest personal data?', 'No. No names, e-mails, phone numbers, addresses or card details. [See exactly what we collect](/data-we-collect/).'),
+            ('Is it only for hotels?', 'No. Restaurants and F&B outlets work too, on their own or next to your hotel data.'),
+            ('What if it is not right for us?', 'Every plan comes with a 30-day money-back guarantee.'),
+        ],
+        'platform': [
+            ('Is everything in one login?', 'Yes. Dashboard, reports, forecast, mappings, data health and users are in one app, on any device.'),
+            ('Do we need to install anything?', 'No. Zyenth runs in the browser. You can also add it to a phone or desktop like an app.'),
+            ('Can we add our own reports?', 'Yes. We build report groups for your team and subscribe them to the properties that need them.'),
+        ],
+        'platform-dashboard': [
+            ('How fresh are the numbers?', 'Each property loads every morning after the night audit, so yesterday is in before the first meeting.'),
+            ('What does like for like mean?', 'Only properties with data for the whole period count in a comparison. One late property never flatters or drags the total.'),
+            ('Can I pick my own dates?', 'Yes. Any period, compared with budget, forecast and last year.'),
+        ],
+        'platform-bi-reporting': [
+            ('How many reports are there?', '143 reports in 27 areas, from the executive overview to cancellations. [Browse the catalogue](/reports/).'),
+            ('Do viewers need a separate BI licence?', 'No. Reports open inside Zyenth. Viewers sign in to Zyenth only.'),
+            ('Who sees which report?', 'A property subscribes to report groups. Its users see those reports, filtered to the properties they are given.'),
+        ],
+        'platform-ai-forecasting': [
+            ('How does the AI forecast work?', 'Machine-learning models learn from your booking history, pace, cancellations and events. They are retrained every day and forecast every night of the year ahead.'),
+            ('How accurate is it?', 'Each model is tested on your own past months, and the accuracy is shown next to the forecast, so you know when to trust it.'),
+            ('Can we override it?', 'Yes. Keep your own forecast versions. The one you put in force feeds the dashboard.'),
+        ],
+        'platform-code-mappings': [
+            ('Why map codes?', 'Every property names its markets, sources and rates differently. One standard is what makes a portfolio comparable.'),
+            ('Which standard do you use?', 'Short standard codes based on USALI, the same for every property.'),
+            ('What happens when a new code appears?', 'It shows up straight away, flagged to map. Nothing is lost while it waits.'),
+        ],
+        'platform-data-health': [
+            ('What if a day is missing?', 'It is flagged on the data page and on the dashboard. Ask for it again in one click.'),
+            ('Can a file be counted twice?', 'No. A file loaded twice never counts twice.'),
+        ],
+        'platform-users-access': [
+            ('Which roles are there?', 'Owner, Admin, Manager, Operator and Viewer. Owner and Admin change settings; the others view.'),
+            ('Can someone see only some properties?', 'Yes. Everyone sees only the properties they are given.'),
+        ],
+        'reports': [
+            ('Do we get all 143 reports?', 'You pick the report areas you need. Any area can be added to any plan.'),
+            ('Why do some areas say "PMS +"?', 'Those areas also need data from another system, such as your finance system or a benchmark subscription.'),
+            ('Can you build a report we need?', 'Yes. Tell us the question and we build the report.'),
+        ],
+        'solutions': [
+            ('Which solution fits us?', 'The platform is the same for everyone. What changes is the reports you start with. We suggest them in the demo.'),
+        ],
+        'solutions-hotels': [
+            ('Is it worth it for a single hotel?', 'Yes. Plans start at one property, and you pay only for the report areas you use.'),
+            ('Will it replace our spreadsheets?', 'The daily ones, yes: pace, pickup, forecast and budget tracking are ready every morning.'),
+        ],
+        'solutions-hotel-groups': [
+            ('Can we compare hotels on different PMSs?', 'Yes. Every property is mapped to the same standard codes, whatever its PMS.'),
+            ('Can we group hotels by region or brand?', 'Yes. Clusters and portfolios match how you run the business.'),
+        ],
+        'solutions-owners': [
+            ('Can owners see only their own hotels?', 'Yes. Owners get read-only access to their own properties only.'),
+            ('Can we send the owner pack as it is?', 'Yes. The Owner Monthly Pack is built to be sent without rework.'),
+        ],
+        'solutions-restaurants': [
+            ('Does it work for standalone restaurants?', 'Yes. Restaurants connect through their POS and get the same dashboards and reports.'),
+            ('Which restaurant data do you use?', 'Covers, checks and revenue by outlet, meal period and item group. No guest personal data.'),
+        ],
+        'integrations': [
+            ('Which PMS do you support?', 'Any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud.'),
+            ('Is it really one day?', 'Yes. Export set up in the morning, first file loaded in the afternoon, reports open the next morning. History can follow later.'),
+            ('Do you install anything on our servers?', 'No. We read the export. Nothing is installed and nothing is written back.'),
+            ('We use a system you do not list.', 'Tell us. If it can export data, we can connect it.'),
+        ],
+        'pricing': [
+            ('Which plans do you offer?', 'Starter, Essentials and Enterprise. They are a starting point: add any report area or data feed to any plan.'),
+            ('How does the money-back guarantee work?', 'If you are not happy in the first 30 days, tell us and you get your money back.'),
+            ('Are we locked into a plan?', 'No. Add or remove report areas as your needs change.'),
+            ('How is the price worked out?', 'By the properties and report areas you choose. Book a demo for an exact quote.'),
+        ],
+        'data': [
+            ('Do you collect guest personal data?', 'No names, e-mails, phone numbers, addresses, passport numbers, card details or dates of birth. Guests appear only as internal profile numbers.'),
+            ('Why do you need country and nationality?', 'For source-market and mix reports. They are never linked to a name.'),
+            ('Can we remove fields from the export?', 'Yes. The export is defined field by field. Remove anything before go-live.'),
+            ('Who owns the data?', 'You do. It is never sold or shared.'),
+        ],
+        'security': [
+            ('Do you connect to our PMS database?', 'No. We only read the file your PMS exports to a secure SFTP folder.'),
+            ('Who can see our properties?', 'Only the users you give access to, for the properties you choose.'),
+            ('Is the data encrypted in transit?', 'Yes. Files arrive over SFTP and the app is served over HTTPS only.'),
+        ],
+        'about': [
+            ('Are you a BI company?', 'We are a hospitality data company. We do not compete with the big BI tools; we give you a ready commercial setup.'),
+            ('Who is Zyenth for?', 'Hotels, groups, owners and restaurants. One property or an enterprise.'),
+        ],
+        'demo': [
+            ('What happens in the demo?', 'A 30-minute call: the dashboard and reports with sample data, then your questions.'),
+            ('Is there any obligation?', 'None. If it is not a fit, we will say so.'),
+        ],
+        'contact': [
+            ('Can we partner with you?', 'Yes. Consultancies, management companies and system vendors: write to us.'),
+        ],
+    },
+    'ar': {
+        'home': [
+            ('هل تعملون مع نظام إدارة الفندق لدينا؟', 'نعم. يعمل Zyenth مع أي نظام إدارة فنادق (PMS) يمكنه إرسال تصدير يومي، بما في ذلك Oracle OPERA V5 وOPERA Cloud. أخبرنا بنظامك وسنؤكد ذلك في المكالمة.'),
+            ('كم يستغرق الربط؟', 'يومًا واحدًا. نجهّز التصدير اليومي مع فريقك صباحًا، ونحمّل أول ملف بعد الظهر، وتفتح تقاريرك صباح اليوم التالي.'),
+            ('هل تجمعون بيانات شخصية عن النزلاء؟', 'لا. لا أسماء ولا بريد إلكتروني ولا أرقام هواتف ولا عناوين ولا بيانات بطاقات. [اطّلع على ما نجمعه بالضبط](/ar/data-we-collect/).'),
+            ('هل هو للفنادق فقط؟', 'لا. المطاعم ومنافذ الأطعمة والمشروبات تعمل أيضًا، وحدها أو إلى جانب بيانات الفندق.'),
+            ('ماذا لو لم يناسبنا؟', 'كل خطة تأتي مع ضمان استرداد المال خلال 30 يومًا.'),
+        ],
+        'integrations': [
+            ('ما أنظمة إدارة الفنادق المدعومة؟', 'أي نظام PMS يمكنه إرسال تصدير يومي، بما في ذلك Oracle OPERA V5 وOPERA Cloud.'),
+            ('هل هو يوم واحد فعلًا؟', 'نعم. التصدير صباحًا، وأول ملف بعد الظهر، والتقارير صباح اليوم التالي. ويمكن تحميل البيانات السابقة لاحقًا.'),
+            ('هل تثبّتون أي شيء على خوادمنا؟', 'لا. نقرأ التصدير فقط. لا يُثبَّت شيء ولا يُكتب أي شيء.'),
+        ],
+        'pricing': [
+            ('ما الخطط المتاحة؟', 'Starter وEssentials وEnterprise. هي نقطة بداية: أضف أي مجال تقارير أو مصدر بيانات إلى أي خطة.'),
+            ('كيف يعمل ضمان استرداد المال؟', 'إذا لم تكن راضيًا خلال أول 30 يومًا، أخبرنا وتستعيد أموالك.'),
+            ('هل نحن مقيّدون بخطة؟', 'لا. أضف مجالات التقارير أو أزلها حسب احتياجك.'),
+        ],
+        'data': [
+            ('هل تجمعون بيانات شخصية عن النزلاء؟', 'لا أسماء ولا بريد إلكتروني ولا أرقام هواتف ولا عناوين ولا أرقام جوازات ولا بيانات بطاقات ولا تواريخ ميلاد. يظهر النزلاء كأرقام ملفات داخلية فقط.'),
+            ('لماذا تحتاجون الدولة والجنسية؟', 'لتقارير الأسواق المصدّرة ومزيج الأعمال. ولا تُربط أبدًا باسم.'),
+            ('من يملك البيانات؟', 'أنتم. لا تُباع ولا تُشارك أبدًا.'),
+        ],
+        'security': [
+            ('هل تتصلون بقاعدة بيانات نظام إدارة الفندق لدينا؟', 'لا. نقرأ فقط الملف الذي يصدّره نظامكم إلى مجلد SFTP آمن.'),
+            ('من يمكنه رؤية فنادقنا؟', 'المستخدمون الذين تمنحونهم الصلاحية فقط، وللفنادق التي تختارونها.'),
+        ],
+        'demo': [
+            ('ماذا يحدث في العرض؟', 'مكالمة مدتها 30 دقيقة: لوحة المتابعة والتقارير ببيانات تجريبية، ثم أسئلتكم.'),
+            ('هل هناك أي التزام؟', 'لا. وإذا لم يكن مناسبًا لكم فسنخبركم بذلك.'),
+        ],
+    },
+    'fr': {
+        'home': [
+            ('Fonctionnez-vous avec notre PMS ?', 'Oui. Zyenth fonctionne avec tout PMS hôtelier capable d\'envoyer un export quotidien, y compris Oracle OPERA V5 et OPERA Cloud. Dites-nous lequel vous utilisez, nous confirmerons pendant l\'appel.'),
+            ('Combien de temps pour se connecter ?', 'Une journée. Nous mettons en place l\'export avec votre équipe le matin, chargeons le premier fichier l\'après-midi, et vos rapports s\'ouvrent le lendemain matin.'),
+            ('Collectez-vous des données personnelles des clients ?', 'Non. Aucun nom, e-mail, téléphone, adresse ni donnée de carte. [Voir exactement ce que nous collectons](/fr/data-we-collect/).'),
+            ('Est-ce uniquement pour les hôtels ?', 'Non. Les restaurants et points de vente F&B fonctionnent aussi, seuls ou avec vos données hôtelières.'),
+            ('Et si ce n\'est pas fait pour nous ?', 'Chaque formule est accompagnée d\'une garantie satisfait ou remboursé de 30 jours.'),
+        ],
+        'integrations': [
+            ('Quels PMS prenez-vous en charge ?', 'Tout PMS hôtelier capable d\'envoyer un export quotidien, y compris Oracle OPERA V5 et OPERA Cloud.'),
+            ('Une journée, vraiment ?', 'Oui. L\'export le matin, le premier fichier l\'après-midi, les rapports le lendemain matin. L\'historique peut suivre ensuite.'),
+            ('Installez-vous quelque chose chez nous ?', 'Non. Nous lisons l\'export. Rien n\'est installé et rien n\'est écrit.'),
+        ],
+        'pricing': [
+            ('Quelles formules proposez-vous ?', 'Starter, Essentials et Enterprise. C\'est un point de départ : ajoutez tout domaine de rapports ou flux de données à n\'importe quelle formule.'),
+            ('Comment fonctionne la garantie ?', 'Si vous n\'êtes pas satisfait pendant les 30 premiers jours, dites-le-nous et vous êtes remboursé.'),
+            ('Sommes-nous bloqués dans une formule ?', 'Non. Ajoutez ou retirez des domaines de rapports selon vos besoins.'),
+        ],
+        'data': [
+            ('Collectez-vous des données personnelles des clients ?', 'Aucun nom, e-mail, téléphone, adresse, numéro de passeport, donnée de carte ni date de naissance. Les clients n\'apparaissent que sous forme de numéros de profil internes.'),
+            ('Pourquoi le pays et la nationalité ?', 'Pour les rapports de marchés émetteurs et de mix. Ils ne sont jamais liés à un nom.'),
+            ('À qui appartiennent les données ?', 'À vous. Elles ne sont jamais vendues ni partagées.'),
+        ],
+        'security': [
+            ('Vous connectez-vous à la base de notre PMS ?', 'Non. Nous lisons uniquement le fichier que votre PMS exporte vers un dossier SFTP sécurisé.'),
+            ('Qui peut voir nos établissements ?', 'Uniquement les utilisateurs que vous autorisez, pour les établissements choisis.'),
+        ],
+        'demo': [
+            ('Que se passe-t-il pendant la démo ?', 'Un appel de 30 minutes : tableau de bord et rapports sur des données d\'exemple, puis vos questions.'),
+            ('Y a-t-il un engagement ?', 'Aucun. Si ce n\'est pas adapté, nous vous le dirons.'),
+        ],
+    },
+}
+
+PLANS = [
+    {'slug': 'starter', 'order': 10, 'name': 'Starter', 'tagline': 'For a single property getting started.',
+     'price_note': 'Talk to us', 'name_ar': 'Starter', 'tagline_ar': 'لعقار واحد يبدأ رحلته.', 'price_note_ar': 'تواصل معنا',
+     'tagline_fr': 'Pour un établissement qui démarre.', 'price_note_fr': 'Parlons-en',
+     'features': 'Performance dashboard\nExecutive overview and booking pace reports\nDaily refresh from your PMS\nStandard code mappings\nData health monitoring',
+     'features_ar': 'لوحة متابعة الأداء\nتقارير النظرة التنفيذية ووتيرة الحجوزات\nتحديث يومي من نظام إدارة الفندق\nربط الرموز الموحّدة\nمراقبة سلامة البيانات',
+     'features_fr': 'Tableau de bord de performance\nRapports de synthèse et de rythme de réservation\nMise à jour quotidienne depuis votre PMS\nMapping des codes standard\nSuivi de la qualité des données'},
+    {'slug': 'essentials', 'order': 20, 'highlighted': True, 'name': 'Essentials', 'tagline': 'For hotels and small groups who want the full picture.',
+     'price_note': 'Talk to us', 'tagline_ar': 'للفنادق والمجموعات الصغيرة التي تريد الصورة الكاملة.', 'price_note_ar': 'تواصل معنا',
+     'tagline_fr': 'Pour les hôtels et petits groupes qui veulent une vue complète.', 'price_note_fr': 'Parlons-en',
+     'features': 'Everything in Starter\nAI and machine learning forecast\nBudget and forecast versions\nAll report areas that run on PMS data\nPortfolio and cluster comparison',
+     'features_ar': 'كل ما في Starter\nتوقّعات بالذكاء الاصطناعي والتعلّم الآلي\nالميزانية ونسخ التوقّعات\nكل مجالات التقارير المعتمدة على بيانات نظام إدارة الفندق\nمقارنة المحافظ والمجموعات',
+     'features_fr': 'Tout Starter\nPrévisions par IA et machine learning\nBudget et versions de prévision\nTous les domaines de rapports basés sur le PMS\nComparaison de portefeuilles et de clusters'},
+    {'slug': 'enterprise', 'order': 30, 'name': 'Enterprise', 'tagline': 'For groups, owners and multi-brand portfolios.',
+     'price_note': 'Talk to us', 'tagline_ar': 'للمجموعات والملاك والمحافظ متعددة العلامات.', 'price_note_ar': 'تواصل معنا',
+     'tagline_fr': 'Pour les groupes, propriétaires et portefeuilles multi-marques.', 'price_note_fr': 'Parlons-en',
+     'features': 'Everything in Essentials\nExtra data feeds: POS, finance, payroll, benchmark\nCustom report groups\nOwner and asset reporting\nOnboarding with your team',
+     'features_ar': 'كل ما في Essentials\nمصادر بيانات إضافية: نقاط البيع، المالية، الرواتب، المقارنة المعيارية\nمجموعات تقارير مخصّصة\nتقارير الملاك والأصول\nإعداد مع فريقك',
+     'features_fr': 'Tout Essentials\nFlux supplémentaires : POS, finance, paie, benchmark\nGroupes de rapports sur mesure\nReporting propriétaires et actifs\nMise en route avec votre équipe'},
+]
