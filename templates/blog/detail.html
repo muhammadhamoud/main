@@ -50,7 +50,7 @@
       <div class="prose prose-lg prose-site">{{ post.body_html|safe }}</div>
       {% if post.tag_list %}<p class="mt-12 flex flex-wrap gap-2">{% for t in post.tag_list %}<a class="chip" href="{% url 'blog:list' %}?q={{ t|urlencode }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
       <aside class="mt-14 rounded-2xl bg-night p-8 text-white sm:p-10">
-        <p class="text-2xl leading-snug" style="font-family:{% if LANG == 'ar' %}var(--font-arabic){% else %}var(--font-display){% endif %}">{% translate "See these numbers for your own hotels." %}</p>
+        <p class="text-2xl font-semibold leading-snug tracking-tight" style="font-family:{% if LANG == 'ar' %}var(--font-arabic){% else %}var(--font-display){% endif %}">{% translate "See these numbers for your own hotels." %}</p>
         <a class="btn-on-dark mt-6" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
       </aside>
     </div>

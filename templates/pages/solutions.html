@@ -10,7 +10,7 @@
     <article id="{{ s.id }}" class="reveal card flex flex-col p-8 sm:p-10" style="--d:{{ forloop.counter0 }}00ms;scroll-margin-top:7rem">
       <span class="mega-icon !h-12 !w-12">{% icon s.icon 'h-6 w-6' %}</span>
       <h2 class="mt-8 text-sm font-semibold uppercase tracking-[.14em] text-brand-700">{{ s.title }}</h2>
-      <p class="mt-3 text-[1.7rem] leading-tight tracking-tight text-ink" style="font-family:var(--font-display)">{{ s.lead }}</p>
+      <p class="mt-3 text-[1.55rem] font-semibold leading-tight tracking-[-.025em] text-ink" style="font-family:var(--font-display)">{{ s.lead }}</p>
       <ul class="mt-8 space-y-3 border-t border-line pt-6 text-ink-2">
         {% for p in s.points %}<li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %}<span>{{ p }}</span></li>{% endfor %}
       </ul>
