@@ -1,0 +1,183 @@
+import time
+from unittest import mock
+
+from django.contrib.auth import get_user_model
+from django.core import mail, signing
+from django.core.cache import cache
+from django.test import TestCase, override_settings
+from django.utils import timezone
+
+from apps.blog.content import import_post
+from apps.blog.models import Post
+from apps.leads.models import Lead
+from apps.web.models import Faq, Page, SeoOverride
+
+POST_MD = """---
+title: Test article
+slug: test-article
+description: A short description.
+category: data
+tags: one, two
+date: 2026-01-05
+status: published
+---
+## First
+Body text.
+"""
+
+
+class PagesTests(TestCase):
+    def test_every_page_in_every_language(self):
+        import_post(POST_MD)
+        Page.objects.create(slug='privacy', title='Privacy policy', body='Text')
+        for prefix in ('', '/ar', '/fr'):
+            for path in ('/', '/platform/', '/reports/', '/solutions/', '/security/', '/demo/', '/contact/',
+                         '/blog/', '/blog/category/data/', '/legal/privacy/'):
+                with self.subTest(path=prefix + path):
+                    self.assertEqual(self.client.get(prefix + path).status_code, 200)
+
+    def test_rtl_and_hreflang(self):
+        html = self.client.get('/ar/').content.decode()
+        self.assertIn('dir="rtl"', html)
+        self.assertIn('hreflang="fr" href="https://zyenth.com/fr/"', html)
+        self.assertIn('hreflang="x-default" href="https://zyenth.com/"', html)
+        self.assertIn('<link rel="canonical" href="https://zyenth.com/ar/">', html)
+
+    def test_structured_data_on_home(self):
+        Faq.objects.create(page='home', question='Q?', answer='A.')
+        html = self.client.get('/').content.decode()
+        self.assertIn('"@type": "Organization"', html)
+        self.assertIn('"@type": "SoftwareApplication"', html)
+        self.assertIn('"@type": "FAQPage"', html)
+
+    def test_seo_override_wins(self):
+        SeoOverride.objects.create(path='/platform/', title='Custom title', description='Custom description')
+        html = self.client.get('/platform/').content.decode()
+        self.assertIn('<title>Custom title · Zyenth</title>', html)
+        self.assertIn('content="Custom description"', html)
+
+    def test_unknown_page_is_404(self):
+        self.assertEqual(self.client.get('/no-such-page/').status_code, 404)
+        self.assertEqual(self.client.get('/legal/none/').status_code, 404)
+
+
+class SeoFilesTests(TestCase):
+    def test_robots_allows_ai_crawlers_and_hides_admin(self):
+        body = self.client.get('/robots.txt').content.decode()
+        for agent in ('GPTBot', 'ClaudeBot', 'PerplexityBot', 'OAI-SearchBot'):
+            self.assertIn(f'User-agent: {agent}', body)
+        self.assertIn('Disallow: /manage/', body)
+        self.assertIn('Sitemap: https://zyenth.com/sitemap.xml', body)
+
+    def test_llms_txt_lists_posts(self):
+        import_post(POST_MD)
+        body = self.client.get('/llms.txt').content.decode()
+        self.assertTrue(body.startswith('# Zyenth'))
+        self.assertIn('[Test article](https://zyenth.com/blog/test-article/)', body)
+        self.assertIn('Body text.', self.client.get('/llms-full.txt').content.decode())
+
+    def test_sitemap_has_languages_and_posts(self):
+        import_post(POST_MD)
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('https://zyenth.com/ar/platform/', body)
+        self.assertIn('hreflang="fr"', body)
+        self.assertIn('https://zyenth.com/blog/test-article/', body)
+
+    def test_other_files(self):
+        self.assertEqual(self.client.get('/site.webmanifest').status_code, 200)
+        self.assertIn('Contact: mailto:', self.client.get('/.well-known/security.txt').content.decode())
+        self.assertEqual(self.client.get('/healthz').json(), {'ok': True})
+        md = self.client.get('/blog/test-article.md')
+        self.assertEqual(md.status_code, 404)  # no post yet
+        import_post(POST_MD)
+        self.assertIn('# Test article', self.client.get('/blog/test-article.md').content.decode())
+
+
+class BlogTests(TestCase):
+    def test_import_is_idempotent_and_updates_on_change(self):
+        _, r1 = import_post(POST_MD)
+        _, r2 = import_post(POST_MD)
+        _, r3 = import_post(POST_MD.replace('Body text.', 'New text.'))
+        self.assertEqual((r1, r2, r3), ('created', 'unchanged', 'updated'))
+        self.assertEqual(Post.objects.count(), 1)
+        self.assertIn('New text.', Post.objects.get().body_html)
+
+    def test_draft_hidden_from_visitors_shown_to_staff(self):
+        import_post(POST_MD.replace('status: published', 'status: draft'))
+        self.assertEqual(self.client.get('/blog/test-article/').status_code, 404)
+        self.assertNotContains(self.client.get('/blog/'), 'Test article')
+        staff = get_user_model().objects.create_user('s', password='x-very-long-1', is_staff=True)
+        self.client.force_login(staff)
+        r = self.client.get('/blog/test-article/')
+        self.assertContains(r, 'not published yet')
+        self.assertContains(r, 'noindex')
+
+    def test_scheduled_post_waits(self):
+        post, _ = import_post(POST_MD)
+        post.published_at = timezone.now() + timezone.timedelta(days=2)
+        post.save()
+        self.assertEqual(self.client.get('/blog/test-article/').status_code, 404)
+
+    def test_english_post_under_arabic_points_canonical_to_english(self):
+        import_post(POST_MD)
+        html = self.client.get('/ar/blog/test-article/').content.decode()
+        self.assertIn('<link rel="canonical" href="https://zyenth.com/blog/test-article/">', html)
+        self.assertContains(self.client.get('/ar/blog/'), 'Test article')  # listed until translated
+
+    def test_translation_replaces_english_in_list_and_links(self):
+        import_post(POST_MD)
+        import_post(POST_MD.replace('title: Test article', 'title: مقال تجريبي'), language='ar')
+        ar_list = self.client.get('/ar/blog/').content.decode()
+        self.assertIn('مقال تجريبي', ar_list)
+        self.assertNotIn('>Test article<', ar_list)
+        html = self.client.get('/blog/test-article/').content.decode()
+        self.assertIn('hreflang="ar" href="https://zyenth.com/ar/blog/test-article/"', html)
+
+
+@override_settings(LEADS_NOTIFY=['sales@example.com'])
+class LeadTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def _data(self, **extra):
+        stamp = signing.dumps(int(time.time()) - 10, salt='leads.form')
+        data = {'name': 'Rana', 'email': 'rana@example.com', 'company': 'Hotel', 'property_count': '2-10',
+                'consent': 'on', 'stamp': stamp, 'website': '', 'utm_campaign': 'launch'}
+        data.update(extra)
+        return data
+
+    def test_demo_request_is_saved_and_mailed(self):
+        r = self.client.post('/demo/', self._data())
+        self.assertRedirects(r, '/thanks/?kind=demo')
+        lead = Lead.objects.get()
+        self.assertEqual((lead.kind, lead.utm_campaign, lead.language), ('demo', 'launch', 'en'))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('sales@example.com', mail.outbox[0].to)
+
+    def test_language_is_recorded(self):
+        self.client.post('/fr/contact/', self._data(message='Bonjour'))
+        self.assertEqual(Lead.objects.get().language, 'fr')
+
+    def test_honeypot_and_fast_submissions_are_dropped(self):
+        self.client.post('/demo/', self._data(website='http://spam'))
+        fast = signing.dumps(int(time.time()), salt='leads.form')
+        self.client.post('/demo/', self._data(stamp=fast))
+        self.client.post('/demo/', self._data(stamp='forged'))
+        self.assertEqual(Lead.objects.count(), 0)
+
+    def test_required_fields(self):
+        r = self.client.post('/demo/', self._data(company='', consent=''))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(Lead.objects.count(), 0)
+
+    @override_settings(LEADS_RATE_LIMIT=2)
+    def test_rate_limit(self):
+        for _ in range(3):
+            self.client.post('/demo/', self._data())
+        self.assertEqual(Lead.objects.count(), 2)
+
+    def test_mail_failure_keeps_the_lead(self):
+        with mock.patch('apps.leads.views.send_mail', side_effect=OSError('smtp down')):
+            r = self.client.post('/demo/', self._data())
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(Lead.objects.count(), 1)

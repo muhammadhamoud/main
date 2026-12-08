@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:blog_post_changelist' %}">Posts</a> › Import Markdown</div>{% endblock %}
+{% block content %}
+<div style="max-width:760px">
+  <p>Upload one or more Markdown files. Each starts with front matter between <code>---</code> lines:</p>
+<pre style="background:var(--darkened-bg);padding:12px;border-radius:6px;overflow:auto">---
+title: Like for like: comparing hotels fairly
+slug: like-for-like
+description: One or two sentences for search results and cards.
+language: en
+category: revenue-management
+author: zyenth-team
+tags: KPIs, portfolio
+date: 2026-12-01
+status: draft
+translation_key: like-for-like
+---
+## First section
+Text in Markdown…</pre>
+  <p>A file with the same language and slug as an existing post updates it. Leave <code>status: draft</code> to review in the admin first (the <em>Preview</em> link shows it as visitors will see it).</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" class="default" value="Import">
+  </form>
+</div>
+{% endblock %}

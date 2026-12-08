@@ -1,0 +1,14 @@
+{% load site_tags %}{% demo 'access' as d %}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Users and access: each user's role and the properties they can see (sample data)">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Users</span><span class="frame-url">app.zyenth.com/users</span></div>
+  <div class="frame-body">
+    <div class="ui-card">
+      <table class="ui-table">
+        <thead><tr><th>User</th><th>Role</th><th>Can see</th><th class="text-right">Last sign-in</th></tr></thead>
+        <tbody>{% for name, initials, role, scope, tone in d.users %}<tr>
+          <td><span class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full bg-brand-100 text-[9px] font-bold text-brand-800">{{ initials }}</span>{{ name }}</span></td>
+          <td><span class="ui-pill {{ tone }}">{{ role }}</span></td><td class="text-ink-2">{{ scope }}</td><td class="text-right text-ink-3">{% cycle 'Today' 'Today' 'Yesterday' '3 days ago' %}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</div>

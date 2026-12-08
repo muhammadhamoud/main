@@ -1,0 +1,29 @@
+{% load site_tags %}{% demo 'booking' as d %}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Booking behaviour report: pace against last year, lead time and channels (sample data)">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Booking Behaviour</span><span class="frame-url">Power BI · arrivals in January</span></div>
+  <div class="frame-body grid gap-2.5 md:grid-cols-5">
+    <div class="ui-card md:col-span-3">
+      <div class="flex items-center justify-between"><p class="ui-label">Pace: rooms on the books</p>
+        <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-600"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Same time LY</span></p></div>
+      <svg class="mt-2 h-[140px] w-full md:h-[196px]" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="pace-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1A72B8" stop-opacity=".22"/><stop offset="1" stop-color="#1A72B8" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="rgb(1 40 75 / .07)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 30H320M0 60H320M0 90H320"/></g>
+        <path d="{{ d.otb_area }}" fill="url(#pace-fill)"/>
+        <path d="{{ d.ly_line }}" fill="none" stroke="#E3A13A" stroke-width="1.8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+        <path d="{{ d.otb_line }}" fill="none" stroke="#0D64A8" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="flex justify-between text-[9.5px] text-ink-3"><span>90 days before</span><span>60</span><span>30</span><span>Arrival</span></div>
+    </div>
+    <div class="grid gap-2.5 md:col-span-2">
+      <div class="ui-card">
+        <p class="ui-label">Lead time · share of nights</p>
+        <div class="mt-2 flex h-[64px] items-end gap-1.5">{% for b in d.lead %}<span class="bar-grow flex-1 rounded-t-[3px] bg-brand-400" style="height:{{ b.h }}%;--d:{{ forloop.counter0 }}0ms" title="{{ b.label }} days: {{ b.v }}%"></span>{% endfor %}</div>
+        <div class="mt-1 flex gap-1.5 text-center text-[8.5px] text-ink-3">{% for b in d.lead %}<span class="flex-1">{{ b.label }}</span>{% endfor %}</div>
+      </div>
+      <div class="ui-card">
+        <p class="ui-label">Channel</p>
+        <ul class="mt-1.5 space-y-1">{% for name, v in d.channels %}<li class="flex items-center gap-2"><span class="w-20 truncate text-[10px]">{{ name }}</span><span class="ui-track flex-1"><span class="ui-fill" style="width:{{ v }}%"></span></span><span class="w-7 text-right text-[10px] font-semibold num">{{ v }}%</span></li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{% load i18n site_tags %}
+<section class="relative overflow-hidden bg-brand-700 text-white">
+  <div class="pointer-events-none absolute -end-24 -top-24 h-[420px] w-[420px] opacity-[.09]" aria-hidden="true">{% include 'partials/logo.html' with size='h-full w-full' color='text-white' %}</div>
+  <div class="wrap relative grid gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <h2 class="h2 text-white">{% translate "See your own hotels in Zyenth." %}</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/75">{% translate "A 30-minute walkthrough with sample data, and straight answers about connecting Opera." %}</p>
+    </div>
+    <div class="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+      <a class="btn-on-dark btn-lg" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
+      <a class="btn btn-lg text-white ring-1 ring-white/30 hover:bg-white/10" href="{% url 'leads:contact' %}">{% translate "Ask a question" %}</a>
+    </div>
+  </div>
+</section>

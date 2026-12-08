@@ -1,0 +1,22 @@
+{# Branded cover for posts without a picture: colour and motif by category, the mark. No title (the card shows it). #}
+{% with c=post.category.slug|default:'' %}
+<div class="relative aspect-[16/9] w-full overflow-hidden {% if c == 'data' %}bg-[#0E4D64]{% elif c == 'opera' %}bg-night{% elif c == 'product' %}bg-brand-900{% else %}bg-brand-700{% endif %}" dir="ltr" aria-hidden="true">
+  <div class="absolute inset-0 opacity-[.16]" style="background-image:linear-gradient(rgb(255 255 255/.3) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.3) 1px,transparent 1px);background-size:28px 28px"></div>
+  <span class="logo-mark absolute -bottom-12 -end-10 h-52 w-52 text-white/[.07]"></span>
+  <svg class="absolute inset-x-6 bottom-6 h-[55%] w-[calc(100%-3rem)]" viewBox="0 0 300 120" preserveAspectRatio="none" fill="none">
+    {% if c == 'data' %}
+      <g stroke="#81D4FA" stroke-width="1.5" stroke-opacity=".9"><path d="M20 25H120M20 60H120M20 95H120"/><path d="M120 25C170 25 160 45 210 45M120 60C170 60 160 45 210 45M120 95C170 95 160 85 210 85"/><path d="M210 45H280M210 85H280"/></g>
+      <g fill="#81D4FA"><circle cx="20" cy="25" r="4"/><circle cx="20" cy="60" r="4"/><circle cx="20" cy="95" r="4"/></g><g fill="#E3A13A"><circle cx="280" cy="45" r="5"/><circle cx="280" cy="85" r="5"/></g>
+    {% elif c == 'opera' %}
+      <path d="M0 100 C60 100 70 30 130 30 S200 80 240 60 S280 20 300 20" stroke="#81D4FA" stroke-width="2"/>
+      <g fill="#E3A13A"><circle cx="130" cy="30" r="4.5"/><circle cx="240" cy="60" r="4.5"/></g>
+      <path d="M0 110H300" stroke="#fff" stroke-opacity=".2"/>
+    {% else %}
+      <g fill="#81D4FA" fill-opacity=".85"><rect x="0" y="70" width="22" height="50" rx="2"/><rect x="34" y="55" width="22" height="65" rx="2"/><rect x="68" y="62" width="22" height="58" rx="2"/><rect x="102" y="40" width="22" height="80" rx="2"/><rect x="136" y="48" width="22" height="72" rx="2"/><rect x="170" y="28" width="22" height="92" rx="2"/></g>
+      <g fill="#fff" fill-opacity=".25"><rect x="204" y="36" width="22" height="84" rx="2"/><rect x="238" y="22" width="22" height="98" rx="2"/><rect x="272" y="12" width="22" height="108" rx="2"/></g>
+      <path d="M11 60 L45 50 L79 58 L113 44 L147 50 L181 36 L215 40 L249 30 L283 22" stroke="#E3A13A" stroke-width="2" stroke-dasharray="4 3"/>
+    {% endif %}
+  </svg>
+  <p class="absolute start-6 top-5 font-mono text-[11px] uppercase tracking-widest text-white/70">{{ post.category.label|default:"Zyenth" }}</p>
+</div>
+{% endwith %}

@@ -1,0 +1,17 @@
+{% autoescape off %}{% include 'seo/llms.txt' %}
+
+---
+
+# Articles (full text)
+{% for p in posts %}
+## {{ p.title }}
+
+URL: {{ SITE_URL }}{{ p.get_absolute_url }}
+Published: {{ p.published_at|date:"Y-m-d" }} · Updated: {{ p.updated_at|date:"Y-m-d" }}{% if p.author %} · Author: {{ p.author.name }}{% endif %}
+
+> {{ p.description }}
+
+{{ p.body }}
+
+---
+{% endfor %}{% endautoescape %}

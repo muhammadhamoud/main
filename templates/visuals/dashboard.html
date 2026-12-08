@@ -1,0 +1,63 @@
+{% load site_tags %}{% demo 'dashboard' as d %}
+{# The portal's Dashboard, drawn in HTML. Fictional hotels and figures. The app itself is in English. #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Zyenth dashboard: room revenue, RevPAR, occupancy and ADR compared with budget, forecast and last year (sample data)">
+  <div class="frame-bar">
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Zyenth</span>
+    <span class="frame-url">app.zyenth.com/dashboard</span>
+    <span class="hidden sm:inline text-white/80">All properties · 3</span>
+  </div>
+  <div class="frame-body">
+    <div class="mb-3 flex items-center justify-between">
+      <div>
+        <p class="text-[13px] font-semibold">Dashboard</p>
+        <p class="text-[10.5px] text-ink-3">This month · like for like: 3 of 3 properties</p>
+      </div>
+      <div class="flex rounded-lg bg-white p-0.5 text-[10px] font-semibold ring-1 ring-[rgb(1_40_75/.08)]">
+        <span class="rounded-md px-2 py-1 text-ink-3">MTD</span><span class="rounded-md bg-brand-700 px-2 py-1 text-white">TM</span><span class="rounded-md px-2 py-1 text-ink-3">YTD</span><span class="hidden rounded-md px-2 py-1 text-ink-3 sm:inline">12M</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+      {% for k in d.kpis %}
+      <div class="ui-card {% if forloop.counter > 2 %}hidden md:block{% endif %}">
+        <p class="ui-label">{{ k.label }}</p>
+        <p class="ui-value mt-1">{{ k.value }}</p>
+        <div class="mt-2 space-y-1.5">
+          {% for name, delta, pct, good in k.rows %}
+          <div>
+            <div class="flex justify-between text-[10px]"><span class="text-ink-3">{{ name }}</span><span class="{% if good %}ui-up{% else %}ui-down{% endif %}">{{ delta }}</span></div>
+            <div class="ui-track mt-0.5"><span class="ui-fill {% if not good %}!bg-amber{% endif %}" style="width:{{ pct }}%"></span></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-2.5 grid gap-2.5 md:grid-cols-3">
+      <div class="ui-card md:col-span-2">
+        <div class="flex items-center justify-between">
+          <p class="ui-label">Room revenue by day</p>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Last year</span></p>
+        </div>
+        <div class="relative mt-2 h-[104px]">
+          <div class="absolute inset-0 flex items-end gap-[3px]">
+            {% for b in d.bars %}<span class="bar-grow w-full rounded-t-[3px] {% if forloop.counter > 24 %}bg-brand-200{% else %}bg-brand-500{% endif %}" style="height:{{ b.h }}%;--d:{{ b.d }}ms"></span>{% endfor %}
+          </div>
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ d.ly_line }}" fill="none" stroke="#E3A13A" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"/></svg>
+        </div>
+        <div class="mt-1 flex justify-between text-[9.5px] text-ink-3"><span>1</span><span>8</span><span>15</span><span>22</span><span>30</span></div>
+      </div>
+      <div class="ui-card hidden md:block">
+        <p class="ui-label">Data status</p>
+        <ul class="mt-2 space-y-2">
+          {% for name, status, ok in d.properties %}
+          <li class="flex items-center justify-between gap-2"><span class="truncate">{{ name }}</span><span class="ui-pill {% if ok %}bg-[#E3F4EC] text-good{% else %}bg-amber-soft text-[#8A5A12]{% endif %}">{{ status }}</span></li>
+          {% endfor %}
+        </ul>
+        <div class="mt-3 border-t border-[rgb(1_40_75/.06)] pt-2.5">
+          <p class="ui-label">Codes mapped</p>
+          <div class="mt-1 flex items-center gap-2"><div class="ui-track flex-1"><span class="ui-fill" style="width:94%"></span></div><span class="font-semibold num">94%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

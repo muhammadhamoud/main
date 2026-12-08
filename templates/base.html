@@ -1,0 +1,64 @@
+{% load static i18n site_tags %}<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if IS_RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% with title=seo_override.title|default:page_title description=seo_override.description|default:page_description %}
+  <title>{% block title %}{% if is_home %}Zyenth · {{ title }}{% else %}{{ title }} · Zyenth{% endif %}{% endblock %}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if noindex or seo_override.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% block hreflang %}{% for l in languages %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.absolute }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ languages.0.absolute }}">{% endblock %}
+
+  {% if seo_override.og_image %}{% with og=seo_override.og_image.url|absolute %}<meta property="og:image" content="{{ og }}"><meta name="twitter:image" content="{{ og }}">{% endwith %}
+  {% elif page_image %}<meta property="og:image" content="{{ page_image|absolute }}"><meta name="twitter:image" content="{{ page_image|absolute }}">
+  {% elif site.default_og_image %}<meta property="og:image" content="{{ site.default_og_image.url|absolute }}"><meta name="twitter:image" content="{{ site.default_og_image.url|absolute }}">
+  {% else %}{% with og_default=SITE_URL|add:'/static/img/og-default.png' %}<meta property="og:image" content="{{ og_default }}"><meta name="twitter:image" content="{{ og_default }}">{% endwith %}{% endif %}
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:type" content="{{ og_type|default:'website' }}">
+  <meta property="og:site_name" content="Zyenth">
+  <meta property="og:title" content="{{ title }}">
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:locale" content="{% if LANG == 'ar' %}ar_AE{% elif LANG == 'fr' %}fr_FR{% else %}en_US{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endwith %}
+  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+  {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/icons/icon-192.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/icons/apple-touch-icon.png' %}">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Zyenth blog" href="{% url 'blog:feed' %}">
+
+  {% if IS_RTL %}<link rel="preload" href="{% static 'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% else %}<link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/instrument-serif-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>{% endif %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style>:root{--mark:url("{% static 'img/logo-mark.svg' %}")}</style>
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% if site.plausible_domain %}<script defer data-domain="{{ site.plausible_domain }}" src="https://plausible.io/js/script.outbound-links.js"></script>{% endif %}
+
+  <script type="application/ld+json">{% structured_data %}</script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 btn-ink">{% translate "Skip to content" %}</a>
+  {% if announcement %}
+  <div class="bg-night text-[.85rem] text-white/85">
+    <div class="wrap flex items-center justify-center gap-2 py-2 text-center">
+      {% if site.announcement_url %}<a href="{{ site.announcement_url }}" class="hover:text-white">{{ announcement }} <span aria-hidden="true">→</span></a>{% else %}{{ announcement }}{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% include 'partials/header.html' %}
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'partials/footer.html' %}
+</body>
+</html>

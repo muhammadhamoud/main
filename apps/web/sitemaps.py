@@ -1,0 +1,77 @@
+"""sitemap.xml: every page in every language, with hreflang alternates (Django's i18n sitemap)."""
+from urllib.parse import urlsplit
+
+from django.conf import settings
+from django.contrib.sitemaps import Sitemap as BaseSitemap
+from django.urls import reverse
+
+from apps.blog.models import Category, Post
+
+from .models import Page
+
+
+class Sitemap(BaseSitemap):
+    """Always the public address (SITE_URL), never the host the request happened to use (proxy, IP, www)."""
+
+    def get_domain(self, site=None):
+        return urlsplit(settings.SITE_URL).netloc
+
+    def get_protocol(self, protocol=None):
+        return urlsplit(settings.SITE_URL).scheme or 'https'
+
+
+class StaticSitemap(Sitemap):
+    i18n = True
+    alternates = True
+    x_default = True
+    changefreq = 'weekly'
+    PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:reports': 0.9, 'leads:demo': 0.8}
+
+    def items(self):
+        return ['web:home', 'web:platform', 'web:reports', 'web:solutions', 'web:security',
+                'leads:demo', 'leads:contact', 'blog:list']
+
+    def location(self, item):
+        return reverse(item)
+
+    def priority(self, item):
+        return self.PRIORITY.get(item, 0.6)
+
+
+class PostSitemap(Sitemap):
+    """One entry per post row: each language version is its own post (hreflang links them on the page)."""
+    changefreq = 'monthly'
+    priority = 0.7
+
+    def items(self):
+        return Post.published().filter(noindex=False)
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+class CategorySitemap(Sitemap):
+    i18n = True
+    alternates = True
+    changefreq = 'weekly'
+    priority = 0.4
+
+    def items(self):
+        return list(Category.objects.all())
+
+    def location(self, obj):
+        return reverse('blog:category', args=[obj.slug])
+
+
+class PageSitemap(Sitemap):
+    changefreq = 'yearly'
+    priority = 0.2
+
+    def items(self):
+        return Page.objects.filter(is_published=True)
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+SITEMAPS = {'pages': StaticSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap}

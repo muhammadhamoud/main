@@ -1,0 +1,17 @@
+{% load i18n site_tags %}
+<article class="reveal group card card-hover flex flex-col overflow-hidden">
+  <a href="{{ post.get_absolute_url }}" class="block" tabindex="-1" aria-hidden="true">
+    {% if post.cover %}<img src="{{ post.cover.url }}" alt="" loading="lazy" decoding="async" width="800" height="450" class="aspect-[16/9] w-full object-cover">
+    {% else %}{% include 'blog/_cover.html' %}{% endif %}
+  </a>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="flex flex-wrap items-center gap-x-2 text-xs text-ink-3">
+      {% if post.category %}<span class="font-semibold uppercase tracking-wider text-brand-700">{{ post.category.label }}</span><span aria-hidden="true">·</span>{% endif %}
+      <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j M Y" }}</time>
+      {% if post.language != LANG %}<span class="chip !py-0">{{ post.get_language_display }}</span>{% endif %}
+    </p>
+    <h3 class="mt-3 text-lg font-semibold leading-snug tracking-tight"><a href="{{ post.get_absolute_url }}" class="after:absolute after:inset-0 group-hover:text-brand-800" {% if post.language != LANG %}lang="{{ post.language }}" hreflang="{{ post.language }}"{% endif %}>{{ post.title }}</a></h3>
+    <p class="mt-2 line-clamp-3 text-[.95rem] leading-relaxed text-ink-2">{{ post.description }}</p>
+    <p class="mt-auto pt-5 text-sm text-ink-3">{{ post.reading_time }} {% translate "min read" %}</p>
+  </div>
+</article>

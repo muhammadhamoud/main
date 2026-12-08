@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+whitenoise==6.12.0
+python-dotenv==1.2.4
+Markdown==3.11.4
+Pillow>=11
+psycopg[binary]>=3.2      # only when DB_ENGINE is PostgreSQL
+waitress==3.0.2           # Windows / IIS only

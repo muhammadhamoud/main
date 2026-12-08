@@ -1,0 +1,11 @@
+{% load i18n %}{% if crumbs %}
+<nav aria-label="{% translate 'Breadcrumb' %}" class="text-sm text-ink-3">
+  <ol class="flex flex-wrap items-center gap-2">
+    <li><a class="hover:text-ink" href="{% url 'web:home' %}">{% translate "Home" %}</a></li>
+    {% for name, target in crumbs %}
+    <li aria-hidden="true">/</li>
+    <li>{% if target %}<a class="hover:text-ink" href="{{ target }}">{{ name }}</a>{% else %}<span class="text-ink-2" aria-current="page">{{ name }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

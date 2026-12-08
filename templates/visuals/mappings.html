@@ -1,0 +1,24 @@
+{% load site_tags %}{% demo 'mappings' as d %}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Code mappings: Opera codes mapped to standard codes, coverage by area (sample data)">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Mappings</span><span class="frame-url">app.zyenth.com/settings/mappings</span></div>
+  <div class="frame-body grid gap-2.5 md:grid-cols-5">
+    <div class="ui-card md:col-span-2">
+      <p class="ui-label">Coverage</p>
+      <ul class="mt-2 space-y-2">{% for name, v in d.areas %}<li><div class="flex justify-between text-[10.5px]"><span>{{ name }}</span><span class="font-semibold num">{{ v }}%</span></div><div class="ui-track mt-0.5"><span class="ui-fill {% if v == 100 %}!bg-good{% endif %}" style="width:{{ v }}%"></span></div></li>{% endfor %}</ul>
+    </div>
+    <div class="ui-card md:col-span-3">
+      <div class="flex items-center justify-between"><p class="ui-label">Rate codes · Old Town Suites</p><span class="ui-pill bg-amber-soft text-[#8A5A12]">1 to map</span></div>
+      <ul class="mt-2 divide-y divide-[rgb(1_40_75/.06)]">
+        {% for code, desc, std, std_desc, ok in d.rows %}
+        <li class="flex items-center gap-2 py-2">
+          <span class="w-[70px] shrink-0"><span class="ui-pill bg-paper font-mono text-ink">{{ code }}</span></span>
+          <span class="min-w-0 flex-1 truncate text-ink-2">{{ desc }}</span>
+          <span class="text-ink-3">→</span>
+          {% if ok %}<span class="w-[118px] shrink-0 truncate"><span class="ui-pill bg-brand-700 font-mono text-white">{{ std }}</span> <span class="text-[10px] text-ink-2">{{ std_desc }}</span></span>
+          {% else %}<span class="w-[118px] shrink-0"><span class="ui-pill border border-dashed border-amber bg-white text-[#8A5A12]">Choose code</span></span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+{% autoescape off %}# Zyenth
+
+> Zyenth is a revenue intelligence platform for hotels that run Oracle OPERA PMS. It loads each property's daily Opera extract (read-only, over SFTP) and turns it into a performance dashboard, embedded Power BI reports, budget and forecast tools, standard code mappings and data-health monitoring, for one hotel or a whole portfolio.
+
+Key facts:
+- Data source: a daily XML extract produced by a scheduled query in each Opera database, collected read-only over SFTP. Nothing is installed in Opera and nothing is written back.
+- Data loaded: configuration, reservations and stay nights, packages, group blocks (allotments), out-of-order rooms, pace, guest profile links and exchange rates.
+- Dashboard: room revenue, RevPAR, occupancy and ADR for any period, compared with budget, forecast and last year, like for like (only properties with data for the whole period count).
+- Reports (Microsoft Power BI, embedded): Dashboard, Stay Performance, Booking Behaviour, Mix & Sources, Reservation Detail.
+- Planning: monthly budget (Excel import), a system forecast rebuilt from the latest data and back-tested, and user forecast versions.
+- Code mappings: Opera market, source, rate, package and other codes mapped per property to short standard codes based on USALI, so hotels can be compared.
+- Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; reports are subscribed per property; usage report of page views, reports opened and sign-ins.
+- Languages of the website: English, Arabic, French. The app: English.
+- Pricing: on request. Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/
+
+## Pages
+- [Home]({{ SITE_URL }}/): what Zyenth does, in one page
+- [Platform]({{ SITE_URL }}/platform/): dashboard, Power BI reports, budget and forecast, code mappings, data health, users and access
+- [Report gallery]({{ SITE_URL }}/reports/): each report and the questions it answers
+- [Solutions]({{ SITE_URL }}/solutions/): for hotels, hotel groups, owners and asset managers
+- [Security]({{ SITE_URL }}/security/): how data is collected, stored and protected
+- [Book a demo]({{ SITE_URL }}/demo/)
+- [Contact]({{ SITE_URL }}/contact/)
+
+## Blog
+{% for p in posts %}- [{{ p.title }}]({{ SITE_URL }}{{ p.get_absolute_url }}): {{ p.description }} (Markdown: {{ SITE_URL }}/blog/{{ p.slug }}.md)
+{% empty %}- No articles yet.
+{% endfor %}
+## Optional
+- [Full text for AI assistants]({{ SITE_URL }}/llms-full.txt)
+- [Sitemap]({{ SITE_URL }}/sitemap.xml)
+- [Client sign-in]({{ APP_URL }})
+{% for p in pages %}- [{{ p.title }}]({{ SITE_URL }}{{ p.get_absolute_url }})
+{% endfor %}{% endautoescape %}

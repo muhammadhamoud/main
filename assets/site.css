@@ -1,0 +1,205 @@
+/* =====================================================================================================
+   ZYENTH WEBSITE: design tokens and components. Source: assets/site.css. Build: `npm run build:css` -> static/css/site.css (committed;
+   the server has no npm). Brand colours match the portal (dajngo/bi static/css/theme.css): #01579B.
+
+     1. Tokens     colours, fonts
+     2. Fonts      self-hosted (static/fonts), font-display: swap
+     3. Base       page, selection, focus, RTL
+     4. Components layout, type, buttons, header, cards, product frames, forms, prose
+     5. Motion     reveal on scroll (off with prefers-reduced-motion)
+   ===================================================================================================== */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../templates";
+@source "../apps";
+
+/* ---------------------------------------------------------------- 1. tokens */
+@theme {
+  --color-paper: #F6F4EF;      /* page: warm off-white, not screen white */
+  --color-paper-2: #ECE8DF;    /* bands */
+  --color-card: #FFFFFF;
+  --color-ink: #0B2236;        /* text (portal --ink) */
+  --color-ink-2: #44596C;
+  --color-ink-3: #7D8FA0;
+  --color-line: rgb(11 34 54 / .11);
+  --color-night: #071A2B;      /* dark bands */
+  --color-night-2: #0C2740;
+  --color-brand-50: #EEF6FC;
+  --color-brand-100: #D6EAF8;
+  --color-brand-200: #B0D5F1;
+  --color-brand-300: #7DB9E6;
+  --color-brand-400: #4596D3;
+  --color-brand-500: #1A72B8;
+  --color-brand-600: #0D64A8;
+  --color-brand-700: #01579B;  /* the brand */
+  --color-brand-800: #014379;
+  --color-brand-900: #023460;
+  --color-brand-950: #01213D;
+  --color-sky: #81D4FA;        /* portal navbar glow */
+  --color-amber: #E3A13A;      /* warm accent, used sparingly (one per screen) */
+  --color-amber-soft: #F7E7C8;
+  --color-good: #1F8A5B;
+  --color-bad: #C2412D;
+
+  --font-sans: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------------------------------------------------------------- 2. fonts */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+
+/* ---------------------------------------------------------------- 3. base */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: "cv11", "ss01"; text-rendering: optimizeLegibility; }
+  [dir="rtl"] body { font-family: var(--font-arabic); font-feature-settings: normal; }
+  ::selection { background: var(--color-brand-200); color: var(--color-brand-950); }
+  :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 3px; border-radius: 6px; }
+  img, svg { max-width: 100%; }
+  .num { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* ---------------------------------------------------------------- 4. components */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+  /* type */
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -.012em; line-height: 1.02; }
+  
+  [dir="rtl"] .display { font-family: var(--font-arabic); font-weight: 600; letter-spacing: 0; line-height: 1.2; }
+  [dir="rtl"] .display em { font-style: normal; }
+  .h1, .h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.012em; line-height: 1.02; }
+  .h1 em, .h2 em { font-style: italic; color: var(--color-brand-700); }
+  [dir="rtl"] .h1, [dir="rtl"] .h2 { font-family: var(--font-arabic); font-weight: 600; letter-spacing: 0; line-height: 1.22; }
+  [dir="rtl"] .h1 em, [dir="rtl"] .h2 em { font-style: normal; }
+  .h1 { @apply text-[2.9rem] sm:text-6xl lg:text-[4.2rem] xl:text-[4.6rem]; }
+  .h2 { @apply text-[2.3rem] sm:text-5xl lg:text-[3.6rem]; }
+  [dir="rtl"] .h1 { @apply text-[2.4rem] sm:text-5xl lg:text-[4rem]; }
+  [dir="rtl"] .h2 { @apply text-[2rem] sm:text-4xl lg:text-[2.9rem]; }
+  .h3 { @apply text-lg font-semibold tracking-tight text-ink; }
+  .lead { @apply text-lg leading-relaxed text-ink-2 sm:text-xl; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-[.74rem] font-semibold uppercase tracking-[.16em] text-brand-700; }
+  .eyebrow::before { content: ""; @apply h-px w-7 bg-current opacity-60; }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .85rem; }
+  .eyebrow-plain::before { display: none; }
+  .index { @apply font-mono text-xs text-ink-3 tabular-nums; }
+
+  /* buttons */
+  .btn, .btn-primary, .btn-ink, .btn-light, .btn-ghost, .btn-on-dark { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[.94rem] font-semibold transition duration-200 whitespace-nowrap; }
+  .btn svg, [class*="btn-"] svg { @apply transition-transform duration-200; }
+  [class*="btn"]:hover svg.arrow { transform: translateX(3px); }
+  [dir="rtl"] [class*="btn"] svg.arrow { transform: scaleX(-1); }
+  [dir="rtl"] [class*="btn"]:hover svg.arrow { transform: scaleX(-1) translateX(3px); }
+  .btn-primary { @apply bg-brand-700 text-white shadow-[0_1px_0_rgb(255_255_255/.25)_inset,0_8px_20px_-10px_rgb(1_87_155/.8)] hover:bg-brand-800; }
+  .btn-ink { @apply bg-ink text-white hover:bg-brand-950; }
+  .btn-light { @apply bg-white text-ink ring-1 ring-line hover:ring-ink/30; }
+  .btn-ghost { @apply px-3 text-ink hover:bg-ink/5; }
+  .btn-on-dark { @apply bg-white text-night hover:bg-sky; }
+  .btn-lg { @apply px-6 py-3.5 text-base; }
+  .link { @apply font-semibold text-brand-700 underline decoration-brand-300 decoration-1 underline-offset-4 hover:decoration-brand-700; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900; }
+  .link-arrow svg { @apply transition-transform; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+  [dir="rtl"] .link-arrow svg { transform: scaleX(-1); }
+
+  /* header */
+  .site-header { @apply sticky top-0 z-40 transition-[background-color,box-shadow,backdrop-filter] duration-300; }
+  .site-header.is-scrolled { background: rgb(246 244 239 / .82); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--color-line); }
+  .nav-link { @apply inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[.94rem] font-medium text-ink/80 transition hover:text-ink hover:bg-ink/[.04]; }
+  .nav-link[aria-expanded="true"] { @apply text-ink bg-ink/[.05]; }
+  .nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mega { @apply invisible absolute inset-x-0 top-full pt-2 opacity-0 transition duration-200; transform: translateY(-4px); }
+  .mega.is-open { @apply visible opacity-100; transform: none; }
+  .mega-panel { @apply overflow-hidden rounded-2xl bg-card ring-1 ring-line shadow-[0_30px_60px_-30px_rgb(7_26_43/.35)]; }
+  .mega-item { @apply flex gap-3.5 rounded-xl p-3 transition hover:bg-paper; }
+  .mega-icon { @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700 ring-1 ring-brand-100; }
+  .logo-mark { display: inline-block; background-color: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+
+  /* surfaces */
+  .card { @apply rounded-2xl bg-card ring-1 ring-line; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgb(7_26_43/.35)]; }
+  .rule { @apply border-t border-line; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-ink-2 ring-1 ring-line; }
+  .tag-soon { @apply inline-flex items-center rounded-full bg-amber-soft px-2 py-0.5 text-[.68rem] font-semibold uppercase tracking-wider text-[#8A5A12]; }
+  .grid-bg { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+             background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+  .dark-band { @apply bg-night text-white; background-image: radial-gradient(900px 400px at 85% -10%, rgb(129 212 250 / .14), transparent 60%), radial-gradient(700px 380px at 0% 110%, rgb(1 87 155 / .35), transparent 60%); }
+
+  /* product frames: the portal's look, drawn in HTML (visuals/*.html). Fictional numbers. */
+  .frame { @apply relative overflow-hidden rounded-[18px] bg-[#F4F8FB] ring-1 ring-[rgb(1_40_75/.12)]; box-shadow: 0 1px 0 #fff inset, 0 50px 100px -40px rgb(7 26 43 / .45), 0 20px 40px -30px rgb(7 26 43 / .3); }
+  .frame-bar { @apply flex items-center gap-3 px-4 py-2.5 text-[11px] text-white; background: linear-gradient(90deg, #013F72, #01579B 55%, #0277BD); }
+  .frame-url { @apply ms-auto me-auto rounded-md bg-white/15 px-3 py-0.5 font-mono text-[10.5px] text-white/90; }
+  .frame-body { @apply p-3 sm:p-4 text-ink; font-size: 11.5px; }
+  .ui-card { @apply rounded-xl bg-white/90 p-3 ring-1 ring-[rgb(1_40_75/.08)]; box-shadow: 0 10px 24px -20px rgb(16 42 52 / .35); }
+  .ui-label { @apply text-[10px] font-semibold uppercase tracking-wider text-ink-3; }
+  .ui-value { @apply text-[19px] font-semibold tracking-tight tabular-nums; }
+  .ui-track { @apply h-1.5 overflow-hidden rounded-full bg-[rgb(1_40_75/.07)]; }
+  .ui-fill { @apply block h-full rounded-full bg-brand-500; }
+  .ui-up { @apply font-semibold text-good tabular-nums; }
+  .ui-down { @apply font-semibold text-bad tabular-nums; }
+  .ui-pill { @apply whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold; }
+  .ui-table { @apply w-full text-left tabular-nums; }
+  .ui-table th { @apply py-1.5 text-[9.5px] font-semibold uppercase tracking-wider text-ink-3; }
+  .ui-table td { @apply border-t border-[rgb(1_40_75/.06)] py-1.5; }
+  [dir="rtl"] .ui-table { text-align: right; }
+
+  /* product tour tabs (home) */
+  .tour-tab { @apply relative block w-full rounded-xl px-5 py-4 text-start transition; }
+  .tour-tab::before { content: ""; @apply absolute inset-y-3 start-0 w-[3px] rounded-full bg-transparent transition; }
+  .tour-tab:hover { @apply bg-white/60; }
+  .tour-tab[aria-selected="true"] { @apply bg-white ring-1 ring-line shadow-[0_12px_30px_-20px_rgb(7_26_43/.35)]; }
+  .tour-tab[aria-selected="true"]::before { @apply bg-brand-700; }
+  .tour-title { @apply block text-[1.05rem] font-semibold text-ink; }
+  .tour-desc { @apply mt-1 hidden text-[.93rem] leading-relaxed text-ink-2; }
+  .tour-tab[aria-selected="true"] .tour-desc { @apply block; }
+
+  /* forms */
+  .field label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field input:not([type=checkbox]), .field select, .field textarea {
+    @apply block w-full rounded-xl border-0 bg-white px-3.5 py-3 text-[.95rem] text-ink ring-1 ring-line transition placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-brand-600; }
+  .field .errorlist { @apply mt-1 text-sm text-bad; }
+  .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* article */
+  .prose-site { @apply max-w-none text-ink-2; --tw-prose-body: var(--color-ink-2);
+    --tw-prose-headings: var(--color-ink); --tw-prose-links: var(--color-brand-700); --tw-prose-bold: var(--color-ink);
+    --tw-prose-quotes: var(--color-ink); --tw-prose-quote-borders: var(--color-amber); --tw-prose-counters: var(--color-ink-3);
+    --tw-prose-bullets: var(--color-brand-300); --tw-prose-hr: var(--color-line); --tw-prose-th-borders: var(--color-line); --tw-prose-td-borders: var(--color-line); }
+  .prose-site h2 { @apply mt-14 text-[1.7rem] font-semibold tracking-tight; scroll-margin-top: 6rem; }
+  .prose-site h3 { @apply mt-10 text-xl font-semibold tracking-tight; scroll-margin-top: 6rem; }
+  .prose-site a { @apply decoration-brand-300 underline-offset-4; }
+  .prose-site blockquote { @apply not-italic font-normal; }
+  .prose-site .table-wrap { @apply overflow-x-auto; }
+  .prose-site img { @apply rounded-2xl ring-1 ring-line; }
+  [dir="rtl"] .prose-site { line-height: 1.95; }
+}
+
+/* ---------------------------------------------------------------- 5. motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out-soft), transform .7s var(--ease-out-soft); transition-delay: var(--d, 0ms); }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+  .bar-grow { transform-origin: bottom; animation: grow 1s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+  @keyframes grow { from { transform: scaleY(.05); } }
+}

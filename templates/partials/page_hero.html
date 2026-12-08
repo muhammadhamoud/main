@@ -1,0 +1,14 @@
+{# Top of an inner page: breadcrumbs, eyebrow, title (may contain <em>), lead. #}
+<section class="relative overflow-hidden border-b border-line">
+  <div class="grid-bg pointer-events-none absolute inset-0 -top-24 opacity-70" aria-hidden="true"></div>
+  <div class="wrap relative pb-16 pt-10 sm:pb-20 sm:pt-14">
+    {% include 'partials/crumbs.html' %}
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        {% if eyebrow %}<p class="eyebrow reveal">{{ eyebrow }}</p>{% endif %}
+        <h1 class="h1 reveal mt-5" style="--d:60ms">{{ heading|safe }}</h1>
+      </div>
+      {% if lead %}<p class="lead reveal lg:col-span-5" style="--d:120ms">{{ lead }}</p>{% endif %}
+    </div>
+  </div>
+</section>

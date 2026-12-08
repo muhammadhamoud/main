@@ -1,0 +1,16 @@
+{
+  "name": "zyenth-site",
+  "private": true,
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./assets/site.css -o ./static/css/site.css --minify",
+    "dev:css": "npx @tailwindcss/cli -i ./assets/site.css -o ./static/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "@tailwindcss/typography": "^0.5.16",
+    "tailwindcss": "^4.2.2",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource/instrument-serif": "^5.2.5",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.5"
+  }
+}
