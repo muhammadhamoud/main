@@ -132,6 +132,7 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | Section labels are now soft chips with a glowing dot instead of a leading dash (light, dark, blue bands, RTL). |
 | 2026-12-09 | Dark theme in the portal's glass style, gradient headlines, softer motion. Separate pages for each feature, solution and report area, plus integrations, pricing (plans from the admin), data we collect and about. FAQs on every page (92 seeded). No "Power BI" wording; any PMS, not only OPERA. Footer with company and social links. Six new posts. 600 new strings in AR and FR. 27 tests. |
 | 2026-12-09 | Plus Jakarta Sans headlines; report catalogue (143 reports, carousel, search, area pages); lead field `uses_opera` renamed to `pms`. |
 | 2026-12-09 | First version: replaces `zyenos_build` (accounts, API, payments and contracting removed). Pages, blog, leads, SEO/AI files, EN/AR/FR, 20 tests. |
