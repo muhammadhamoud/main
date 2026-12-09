@@ -6,7 +6,7 @@
   </a>
   <div class="flex flex-1 flex-col p-6">
     <p class="flex flex-wrap items-center gap-x-2 text-xs text-ink-3">
-      {% if post.category %}<span class="font-semibold uppercase tracking-wider text-brand-700">{{ post.category.label }}</span><span aria-hidden="true">·</span>{% endif %}
+      {% if post.category %}<span class="eyebrow eyebrow-sm">{{ post.category.label }}</span><span aria-hidden="true">·</span>{% endif %}
       <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j M Y" }}</time>
       {% if post.language != LANG %}<span class="chip !py-0">{{ post.get_language_display }}</span>{% endif %}
     </p>

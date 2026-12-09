@@ -36,7 +36,7 @@
         <p class="index reveal">{{ forloop.counter|stringformat:"02d" }} / {{ reports|length|stringformat:"02d" }}</p>
         <h2 class="reveal mt-4 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">{{ r.title }}</h2>
         <p class="reveal mt-4 text-lg leading-relaxed text-ink-2">{{ r.text }}</p>
-        <p class="reveal mt-8 text-xs font-semibold uppercase tracking-[.14em] text-ink-3">{% translate "Answers questions like" %}</p>
+        <p class="eyebrow reveal mt-8">{% translate "Answers questions like" %}</p>
         <ul class="reveal mt-3 space-y-2">
           {% for q in r.questions %}<li class="rounded-xl bg-card px-4 py-3 text-[.95rem] ring-1 ring-line">{{ q }}</li>{% endfor %}
         </ul>

@@ -19,7 +19,7 @@
     <div class="wrap max-w-4xl pb-12 pt-10 sm:pt-14">
       {% include 'partials/crumbs.html' %}
       <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-3">
-        {% if post.category %}<a href="{% url 'blog:category' post.category.slug %}" class="font-semibold uppercase tracking-wider text-brand-700">{{ post.category.label }}</a><span aria-hidden="true">·</span>{% endif %}
+        {% if post.category %}<a href="{% url 'blog:category' post.category.slug %}" class="eyebrow hover:brightness-110">{{ post.category.label }}</a><span aria-hidden="true">·</span>{% endif %}
         <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time><span aria-hidden="true">·</span>
         <span>{{ post.reading_time }} {% translate "min read" %}</span>
       </p>

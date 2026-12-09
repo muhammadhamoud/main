@@ -176,6 +176,8 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
   .dark .eyebrow { box-shadow: 0 6px 16px -10px color-mix(in srgb, currentColor 60%, transparent); }
   [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .82rem; }
+  .eyebrow-sm { @apply gap-1.5 py-0.5 ps-2 pe-2.5 text-[.64rem] tracking-[.12em]; }
+  .eyebrow-sm::before { @apply size-1; }
   .eyebrow-plain { @apply rounded-none border-0 p-0 text-[.74rem] tracking-[.16em]; background: none; box-shadow: none; }
   .eyebrow-plain::before { display: none; }
   .index { @apply font-mono text-xs text-ink-3 tabular-nums; }
