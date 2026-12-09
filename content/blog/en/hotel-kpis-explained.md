@@ -53,7 +53,7 @@ Occupancy is down. ADR is up a lot. RevPAR is up 8%. The hotel chose rate over v
 ## Beyond the big three
 
 - **TRevPAR**: total revenue per available room, including F&B and other departments.
-- **GOPPAR**: gross operating profit per available room. The number that tells you if growth actually pays.
+- **GOPPAR**: gross operating profit per available room. It tells you whether growth pays.
 - **Market share indices**: your occupancy, ADR and RevPAR against your competitive set.
 
 ## Compare fairly

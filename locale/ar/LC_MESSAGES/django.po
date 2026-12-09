@@ -131,8 +131,8 @@ msgid "One property or an enterprise, the platform is the same. You pay for what
 msgstr "عقار واحد أو مؤسسة كاملة، المنصة نفسها. تدفع مقابل ما تستخدمه، ويمكنك المغادرة خلال أول 30 يومًا واسترداد أموالك."
 
 #: templates/pages/about.html
-msgid "AI forecasting is here today. More data sources and smarter insights are on the way. We are building for what's next, with you."
-msgstr "التوقّعات بالذكاء الاصطناعي متاحة اليوم. ومصادر بيانات أكثر ورؤى أذكى في الطريق. نبني لما هو قادم، معك."
+msgid "AI forecasting is here today, and more data sources are on the way. We are building for what's next, with you."
+msgstr "التوقّعات بالذكاء الاصطناعي متاحة اليوم، ومصادر بيانات أكثر في الطريق. نبني لما هو قادم، معك."
 
 #: templates/pages/about.html
 msgid "Company"
@@ -427,8 +427,8 @@ msgid "Like for like, always"
 msgstr "مقارنة متكافئة دائمًا"
 
 #: templates/pages/home.html
-msgid "Comparisons with budget, forecast and last year only count properties with data for the whole period. No flattering gaps."
-msgstr "المقارنة مع الميزانية والتوقّعات والعام الماضي تحتسب فقط العقارات التي لديها بيانات للفترة كاملة. لا فجوات مضلِّلة."
+msgid "Comparisons with budget, forecast and last year only count properties with data for the whole period, so a missing day never flatters the total."
+msgstr "المقارنة مع الميزانية والتوقّعات والعام الماضي تحتسب فقط العقارات التي لديها بيانات للفترة كاملة، فلا يجمّل يومٌ ناقص الإجمالي."
 
 #: templates/pages/home.html
 msgid "From one property to the group"
@@ -599,8 +599,8 @@ msgid "Pay for what you need."
 msgstr "ادفع مقابل ما تحتاجه."
 
 #: templates/pages/home.html
-msgid "Nothing more."
-msgstr "لا أكثر."
+msgid "Add more any time."
+msgstr "أضف المزيد في أي وقت."
 
 #: templates/pages/home.html
 msgid "Start with a plan, then add any report area or data feed. You are never boxed into a package."
@@ -643,8 +643,8 @@ msgid "Solutions for hotel groups"
 msgstr "حلول المجموعات الفندقية"
 
 #: templates/pages/home.html
-msgid "No guest PII. Ever."
-msgstr "بلا بيانات شخصية للنزلاء. أبدًا."
+msgid "We never collect guest PII."
+msgstr "لا نجمع أي بيانات شخصية للنزلاء."
 
 #: templates/pages/home.html
 msgid "Read-only collection."
@@ -735,12 +735,12 @@ msgid "Last updated"
 msgstr "آخر تحديث"
 
 #: templates/pages/platform.html
-msgid "Everything you need to read your business. <em>Nothing you don't.</em>"
-msgstr "كل ما تحتاجه لقراءة أعمالك. <em>ولا شيء زائد.</em>"
+msgid "Everything you need to read your business, <em>in one login.</em>"
+msgstr "كل ما تحتاجه لقراءة أعمالك، <em>بتسجيل دخول واحد.</em>"
 
 #: templates/pages/platform.html
-msgid "Six parts, one login, built on the data your systems already hold."
-msgstr "ستة أجزاء، وتسجيل دخول واحد، مبنية على البيانات الموجودة في أنظمتك."
+msgid "Dashboard, reports, forecast, mappings, data health and users, built on the data your systems already hold."
+msgstr "لوحة المؤشرات والتقارير والتوقّعات والربط وسلامة البيانات والمستخدمون، مبنية على البيانات الموجودة في أنظمتك."
 
 #: templates/pages/platform.html
 msgid "Also included."
@@ -751,8 +751,8 @@ msgid "Coming soon"
 msgstr "قريبًا"
 
 #: templates/pages/pricing.html
-msgid "Pay for what you need. <em>Nothing more.</em>"
-msgstr "ادفع مقابل ما تحتاجه. <em>لا أكثر.</em>"
+msgid "Pay for what you need. <em>Add more any time.</em>"
+msgstr "ادفع مقابل ما تحتاجه. <em>أضف المزيد في أي وقت.</em>"
 
 #: templates/pages/pricing.html
 msgid "Pick a plan to start. Add any report area or data feed whenever you need it. 30-day money-back guarantee."
@@ -1467,16 +1467,16 @@ msgid "Forecast & Budget"
 msgstr "التوقّعات والميزانية"
 
 #: apps/web/catalog.py
-msgid "Look ahead with confidence: forecasts, budgets and the business on the books in one forward view."
-msgstr "انظر إلى الأمام بثقة: التوقّعات والميزانيات والأعمال المحجوزة في عرض مستقبلي واحد."
+msgid "Forecasts, budgets and the business on the books in one forward view."
+msgstr "التوقّعات والميزانيات والأعمال المحجوزة في عرض مستقبلي واحد."
 
 #: apps/web/catalog.py
 msgid "Profitability & Cost"
 msgstr "الربحية والتكاليف"
 
 #: apps/web/catalog.py
-msgid "Revenue is only half the story. See what each hotel, department and guest really leaves on the bottom line."
-msgstr "الإيرادات نصف القصة فقط. اعرف ما يتركه كل فندق وقسم ونزيل فعلًا في صافي الربح."
+msgid "What each hotel, department and guest leaves on the bottom line once costs are counted."
+msgstr "ما يتركه كل فندق وقسم ونزيل في صافي الربح بعد احتساب التكاليف."
 
 #: apps/web/catalog.py
 msgid "Finance & Receivables"
@@ -1491,16 +1491,16 @@ msgid "Business Mix"
 msgstr "مزيج الأعمال"
 
 #: apps/web/catalog.py
-msgid "The mix behind the numbers: who is staying, at what price, and what that mix is really worth."
-msgstr "المزيج خلف الأرقام: من يقيم، وبأي سعر، وكم يساوي هذا المزيج فعلًا."
+msgid "The mix behind the numbers: who is staying, at what price, and what that mix is worth."
+msgstr "المزيج خلف الأرقام: من يقيم، وبأي سعر، وكم يساوي هذا المزيج."
 
 #: apps/web/catalog.py
 msgid "Distribution & Channels"
 msgstr "التوزيع والقنوات"
 
 #: apps/web/catalog.py
-msgid "Know which doors your guests come through, what each one really costs and where to push next."
-msgstr "اعرف من أي الأبواب يأتي نزلاؤك، وكم يكلّف كل باب فعلًا، وأين تدفع بعد ذلك."
+msgid "Which channels your guests book through, what each one costs and where to push next."
+msgstr "القنوات التي يحجز عبرها نزلاؤك، وكم تكلّف كل قناة، وأين تدفع بعد ذلك."
 
 #: apps/web/catalog.py
 msgid "Marketing & Digital"
@@ -1515,8 +1515,8 @@ msgid "Accounts & Partners"
 msgstr "الحسابات والشركاء"
 
 #: apps/web/catalog.py
-msgid "Turn account data into negotiating power: who produces, who is slipping and who deserves a better deal."
-msgstr "حوّل بيانات الحسابات إلى قوة تفاوض: من ينتج، ومن يتراجع، ومن يستحق صفقة أفضل."
+msgid "Account production for your next negotiation: who produces, who is slipping and who deserves a better deal."
+msgstr "إنتاج الحسابات لمفاوضتك القادمة: من ينتج، ومن يتراجع، ومن يستحق صفقة أفضل."
 
 #: apps/web/catalog.py
 msgid "Guest Insights"
@@ -1539,16 +1539,16 @@ msgid "Quality & Reputation"
 msgstr "الجودة والسمعة"
 
 #: apps/web/catalog.py
-msgid "What guests say and what inspectors find, side by side with the numbers, so quality becomes a revenue lever."
-msgstr "ما يقوله النزلاء وما يجده المفتشون، جنبًا إلى جنب مع الأرقام، لتصبح الجودة رافعة للإيرادات."
+msgid "What guests say and what inspectors find, side by side with the numbers, so you see what quality is worth in revenue."
+msgstr "ما يقوله النزلاء وما يجده المفتشون، جنبًا إلى جنب مع الأرقام، لترى قيمة الجودة في الإيرادات."
 
 #: apps/web/catalog.py
 msgid "Sustainability & ESG"
 msgstr "الاستدامة والحوكمة البيئية والاجتماعية"
 
 #: apps/web/catalog.py
-msgid "Prove your progress to owners, brands and guests: the footprint of every stay, measured and falling."
-msgstr "أثبت تقدّمك للملاك والعلامات والنزلاء: بصمة كل إقامة، مقاسة ومتراجعة."
+msgid "The footprint of every stay, measured, for owners, brands and guests."
+msgstr "بصمة كل إقامة، مقاسة، للملاك والعلامات والنزلاء."
 
 #: apps/web/catalog.py
 msgid "Source Markets"
@@ -1579,8 +1579,8 @@ msgid "Labour & Productivity"
 msgstr "العمالة والإنتاجية"
 
 #: apps/web/catalog.py
-msgid "Match every shift to the business on the books. The right team for the day, with no money left on the table."
-msgstr "طابِق كل مناوبة مع الأعمال المحجوزة. الفريق المناسب لليوم، دون هدر."
+msgid "Match every shift to the business on the books, so labour cost follows demand."
+msgstr "طابِق كل مناوبة مع الأعمال المحجوزة، لتتبع تكلفة العمالة الطلب."
 
 #: apps/web/catalog.py
 msgid "Pricing Intelligence"
@@ -1611,8 +1611,8 @@ msgid "Cancellations & No-Shows"
 msgstr "الإلغاءات وعدم الحضور"
 
 #: apps/web/catalog.py
-msgid "Protect the business you thought you had: who cancels, when, why and what it costs."
-msgstr "احمِ الأعمال التي ظننت أنها لديك: من يلغي، ومتى، ولماذا، وكم يكلّف ذلك."
+msgid "Cancellations and no-shows: who cancels, when, why and what it costs."
+msgstr "الإلغاءات وعدم الحضور: من يلغي، ومتى، ولماذا، وكم يكلّف ذلك."
 
 #: apps/web/catalog.py
 msgid "Ancillary & Packages"
@@ -2579,8 +2579,8 @@ msgid "Portfolio reporting for hotel groups and management companies"
 msgstr "تقارير المحافظ لمجموعات الفنادق وشركات الإدارة"
 
 #: apps/web/copy.py
-msgid "Many properties. <em>One version of the truth.</em>"
-msgstr "عقارات كثيرة. <em>نسخة واحدة من الحقيقة.</em>"
+msgid "Many properties. <em>The same rules for all.</em>"
+msgstr "عقارات كثيرة. <em>القواعد نفسها للجميع.</em>"
 
 #: apps/web/copy.py
 msgid "Every property mapped to the same codes, every number on the same rules. Compare fairly, from one place."
@@ -2631,8 +2631,8 @@ msgid "Covers, checks and spend, <em>next to the rooms.</em>"
 msgstr "الأغطية والفواتير والإنفاق، <em>بجانب الغرف.</em>"
 
 #: apps/web/copy.py
-msgid "Restaurants, bars and outlets in the same place as your rooms data. F&B becomes part of the commercial picture."
-msgstr "المطاعم والبارات والمنافذ في المكان نفسه مع بيانات الغرف. تصبح الأطعمة والمشروبات جزءًا من الصورة التجارية."
+msgid "Restaurants, bars and outlets sit next to your rooms data, so the revenue meeting covers both."
+msgstr "المطاعم والبارات والمنافذ إلى جانب بيانات الغرف، فيغطي اجتماع الإيرادات الاثنين معًا."
 
 #: apps/web/copy.py
 msgid "Restaurant and F&B reporting for hotels and standalone restaurants: revenue by outlet and meal period, covers, spend per guest and capture rate."
@@ -2811,8 +2811,8 @@ msgid "Built for what's next"
 msgstr "مبني لما هو قادم"
 
 #: apps/web/copy.py
-msgid "AI forecasting today, more data sources tomorrow. The platform grows with you."
-msgstr "توقّعات الذكاء الاصطناعي اليوم، ومصادر بيانات أكثر غدًا. المنصة تنمو معك."
+msgid "AI forecasting today, and more data sources on the way."
+msgstr "توقّعات الذكاء الاصطناعي اليوم، ومصادر بيانات أكثر في الطريق."
 
 #: apps/web/copy.py
 msgid "Are we ahead of budget this month?"
@@ -2951,8 +2951,8 @@ msgid "Like for like"
 msgstr "مقارنة متكافئة"
 
 #: apps/web/copy.py
-msgid "Only properties with data for the whole period count. Comparisons stay fair."
-msgstr "لا تُحتسب إلا العقارات التي لديها بيانات للفترة كاملة، فتبقى المقارنات عادلة."
+msgid "Only properties with data for the whole period count, so one late property cannot skew a comparison."
+msgstr "لا تُحتسب إلا العقارات التي لديها بيانات للفترة كاملة، فلا يمكن لعقار متأخر أن يشوّه المقارنة."
 
 #: apps/web/copy.py
 msgid "One property or all"
@@ -2983,8 +2983,8 @@ msgid "Filtered by access"
 msgstr "مُصفّاة حسب الصلاحيات"
 
 #: apps/web/copy.py
-msgid "Everyone sees their own properties. Nobody sees more."
-msgstr "يرى كل شخص عقاراته فقط، ولا أحد يرى أكثر من ذلك."
+msgid "Everyone sees their own properties and no others."
+msgstr "يرى كل شخص عقاراته فقط دون غيرها."
 
 #: apps/web/copy.py
 msgid "Same numbers everywhere"

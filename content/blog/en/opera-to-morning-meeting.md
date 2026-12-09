@@ -1,7 +1,7 @@
 ---
 title: From Opera to the morning meeting: what happens to your data overnight
 slug: opera-to-morning-meeting
-description: A plain account of the journey from a nightly Opera extract to a dashboard that is ready before the team arrives, and the checks along the way.
+description: How a nightly Opera extract becomes a dashboard that is ready before the team arrives, and the checks along the way.
 category: pms
 author: zyenth-team
 tags: Opera, data quality, SFTP
@@ -43,6 +43,6 @@ The dashboard reads the loaded data directly, and the business intelligence repo
 
 The *Data management* page shows each property's file for each business date: loaded, late or missing. The dashboard shows each hotel's latest Opera business date, so if one property is a day behind, you see it next to the numbers, not after the meeting.
 
-## Why this matters
+## Where reporting problems come from
 
-Most reporting problems are not calculation errors. They are a missing day, a file loaded twice, or a code nobody mapped. Making each of those visible is what lets a revenue manager say "these numbers are right" with confidence.
+Most reporting problems are not calculation errors. They are a missing day, a file loaded twice, or a code nobody mapped. Zyenth shows each of these, so the revenue manager can check the data before the meeting.

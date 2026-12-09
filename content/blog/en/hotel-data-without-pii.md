@@ -1,5 +1,5 @@
 ---
-title: Revenue management without guest PII: the data you actually need
+title: Revenue management without guest PII: the data you need
 slug: hotel-data-without-pii
 description: You do not need guest names, e-mails or phone numbers to run revenue management. Here is the data that matters, and why keeping personal data out is the safer choice.
 category: data

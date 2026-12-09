@@ -33,7 +33,7 @@ You do not need every POS detail. Start with:
 
 **Group and event quotes.** Judge each enquiry on its total value, not its room rate.
 
-**Packages.** See which packages actually lift spend, and which only give away breakfast.
+**Packages.** See which packages lift spend, and which only give away breakfast.
 
 **Segment pricing.** Find the segments that spend more than their rate suggests, and protect them on busy nights.
 

@@ -33,8 +33,7 @@ GUIDES = {
         'related': ['segment-mix-analysis', 'displacement-analysis', 'segment-profitability'],
     },
     'rate-code-performance': {
-        'lead': 'Rate Plan Performance shows every rate plan\'s production, price and trend. The plans nobody books are exposed '
-                'for a clean-up.',
+        'lead': 'Rate Plan Performance shows every rate plan\'s production, price and trend, including the plans nobody books, so you can remove them.',
         'ask': ['Which rate plans produce the most?',
                 'Which plans are rarely or never used?',
                 'Is a plan\'s rate drifting?'],
@@ -61,8 +60,7 @@ GUIDES = {
         'related': ['segment-mix-analysis', 'length-of-stay-patterns', 'guest-profile'],
     },
     'mix-shift': {
-        'lead': 'Mix Shift Over Time shows, month by month, which segments are taking share and which are losing it. The early '
-                'signal of a market change.',
+        'lead': 'Mix Shift Over Time shows, month by month, which segments are taking share and which are losing it, often the first sign of a market change.',
         'ask': ['Which segments gain share month after month?',
                 'Which are declining?',
                 'When did the shift start?'],
@@ -90,8 +88,7 @@ GUIDES = {
         'related': ['direct-vs-ota-performance', 'channel-net-revenue', 'channel-shift'],
     },
     'direct-vs-ota-performance': {
-        'lead': 'Direct vs Intermediaries follows the battle for the direct booking: share, booking window and value per stay, '
-                'your own channels against third parties.',
+        'lead': 'Direct vs Intermediaries compares your own channels with third parties: share, booking window and value per stay.',
         'ask': ['What share of business is direct?',
                 'Do direct guests book earlier or stay longer?',
                 'What is a direct stay worth compared with one through an intermediary?'],
@@ -104,8 +101,7 @@ GUIDES = {
         'related': ['channel-contribution', 'channel-net-revenue', 'brand-website-performance'],
     },
     'channel-cost-of-acquisition': {
-        'lead': 'Net Value After Commission shows what each booking really leaves you once commission is paid, by channel, '
-                'agent and source, from the commissions actually paid.',
+        'lead': 'Net Value After Commission shows what each booking leaves you after commission, by channel, agent and source, using the commission paid.',
         'ask': ['What does each channel cost us?',
                 'Which agents and sources leave the most after commission?',
                 'How much commission do we pay in total?'],
@@ -132,7 +128,7 @@ GUIDES = {
         'related': ['channel-contribution', 'channel-shift', 'segment-mix-analysis'],
     },
     'channel-shift': {
-        'lead': 'Channel Shift spots guests moving between channels year on year, before the commission bill does.',
+        'lead': 'Channel Shift finds guests moving between channels year on year, so you see the shift before the commission bill grows.',
         'ask': ['Are guests moving from direct to intermediaries, or the other way?',
                 'Which channels gain at the expense of others?',
                 'What does the shift cost?'],
@@ -245,8 +241,7 @@ GUIDES = {
         'related': ['brand-website-performance', 'marketing-attribution', 'digital-campaign-roi'],
     },
     'marketing-attribution': {
-        'lead': 'Marketing Attribution follows the path from first click to stay across channels and campaigns, so every '
-                'booking is credited to what really won it.',
+        'lead': 'Marketing Attribution follows the path from first click to stay across channels and campaigns, so every booking is credited to what brought it in.',
         'ask': ['Which channels start the journey and which close it?',
                 'How much value does each channel deserve?',
                 'Are we over-crediting the last click?'],
@@ -359,8 +354,7 @@ GUIDES = {
         'related': ['repeat-guests', 'family-travel', 'nationality-residency-mix'],
     },
     'repeat-guests': {
-        'lead': 'Repeat Guests shows who comes back, how often and to which of your hotels: your most loyal guests by profile, '
-                'not by guesswork.',
+        'lead': 'Repeat Guests shows who comes back, how often and to which of your hotels: your most loyal guests, by profile number.',
         'ask': ['What share of guests are repeat guests?',
                 'How often do they return?',
                 'Do they move between our hotels?'],
@@ -374,8 +368,7 @@ GUIDES = {
         'related': ['guest-lifetime-value', 'audience-builder', 'channel-shift'],
     },
     'guest-lifetime-value': {
-        'lead': 'Guest Lifetime Value shows the total value of each guest across every stay and every hotel in the group. Find '
-                'the people worth knowing personally.',
+        'lead': 'Guest Lifetime Value shows the total value of each guest across every stay and every hotel in the group. Find the guests worth most to the group.',
         'ask': ['Which guests are worth the most to us?',
                 'How is value spread across our guests?',
                 'Where do high-value guests stay?'],
@@ -403,8 +396,7 @@ GUIDES = {
     },
     # ---------------------------------------------------------------- Loyalty & Membership
     'loyalty-contribution': {
-        'lead': 'Loyalty Contribution shows the share of stays and value from each programme and tier against non-members. Proof '
-                'of what the programme delivers.',
+        'lead': 'Loyalty Contribution shows the share of stays and value from each programme and tier against non-members.',
         'ask': ['What share of business comes from members?',
                 'How much do members pay compared with non-members?',
                 'Which tiers contribute most?'],
@@ -457,7 +449,7 @@ GUIDES = {
         'related': ['redemption-impact', 'loyalty-contribution', 'tier-behaviour'],
     },
     'redemption-impact': {
-        'lead': 'Redemption Impact shows what reward nights really cost and bring: the rooms they take on busy nights, the '
+        'lead': 'Redemption Impact shows what reward nights cost and bring: the rooms they take on busy nights, the '
                 'reimbursement against your own rate, and the spend members add on top.',
         'ask': ['Do reward nights displace paying guests?',
                 'Is the reimbursement fair against our rate?',

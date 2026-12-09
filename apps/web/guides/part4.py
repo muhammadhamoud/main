@@ -37,8 +37,7 @@ GUIDES = {
         'related': ['brand-standard-audit', 'online-reputation', 'meeting-minutes'],
     },
     'brand-standard-audit': {
-        'lead': 'Brand Standard Audit shows compliance with each brand standard, hotel by hotel, with open findings and how fast '
-                'they close. Protect the brand promise across the portfolio.',
+        'lead': 'Brand Standard Audit shows compliance with each brand standard, hotel by hotel, with open findings and how fast they close.',
         'ask': ['How compliant is each hotel?',
                 'Which findings are still open?',
                 'How quickly are findings closed?'],
@@ -68,8 +67,7 @@ GUIDES = {
         'related': ['water-waste', 'carbon-footprint', 'esg-scorecard'],
     },
     'water-waste': {
-        'lead': 'Water & Waste shows water used and waste produced per guest night, with recycling rates. Targets your teams can '
-                'see and beat.',
+        'lead': 'Water & Waste shows water used and waste produced per guest night, with recycling rates, against your targets.',
         'ask': ['How much water do we use per guest night?',
                 'How much waste do we produce, and how much is recycled?',
                 'Which hotels improve?'],
@@ -111,8 +109,7 @@ GUIDES = {
     },
     # ---------------------------------------------------------------- Source Markets
     'geo-source-performance': {
-        'lead': 'The Source Market Map puts every feeder country on one map with its stays, value and trend. See at a glance '
-                'which markets carry your hotels.',
+        'lead': 'The Source Market Map puts every feeder country on one map with its stays, value and trend, showing which markets your hotels depend on.',
         'ask': ['Which countries do our guests come from?',
                 'Which markets bring the most revenue?',
                 'Which are growing?'],
@@ -223,8 +220,7 @@ GUIDES = {
         'related': ['upgrades-upsell', 'premium-rooms-performance', 'tier-behaviour'],
     },
     'upgrades-upsell': {
-        'lead': 'Paid Upsell shows guests who paid to move up, at booking or at check-in: how many, at what premium and for which '
-                'room types. Grow the easy revenue.',
+        'lead': 'Paid Upsell shows guests who paid to move up, at booking or at check-in: how many, at what premium and for which room types.',
         'ask': ['How many guests pay to upgrade?',
                 'How much extra do they pay?',
                 'Which room types sell best as upsell?'],
@@ -292,8 +288,7 @@ GUIDES = {
     },
     # ---------------------------------------------------------------- Operations & Housekeeping
     'daily-workload': {
-        'lead': 'The Daily Workload Planner shows arrivals, departures and stay-overs for every day ahead, by floor and room type. '
-                'Staff the front desk and housekeeping to the real day.',
+        'lead': 'The Daily Workload Planner shows arrivals, departures and stay-overs for every day ahead, by floor and room type, so you can staff the front desk and housekeeping.',
         'ask': ['How many arrivals and departures do we have each day?',
                 'How many rooms need cleaning?',
                 'Which days are heaviest?'],
@@ -347,7 +342,7 @@ GUIDES = {
         'related': ['out-of-order-impact', 'demand-trends', 'out-of-order-rooms'],
     },
     'early-late-checks': {
-        'lead': 'Early Arrivals & Late Departures shows when guests really arrive and leave against the standard times. Sell '
+        'lead': 'Early Arrivals & Late Departures shows when guests arrive and leave, against the standard check-in and check-out times. Sell '
                 'early check-in and late check-out where demand already exists.',
         'ask': ['How many guests arrive early or leave late?',
                 'On which days?',
@@ -376,8 +371,7 @@ GUIDES = {
         'related': ['hours-per-occupied-room', 'overtime-agency', 'departmental-pl'],
     },
     'hours-per-occupied-room': {
-        'lead': 'Hours per Occupied Room shows paid hours per occupied room, cover or arrival, trended and compared across the '
-                'portfolio. The productivity standard for every team.',
+        'lead': 'Hours per Occupied Room shows paid hours per occupied room, cover or arrival, trended and compared across the portfolio.',
         'ask': ['How many hours does each occupied room take?',
                 'How do hotels compare?',
                 'Is productivity improving?'],
@@ -445,7 +439,7 @@ GUIDES = {
         'related': ['rate-position-vs-compset', 'direct-vs-ota-performance', 'bar-rate-position'],
     },
     'bar-rate-position': {
-        'lead': 'The Rate Ladder shows the price actually sold per room type and night against what was planned. Spot dates where '
+        'lead': 'The Rate Ladder shows the price sold per room type and night against what was planned. Spot dates where '
                 'you sold too cheap or too dear.',
         'ask': ['What rate did we actually sell each night?',
                 'Where did we sell below plan?',
@@ -614,8 +608,7 @@ GUIDES = {
         'related': ['catering-banquet-revenue', 'event-pipeline', 'total-event-value'],
     },
     'lost-event-business': {
-        'lead': 'Lost & Turned-Away Events shows events lost or turned away and why: dates, price or space. The demand you could '
-                'not take, made visible.',
+        'lead': 'Lost & Turned-Away Events shows events lost or turned away and why: dates, price or space.',
         'ask': ['How much event business did we lose?',
                 'Why: dates, price or space?',
                 'Which competitors won it?'],
@@ -671,8 +664,7 @@ GUIDES = {
         'related': ['guarantee-risk', 'wash-analysis', 'cancellation-analysis'],
     },
     'wash-analysis': {
-        'lead': 'Wash Analysis shows how much business washes away between booking and arrival, for groups and individuals, so '
-                'forecasts and overbooking start from the real figure.',
+        'lead': 'Wash Analysis shows how much business washes away between booking and arrival, for groups and individuals, so forecasts and overbooking start from the measured figure.',
         'ask': ['How much of what is booked actually arrives?',
                 'Is wash higher for groups?',
                 'Which segments wash most?'],
@@ -754,7 +746,7 @@ GUIDES = {
         'related': ['events-impact', 'hot-cold-dates', 'smart-pricing'],
     },
     'supply-availability': {
-        'lead': 'Capacity & Supply shows the rooms you can actually sell each night after out-of-order rooms and group holds, so '
+        'lead': 'Capacity & Supply shows the rooms you can sell each night after out-of-order rooms and group holds, so '
                 'every decision starts from true capacity.',
         'ask': ['How many rooms can we really sell each night?',
                 'How much capacity is held by groups or out of order?'],

@@ -22,8 +22,7 @@ GUIDES = {
         'related': ['market-share-goals', 'fair-share-opportunity', 'rate-position-vs-compset'],
     },
     'market-share-goals': {
-        'lead': 'Market Share Goals sets a share target for every hotel against the index it actually achieved, with the gap '
-                'in money. It turns benchmarking into a goal the team owns.',
+        'lead': 'Market Share Goals sets a share target for every hotel against the index it achieved, with the gap in money.',
         'ask': ['What share target has each hotel been given?',
                 'Which hotels hit their target this month?',
                 'What is the gap worth in revenue?'],
@@ -37,8 +36,7 @@ GUIDES = {
         'related': ['market-share-str', 'fair-share-opportunity', 'owner-scorecard'],
     },
     'fair-share-opportunity': {
-        'lead': 'Fair Share Opportunity shows the revenue you would have earned at your fair share of the market against what '
-                'you did earn. It puts the size of the prize in money.',
+        'lead': 'Fair Share Opportunity shows the revenue you would have earned at your fair share of the market against what you did earn.',
         'ask': ['How much revenue are we missing compared with our fair share?',
                 'Which months and days hold the biggest opportunity?',
                 'Is the gap in occupancy or rate?'],
@@ -123,8 +121,7 @@ GUIDES = {
         'related': ['geo-source-performance', 'source-market-trends', 'segment-share-vs-market'],
     },
     'rate-position-vs-compset': {
-        'lead': 'Rate Position vs Comp Set shows your shopped rate against each competitor for every future night, and how '
-                'share moved with price. Price with the market in view.',
+        'lead': 'Rate Position vs Comp Set shows your shopped rate against each competitor for every future night, and how share moved with price.',
         'ask': ['Are we above or below each competitor on future nights?',
                 'Where is our price out of line with the set?',
                 'Did share move when our position changed?'],
@@ -138,8 +135,7 @@ GUIDES = {
         'related': ['rate-parity', 'smart-pricing', 'market-share-str'],
     },
     'reputation-vs-compset': {
-        'lead': 'Reputation vs Comp Set compares your review score and ranking with the competitive set over time, and how it '
-                'moves your rate premium. Reputation, benchmarked.',
+        'lead': 'Reputation vs Comp Set compares your review score and ranking with the competitive set over time, and how it moves your rate premium.',
         'ask': ['Is our review score above or below the set?',
                 'Is our ranking improving?',
                 'Does a better score let us charge more?'],
@@ -202,8 +198,7 @@ GUIDES = {
         'related': ['pace-analysis', 'booking-heatmap', 'booking-pickup'],
     },
     'booking-heatmap': {
-        'lead': 'The Booking Heatmap shows when bookings arrive against when guests stay, in one colour map. It reveals the '
-                'booking curve of every season at a glance.',
+        'lead': 'The Booking Heatmap shows when bookings arrive against when guests stay, in one colour map. It shows the booking curve of each season.',
         'ask': ['How far in advance are our busy periods booked?',
                 'When do bookings for summer start to come in?',
                 'Has the curve changed against last year?'],
@@ -230,8 +225,7 @@ GUIDES = {
         'related': ['booking-heatmap', 'length-of-stay-patterns', 'cancellation-analysis'],
     },
     'length-of-stay-patterns': {
-        'lead': 'Length of Stay & Arrival Day shows how long guests stay and which weekdays they arrive, so you can fill the '
-                'shoulder nights everyone else leaves empty.',
+        'lead': 'Length of Stay & Arrival Day shows how long guests stay and which weekdays they arrive, so you can fill the shoulder nights.',
         'ask': ['How long do guests stay by segment and season?',
                 'Which weekdays do most guests arrive?',
                 'Which nights are left empty between peaks?'],
@@ -279,8 +273,7 @@ GUIDES = {
         'related': ['daily-forecast', 'budget-tracker', 'owner-outlook'],
     },
     'system-vs-team-forecast': {
-        'lead': 'System vs Team Forecast puts the statistical forecast next to your team\'s own call, so the discussion is about '
-                'the difference, not the spreadsheet.',
+        'lead': 'System vs Team Forecast puts the statistical forecast next to your team\'s own call, so the meeting discusses where they differ.',
         'ask': ['Where does our forecast differ from the system\'s?',
                 'Why do we expect more or less?',
                 'Which version is in force?'],
@@ -294,7 +287,7 @@ GUIDES = {
         'related': ['forecast-accuracy', 'forecast-change-log', 'daily-forecast'],
     },
     'forecast-accuracy': {
-        'lead': 'Forecast Accuracy shows how close each forecast came to what actually happened, by horizon and hotel. Learn '
+        'lead': 'Forecast Accuracy shows how close each forecast came to what happened, by horizon and hotel. Learn '
                 'whose call to trust and when.',
         'ask': ['How accurate were our forecasts 7, 30 and 90 days before?',
                 'Was the system or the team more accurate?',
@@ -340,8 +333,7 @@ GUIDES = {
     },
     # ---------------------------------------------------------------- Profitability & Cost
     'gop-flow-through': {
-        'lead': 'GOP & Flow-Through shows how much of every extra dollar reaches gross operating profit, month by month and '
-                'hotel by hotel. It separates growth that pays from growth that costs.',
+        'lead': 'GOP & Flow-Through shows how much of every extra dollar reaches gross operating profit, month by month and hotel by hotel.',
         'ask': ['How much of our extra revenue reached profit?',
                 'Which hotels convert revenue into profit best?',
                 'Is our GOP margin improving?'],
@@ -427,8 +419,7 @@ GUIDES = {
     },
     # ---------------------------------------------------------------- Finance & Receivables
     'ar-ageing': {
-        'lead': 'Receivables Ageing lists every open city-ledger balance by account and age, with the overdue ones on top. '
-                'Collections start with the right call.',
+        'lead': 'Receivables Ageing lists every open city-ledger balance by account and age, with the overdue ones on top.',
         'ask': ['How much is owed to us, and by whom?',
                 'How much is overdue, and how long overdue?',
                 'Which accounts should we call today?'],
@@ -442,8 +433,7 @@ GUIDES = {
         'related': ['days-sales-outstanding', 'credit-exposure', 'deposits-prepayments'],
     },
     'days-sales-outstanding': {
-        'lead': 'Days to Cash shows how many days it takes each hotel, segment and account to pay, and whether that is '
-                'improving. Cash flow you can plan on.',
+        'lead': 'Days to Cash shows how many days it takes each hotel, segment and account to pay, and whether that is improving.',
         'ask': ['How long do our accounts take to pay?',
                 'Which hotels collect slowest?',
                 'Is it getting better?'],

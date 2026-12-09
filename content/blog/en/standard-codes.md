@@ -40,8 +40,8 @@ Each Opera code maps to exactly one standard code, per property. The same Opera 
 
 ## Keeping it up to date
 
-The hard part is not the first mapping, it is the new code someone creates next month. In Zyenth, new Opera codes appear automatically after the daily load, flagged as *to map*, and the dashboard shows the share of codes mapped. A code that isn't mapped still counts in totals; it just can't be placed in a segment until someone decides where it belongs.
+The first mapping is done once. After that, the work is the new codes people create every month. In Zyenth, new Opera codes appear automatically after the daily load, flagged as *to map*, and the dashboard shows the share of codes mapped. A code that isn't mapped still counts in totals; it just can't be placed in a segment until someone decides where it belongs.
 
 ## What you get
 
-Once codes are mapped, a segment report reads the same for every hotel. Corporate means corporate. Group means group. You can compare a resort with a city hotel, or put ten properties side by side, without reconciling labels first.
+Once codes are mapped, a segment report reads the same for every hotel, so you can compare a resort with a city hotel, or put ten properties side by side, without reconciling labels first.

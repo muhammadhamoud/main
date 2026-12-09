@@ -8,7 +8,7 @@ This policy covers **zyenth.com**, the public website. The Zyenth app (app.zyent
 
 ## What we collect
 
-- **When you send a form** (demo request or contact): your name, e-mail, company, job title, phone, country, number of hotels and your message, as you type them. We also keep the page you came from, the campaign tags in the link (utm), your browser's description and your IP address, to answer you and to stop spam.
+- **When you send a form** (demo request or contact): your name, e-mail, company, job title, phone, country, number of hotels, number of rooms, the PMS you use and your message, as you type them. On the demo form, phone, rooms, PMS and message are optional. We also keep the page you sent the form from, the site that linked you to us, the campaign tags in the link (utm), your browser's description and your IP address, to answer you and to stop spam.
 - **When you browse:** nothing that identifies you. If analytics is switched on, we use Plausible, which sets no cookies and stores no personal data.
 
 ## Why

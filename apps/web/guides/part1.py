@@ -6,7 +6,7 @@ GUIDES = {
     'executive-revenue-summary': {
         'lead': 'The Executive Summary is the page the general manager, the cluster leader and the owner open first. '
                 'It puts every department and every hotel on one screen, shows the trend behind each number and flags '
-                'what moved, so the morning meeting starts with the answers instead of the questions.',
+                'what moved, so the morning meeting starts from what changed.',
         'ask': ['How did yesterday, the month to date and the year to date close?',
                 'Which hotels and departments are ahead of budget, and which are behind?',
                 'Is the trend getting better or worse over the last weeks?',
@@ -30,8 +30,7 @@ GUIDES = {
     },
     'daily-flash': {
         'lead': 'The Daily Flash is yesterday in one glance: who arrived, who left, who is in house, what was taken and what '
-                'was picked up overnight. It is built to be read in two minutes, before the first coffee and before the '
-                'morning briefing.',
+                'was picked up overnight. It is short enough to read before the morning briefing.',
         'ask': ['How many rooms did we sell last night, and at what rate?',
                 'How many arrivals and departures did we have, and how many are expected today?',
                 'How much revenue did each department take yesterday?',
@@ -53,7 +52,7 @@ GUIDES = {
         'related': ['executive-revenue-summary', 'booking-pickup', 'daily-workload'],
     },
     'actual-vs-budget': {
-        'lead': 'Actual vs Budget shows the gap before month-end does. Actual results sit next to budget and forecast by day, '
+        'lead': 'Actual vs Budget puts actual results next to budget and forecast by day, '
                 'department and hotel, with the segments that opened or closed the gap, so you can act while the month is '
                 'still open.',
         'ask': ['Are we ahead or behind budget for the month so far?',
@@ -76,7 +75,7 @@ GUIDES = {
         'related': ['budget-tracker', 'monthly-forecast', 'owner-monthly-pack'],
     },
     'ytd-performance': {
-        'lead': 'The Year-to-Date Scorecard tells the story of the year so far: where you stand against plan and last year, '
+        'lead': 'The Year-to-Date Scorecard shows the year so far: where you stand against plan and last year, '
                 'which months and hotels carried the result, and which held it back.',
         'ask': ['How far ahead or behind plan are we for the year?',
                 'Which months made the difference?',
@@ -96,7 +95,7 @@ GUIDES = {
         'related': ['executive-revenue-summary', 'owner-scorecard', 'portfolio-leaderboard'],
     },
     'monthly-profitability': {
-        'lead': 'Department Mix shows where the money is really made: rooms, food and beverage, packages and everything '
+        'lead': 'Department Mix shows where the money is made: rooms, food and beverage, packages and everything '
                 'else, and how that balance is shifting over time and from hotel to hotel.',
         'ask': ['What share of revenue comes from rooms, and what share from everything else?',
                 'Is food and beverage growing or shrinking as a share?',
@@ -212,7 +211,7 @@ GUIDES = {
     },
     'segment-channel-movers': {
         'lead': 'Segment & Channel Movers shows which segments, channels and markets moved most since last week, up and '
-                'down. It gives the team the questions to ask partners and the places to focus.',
+                'down. The team uses it to decide which partners to call and where to focus.',
         'ask': ['Which segment grew or fell most since last week?',
                 'Which channel is sending more, or less, business?',
                 'Which source market is changing?',
@@ -247,7 +246,7 @@ GUIDES = {
     },
     'forecast-change-log': {
         'lead': 'The Forecast Change Log shows what changed in the forecast since last week and why: pickup, cancellations, '
-                'a new group or a team adjustment. No surprises at month-end.',
+                'a new group or a team adjustment.',
         'ask': ['How much did the forecast for each month change since last week?',
                 'Was the change caused by pickup, cancellations, groups or a manual adjustment?',
                 'Who changed the team forecast and when?',
@@ -283,7 +282,7 @@ GUIDES = {
     # ---------------------------------------------------------------- Strategies & Activities
     'meeting-minutes': {
         'lead': 'Meeting Minutes keeps every commercial meeting with its decisions, owners and deadlines, and what has been '
-                'done since. Nothing agreed is forgotten, and the next meeting starts from the open actions.',
+                'done since. The next meeting starts from the open actions.',
         'ask': ['What did we decide in the last meeting?',
                 'Who owns each action and by when?',
                 'Which actions are done, late or still open?',
@@ -302,7 +301,7 @@ GUIDES = {
         'lead': 'Strategies tracks each commercial strategy with its goal, period and hotels against the results it was meant '
                 'to move, so you can see which plans worked.',
         'ask': ['Which strategies are active, and for which hotels?',
-                'Did the measure the strategy targeted actually move?',
+                'Did the measure the strategy targeted move?',
                 'Which strategies delivered, and which did not?',
                 'What should we repeat next season?'],
         'shows': [('Strategy list', 'Goal, period, hotels and owner for each strategy.'),
@@ -315,8 +314,7 @@ GUIDES = {
         'related': ['activities', 'meeting-minutes', 'mix-shift'],
     },
     'activities': {
-        'lead': 'Activities records the campaigns, offers, sales trips and events your team carried out, with dates, owner '
-                'and the business that followed. Effort, measured.',
+        'lead': 'Activities records the campaigns, offers, sales trips and events your team carried out, with dates, owner and the business that followed.',
         'ask': ['What did the team do this month, and for which hotels?',
                 'What business followed each activity?',
                 'Which kinds of activity bring the most business?',
@@ -392,8 +390,7 @@ GUIDES = {
         'related': ['portfolio-leaderboard', 'owner-scorecard', 'owner-monthly-pack'],
     },
     'owner-business-mix-review': {
-        'lead': 'The Business Mix Review shows how the guest base is changing by segment, channel and market, and what it '
-                'means for the next budget. Strategy, in numbers.',
+        'lead': 'The Business Mix Review shows how the guest base is changing by segment, channel and market, and what it means for the next budget.',
         'ask': ['Is our business mix changing?',
                 'Which segments and markets are growing?',
                 'Are we becoming more dependent on expensive channels?',

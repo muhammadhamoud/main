@@ -1,5 +1,5 @@
 ---
-title: The owner monthly pack: what owners actually read
+title: The owner monthly pack: what owners read
 slug: owner-monthly-pack
 description: Owners do not want forty pages. They want to know how the month closed, why, and what happens next. A simple structure for an owner pack that gets read.
 category: revenue-management
@@ -9,7 +9,7 @@ date: 2026-12-04
 status: published
 translation_key: owner-monthly-pack
 ---
-Many owner packs run to forty pages. Most owners read two. Here is a structure built around the questions they actually ask.
+Many owner packs run to forty pages. Most owners read two. Here is a structure built around the questions they ask.
 
 ## Page 1: how did the month close?
 
@@ -40,7 +40,7 @@ Owners care about the future more than the past. Give them the outlook on page t
 
 ## Page 4: one property among many
 
-For owners with more than one asset: every property side by side, ranked against plan and against each other, on the same codes. Without standard codes, this page starts arguments instead of decisions.
+For owners with more than one asset: every property side by side, ranked against plan and against each other, on the same codes. Without standard codes, the meeting about this page turns into an argument about definitions.
 
 ## Everything else goes in the appendix
 

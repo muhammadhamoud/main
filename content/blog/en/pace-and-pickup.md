@@ -9,7 +9,7 @@ date: 2026-12-03
 status: published
 translation_key: pace-and-pickup
 ---
-Every revenue meeting starts with the same question: are we on track? Two numbers answer it better than any other. **Pickup** and **pace**.
+Every revenue meeting starts with the same question: are we on track? Two numbers answer it better than any other: pickup and pace.
 
 ## Pickup: what changed
 
@@ -31,7 +31,7 @@ Pace compares what is on the books today for a future night with what was on the
 
 If next Friday has 131 rooms on the books, and the same Friday last year had 118 rooms on the books eight days before arrival, you are 13 rooms ahead of pace.
 
-Pace answers the question owners and managers really ask: are we ahead or behind?
+Pace answers the question owners and managers ask most: are we ahead or behind?
 
 ## Read them together
 

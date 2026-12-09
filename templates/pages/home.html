@@ -69,7 +69,7 @@
       <div class="reveal card card-hover p-8 sm:p-10">
         <span class="mega-icon">{% icon 'layers' %}</span>
         <h3 class="h3 mt-8 text-xl">{% translate "Like for like, always" %}</h3>
-        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Comparisons with budget, forecast and last year only count properties with data for the whole period. No flattering gaps." %}</p>
+        <p class="mt-3 leading-relaxed text-ink-2">{% translate "Comparisons with budget, forecast and last year only count properties with data for the whole period, so a missing day never flatters the total." %}</p>
       </div>
       <div class="reveal card card-hover p-8 sm:p-10">
         <span class="mega-icon">{% icon 'grid' %}</span>
@@ -220,7 +220,7 @@
   <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
     <div class="lg:col-span-5">
       <p class="eyebrow reveal">{% translate "Pricing" %}</p>
-      <h2 class="h2 reveal mt-5">{% translate "Pay for what you need." %} <em>{% translate "Nothing more." %}</em></h2>
+      <h2 class="h2 reveal mt-5">{% translate "Pay for what you need." %} <em>{% translate "Add more any time." %}</em></h2>
       <p class="lead reveal mt-6">{% translate "Start with a plan, then add any report area or data feed. You are never boxed into a package." %}</p>
       <a href="{% url 'web:pricing' %}" class="btn-primary reveal mt-8">{% translate "See pricing" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
     </div>
@@ -269,7 +269,7 @@
 <section class="border-y border-line bg-card/60">
   <div class="wrap grid gap-8 py-14 md:grid-cols-4 md:items-center">
     <div class="md:col-span-1">
-      <p class="h3 text-xl">{% translate "No guest PII. Ever." %}</p>
+      <p class="h3 text-xl">{% translate "We never collect guest PII." %}</p>
       <a href="{% url 'web:data' %}" class="link-arrow mt-3 text-sm">{% translate "What we collect" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
     <div class="flex gap-3 text-sm text-ink-2">{% icon 'eye' 'h-6 w-6 shrink-0 text-brand-700' %}<p><b class="text-ink">{% translate "Read-only collection." %}</b> {% translate "We never write to your systems." %}</p></div>

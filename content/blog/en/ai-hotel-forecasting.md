@@ -12,7 +12,7 @@ translation_key: ai-hotel-forecasting
 ---
 "AI forecasting" is on every brochure. Here is what it means in practice for a hotel, what it does well, and what it cannot do without you.
 
-## What the model actually does
+## What the model does
 
 A machine-learning forecast looks at what happened before and learns patterns. For a hotel, the inputs are usually:
 
@@ -37,13 +37,13 @@ From that, it estimates where each future night will end up: rooms, revenue, ADR
 
 **History.** The more seasons a model has seen, the better. One year is a start; two or three are better.
 
-**Your knowledge of the future.** A new contract, a renovation, a competitor closing. The model only knows what is in the data. That is why the best setup keeps a **system forecast** and lets the team keep its **own forecast versions** on top.
+**Your knowledge of the future.** A new contract, a renovation, a competitor closing. The model only knows what is in the data. That is why the best setup keeps a system forecast and lets the team keep its own forecast versions on top.
 
 ## Ask for the accuracy
 
 A forecast without a track record is a guess. Ask any vendor one question: *how accurate was the forecast for my hotel last quarter?*
 
-A good system tests every model on past months it did not see during training, and shows the result next to the forecast. Then you know when to trust it, and for which horizon. Accuracy at 7 days out is always better than at 90.
+A good system tests every model on past months it did not see during training, and shows the result next to the forecast. Then you know when to trust it, and for which horizon. Accuracy at 7 days out is usually better than at 90.
 
 ## Where it fits in the day
 
