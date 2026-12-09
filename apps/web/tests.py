@@ -228,6 +228,22 @@ class NewPagesTests(TestCase):
         self.assertNotIn('Hidden plan', html)
         self.assertIn('احترافي', self.client.get('/ar/pricing/').content.decode())
 
+    def test_only_quote_plans_say_talk_to_us(self):
+        from django.core.exceptions import ValidationError
+        from apps.web.models import Plan
+        Plan.objects.create(slug='starter', name='Starter', order=1, price_note='Talk to us')  # fixed, no price yet
+        Plan.objects.create(slug='essentials', name='Essentials', order=2, price=149, price_from=True,
+                            price_unit='per property')
+        Plan.objects.create(slug='enterprise', name='Enterprise', order=3, pricing='quote')
+        html = self.client.get('/pricing/').content.decode()
+        self.assertEqual(html.count('Talk to us'), 1)  # Enterprise only; the fixed plan's note is ignored
+        self.assertIn('Starting at', html)
+        self.assertIn('149', html)
+        self.assertIn('per property', html)
+        self.assertIn('ابتداءً من', self.client.get('/ar/pricing/').content.decode())
+        with self.assertRaises(ValidationError):
+            Plan(slug='x', name='X', pricing='quote', price=10).full_clean()
+
     def test_faqs_do_not_fall_back_to_english(self):
         Faq.objects.create(page='pricing', question='English only question?', answer='A.')
         self.assertContains(self.client.get('/pricing/'), 'English only question?')

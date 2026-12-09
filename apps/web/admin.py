@@ -66,13 +66,16 @@ class TestimonialAdmin(admin.ModelAdmin):
 
 @admin.register(Plan)
 class PlanAdmin(admin.ModelAdmin):
-    list_display = ['name', 'slug', 'price', 'currency', 'period', 'highlighted', 'order', 'is_active']
+    list_display = ['name', 'slug', 'pricing', 'price', 'currency', 'period', 'highlighted', 'order', 'is_active']
+    list_filter = ['pricing', 'is_active']
     list_editable = ['order', 'is_active', 'highlighted']
     prepopulated_fields = {'slug': ['name']}
     fieldsets = [
         (None, {'fields': ['name', 'slug', 'tagline', 'order', 'is_active', 'highlighted']}),
-        ('Price', {'fields': [('price', 'currency', 'period'), 'price_unit', 'price_note'],
-                   'description': 'Leave the price empty to show the price note instead (for example "Talk to us").'}),
+        ('Price', {'fields': ['pricing', ('price', 'currency', 'period'), 'price_from', 'price_unit', 'price_note'],
+                   'description': 'Fixed price: set the price, or leave it empty and no price is shown yet. '
+                                  'Custom quote (Enterprise): no price, the card shows the price note ("Talk to us"). '
+                                  'Unit examples: "per property", "per room".'}),
         ('Features', {'fields': ['features']}),
         ('Button', {'fields': ['cta_label', 'cta_url']}),
         ('Arabic (empty = English)', {'classes': ['collapse'], 'fields': ['name_ar', 'tagline_ar', 'price_unit_ar',

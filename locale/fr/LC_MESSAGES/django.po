@@ -763,6 +763,10 @@ msgid "Most popular"
 msgstr "Le plus choisi"
 
 #: templates/pages/pricing.html
+msgid "Starting at"
+msgstr "À partir de"
+
+#: templates/pages/pricing.html
 msgid "Pricing depends on the properties and reports you need."
 msgstr "Le prix dépend des établissements et des rapports dont vous avez besoin."
 

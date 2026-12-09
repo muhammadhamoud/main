@@ -13,14 +13,17 @@
         {% if p.highlighted %}<span class="absolute -top-3 start-8 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white dark:text-night">{% translate "Most popular" %}</span>{% endif %}
         <h2 class="text-xl font-semibold tracking-tight">{{ p.label }}</h2>
         <p class="mt-2 min-h-[3rem] text-ink-2">{{ p.tagline_text }}</p>
-        <p class="mt-6 flex items-baseline gap-1.5">
-          {% if p.price is not None %}
-            <span class="text-4xl font-bold tracking-tight" style="font-family:var(--font-display)"><span class="text-xl align-top">{{ p.currency }}</span> <span class="num">{{ p.price|floatformat:"-2g" }}</span></span>
-            <span class="text-sm text-ink-3">{{ p.period_text }}{% if p.unit_text %} · {{ p.unit_text }}{% endif %}</span>
-          {% else %}
-            <span class="text-3xl font-bold tracking-tight" style="font-family:var(--font-display)">{{ p.note_text|default:_("Talk to us") }}</span>
-          {% endif %}
+        <div class="mt-6 flex min-h-[3rem] items-end">{# same height on every card, so the buttons line up #}
+        {% if p.shows_price %}
+        <p class="flex flex-wrap items-baseline gap-x-1.5">
+          {% if p.price_from %}<span class="text-sm font-medium text-ink-3">{% translate "Starting at" %}</span>{% endif %}
+          <span class="text-4xl font-bold tracking-tight" style="font-family:var(--font-display)"><span class="text-xl align-top">{{ p.currency }}</span> <span class="num">{{ p.price|floatformat:"-2g" }}</span></span>
+          <span class="text-sm text-ink-3">{{ p.period_text }}{% if p.unit_text %} · {{ p.unit_text }}{% endif %}</span>
         </p>
+        {% elif p.is_quote %}
+        <p><span class="text-3xl font-bold tracking-tight" style="font-family:var(--font-display)">{{ p.note_text|default:_("Talk to us") }}</span></p>
+        {% endif %}
+        </div>
         <a href="{{ p.cta_href }}" class="{% if p.highlighted %}btn-primary{% else %}btn-light{% endif %} mt-7 w-full">{{ p.cta_text }}</a>
         <ul class="mt-8 space-y-3 border-t border-line pt-6 text-[.95rem] text-ink-2">
           {% for f in p.feature_list %}<li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %}<span>{{ f }}</span></li>{% endfor %}

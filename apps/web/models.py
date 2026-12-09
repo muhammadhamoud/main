@@ -3,6 +3,7 @@ SEO overrides per page, and customer proof (logos, testimonials). Customer secti
 something real: the site never shows placeholder logos or quotes."""
 from django.conf import settings
 from django.core.cache import cache
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils import translation
@@ -212,8 +213,10 @@ class Testimonial(models.Model):
 
 class Plan(models.Model):
     """A pricing plan on /pricing/. English fields are required; Arabic and French fall back to English when empty.
-    Leave the price empty to show the price note instead (for example "Talk to us")."""
+    A fixed-price plan shows its price, or no price line while the price is empty. Only a quote plan (Enterprise)
+    shows the price note ("Talk to us") instead of a price."""
     PERIODS = [('month', 'per month'), ('year', 'per year'), ('once', 'one-off')]
+    PRICING = [('fixed', 'Fixed price'), ('quote', 'Custom quote ("Talk to us")')]
     slug = models.SlugField(max_length=40, unique=True)
     order = models.PositiveSmallIntegerField(default=10)
     is_active = models.BooleanField(default=True)
@@ -224,13 +227,18 @@ class Plan(models.Model):
     tagline = models.CharField(max_length=140, blank=True)
     tagline_ar = models.CharField(max_length=140, blank=True)
     tagline_fr = models.CharField(max_length=140, blank=True)
-    price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    pricing = models.CharField(max_length=8, choices=PRICING, default='fixed',
+                               help_text='Fixed price: shows the price (or nothing while it is empty). '
+                                         'Custom quote: shows the price note, for Enterprise.')
+    price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,
+                                validators=[MinValueValidator(0)], help_text='Leave empty until the price is set.')
+    price_from = models.BooleanField('Starting price', default=False, help_text='Shows "From" before the price.')
     currency = models.CharField(max_length=3, default='USD')
     period = models.CharField(max_length=8, choices=PERIODS, default='month')
     price_unit = models.CharField(max_length=60, blank=True, help_text='e.g. "per property". Shown after the period.')
     price_unit_ar = models.CharField(max_length=60, blank=True)
     price_unit_fr = models.CharField(max_length=60, blank=True)
-    price_note = models.CharField(max_length=60, blank=True, help_text='Shown instead of a price when the price is empty.')
+    price_note = models.CharField(max_length=60, blank=True, help_text='Custom quote plans only. Empty = "Talk to us".')
     price_note_ar = models.CharField(max_length=60, blank=True)
     price_note_fr = models.CharField(max_length=60, blank=True)
     features = models.TextField(blank=True, help_text='One feature per line.')
@@ -246,6 +254,19 @@ class Plan(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.pricing == 'quote' and self.price is not None:
+            raise ValidationError({'price': 'A custom quote plan has no price. Clear it, or choose "Fixed price".'})
+
+    @property
+    def is_quote(self):
+        return self.pricing == 'quote'
+
+    @property
+    def shows_price(self):
+        return self.pricing == 'fixed' and self.price is not None
 
     def tr(self, field):
         lang = (translation.get_language() or 'en').split('-')[0]

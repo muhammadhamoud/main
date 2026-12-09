@@ -763,6 +763,10 @@ msgid "Most popular"
 msgstr "الأكثر طلبًا"
 
 #: templates/pages/pricing.html
+msgid "Starting at"
+msgstr "ابتداءً من"
+
+#: templates/pages/pricing.html
 msgid "Pricing depends on the properties and reports you need."
 msgstr "يعتمد السعر على العقارات والتقارير التي تحتاجها."
 
