@@ -234,6 +234,21 @@ class NewPagesTests(TestCase):
         self.assertIn(url, self.client.get('/reports/topline-financials/').content.decode())  # area page links it
         self.assertIn(url, self.client.get('/reports/').content.decode())  # catalogue links it
 
+    def test_every_report_has_an_animated_preview(self):
+        from apps.web import catalog, guides
+        from apps.web.guides.preview import build
+        kinds = set()
+        for g in catalog.GROUPS:
+            for slug, name, _d in g['reports']:
+                pv = build(slug, name, g['name'], guides.GUIDES[slug]['measures'])
+                self.assertEqual(pv, build(slug, name, g['name'], guides.GUIDES[slug]['measures']))  # same every time
+                kinds.add(pv['kind'])
+        self.assertGreaterEqual(len(kinds), 10)
+        html = self.client.get('/reports/booking-activity-patterns/booking-pickup/').content.decode()
+        self.assertIn('class="frame pv pv-pickup', html)
+        area = self.client.get('/reports/booking-activity-patterns/').content.decode()
+        self.assertEqual(area.count('class="frame pv '), 6)  # one compact preview per report card
+
     def test_guide_slugs_must_match(self):
         self.assertEqual(self.client.get('/reports/topline-financials/nope/').status_code, 404)
         self.assertEqual(self.client.get('/reports/benchmarking/daily-flash/').status_code, 404)  # wrong area

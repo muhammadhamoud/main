@@ -1,0 +1,154 @@
+{% load site_tags %}{# A looping preview of one report (apps/web/guides/preview.py). Fictional data. "compact" hides the KPI row. #}
+<div class="frame pv pv-{{ pv.kind }}{% if compact %} pv-compact{% endif %}" dir="ltr" lang="en" role="img" aria-label="{{ pv.title }}: animated preview with sample data">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="truncate font-semibold">{{ pv.title }}</span><span class="frame-url hidden sm:inline">{{ pv.context }}</span></div>
+  <div class="frame-body">
+    {% if pv.kpis and not compact %}
+    <div class="mb-2.5 grid gap-2.5" style="grid-template-columns:repeat({{ pv.kpis|length }},minmax(0,1fr))">
+      {% for k in pv.kpis %}
+      <div class="ui-card pv-in" style="--d:{{ forloop.counter0 }}20ms">
+        <p class="ui-label truncate">{{ k.label }}</p>
+        <p class="mt-1 text-[15px] font-bold tracking-tight num sm:text-[17px]">{{ k.value }}</p>
+        <p class="text-[10px] font-semibold {% if k.up %}text-[#1E8E5A]{% else %}text-[#C2412D]{% endif %}">{{ k.delta }} <span class="font-normal text-ink-3">vs LY</span></p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="ui-card relative">
+      {% if pv.kind == 'trend' %}
+        <div class="flex items-center justify-between"><p class="ui-label">This year vs last year</p>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-600"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Last year</span></p></div>
+        <div class="relative mt-2">
+          <svg class="pv-chart w-full" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgb(1 40 75 / .07)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 27H320M0 55H320M0 82H320"/></g>
+            <path class="pv-draw" pathLength="1" d="{{ pv.ly }}" fill="none" stroke="#E3A13A" stroke-width="1.8" stroke-dasharray="1 1" stroke-linecap="round"/>
+            <path class="pv-draw" pathLength="1" d="{{ pv.line }}" fill="none" stroke="#0D64A8" stroke-width="2.4" stroke-dasharray="1 1" stroke-linecap="round" style="--d:250ms"/>
+          </svg>
+          <span class="pv-dot" style="left:{{ pv.tip.x }}%;top:{{ pv.tip.y }}%"></span>
+          <span class="pv-tip" style="left:{{ pv.tip.tx }}%;top:{{ pv.tip.ty }}%"><b>{{ pv.tip.label }}</b> {{ pv.tip.text }}</span>
+          <span class="pv-cursor" style="left:{{ pv.tip.x }}%;top:{{ pv.tip.y }}%">{% include 'visuals/_cursor.svg' %}</span>
+        </div>
+        <div class="mt-1 flex justify-between text-[9.5px] text-ink-3">{% for m in pv.x %}<span>{{ m }}</span>{% endfor %}</div>
+
+      {% elif pv.kind == 'bars' or pv.kind == 'pickup' %}
+        <div class="flex items-center justify-between"><p class="ui-label">{% if pv.kind == 'pickup' %}Pickup by stay date{% else %}Actual vs target by month{% endif %}</p>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>{% if pv.kind == 'pickup' %}Added{% else %}Actual{% endif %}</span>{% if pv.kind == 'pickup' %}<span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#E88B6E]"></i>Lost</span>{% else %}<span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Target</span>{% endif %}</p></div>
+        <div class="pv-plot relative mt-3 flex items-end gap-[3px]">
+          {% for b in pv.bars %}
+          <span class="relative flex h-full flex-1 items-end">
+            <span class="pv-grow w-full rounded-t-[3px] {% if b.neg %}bg-[#E88B6E]{% else %}bg-brand-500{% endif %}" style="height:{{ b.h }}%;--d:{{ forloop.counter0 }}0ms"></span>
+            {% if b.t %}<span class="pv-fade absolute inset-x-0 h-0.5 bg-amber" style="bottom:{{ b.t }}%;--d:900ms"></span>{% endif %}
+            {% if forloop.counter0 == pv.tip.i %}<span class="pv-tip" style="left:50%;bottom:{{ b.h }}%;top:auto">{{ pv.tip.text }}</span><span class="pv-cursor" style="left:50%;bottom:{{ b.h }}%;top:auto">{% include 'visuals/_cursor.svg' %}</span>{% endif %}
+          </span>
+          {% endfor %}
+        </div>
+        <div class="mt-1 flex justify-between text-[9px] text-ink-3">{% for m in pv.x %}<span>{{ m }}</span>{% endfor %}</div>
+
+      {% elif pv.kind == 'heatmap' %}
+        <p class="ui-label">Next 14 weeks</p>
+        <div class="mt-2 grid gap-[3px]" style="grid-template-columns:auto repeat({{ pv.cols }},minmax(0,1fr))">
+          {% for row in pv.cells %}{% with forloop.counter0 as r %}
+            <span class="pe-2 text-[9px] leading-[14px] text-ink-3">{% for label in pv.rows %}{% if forloop.counter0 == r %}{{ label|truncatechars:11 }}{% endif %}{% endfor %}</span>
+            {% for c in row %}<span class="pv-pop pv-l{{ c.v }} h-[14px] rounded-[3px] sm:h-[18px]" style="--d:{{ c.d }}ms"></span>{% endfor %}
+          {% endwith %}{% endfor %}
+        </div>
+        <span class="pv-tip" style="left:72%;top:42%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:72%;top:42%">{% include 'visuals/_cursor.svg' %}</span>
+
+      {% elif pv.kind == 'ranking' or pv.kind == 'movers' %}
+        <p class="ui-label">{% if pv.kind == 'movers' %}Change since last week{% else %}Ranked{% endif %}</p>
+        <ul class="mt-2 space-y-2">
+          {% for r in pv.rows %}
+          <li class="pv-in flex items-center gap-2" style="--d:{{ forloop.counter0 }}90ms">
+            <span class="w-4 text-[10px] text-ink-3 num">{{ forloop.counter }}</span>
+            <span class="w-28 truncate text-[11px] sm:w-32">{{ r.name }}</span>
+            {% if pv.kind == 'movers' %}
+            <span class="relative flex h-2.5 flex-1"><span class="absolute inset-y-0 left-1/2 w-px bg-line"></span>
+              <span class="pv-growx absolute inset-y-0 rounded-full {% if r.neg %}right-1/2 origin-right bg-[#E88B6E]{% else %}left-1/2 origin-left bg-brand-500{% endif %}" style="width:{{ r.w }}%;--d:{{ forloop.counter0 }}90ms"></span></span>
+            {% else %}
+            <span class="ui-track !h-2.5 flex-1"><span class="ui-fill pv-growx origin-left" style="width:{{ r.w }}%;--d:{{ forloop.counter0 }}90ms"></span></span>
+            {% endif %}
+            <span class="w-12 text-right text-[10.5px] font-semibold num {% if r.neg %}text-[#C2412D]{% endif %}">{{ r.value }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <span class="pv-tip" style="left:62%;top:30%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:62%;top:30%">{% include 'visuals/_cursor.svg' %}</span>
+
+      {% elif pv.kind == 'mix' %}
+        <div class="flex flex-wrap items-center justify-between gap-2"><p class="ui-label">Share by month</p>
+          <p class="flex flex-wrap gap-x-3 gap-y-1 text-[9.5px] text-ink-3">{% for l in pv.legend %}<span class="flex items-center gap-1"><i class="pv-s{{ forloop.counter0 }} h-2 w-2 rounded-sm"></i>{{ l }}</span>{% endfor %}</p></div>
+        <div class="pv-plot relative mt-3 flex items-end gap-3">
+          {% for col in pv.cols %}
+          <span class="pv-grow flex h-full flex-1 flex-col-reverse overflow-hidden rounded-[4px]" style="--d:{{ forloop.counter0 }}80ms">
+            {% for v in col %}<span class="pv-s{{ forloop.counter0 }}" style="height:{{ v }}%"></span>{% endfor %}
+          </span>
+          {% endfor %}
+          <span class="pv-tip" style="left:88%;top:30%">{{ pv.tip.text }}</span>
+          <span class="pv-cursor" style="left:88%;top:30%">{% include 'visuals/_cursor.svg' %}</span>
+        </div>
+        <div class="mt-1 flex justify-around text-[9px] text-ink-3">{% for m in pv.x %}<span>{{ m }}</span>{% endfor %}</div>
+
+      {% elif pv.kind == 'calendar' %}
+        <p class="ui-label">Demand by night</p>
+        <div class="mt-2 grid grid-cols-7 gap-1 text-center text-[9px] text-ink-3">{% for d in "MTWTFSS" %}<span>{{ d }}</span>{% endfor %}</div>
+        <div class="mt-1 grid grid-cols-7 gap-1">
+          {% for b in pv.blank %}<span></span>{% endfor %}
+          {% for d in pv.days %}<span class="pv-pop pv-l{{ d.level }} relative grid h-[22px] place-items-center rounded-[4px] text-[9.5px] font-semibold sm:h-[26px]" style="--d:{{ forloop.counter0 }}25ms">{{ d.n }}{% if d.event %}<i class="absolute right-1 top-1 h-1 w-1 rounded-full bg-amber"></i>{% endif %}</span>{% endfor %}
+        </div>
+        <span class="pv-tip" style="left:58%;top:55%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:58%;top:55%">{% include 'visuals/_cursor.svg' %}</span>
+
+      {% elif pv.kind == 'table' or pv.kind == 'timeline' %}
+        <div class="grid grid-cols-[1fr_auto_auto_auto] items-center gap-x-3 gap-y-2 text-[10.5px]">
+          {% if pv.kind == 'table' %}<span class="ui-label">Name</span>{% for c in pv.cols %}<span class="ui-label text-right">{{ c }}</span>{% endfor %}
+          {% else %}<span class="ui-label">Action</span><span class="ui-label">Date</span><span class="ui-label">Owner</span><span class="ui-label text-right">Status</span>{% endif %}
+          {% for r in pv.rows %}
+            {% if pv.kind == 'table' %}
+            <span class="pv-in truncate font-medium" style="--d:{{ forloop.counter0 }}110ms">{{ r.name }}</span>
+            <span class="pv-in text-right num" style="--d:{{ forloop.counter0 }}110ms">{{ r.a }}</span>
+            <span class="pv-in text-right num {% if '-' in r.b %}text-[#C2412D]{% else %}text-[#1E8E5A]{% endif %}" style="--d:{{ forloop.counter0 }}110ms">{{ r.b }}</span>
+            {% else %}
+            <span class="pv-in truncate font-medium" style="--d:{{ forloop.counter0 }}110ms">{{ r.title }}</span>
+            <span class="pv-in text-ink-3" style="--d:{{ forloop.counter0 }}110ms">{{ r.date }}</span>
+            <span class="pv-in text-ink-3" style="--d:{{ forloop.counter0 }}110ms">{{ r.owner }}</span>
+            {% endif %}
+            <span class="pv-in pv-pill pv-{{ r.tone }} justify-self-end" style="--d:{{ forloop.counter0 }}110ms">{{ r.status }}</span>
+          {% endfor %}
+        </div>
+        <span class="pv-tip" style="left:70%;top:48%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:70%;top:48%">{% include 'visuals/_cursor.svg' %}</span>
+
+      {% elif pv.kind == 'funnel' %}
+        <p class="ui-label">Conversion, step by step</p>
+        <ul class="mt-2 space-y-1.5">
+          {% for r in pv.rows %}
+          <li class="flex items-center gap-3">
+            <span class="w-24 truncate text-[10.5px] sm:w-28">{{ r.name }}</span>
+            <span class="flex flex-1 justify-center"><span class="pv-growx h-5 rounded-md bg-brand-500" style="width:{{ r.w }}%;--d:{{ forloop.counter0 }}140ms;opacity:{{ r.o }}"></span></span>
+            <span class="w-10 text-right text-[10.5px] font-semibold num">{{ r.value }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <span class="pv-tip" style="left:55%;top:82%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:55%;top:82%">{% include 'visuals/_cursor.svg' %}</span>
+
+      {% elif pv.kind == 'gauge' %}
+        <div class="grid grid-cols-3 gap-2 py-1">
+          {% for g in pv.rings %}
+          <div class="text-center">
+            <svg viewBox="0 0 42 42" class="mx-auto h-[64px] w-[64px] -rotate-90 sm:h-[84px] sm:w-[84px]" aria-hidden="true">
+              <circle cx="21" cy="21" r="16" fill="none" stroke="rgb(1 40 75 / .08)" stroke-width="4.5"/>
+              <circle class="pv-ring" cx="21" cy="21" r="16" fill="none" stroke="{% if g.pct >= 80 %}#1A72B8{% elif g.pct >= 68 %}#E3A13A{% else %}#E88B6E{% endif %}" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ g.pct }} 100" style="--d:{{ forloop.counter0 }}200ms;--p:{{ g.pct }}"/>
+            </svg>
+            <p class="-mt-[44px] text-[13px] font-bold num sm:-mt-[54px] sm:text-[15px]">{{ g.pct }}%</p>
+            <p class="mt-[26px] truncate text-[10px] text-ink-3 sm:mt-[34px]">{{ g.name }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <span class="pv-tip" style="left:22%;top:40%">{{ pv.tip.text }}</span>
+        <span class="pv-cursor" style="left:22%;top:40%">{% include 'visuals/_cursor.svg' %}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

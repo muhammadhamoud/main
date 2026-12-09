@@ -819,6 +819,10 @@ msgid "See it in a demo"
 msgstr "شاهده في عرض توضيحي"
 
 #: templates/pages/report_guide.html
+msgid "Sample data"
+msgstr "بيانات تجريبية"
+
+#: templates/pages/report_guide.html
 msgid "This guide is in English for now."
 msgstr "هذا الدليل متاح باللغة الإنجليزية حاليًا."
 

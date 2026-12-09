@@ -819,6 +819,10 @@ msgid "See it in a demo"
 msgstr "Le voir en démo"
 
 #: templates/pages/report_guide.html
+msgid "Sample data"
+msgstr "Données d’exemple"
+
+#: templates/pages/report_guide.html
 msgid "This guide is in English for now."
 msgstr "Ce guide est pour l'instant en anglais."
 

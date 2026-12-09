@@ -20,6 +20,7 @@ from .part1 import GUIDES as _P1
 from .part2 import GUIDES as _P2
 from .part3 import GUIDES as _P3
 from .part4 import GUIDES as _P4
+from .preview import SPEC, build as build_preview
 
 GUIDES = {**_P1, **_P2, **_P3, **_P4}
 REQUIRED = ('lead', 'ask', 'shows', 'measures', 'read', 'act', 'who', 'related')
@@ -42,6 +43,7 @@ def problems():
         out += [f'{slug}: missing {k}' for k in REQUIRED if k not in g]
         out += [f'{slug}: unknown measure {m}' for m in g.get('measures', []) if m not in GLOSSARY]
         out += [f'{slug}: unknown related {r}' for r in g.get('related', []) if r not in index or r == slug]
+    out += [f'no preview spec for {slug}' for slug in index if slug not in SPEC]
     return out
 
 
@@ -66,7 +68,14 @@ def find(area_slug, report_slug):
     return {
         'area': area, 'report': report, 'summary': english, 'guide': g,
         'measures': [GLOSSARY[m] for m in g['measures']], 'related': related, 'siblings': siblings,
+        'pv': build_preview(report_slug, report['name'], area['name'], g['measures']),
     }
+
+
+def previews(area):
+    """Compact previews for an area page's report cards: {report slug: preview}."""
+    return {r['slug']: build_preview(r['slug'], r['name'], area['name'], GUIDES.get(r['slug'], {}).get('measures', ()))
+            for r in area['reports']}
 
 
 def all_pages():

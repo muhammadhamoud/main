@@ -322,6 +322,26 @@
   .report-item mark { @apply rounded bg-sky/60 px-0.5 text-ink; }
 }
 
+/* ---------------------------------------------------------------- report previews (templates/visuals/report_preview.html) */
+@layer components {
+  .pv .ui-card { overflow: visible; }
+  .pv-chart { height: 150px; }
+  .pv-plot { height: 150px; }
+  .pv-compact .pv-chart, .pv-compact .pv-plot { height: 96px; }
+  @media (min-width: 768px) { .pv-chart, .pv-plot { height: 190px; } .pv-compact .pv-chart, .pv-compact .pv-plot { height: 104px; } }
+  .pv-l0 { background: rgb(1 40 75 / .06); } .pv-l1 { background: #CFE4F4; } .pv-l2 { background: #8CC0E8; }
+  .pv-l3 { background: #3C8FD0; color: #fff; } .pv-l4 { background: #0D5A99; color: #fff; }
+  .pv-s0 { background: #0D5A99; } .pv-s1 { background: #3C8FD0; } .pv-s2 { background: #8CC0E8; } .pv-s3 { background: #E3A13A; } .pv-s4 { background: #9DB4C8; }
+  .pv-pill { @apply inline-flex rounded-full px-2 py-0.5 text-[9.5px] font-semibold; }
+  .pv-ok { background: #E3F4EC; color: #1E7A4E; } .pv-warn { background: #FBF0DC; color: #8F5A0B; } .pv-bad { background: #FBE6E0; color: #A83A26; }
+  .pv-dot { @apply pointer-events-none absolute z-10 size-2.5 rounded-full bg-brand-700 ring-4 ring-brand-500/25; transform: translate(-50%, -50%); }
+  .pv-tip { @apply pointer-events-none absolute z-20 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1.5 text-[10px] font-medium text-white shadow-lg;
+    transform: translate(-50%, calc(-100% - 12px)); }
+  .pv-tip b { @apply me-1 font-semibold text-sky; }
+  .pv-cursor { @apply pointer-events-none absolute z-30; transform: translate(-2px, -2px); }
+  .pv-compact .pv-tip, .pv-compact .pv-cursor, .pv-compact .pv-dot { display: none; }
+}
+
 /* ---------------------------------------------------------------- 5. motion */
 @media (prefers-reduced-motion: no-preference) {
   /* Soft entrance, like the portal's page titles: fade, rise and come out of a light blur. */
@@ -334,6 +354,27 @@
   @keyframes orb-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(40px, -30px, 0) scale(1.08); } }
   .shine { background-size: 200% auto; animation: shine 8s ease-in-out infinite; }
   @keyframes shine { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+  /* Report previews loop like a short screen recording: build in, hold, point at one number, fade, again (9 s). */
+  .pv-grow { transform-origin: bottom; animation: pv-grow 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .pv-growx { animation: pv-growx 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .pv-draw { stroke-dashoffset: 1; animation: pv-draw 9s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+  .pv-pop { animation: pv-pop 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .pv-in { animation: pv-in 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .pv-fade { animation: pv-fade 9s ease infinite; animation-delay: var(--d, 0ms); }
+  .pv-ring { animation: pv-ring 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .pv-tip { animation: pv-tip 9s ease infinite; }
+  .pv-dot { animation: pv-tip-dot 9s ease infinite; }
+  .pv-cursor { animation: pv-cursor 9s cubic-bezier(.45,.05,.25,1) infinite; }
+  @keyframes pv-grow { 0% { transform: scaleY(.03); opacity: .4; } 16%, 88% { transform: scaleY(1); opacity: 1; } 97%, 100% { transform: scaleY(.03); opacity: 0; } }
+  @keyframes pv-growx { 0% { transform: scaleX(.02); } 16%, 88% { transform: scaleX(1); } 97%, 100% { transform: scaleX(.02); opacity: .3; } }
+  @keyframes pv-draw { 0% { stroke-dashoffset: 1; } 28%, 88% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pv-pop { 0% { opacity: 0; transform: scale(.6); } 12%, 88% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes pv-in { 0% { opacity: 0; transform: translateY(6px); } 12%, 88% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes pv-fade { 0%, 8% { opacity: 0; } 22%, 88% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  @keyframes pv-ring { 0% { stroke-dasharray: 0 100; } 22%, 88% { stroke-dasharray: var(--p, 0) 100; } 97%, 100% { stroke-dasharray: 0 100; } }
+  @keyframes pv-tip { 0%, 44% { opacity: 0; transform: translate(-50%, calc(-100% - 4px)) scale(.94); } 50%, 84% { opacity: 1; transform: translate(-50%, calc(-100% - 12px)); } 90%, 100% { opacity: 0; } }
+  @keyframes pv-tip-dot { 0%, 40% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 46%, 86% { opacity: 1; transform: translate(-50%, -50%); } 92%, 100% { opacity: 0; } }
+  @keyframes pv-cursor { 0%, 24% { opacity: 0; transform: translate(90px, 70px); } 30% { opacity: 1; } 42%, 84% { opacity: 1; transform: translate(-2px, -2px); } 86% { transform: translate(-2px, -2px) scale(.88); } 88% { transform: translate(-2px, -2px); } 94%, 100% { opacity: 0; transform: translate(40px, 30px); } }
   .bar-grow { transform-origin: bottom; animation: grow 1s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
   @keyframes grow { from { transform: scaleY(.05); } }
 }

@@ -107,6 +107,9 @@ class _Faq:
 def report_area(request, slug):
     areas = catalog.areas()
     area = _find(areas, slug)
+    pvs = guides.previews(area)
+    for r in area['reports']:
+        r['pv'] = pvs[r['slug']]
     teams = set(area['teams'].split())
     related = [a for a in areas if a['slug'] != slug and teams & set(a['teams'].split())][:6]
     faqs = [_Faq(_('What does the %(report)s report show?') % {'report': r['name']}, r['description'])
