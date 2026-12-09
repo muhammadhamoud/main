@@ -2,7 +2,7 @@
 title: From Opera to the morning meeting: what happens to your data overnight
 slug: opera-to-morning-meeting
 description: A plain account of the journey from a nightly Opera extract to a dashboard that is ready before the team arrives, and the checks along the way.
-category: opera
+category: pms
 author: zyenth-team
 tags: Opera, data quality, SFTP
 date: 2026-11-15

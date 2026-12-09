@@ -11,7 +11,7 @@ from apps.web.models import Faq, Plan, SiteSettings
 CATEGORIES = [
     ('revenue-management', 'Revenue management', 'إدارة الإيرادات', 'Revenue management', 10),
     ('data', 'Hotel data', 'بيانات الفنادق', 'Données hôtelières', 20),
-    ('opera', 'Opera PMS', 'نظام Opera', 'Opera PMS', 30),
+    ('pms', 'PMS', 'أنظمة إدارة الفنادق', 'PMS', 30),
     ('product', 'Product news', 'أخبار المنتج', 'Nouveautés', 40),
 ]
 
