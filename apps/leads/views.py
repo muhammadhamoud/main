@@ -37,7 +37,7 @@ def _notify(lead):
     to = list(dict.fromkeys([*settings.LEADS_NOTIFY, s.sales_email]))
     lines = [f'{lead.get_kind_display()} from {lead.name} <{lead.email}>', '']
     for label, value in (('Company', lead.company), ('Job title', lead.job_title), ('Phone', lead.phone),
-                         ('Country', lead.country), ('Hotels', lead.property_count), ('PMS', lead.pms),
+                         ('Country', lead.country), ('Hotels', lead.property_count), ('Rooms', lead.room_count), ('PMS', lead.pms),
                          ('Language', lead.language), ('Page', lead.source_page), ('Campaign', lead.utm_campaign)):
         if value:
             lines.append(f'{label}: {value}')

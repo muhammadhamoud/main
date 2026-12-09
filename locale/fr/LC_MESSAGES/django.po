@@ -1283,6 +1283,10 @@ msgid "Number of hotels"
 msgstr "Nombre d'hôtels"
 
 #: apps/leads/forms.py
+msgid "Total number of rooms (optional)"
+msgstr "Nombre total de chambres (facultatif)"
+
+#: apps/leads/forms.py
 msgid "Which PMS do you use? (optional)"
 msgstr "Quel PMS utilisez-vous ? (facultatif)"
 
@@ -1297,6 +1301,10 @@ msgstr "Entreprise (facultatif)"
 #: apps/leads/forms.py
 msgid "Message"
 msgstr "Message"
+
+#: apps/leads/forms.py
+msgid "e.g. 250"
+msgstr "ex. 250"
 
 #: apps/leads/forms.py
 msgid "e.g. OPERA Cloud"

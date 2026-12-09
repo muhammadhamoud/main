@@ -5,4 +5,5 @@ DEBUG = env_bool('DEBUG', True)
 ALLOWED_HOSTS = ['*']
 SERVE_MEDIA = True
 # Plain static storage in development: no collectstatic needed, CSS edits show at once.
-STORAGES['staticfiles'] = {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'}  # noqa: F405
+STORAGES['staticfiles'] = {'BACKEND': 'apps.web.storage.DevStaticStorage'}  # noqa: F405  (?v=mtime, see apps/web/storage.py)
+WHITENOISE_MAX_AGE = 0  # never let the browser keep an old file in development

@@ -24,7 +24,7 @@ python -m venv .venv
 | `python manage.py seed_site` | Creates blog categories (EN/AR/FR names), the `zyenth-team` author, the pricing plans (Starter, Essentials, Enterprise) and the FAQs from `apps/web/faq_content.py`, then runs `import_content`. Safe to re-run: existing plans and FAQs are left alone. |
 | `python manage.py seed_site --refresh-faqs` | Deletes and recreates the FAQs from `faq_content.py`. Overwrites FAQ edits made in the admin. |
 | `python manage.py import_content` | Imports `content/blog/<lang>/*.md` and `content/pages/<lang>/*.md`. Idempotent: a file is only re-imported when its hash changes. |
-| `python manage.py test` | 27 tests: every page in every language (including each feature, solution and report-area page), unknown slugs 404, pricing plans, FAQ language rules, sitemap, no "Power BI" wording, SEO files, blog rules, lead form and anti-spam. |
+| `python manage.py test` | 28 tests: every page in every language (including each feature, solution and report-area page), unknown slugs 404, pricing plans, FAQ language rules, sitemap, no "Power BI" wording, SEO files, blog rules, lead form and anti-spam. |
 | `npm install` then `npm run build:css` | Rebuilds `static/css/site.css` from `assets/site.css`. `npm run dev:css` watches. |
 | `python scripts/i18n.py extract` | Collects strings from templates (`{% translate %}`) and Python `_()` into `locale/<lang>/LC_MESSAGES/django.po`. |
 | `python scripts/i18n.py missing` / `fill <lang> <file.json>` / `compile` | Lists untranslated strings, fills them from a JSON map, writes the `.mo` files. No gettext install needed. |
@@ -132,6 +132,7 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | Demo form: optional "Total number of rooms" (`Lead.room_count`, 1 to 1,000,000; in the admin list, CSV export and notification e-mail; AR/FR). Development static URLs carry `?v=<modified time>` (`apps/web/storage.py`) so a rebuilt CSS shows on a normal refresh. 28 tests. |
 | 2026-12-09 | Blog category "Opera PMS" renamed to "PMS" (slug `opera` → `pms`, URL `/blog/category/pms/`); migration `blog.0002` moves existing posts. |
 | 2026-12-09 | Section labels are now soft chips with a glowing dot instead of a leading dash (light, dark, blue bands, RTL), including blog categories, the featured post, solution cards and report highlights (`.eyebrow`, small `.eyebrow-sm`). |
 | 2026-12-09 | Dark theme in the portal's glass style, gradient headlines, softer motion. Separate pages for each feature, solution and report area, plus integrations, pricing (plans from the admin), data we collect and about. FAQs on every page (92 seeded). No "Power BI" wording; any PMS, not only OPERA. Footer with company and social links. Six new posts. 600 new strings in AR and FR. 27 tests. |

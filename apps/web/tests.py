@@ -154,6 +154,17 @@ class LeadTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn('sales@example.com', mail.outbox[0].to)
 
+    def test_room_count_is_optional_and_checked(self):
+        self.client.post('/demo/', self._data(room_count='', email='a@example.com'))
+        self.client.post('/demo/', self._data(room_count='250', email='b@example.com'))
+        r = self.client.post('/demo/', self._data(room_count='0', email='c@example.com'))
+        self.assertEqual(r.status_code, 200)  # rejected, form shown again
+        rooms = dict(Lead.objects.values_list('email', 'room_count'))
+        self.assertEqual(rooms, {'a@example.com': None, 'b@example.com': 250})
+        self.assertIn('Rooms: 250', mail.outbox[-1].body)
+        self.assertContains(self.client.get('/demo/'), 'Total number of rooms (optional)')
+        self.assertContains(self.client.get('/ar/demo/'), 'إجمالي عدد الغرف (اختياري)')
+
     def test_language_is_recorded(self):
         self.client.post('/fr/contact/', self._data(message='Bonjour'))
         self.assertEqual(Lead.objects.get().language, 'fr')

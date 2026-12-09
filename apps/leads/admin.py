@@ -7,25 +7,25 @@ from django.utils import timezone
 from .models import Lead
 
 EXPORT_FIELDS = ['created_at', 'kind', 'status', 'name', 'email', 'company', 'job_title', 'phone', 'country',
-                 'property_count', 'pms', 'message', 'language', 'source_page', 'utm_source', 'utm_medium',
+                 'property_count', 'room_count', 'pms', 'message', 'language', 'source_page', 'utm_source', 'utm_medium',
                  'utm_campaign', 'notes']
 
 
 @admin.register(Lead)
 class LeadAdmin(admin.ModelAdmin):
-    list_display = ['created_at', 'kind', 'status', 'name', 'company', 'email', 'property_count', 'country', 'language']
+    list_display = ['created_at', 'kind', 'status', 'name', 'company', 'email', 'property_count', 'room_count', 'country', 'language']
     list_filter = ['status', 'kind', 'property_count', 'language', 'created_at']
     list_editable = ['status']
     search_fields = ['name', 'email', 'company', 'message', 'notes']
     date_hierarchy = 'created_at'
     actions = ['export_csv', 'mark_contacted', 'mark_spam']
-    readonly_fields = ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count',
+    readonly_fields = ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count', 'room_count',
                        'pms', 'message', 'consent', 'language', 'source_page', 'referrer', 'utm_source',
                        'utm_medium', 'utm_campaign', 'ip_address', 'user_agent', 'created_at', 'updated_at']
     fieldsets = [
         ('Follow-up', {'fields': ['status', 'notes']}),
         ('Request', {'fields': ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country',
-                                'property_count', 'pms', 'message', 'consent']}),
+                                'property_count', 'room_count', 'pms', 'message', 'consent']}),
         ('Where it came from', {'fields': ['language', 'source_page', 'referrer', 'utm_source', 'utm_medium',
                                            'utm_campaign', 'ip_address', 'user_agent', 'created_at', 'updated_at'],
                                 'classes': ['collapse']}),

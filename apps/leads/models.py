@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 LANGUAGE_CHOICES = [(code, name) for code, name in settings.LANGUAGES]
@@ -21,6 +22,8 @@ class Lead(models.Model):
     phone = models.CharField(max_length=40, blank=True)
     country = models.CharField(max_length=80, blank=True)
     property_count = models.CharField(max_length=10, choices=PROPERTY_COUNTS, blank=True)
+    room_count = models.PositiveIntegerField('Rooms', null=True, blank=True,
+                                             validators=[MinValueValidator(1), MaxValueValidator(1_000_000)], help_text='Total rooms across their properties.')
     pms = models.CharField('PMS', max_length=80, blank=True, help_text='The property management system they use.')
     message = models.TextField(blank=True)
     consent = models.BooleanField(default=False, help_text='Agreed to be contacted about Zyenth.')
