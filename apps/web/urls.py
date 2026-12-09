@@ -11,6 +11,7 @@ urlpatterns = [
     path('platform/<slug:slug>/', views.feature, name='feature'),
     path('reports/', views.reports, name='reports'),
     path('reports/<slug:slug>/', views.report_area, name='report_area'),
+    path('reports/<slug:area>/<slug:report>/', views.report_guide, name='report_guide'),
     path('solutions/', views.solutions, name='solutions'),
     path('solutions/<slug:slug>/', views.solution, name='solution'),
     path('integrations/', views.integrations, name='integrations'),

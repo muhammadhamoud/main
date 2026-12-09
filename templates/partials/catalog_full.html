@@ -45,6 +45,7 @@
           <li class="report-item" id="report-{{ r.slug }}" data-report>
             <h3 class="font-semibold text-ink" data-name>{{ r.name }}</h3>
             {% if r.description %}<p class="mt-1 text-[.9rem] leading-relaxed text-ink-2" data-desc>{{ r.description }}</p>{% endif %}
+            <a class="guide-link" href="{% url 'web:report_guide' a.slug r.slug %}">{% translate "Read the guide" %} {% icon 'arrow' 'h-3.5 w-3.5 rtl:-scale-x-100' %}</a>
           </li>
           {% endfor %}
         </ul>

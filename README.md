@@ -24,7 +24,7 @@ python -m venv .venv
 | `python manage.py seed_site` | Creates blog categories (EN/AR/FR names), the `zyenth-team` author, the pricing plans (Starter, Essentials, Enterprise) and the FAQs from `apps/web/faq_content.py`, then runs `import_content`. Safe to re-run: existing plans and FAQs are left alone. |
 | `python manage.py seed_site --refresh-faqs` | Deletes and recreates the FAQs from `faq_content.py`. Overwrites FAQ edits made in the admin. |
 | `python manage.py import_content` | Imports `content/blog/<lang>/*.md` and `content/pages/<lang>/*.md`. Idempotent: a file is only re-imported when its hash changes. |
-| `python manage.py test` | 29 tests: every page in every language (including each feature, solution and report-area page), unknown slugs 404, pricing plans, FAQ language rules, sitemap, no "Power BI" wording, SEO files, blog rules, lead form and anti-spam. |
+| `python manage.py test` | 34 tests (every report has a complete guide and every guide page renders): every page in every language (including each feature, solution and report-area page), unknown slugs 404, pricing plans, FAQ language rules, sitemap, no "Power BI" wording, SEO files, blog rules, lead form and anti-spam. |
 | `npm install` then `npm run build:css` | Rebuilds `static/css/site.css` from `assets/site.css`. `npm run dev:css` watches. |
 | `python scripts/i18n.py extract` | Collects strings from templates (`{% translate %}`) and Python `_()` into `locale/<lang>/LC_MESSAGES/django.po`. |
 | `python scripts/i18n.py missing` / `fill <lang> <file.json>` / `compile` | Lists untranslated strings, fills them from a JSON map, writes the `.mo` files. No gettext install needed. |
@@ -36,6 +36,7 @@ python -m venv .venv
 | `/` | Home: hero, "works with" strip, positioning band, product tour (lazy-loaded tabs), report carousel, AI forecast, connected in one day, pricing teaser, blog, FAQ |
 | `/platform/` and `/platform/<slug>/` | Platform overview and one page per feature: `dashboard`, `bi-reporting`, `ai-forecasting`, `code-mappings`, `data-health`, `users-access` (copy in `apps/web/copy.py`) |
 | `/reports/` and `/reports/<slug>/` | Full catalogue (143 reports in 27 areas, search and team filter) and one page per report area, with generated FAQs (`apps/web/catalog.py`) |
+| `/reports/<area>/<report>/` | A guide for every report (143): overview, questions it answers, what is on it, measures explained, how to read it, what to do next, who uses it, data needed, related reports, FAQ. Content in `apps/web/guides/` (English; AR/FR pages show it in English with the canonical on the English URL) |
 | `/solutions/` and `/solutions/<slug>/` | `hotels`, `hotel-groups`, `owners`, `restaurants` |
 | `/integrations/`, `/pricing/`, `/data-we-collect/`, `/about/`, `/security/` | Other product pages. Every page has its own FAQ set |
 | `/demo/`, `/contact/`, `/thanks/` | Lead forms |
@@ -121,6 +122,8 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 | Legal pages reviewed by a lawyer | To do before launch |
 | AI drafting in the admin (generate a post draft from a brief, saved as draft for review) | Not built |
 | Separate SEO pages, pricing plans, dark theme, report catalogue, 7 blog posts | Done |
+| Report guides for all 143 reports | Done (English) |
+| Arabic and French report guides | To do |
 | Starter and Essentials prices, company details and social links | Fill in the admin |
 | Arabic and French versions of all posts, legal pages and report descriptions | Partly done (one post; report descriptions are English only) |
 | Arabic and French FAQs for feature, solution and report-area pages | To do (EN only today) |
@@ -132,6 +135,7 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | Report guides: one page per report at `/reports/<area>/<report>/` (143), with a shared glossary of 100 measures (`apps/web/guides/`). Linked from area pages, the catalogue and carousel cards; English-only sitemap section; listed in `llms.txt`. `guides.problems()` (tested) keeps guides in step with the catalogue. 34 tests. |
 | 2026-12-09 | Plans: pricing type `fixed` or `quote`, optional "Starting at", price validated (no price on a quote plan). Only Enterprise shows "Talk to us"; Starter and Essentials show no price until one is set (migration `web.0003` moved existing plans). Price rows reserve the same height so buttons line up. 29 tests. |
 | 2026-12-09 | Demo form: optional "Total number of rooms" (`Lead.room_count`, 1 to 1,000,000; in the admin list, CSV export and notification e-mail; AR/FR). Development static URLs carry `?v=<modified time>` (`apps/web/storage.py`) so a rebuilt CSS shows on a normal refresh. 28 tests. |
 | 2026-12-09 | Blog category "Opera PMS" renamed to "PMS" (slug `opera` → `pms`, URL `/blog/category/pms/`); migration `blog.0002` moves existing posts. |

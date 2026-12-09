@@ -81,4 +81,20 @@ class PageSitemap(Sitemap):
         return obj.updated_at
 
 
-SITEMAPS = {'pages': StaticSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap}
+class GuideSitemap(Sitemap):
+    """One guide per report. English only: the guides are written in English and the AR/FR pages point their canonical
+    URL at the English page."""
+    changefreq = 'monthly'
+    priority = 0.6
+
+    def items(self):
+        from . import guides
+        return guides.all_pages()
+
+    def location(self, item):
+        from django.utils import translation
+        with translation.override('en'):
+            return reverse('web:report_guide', args=list(item))
+
+
+SITEMAPS = {'pages': StaticSitemap, 'guides': GuideSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap}

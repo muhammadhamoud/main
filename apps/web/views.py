@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.http import Http404
 from django.shortcuts import render
 from django.utils.html import escape
@@ -9,7 +10,7 @@ from django.views.decorators.http import require_GET
 
 from apps.blog.models import Post
 
-from . import catalog, copy
+from . import catalog, copy, guides
 from .models import CustomerLogo, Faq, Page, Plan, Testimonial
 
 public = cache_control(public=True, max_age=300)
@@ -121,6 +122,31 @@ def report_area(request, slug):
         title=_('%(area)s reports') % {'area': area['name']}, description=str(area['description']),
         crumbs=[(_('Reports'), 'web:reports'), (area['name'], None)],
         area=area, related=related, extra_faqs=faqs, **_catalog(),
+    )
+
+
+@require_GET
+@public
+def report_guide(request, area, report):
+    """One report's guide. The guides are written in English: under /ar/ and /fr/ the page keeps the site's navigation
+    in that language, shows the guide in English, and points its canonical URL at the English page."""
+    page = guides.find(area, report)
+    if page is None:
+        raise Http404
+    a, r = page['area'], page['report']
+    english = (translation.get_language() or 'en').split('-')[0] == 'en'
+    source = (_('Your daily PMS extract, plus a feed from your %(source)s.') % {'source': a['source']} if a['source']
+              else _('Only your daily PMS extract and the budgets and forecasts kept in the platform.'))
+    faqs = [_Faq(_('What does the %(report)s report show?') % {'report': r['name']}, page['summary']),
+            _Faq(_('Who uses the %(report)s report?') % {'report': r['name']}, ', '.join(page['guide']['who']) + '.'),
+            _Faq(_('What data does the %(report)s report need?') % {'report': r['name']}, source)]
+    with translation.override('en'):
+        canonical = settings.SITE_URL + reverse('web:report_guide', args=[area, report])
+    return render_page(
+        request, 'pages/report_guide.html',
+        title=_('%(report)s report: guide') % {'report': r['name']}, description=page['summary'],
+        crumbs=[(_('Reports'), 'web:reports'), (a['name'], ('web:report_area', a['slug'])), (r['name'], None)],
+        extra_faqs=faqs, source_text=source, english=english, canonical_url=canonical, **page,
     )
 
 

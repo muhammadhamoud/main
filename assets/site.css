@@ -311,6 +311,14 @@
   .area-block > summary .chev { @apply ms-auto mt-1 h-5 w-5 shrink-0 text-ink-3 transition-transform; }
   .area-block[open] > summary .chev { transform: rotate(180deg); }
   .report-item { @apply rounded-xl bg-paper/70 px-4 py-3.5 ring-1 ring-line/70; }
+  .report-item a.guide-link { @apply mt-2 inline-flex items-center gap-1 text-[.8rem] font-semibold text-brand-700 hover:underline; }
+  /* report guide pages */
+  .guide-block { @apply scroll-mt-28 border-t border-line pt-10 first:border-0 first:pt-0; }
+  .guide-block + .guide-block { @apply mt-12; }
+  .guide-block > h2 { @apply text-2xl font-semibold tracking-[-.02em] text-ink; font-family: var(--font-display); }
+  .guide-block > p { @apply mt-4; }
+  .guide-num { @apply grid size-7 shrink-0 place-items-center rounded-full bg-brand-700 text-[.8rem] font-semibold text-white; }
+  .dark .guide-num { @apply text-night; }
   .report-item mark { @apply rounded bg-sky/60 px-0.5 text-ink; }
 }
 

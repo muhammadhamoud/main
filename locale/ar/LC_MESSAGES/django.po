@@ -787,6 +787,10 @@ msgid "From your PMS data"
 msgstr "من بيانات نظام إدارة الفندق"
 
 #: templates/pages/report_area.html
+msgid "Read the guide"
+msgstr "اقرأ الدليل"
+
+#: templates/pages/report_area.html
 msgid "This area also needs a feed from another system. We connect it with your team during setup."
 msgstr "يحتاج هذا المجال أيضًا إلى بيانات من نظام آخر. نربطه مع فريقك أثناء الإعداد."
 
@@ -805,6 +809,30 @@ msgstr "مجالات ذات صلة"
 #: templates/pages/report_area.html
 msgid "Teams that use these reports also open"
 msgstr "الفرق التي تستخدم هذه التقارير تفتح أيضًا"
+
+#: templates/pages/report_guide.html
+msgid "guide"
+msgstr "دليل"
+
+#: templates/pages/report_guide.html
+msgid "See it in a demo"
+msgstr "شاهده في عرض توضيحي"
+
+#: templates/pages/report_guide.html
+msgid "This guide is in English for now."
+msgstr "هذا الدليل متاح باللغة الإنجليزية حاليًا."
+
+#: templates/pages/report_guide.html
+msgid "Related reports"
+msgstr "تقارير ذات صلة"
+
+#: templates/pages/report_guide.html
+msgid "Read next"
+msgstr "اقرأ أيضًا"
+
+#: templates/pages/report_guide.html
+msgid "More in"
+msgstr "المزيد في"
 
 #: templates/pages/reports.html
 msgid "Report gallery"
@@ -3131,6 +3159,10 @@ msgid "Questions about the platform or a partnership."
 msgstr "أسئلة عن المنصة أو الشراكة."
 
 #: apps/web/views.py
+msgid "Only your daily PMS extract and the budgets and forecasts kept in the platform."
+msgstr "فقط مستخرج نظام إدارة الفندق اليومي، والميزانيات والتوقعات المحفوظة في المنصة."
+
+#: apps/web/views.py
 msgid "Hospitality data and revenue intelligence, on any PMS"
 msgstr "بيانات الضيافة وذكاء الإيرادات، على أي نظام لإدارة الفنادق"
 
@@ -3149,6 +3181,10 @@ msgstr "كتالوج تقارير الفنادق"
 #: apps/web/views.py
 msgid "Browse 143 hospitality reports in 27 areas: performance, pace and pickup, forecast, mix, distribution, owners, groups, F&B and more. Search by what you need to know."
 msgstr "تصفّح 143 تقريرًا للضيافة في 27 مجالًا: الأداء، والوتيرة والالتقاط، والتوقعات، والمزيج، والتوزيع، والملاك، والمجموعات، والأغذية والمشروبات وغيرها. ابحث بحسب ما تريد معرفته."
+
+#: apps/web/views.py
+msgid "Your daily PMS extract, plus a feed from your %(source)s."
+msgstr "مستخرج نظام إدارة الفندق اليومي، بالإضافة إلى تغذية من %(source)s."
 
 #: apps/web/views.py
 msgid "Solutions for hotels, groups, owners and restaurants"
@@ -3195,10 +3231,6 @@ msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
 #: apps/web/views.py
-msgid "Only your daily PMS extract and the budgets and forecasts kept in the platform."
-msgstr "فقط مستخرج نظام إدارة الفندق اليومي، والميزانيات والتوقعات المحفوظة في المنصة."
-
-#: apps/web/views.py
 msgid "%(area)s reports"
 msgstr "تقارير %(area)s"
 
@@ -3207,9 +3239,17 @@ msgid "What does the %(report)s report show?"
 msgstr "ماذا يعرض تقرير %(report)s؟"
 
 #: apps/web/views.py
-msgid "What data do %(area)s reports need?"
-msgstr "ما البيانات التي تحتاجها تقارير %(area)s؟"
+msgid "Who uses the %(report)s report?"
+msgstr "من يستخدم تقرير %(report)s؟"
 
 #: apps/web/views.py
-msgid "Your daily PMS extract, plus a feed from your %(source)s."
-msgstr "مستخرج نظام إدارة الفندق اليومي، بالإضافة إلى تغذية من %(source)s."
+msgid "What data does the %(report)s report need?"
+msgstr "ما البيانات التي يحتاجها تقرير %(report)s؟"
+
+#: apps/web/views.py
+msgid "%(report)s report: guide"
+msgstr "دليل تقرير %(report)s"
+
+#: apps/web/views.py
+msgid "What data do %(area)s reports need?"
+msgstr "ما البيانات التي تحتاجها تقارير %(area)s؟"

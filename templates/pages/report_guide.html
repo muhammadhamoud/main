@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{# One report's guide. Navigation is translated; the guide itself is English for now (lang/dir set on its block). #}
+<section class="area-tone relative overflow-hidden border-b border-line" style="--t:{{ area.tone }};--s:{{ area.soft }}">
+  <div class="grid-bg pointer-events-none absolute inset-0 -top-24 opacity-70" aria-hidden="true"></div>
+  <div class="wrap relative pb-14 pt-10 sm:pb-16 sm:pt-14">
+    {% include 'partials/crumbs.html' %}
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <a href="{% url 'web:report_area' area.slug %}" class="reveal inline-flex items-center gap-3 text-sm font-medium text-ink-2 hover:text-ink">
+          <span class="area-icon !h-10 !w-10">{% icon area.icon 'h-5 w-5' %}</span>{{ area.name }}
+        </a>
+        <h1 class="h1 reveal mt-6" style="--d:60ms">{% if LANG == "en" %}{{ report.name }} <em>guide</em>{% else %}<em>{% translate "guide" %}</em> {{ report.name }}{% endif %}</h1>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="lead reveal" style="--d:120ms" lang="en" dir="ltr">{{ summary }}</p>
+        <p class="reveal mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-3" style="--d:160ms">
+          <span>{{ area.team_names|join:" · " }}</span>
+          {% if area.source %}<span class="source-chip source-extra">PMS + {{ area.source }}</span>{% else %}<span class="source-chip source-pms">{% translate "From your PMS data" %}</span>{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section !pt-14">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <aside class="hidden lg:col-span-3 lg:block">
+      <nav class="sticky top-28" aria-label="{% translate 'On this page' %}">
+        <p class="eyebrow eyebrow-plain">{% translate "On this page" %}</p>
+        <ol class="mt-4 space-y-2.5 border-s border-line ps-4 text-sm text-ink-2" lang="en" dir="ltr">
+          <li><a class="hover:text-ink" href="#overview">Overview</a></li>
+          <li><a class="hover:text-ink" href="#questions">Questions it answers</a></li>
+          <li><a class="hover:text-ink" href="#contents">What is on the report</a></li>
+          {% if measures %}<li><a class="hover:text-ink" href="#measures">Measures explained</a></li>{% endif %}
+          <li><a class="hover:text-ink" href="#read">How to read it</a></li>
+          <li><a class="hover:text-ink" href="#act">What to do next</a></li>
+          <li><a class="hover:text-ink" href="#data">Who uses it and what data it needs</a></li>
+        </ol>
+        <a class="btn-primary mt-8 w-full" href="{% url 'leads:demo' %}">{% translate "See it in a demo" %}</a>
+      </nav>
+    </aside>
+
+    <article class="guide lg:col-span-9 xl:col-span-8" lang="en" dir="ltr">
+      {% if not english %}<p class="mb-8 rounded-2xl bg-card px-5 py-4 text-sm text-ink-2 ring-1 ring-line" lang="{{ LANG }}" dir="{% if IS_RTL %}rtl{% else %}ltr{% endif %}">{% translate "This guide is in English for now." %}</p>{% endif %}
+
+      <section id="overview" class="guide-block">
+        <h2>Overview</h2>
+        <p class="text-lg leading-relaxed text-ink-2">{{ guide.lead }}</p>
+      </section>
+
+      <section id="questions" class="guide-block">
+        <h2>Questions it answers</h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {% for q in guide.ask %}<li class="flex gap-3 rounded-xl bg-card p-4 ring-1 ring-line">{% icon 'check' 'mt-0.5 h-5 w-5 shrink-0 text-brand-700' '2' %}<span>{{ q }}</span></li>{% endfor %}
+        </ul>
+      </section>
+
+      <section id="contents" class="guide-block">
+        <h2>What is on the report</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {% for title, text in guide.shows %}
+          <div class="card p-6">
+            <p class="index !text-brand-700">{{ forloop.counter|stringformat:"02d" }}</p>
+            <h3 class="mt-3 font-semibold text-ink">{{ title }}</h3>
+            <p class="mt-1.5 leading-relaxed text-ink-2">{{ text }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      {% if measures %}
+      <section id="measures" class="guide-block">
+        <h2>Measures explained</h2>
+        <dl class="mt-5 divide-y divide-line rounded-2xl bg-card ring-1 ring-line">
+          {% for name, text in measures %}
+          <div class="grid gap-1 px-5 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6"><dt class="font-semibold text-ink">{{ name }}</dt><dd class="text-ink-2">{{ text }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endif %}
+
+      <section id="read" class="guide-block">
+        <h2>How to read it</h2>
+        <ol class="mt-5 space-y-4">
+          {% for tip in guide.read %}<li class="flex gap-4"><span class="guide-num">{{ forloop.counter }}</span><span class="pt-0.5 leading-relaxed text-ink-2">{{ tip }}</span></li>{% endfor %}
+        </ol>
+      </section>
+
+      <section id="act" class="guide-block">
+        <h2>What to do next</h2>
+        <ul class="mt-5 space-y-3">
+          {% for a in guide.act %}<li class="flex gap-3 leading-relaxed text-ink-2">{% icon 'arrow' 'mt-1 h-4 w-4 shrink-0 text-brand-700 rtl:-scale-x-100' '2' %}<span>{{ a }}</span></li>{% endfor %}
+        </ul>
+      </section>
+
+      <section id="data" class="guide-block">
+        <h2>Who uses it and what data it needs</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="card p-6">
+            <h3 class="font-semibold text-ink">Used by</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">{% for w in guide.who %}<li class="chip">{{ w }}</li>{% endfor %}</ul>
+          </div>
+          <div class="card p-6">
+            <h3 class="font-semibold text-ink">Data</h3>
+            <p class="mt-2 leading-relaxed text-ink-2" lang="{{ LANG }}" dir="{% if IS_RTL %}rtl{% else %}ltr{% endif %}">{{ source_text }}</p>
+            <p class="mt-2 text-sm text-ink-3">Refreshed every morning. Each person sees only the properties they are given.</p>
+          </div>
+        </div>
+        {% if guide.watch %}<p class="mt-5 flex gap-3 rounded-2xl border border-line bg-paper-2/60 p-5 text-ink-2">{% icon 'shield' 'mt-0.5 h-5 w-5 shrink-0 text-brand-700' %}<span><b class="text-ink">Good to know.</b> {{ guide.watch }}</span></p>{% endif %}
+      </section>
+    </article>
+  </div>
+</section>
+
+<section class="section border-t border-line bg-paper-2/40">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Related reports" %}</p>
+    <h2 class="h2 reveal mt-5">{% translate "Read next" %}</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+      {% for r in related %}
+      <a href="{% url 'web:report_guide' r.area_slug r.slug %}" class="reveal card card-hover group flex flex-col p-7">
+        <span class="text-xs font-medium text-ink-3">{{ r.area_name }}</span>
+        <h3 class="mt-2 text-lg font-semibold tracking-tight group-hover:text-brand-700">{{ r.name }}</h3>
+        <p class="mt-2 flex-1 text-[.95rem] leading-relaxed text-ink-2" lang="en" dir="ltr">{{ r.description }}</p>
+        <span class="link-arrow mt-5 text-sm">{% translate "Read the guide" %} {% icon 'arrow' 'h-4 w-4' %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% if siblings %}
+    <div class="mt-14">
+      <h3 class="text-lg font-semibold">{% translate "More in" %} {{ area.name }}</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {% for s in siblings %}<li><a class="chip hover:text-ink" href="{% url 'web:report_guide' area.slug s.slug %}">{{ s.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% include 'partials/cta.html' %}
+{% endblock %}

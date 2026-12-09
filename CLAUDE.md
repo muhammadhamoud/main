@@ -26,6 +26,7 @@ Marketing site for zyenth.com. [README.md](README.md) is the full reference (com
 - **Keep it light:** no JS libraries, lazy-load tour panels (`<template data-lazy>`) and images.
 - **Wording:** say "business intelligence reporting", never "Power BI"; say "any PMS", not only OPERA (a test checks for "Power BI").
 - **Dark mode:** colours come from the `--color-*` variables in `assets/site.css` (`:root` and `.dark`). Don't hard-code light colours; product pictures (`.frame`) stay light.
+- **Report guides** (`apps/web/guides/`): when a report is added to `catalog.py`, add its guide too (the test `test_every_report_has_a_complete_guide` fails otherwise). Describe what the report is for, not screens the portal doesn't have.
 - **New page:** add the view, URL, nav entry (`nav.py`), sitemap item, a `Faq.PAGES` key with FAQs in `faq_content.py`, and a test.
 - **No browser dialogs** (`confirm()`/`alert()`).
 - Never print or commit `.env`.

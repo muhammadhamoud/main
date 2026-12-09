@@ -26,10 +26,11 @@
   <div class="wrap">
     <ol class="grid gap-5 md:grid-cols-2" data-stagger>
       {% for r in area.reports %}
-      <li class="reveal card card-hover p-7" id="report-{{ r.slug }}">
+      <li class="reveal card card-hover group relative flex flex-col p-7" id="report-{{ r.slug }}">
         <p class="index !text-brand-700">{{ forloop.counter|stringformat:"02d" }}</p>
-        <h2 class="mt-4 text-xl font-semibold tracking-tight">{{ r.name }}</h2>
-        {% if r.description %}<p class="mt-2 leading-relaxed text-ink-2">{{ r.description }}</p>{% endif %}
+        <h2 class="mt-4 text-xl font-semibold tracking-tight"><a href="{% url 'web:report_guide' area.slug r.slug %}" class="after:absolute after:inset-0 group-hover:text-brand-700">{{ r.name }}</a></h2>
+        {% if r.description %}<p class="mt-2 flex-1 leading-relaxed text-ink-2">{{ r.description }}</p>{% endif %}
+        <span class="link-arrow mt-5 text-sm">{% translate "Read the guide" %} {% icon 'arrow' 'h-4 w-4' %}</span>
       </li>
       {% endfor %}
     </ol>

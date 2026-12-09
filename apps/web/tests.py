@@ -207,6 +207,43 @@ class NewPagesTests(TestCase):
                 with self.subTest(path=prefix + path):
                     self.assertEqual(self.client.get(prefix + path).status_code, 200)
 
+    def test_every_report_has_a_complete_guide(self):
+        from apps.web import catalog, guides
+        self.assertEqual(guides.problems(), [])
+        self.assertEqual(len(guides.all_pages()), catalog.report_count())
+
+    def test_every_guide_page_renders(self):
+        from apps.web import guides
+        for area, report in guides.all_pages():
+            with self.subTest(report=report):
+                self.assertEqual(self.client.get(f'/reports/{area}/{report}/').status_code, 200)
+
+    def test_guide_page_content_links_and_seo(self):
+        url = '/reports/topline-financials/executive-revenue-summary/'
+        html = self.client.get(url).content.decode()
+        self.assertIn('Executive Summary <em>guide</em>', html)
+        self.assertIn('Questions it answers', html)
+        self.assertIn('RevPAR', html)  # measures glossary
+        self.assertIn('href="/reports/topline-financials/daily-flash/"', html)  # related report
+        self.assertIn('"@type": "BreadcrumbList"', html)
+        self.assertIn('"@type": "FAQPage"', html)
+        self.assertIn(f'<link rel="canonical" href="https://zyenth.com{url}">', html)
+        ar = self.client.get('/ar' + url).content.decode()
+        self.assertIn(f'<link rel="canonical" href="https://zyenth.com{url}">', ar)  # English guide is canonical
+        self.assertIn('هذا الدليل متاح باللغة الإنجليزية حاليًا.', ar)
+        self.assertIn(url, self.client.get('/reports/topline-financials/').content.decode())  # area page links it
+        self.assertIn(url, self.client.get('/reports/').content.decode())  # catalogue links it
+
+    def test_guide_slugs_must_match(self):
+        self.assertEqual(self.client.get('/reports/topline-financials/nope/').status_code, 404)
+        self.assertEqual(self.client.get('/reports/benchmarking/daily-flash/').status_code, 404)  # wrong area
+
+    def test_guides_in_sitemap_and_llms(self):
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('https://zyenth.com/reports/forecasting-budget/forecast-accuracy/', body)
+        self.assertNotIn('https://zyenth.com/ar/reports/forecasting-budget/forecast-accuracy/', body)
+        self.assertIn('/reports/forecasting-budget/forecast-accuracy/', self.client.get('/llms.txt').content.decode())
+
     def test_unknown_slugs_are_404(self):
         for path in ('/platform/nope/', '/solutions/nope/', '/reports/nope/'):
             self.assertEqual(self.client.get(path).status_code, 404)
