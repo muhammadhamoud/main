@@ -6,25 +6,30 @@ Report-area pages also get questions built from the catalogue (apps/web/views.py
 FAQS = {
     'en': {
         'home': [
-            ('Do you work with my PMS?', 'Yes. Zyenth works with any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud. Tell us yours and we will confirm on the call.'),
-            ('How long does it take to connect?', 'One day. We set up the daily export with your team in the morning, load the first file in the afternoon, and your reports open the next morning.'),
+            ('Do you work with my PMS?', 'Yes. ROInsight works with any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud. Tell us yours and we will confirm on the call.'),
+            ('How long does it take to connect?', 'One day. We set up the daily export with your team, load the first file the same day, and your reports open the next day.'),
             ('Do you collect guest personal data?', 'No. No names, e-mails, phone numbers, addresses or card details. [See exactly what we collect](/data-we-collect/).'),
             ('Is it only for hotels?', 'No. Restaurants and F&B outlets work too, on their own or next to your hotel data.'),
             ('What if it is not right for us?', 'Every plan comes with a 30-day money-back guarantee.'),
         ],
         'platform': [
             ('Is everything in one login?', 'Yes. Dashboard, reports, forecast, mappings, data health and users are in one app, on any device.'),
-            ('Do we need to install anything?', 'No. Zyenth runs in the browser. You can also add it to a phone or desktop like an app.'),
+            ('Do we need to install anything?', 'No. ROInsight runs in the browser. You can also add it to a phone or desktop like an app.'),
             ('Can we add our own reports?', 'Yes. We build report groups for your team and subscribe them to the properties that need them.'),
         ],
+        'platform-insights': [
+            ('Where do the alerts and recommendations come from?', 'From your own data. After each daily load, ROInsight checks 13 questions against your bookings, pace, segments, forecast and budget, and lists what it finds, highest impact first.'),
+            ('Is this the same as AI Insights?', 'No. Alerts and recommendations work today. AI Insights, which summarises a period in plain words and answers questions you type, is in development.'),
+            ('Can we act on a finding and close it?', 'Yes. Mark a finding done or dismiss it. If the same situation comes back on a later day, it is recognised as the same finding.'),
+        ],
         'platform-dashboard': [
-            ('How fresh are the numbers?', 'Each property loads every morning after the night audit, so yesterday is in before the first meeting.'),
+            ('How fresh are the numbers?', 'Each property loads once a day after the night audit, so yesterday is in before your first meeting.'),
             ('What does like for like mean?', 'Only properties with data for the whole period count in a comparison. One late property never flatters or drags the total.'),
             ('Can I pick my own dates?', 'Yes. Any period, compared with budget, forecast and last year.'),
         ],
         'platform-bi-reporting': [
             ('How many reports are there?', '143 reports in 27 areas, from the executive overview to cancellations. [Browse the catalogue](/reports/).'),
-            ('Do viewers need a separate BI licence?', 'No. Reports open inside Zyenth. Viewers sign in to Zyenth only.'),
+            ('Do viewers need a separate BI licence?', 'No. Reports open inside ROInsight. Viewers sign in to ROInsight only.'),
             ('Who sees which report?', 'A property subscribes to report groups. Its users see those reports, filtered to the properties they are given.'),
         ],
         'platform-ai-forecasting': [
@@ -55,7 +60,7 @@ FAQS = {
         ],
         'solutions-hotels': [
             ('Is it worth it for a single hotel?', 'Yes. Plans start at one property, and you pay only for the report areas you use.'),
-            ('Will it replace our spreadsheets?', 'The daily ones, yes: pace, pickup, forecast and budget tracking are ready every morning.'),
+            ('Will it replace our spreadsheets?', 'The daily ones, yes: pace, pickup, forecast and budget tracking are ready every day.'),
         ],
         'solutions-hotel-groups': [
             ('Can we compare hotels on different PMSs?', 'Yes. Every property is mapped to the same standard codes, whatever its PMS.'),
@@ -71,7 +76,7 @@ FAQS = {
         ],
         'integrations': [
             ('Which PMS do you support?', 'Any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud.'),
-            ('Is it really one day?', 'Yes. Export set up in the morning, first file loaded in the afternoon, reports open the next morning. History can follow later.'),
+            ('Is it really one day?', 'Yes. We set up the export and load the first file on day one, and your reports open on day two. History can follow later.'),
             ('Do you install anything on our servers?', 'No. We read the export. Nothing is installed and nothing is written back.'),
             ('We use a system you do not list.', 'Tell us. If it can export data, we can connect it.'),
         ],
@@ -93,8 +98,13 @@ FAQS = {
             ('Is the data encrypted in transit?', 'Yes. Files arrive over SFTP and the app is served over HTTPS only.'),
         ],
         'about': [
-            ('Are you a BI company?', 'We are a hospitality data company. We do not compete with the big BI tools; we give you a ready commercial setup.'),
-            ('Who is Zyenth for?', 'Hotels, groups, owners and restaurants. One property or an enterprise.'),
+            ('Are you a BI company?', 'We are a hospitality data company. We judge our work by whether your numbers arrive on time, in one place, ready for the next decision.'),
+            ('Who is ROInsight for?', 'Hotels, groups, owners and restaurants. One property or an enterprise.'),
+        ],
+        'careers': [
+            ('Can I apply if no role fits me?', 'Yes. Send an open application from the careers page and tell us what you would like to work on.'),
+            ('Which résumé files can I upload?', 'PDF or Word (.doc, .docx), up to 5 MB.'),
+            ('Who can see my résumé?', 'Only the people who handle hiring at ROInsight. It is stored privately and never published on the site.'),
         ],
         'demo': [
             ('What happens in the demo?', 'A 30-minute call: the dashboard and reports with sample data, then your questions.'),
@@ -105,22 +115,28 @@ FAQS = {
         ],
     },
     'ar': {
+        'platform-insights': [
+            ('من أين تأتي التنبيهات والتوصيات؟', 'من بياناتك أنت. بعد كل تحميل يومي، يطرح ROInsight ثلاثة عشر سؤالًا على حجوزاتك ووتيرتها وشرائحك وتوقعاتك وميزانيتك، ويعرض ما يجده مرتّبًا من الأعلى أثرًا.'),
+            ('هل هذا هو نفسه AI Insights؟', 'لا. التنبيهات والتوصيات تعمل اليوم. أما AI Insights، الذي يلخّص الفترة بكلمات بسيطة ويجيب عن الأسئلة التي تكتبها، فهو قيد التطوير.'),
+            ('هل يمكننا التعامل مع ملاحظة وإغلاقها؟', 'نعم. علّم الملاحظة كمنجزة أو تجاهلها. وإذا عاد الوضع نفسه في يوم لاحق، فإنه يُعرف بوصفه الملاحظة نفسها.'),
+        ],
         'home': [
-            ('هل تعملون مع نظام إدارة الفندق لدينا؟', 'نعم. يعمل Zyenth مع أي نظام إدارة فنادق (PMS) يمكنه إرسال تصدير يومي، بما في ذلك Oracle OPERA V5 وOPERA Cloud. أخبرنا بنظامك وسنؤكد ذلك في المكالمة.'),
-            ('كم يستغرق الربط؟', 'يومًا واحدًا. نجهّز التصدير اليومي مع فريقك صباحًا، ونحمّل أول ملف بعد الظهر، وتفتح تقاريرك صباح اليوم التالي.'),
+            ('هل تعملون مع نظام إدارة الفندق لدينا؟', 'نعم. يعمل ROInsight مع أي نظام إدارة فنادق (PMS) يمكنه إرسال تصدير يومي، بما في ذلك Oracle OPERA V5 وOPERA Cloud. أخبرنا بنظامك وسنؤكد ذلك في المكالمة.'),
+            ('كم يستغرق الربط؟', 'يومًا واحدًا. نجهّز التصدير اليومي مع فريقك ونحمّل أول ملف في اليوم نفسه، وتفتح تقاريرك في اليوم التالي.'),
             ('هل تجمعون بيانات شخصية عن النزلاء؟', 'لا. لا أسماء ولا بريد إلكتروني ولا أرقام هواتف ولا عناوين ولا بيانات بطاقات. [اطّلع على ما نجمعه بالضبط](/ar/data-we-collect/).'),
             ('هل هو للفنادق فقط؟', 'لا. المطاعم ومنافذ الأطعمة والمشروبات تعمل أيضًا، وحدها أو إلى جانب بيانات الفندق.'),
             ('ماذا لو لم يناسبنا؟', 'كل خطة تأتي مع ضمان استرداد المال خلال 30 يومًا.'),
         ],
         'integrations': [
             ('ما أنظمة إدارة الفنادق المدعومة؟', 'أي نظام PMS يمكنه إرسال تصدير يومي، بما في ذلك Oracle OPERA V5 وOPERA Cloud.'),
-            ('هل هو يوم واحد فعلًا؟', 'نعم. التصدير صباحًا، وأول ملف بعد الظهر، والتقارير صباح اليوم التالي. ويمكن تحميل البيانات السابقة لاحقًا.'),
+            ('هل هو يوم واحد فعلًا؟', 'نعم. نجهّز التصدير ونحمّل أول ملف في اليوم الأول، وتفتح التقارير في اليوم الثاني. ويمكن تحميل البيانات السابقة لاحقًا.'),
             ('هل تثبّتون أي شيء على خوادمنا؟', 'لا. نقرأ التصدير فقط. لا يُثبَّت شيء ولا يُكتب أي شيء.'),
         ],
         'pricing': [
             ('ما الخطط المتاحة؟', 'Starter وEssentials وEnterprise. هي نقطة بداية: أضف أي مجال تقارير أو مصدر بيانات إلى أي خطة.'),
             ('كيف يعمل ضمان استرداد المال؟', 'إذا لم تكن راضيًا خلال أول 30 يومًا، أخبرنا وتستعيد أموالك.'),
             ('هل نحن مقيّدون بخطة؟', 'لا. أضف مجالات التقارير أو أزلها حسب احتياجك.'),
+            ('كيف يُحتسب السعر؟', 'لخطتَي Starter وEssentials سعر محدد. أما Enterprise فيُسعَّر حسب العقارات ومصادر البيانات ومجالات التقارير التي تحتاجها.'),
         ],
         'data': [
             ('هل تجمعون بيانات شخصية عن النزلاء؟', 'لا أسماء ولا بريد إلكتروني ولا أرقام هواتف ولا عناوين ولا أرقام جوازات ولا بيانات بطاقات ولا تواريخ ميلاد. يظهر النزلاء كأرقام ملفات داخلية فقط.'),
@@ -131,6 +147,11 @@ FAQS = {
             ('هل تتصلون بقاعدة بيانات نظام إدارة الفندق لدينا؟', 'لا. نقرأ فقط الملف الذي يصدّره نظامكم إلى مجلد SFTP آمن.'),
             ('من يمكنه رؤية فنادقنا؟', 'المستخدمون الذين تمنحونهم الصلاحية فقط، وللفنادق التي تختارونها.'),
         ],
+        'careers': [
+            ('هل يمكنني التقديم إن لم تناسبني أي وظيفة؟', 'نعم. أرسل طلبًا مفتوحًا من صفحة الوظائف وأخبرنا بما تودّ العمل عليه.'),
+            ('ما ملفات السيرة الذاتية التي يمكنني رفعها؟', 'PDF أو Word \u200f(.doc و\u200e.docx)، بحجم أقصاه 5 ميغابايت.'),
+            ('من يمكنه الاطلاع على سيرتي الذاتية؟', 'فقط المسؤولون عن التوظيف في ROInsight. تُحفظ بشكل خاص ولا تُنشر على الموقع أبدًا.'),
+        ],
         'demo': [
             ('ماذا يحدث في العرض؟', 'مكالمة مدتها 30 دقيقة: لوحة المتابعة والتقارير ببيانات تجريبية، ثم أسئلتكم.'),
             ('هل هناك أي التزام؟', 'لا. وإذا لم يكن مناسبًا لكم فسنخبركم بذلك.'),
@@ -138,7 +159,7 @@ FAQS = {
     },
     'fr': {
         'home': [
-            ('Fonctionnez-vous avec notre PMS ?', 'Oui. Zyenth fonctionne avec tout PMS hôtelier capable d\'envoyer un export quotidien, y compris Oracle OPERA V5 et OPERA Cloud. Dites-nous lequel vous utilisez, nous confirmerons pendant l\'appel.'),
+            ('Fonctionnez-vous avec notre PMS ?', 'Oui. ROInsight fonctionne avec tout PMS hôtelier capable d\'envoyer un export quotidien, y compris Oracle OPERA V5 et OPERA Cloud. Dites-nous lequel vous utilisez, nous confirmerons pendant l\'appel.'),
             ('Combien de temps pour se connecter ?', 'Une journée. Nous mettons en place l\'export avec votre équipe le matin, chargeons le premier fichier l\'après-midi, et vos rapports s\'ouvrent le lendemain matin.'),
             ('Collectez-vous des données personnelles des clients ?', 'Non. Aucun nom, e-mail, téléphone, adresse ni donnée de carte. [Voir exactement ce que nous collectons](/fr/data-we-collect/).'),
             ('Est-ce uniquement pour les hôtels ?', 'Non. Les restaurants et points de vente F&B fonctionnent aussi, seuls ou avec vos données hôtelières.'),
@@ -153,6 +174,7 @@ FAQS = {
             ('Quelles formules proposez-vous ?', 'Starter, Essentials et Enterprise. C\'est un point de départ : ajoutez tout domaine de rapports ou flux de données à n\'importe quelle formule.'),
             ('Comment fonctionne la garantie ?', 'Si vous n\'êtes pas satisfait pendant les 30 premiers jours, dites-le-nous et vous êtes remboursé.'),
             ('Sommes-nous bloqués dans une formule ?', 'Non. Ajoutez ou retirez des domaines de rapports selon vos besoins.'),
+            ('Comment le prix est-il calculé ?', 'Starter et Essentials ont un prix fixe. Enterprise fait l\'objet d\'un devis selon les établissements, les flux de données et les domaines de rapports dont vous avez besoin.'),
         ],
         'data': [
             ('Collectez-vous des données personnelles des clients ?', 'Aucun nom, e-mail, téléphone, adresse, numéro de passeport, donnée de carte ni date de naissance. Les clients n\'apparaissent que sous forme de numéros de profil internes.'),
@@ -162,6 +184,11 @@ FAQS = {
         'security': [
             ('Vous connectez-vous à la base de notre PMS ?', 'Non. Nous lisons uniquement le fichier que votre PMS exporte vers un dossier SFTP sécurisé.'),
             ('Qui peut voir nos établissements ?', 'Uniquement les utilisateurs que vous autorisez, pour les établissements choisis.'),
+        ],
+        'careers': [
+            ('Puis-je postuler si aucun poste ne me correspond ?', 'Oui. Envoyez une candidature spontanée depuis la page carrières et dites-nous sur quoi vous aimeriez travailler.'),
+            ('Quels fichiers de CV puis-je envoyer ?', "PDF ou Word (.doc, .docx), jusqu'à 5 Mo."),
+            ('Qui peut voir mon CV ?', "Seules les personnes chargées du recrutement chez ROInsight. Il est stocké en privé et n'est jamais publié sur le site."),
         ],
         'demo': [
             ('Que se passe-t-il pendant la démo ?', 'Un appel de 30 minutes : tableau de bord et rapports sur des données d\'exemple, puis vos questions.'),

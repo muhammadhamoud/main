@@ -1,4 +1,5 @@
 from django import forms
+from django.conf import settings
 from django.contrib import admin, messages
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
@@ -23,7 +24,7 @@ class MultipleFileField(forms.FileField):
 class MarkdownUploadForm(forms.Form):
     files = MultipleFileField(widget=MultipleFileInput(attrs={'accept': '.md,.markdown,.txt'}),
                             help_text='One or more .md files with front matter (title, slug, description, language, status, ...).')
-    language = forms.ChoiceField(choices=[('', 'From the file (default English)'), ('en', 'English'), ('ar', 'Arabic'), ('fr', 'French')],
+    language = forms.ChoiceField(choices=[('', 'From the file (default English)'), *[(c, str(n)) for c, n in settings.LANGUAGES]],
                                  required=False)
     force = forms.BooleanField(required=False, help_text='Overwrite even when the file has not changed.')
 
@@ -39,7 +40,7 @@ class PostAdmin(admin.ModelAdmin):
     readonly_fields = ['source_path', 'updated_at']
     change_list_template = 'admin/blog/post/change_list.html'
     fieldsets = [
-        (None, {'fields': ['title', 'slug', 'language', 'description', 'body']}),
+        (None, {'fields': ['title', 'seo_title', 'slug', 'language', 'description', 'body']}),
         ('Publishing', {'fields': ['status', 'published_at', 'featured', 'category', 'author', 'tags']}),
         ('Cover and translations', {'fields': ['cover', 'cover_alt', 'translation_key']}),
         ('Search engines', {'fields': ['noindex'], 'classes': ['collapse']}),

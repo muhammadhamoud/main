@@ -5,6 +5,6 @@
   {% include 'partials/crumbs.html' %}
   <h1 class="h2 mt-10">{{ obj.title }}</h1>
   <p class="mt-4 text-sm text-ink-3">{% translate "Last updated" %} <time datetime="{{ obj.updated_at|date:'c' }}">{{ obj.updated_at|date:"j F Y" }}</time>{% if obj.language != LANG %} · <span lang="{{ obj.language }}">{{ obj.get_language_display }}</span>{% endif %}</p>
-  <div class="prose prose-lg prose-site mt-10" {% if obj.language != LANG %}lang="{{ obj.language }}" dir="{% if obj.language == 'ar' %}rtl{% else %}ltr{% endif %}"{% endif %}>{{ obj.body_html|safe }}</div>
+  <div class="prose prose-lg prose-site mt-10" {% if obj.language != LANG %}lang="{{ obj.language }}" dir="{% if obj.language == 'ar' %}rtl{% else %}ltr{% endif %}"{% endif %}>{{ body_html|safe }}</div>
 </article>
 {% endblock %}

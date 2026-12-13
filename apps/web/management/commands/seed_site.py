@@ -1,6 +1,7 @@
 """First-run content that lives in the database: blog category names in three languages, the default author, and
 the FAQs of every page and the three starting pricing plans. Safe to run again: it only adds what is missing and never
 overwrites edits made in the admin. `--refresh-faqs` replaces all FAQs with the ones in apps/web/faq_content.py."""
+from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
@@ -49,15 +50,18 @@ class Command(BaseCommand):
             else:
                 cat.name_ar, cat.name_fr = ar, fr
                 cat.save()
-        author, _ = Author.objects.get_or_create(slug='zyenth-team', defaults={'name': 'Zyenth team'})
-        if author.name == 'Zyenth Team':
-            author.name = 'Zyenth team'
+        author, _ = Author.objects.get_or_create(slug='roinsight-team', defaults={'name': 'ROInsight team'})
+        if author.name == 'ROInsight Team':
+            author.name = 'ROInsight team'
             author.save()
         if not author.role:
             author.role = 'Revenue and data'
             author.save()
         added = 0
+        active = {code for code, _n in settings.LANGUAGES}
         for lang, pages in FAQS.items():
+            if lang not in active:
+                continue
             for page, rows in pages.items():
                 if Faq.objects.filter(language=lang, page=page).exists():
                     continue

@@ -20,6 +20,7 @@ RESOURCES = [
     _item(_('Data we collect'), 'web:data', _('Exactly what we collect. No guest PII.'), 'eye'),
     _item(_('Security'), 'web:security', _('How your data is collected, stored and protected.'), 'lock'),
     _item(_('About'), 'web:about', _('Who we are and what we are building.'), 'building'),
+    _item(_('Careers'), 'careers:list', _('Open positions and open applications.'), 'briefcase'),
     _item(_('Contact'), 'leads:contact', _('Questions about the platform or a partnership.'), 'mail'),
 ]
 

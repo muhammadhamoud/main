@@ -1,5 +1,5 @@
 {
-  "name": "zyenth-site",
+  "name": "roinsight-site",
   "private": true,
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./assets/site.css -o ./static/css/site.css --minify",

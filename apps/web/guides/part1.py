@@ -6,7 +6,7 @@ GUIDES = {
     'executive-revenue-summary': {
         'lead': 'The Executive Summary is the page the general manager, the cluster leader and the owner open first. '
                 'It puts every department and every hotel on one screen, shows the trend behind each number and flags '
-                'what moved, so the morning meeting starts from what changed.',
+                'what moved, so the daily meeting starts from what changed.',
         'ask': ['How did yesterday, the month to date and the year to date close?',
                 'Which hotels and departments are ahead of budget, and which are behind?',
                 'Is the trend getting better or worse over the last weeks?',
@@ -30,7 +30,7 @@ GUIDES = {
     },
     'daily-flash': {
         'lead': 'The Daily Flash is yesterday in one glance: who arrived, who left, who is in house, what was taken and what '
-                'was picked up overnight. It is short enough to read before the morning briefing.',
+                'was picked up overnight. It is short enough to read before the daily briefing.',
         'ask': ['How many rooms did we sell last night, and at what rate?',
                 'How many arrivals and departures did we have, and how many are expected today?',
                 'How much revenue did each department take yesterday?',
@@ -44,7 +44,7 @@ GUIDES = {
         'read': ['Read the business date at the top: it is the latest date loaded for the property.',
                  'Compare last night with the same weekday last year, not with the calendar date.',
                  'A low pickup figure on one day is normal; watch it over a week.'],
-        'act': ['Share the flash in the morning briefing so front office, housekeeping and sales start from the same numbers.',
+        'act': ['Share the flash in the daily briefing so front office, housekeeping and sales start from the same numbers.',
                 'If pickup was unusually high, check the dates it landed on in the Pickup Monitor before changing price.',
                 'If yesterday missed forecast, note the cause for the weekly forecast review.'],
         'who': ['General managers', 'Front office managers', 'Revenue managers', 'Department heads'],

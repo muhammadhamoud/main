@@ -30,7 +30,7 @@ class PagesTests(TestCase):
     def test_every_page_in_every_language(self):
         import_post(POST_MD)
         Page.objects.create(slug='privacy', title='Privacy policy', body='Text')
-        for prefix in ('', '/ar', '/fr'):
+        for prefix in ('', '/ar'):
             for path in ('/', '/platform/', '/reports/', '/solutions/', '/security/', '/demo/', '/contact/',
                          '/blog/', '/blog/category/data/', '/legal/privacy/'):
                 with self.subTest(path=prefix + path):
@@ -39,9 +39,10 @@ class PagesTests(TestCase):
     def test_rtl_and_hreflang(self):
         html = self.client.get('/ar/').content.decode()
         self.assertIn('dir="rtl"', html)
-        self.assertIn('hreflang="fr" href="https://zyenth.com/fr/"', html)
-        self.assertIn('hreflang="x-default" href="https://zyenth.com/"', html)
-        self.assertIn('<link rel="canonical" href="https://zyenth.com/ar/">', html)
+        self.assertIn('hreflang="en" href="https://roinsight.com/"', html)
+        self.assertNotIn('hreflang="fr"', html)  # French is switched off
+        self.assertIn('hreflang="x-default" href="https://roinsight.com/"', html)
+        self.assertIn('<link rel="canonical" href="https://roinsight.com/ar/">', html)
 
     def test_structured_data_on_home(self):
         Faq.objects.create(page='home', question='Q?', answer='A.')
@@ -53,7 +54,7 @@ class PagesTests(TestCase):
     def test_seo_override_wins(self):
         SeoOverride.objects.create(path='/platform/', title='Custom title', description='Custom description')
         html = self.client.get('/platform/').content.decode()
-        self.assertIn('<title>Custom title · Zyenth</title>', html)
+        self.assertIn('<title>Custom title · ROInsight</title>', html)
         self.assertIn('content="Custom description"', html)
 
     def test_unknown_page_is_404(self):
@@ -67,21 +68,22 @@ class SeoFilesTests(TestCase):
         for agent in ('GPTBot', 'ClaudeBot', 'PerplexityBot', 'OAI-SearchBot'):
             self.assertIn(f'User-agent: {agent}', body)
         self.assertIn('Disallow: /manage/', body)
-        self.assertIn('Sitemap: https://zyenth.com/sitemap.xml', body)
+        self.assertIn('Sitemap: https://roinsight.com/sitemap.xml', body)
 
     def test_llms_txt_lists_posts(self):
         import_post(POST_MD)
         body = self.client.get('/llms.txt').content.decode()
-        self.assertTrue(body.startswith('# Zyenth'))
-        self.assertIn('[Test article](https://zyenth.com/blog/test-article/)', body)
+        self.assertTrue(body.startswith('# ROInsight'))
+        self.assertIn('[Test article](https://roinsight.com/blog/test-article/)', body)
         self.assertIn('Body text.', self.client.get('/llms-full.txt').content.decode())
 
     def test_sitemap_has_languages_and_posts(self):
         import_post(POST_MD)
         body = self.client.get('/sitemap.xml').content.decode()
-        self.assertIn('https://zyenth.com/ar/platform/', body)
-        self.assertIn('hreflang="fr"', body)
-        self.assertIn('https://zyenth.com/blog/test-article/', body)
+        self.assertIn('https://roinsight.com/ar/platform/', body)
+        self.assertIn('hreflang="ar"', body)
+        self.assertNotIn('hreflang="fr"', body)
+        self.assertIn('https://roinsight.com/blog/test-article/', body)
 
     def test_other_files(self):
         self.assertEqual(self.client.get('/site.webmanifest').status_code, 200)
@@ -121,7 +123,7 @@ class BlogTests(TestCase):
     def test_english_post_under_arabic_points_canonical_to_english(self):
         import_post(POST_MD)
         html = self.client.get('/ar/blog/test-article/').content.decode()
-        self.assertIn('<link rel="canonical" href="https://zyenth.com/blog/test-article/">', html)
+        self.assertIn('<link rel="canonical" href="https://roinsight.com/blog/test-article/">', html)
         self.assertContains(self.client.get('/ar/blog/'), 'Test article')  # listed until translated
 
     def test_translation_replaces_english_in_list_and_links(self):
@@ -131,10 +133,10 @@ class BlogTests(TestCase):
         self.assertIn('مقال تجريبي', ar_list)
         self.assertNotIn('>Test article<', ar_list)
         html = self.client.get('/blog/test-article/').content.decode()
-        self.assertIn('hreflang="ar" href="https://zyenth.com/ar/blog/test-article/"', html)
+        self.assertIn('hreflang="ar" href="https://roinsight.com/ar/blog/test-article/"', html)
 
 
-@override_settings(LEADS_NOTIFY=['sales@example.com'])
+@override_settings(LEADS_NOTIFY=['sales@example.com'], TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
 class LeadTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -166,8 +168,8 @@ class LeadTests(TestCase):
         self.assertContains(self.client.get('/ar/demo/'), 'إجمالي عدد الغرف (اختياري)')
 
     def test_language_is_recorded(self):
-        self.client.post('/fr/contact/', self._data(message='Bonjour'))
-        self.assertEqual(Lead.objects.get().language, 'fr')
+        self.client.post('/ar/contact/', self._data(message='مرحبا'))
+        self.assertEqual(Lead.objects.get().language, 'ar')
 
     def test_honeypot_and_fast_submissions_are_dropped(self):
         self.client.post('/demo/', self._data(website='http://spam'))
@@ -202,7 +204,7 @@ class NewPagesTests(TestCase):
         paths += [f'/platform/{f["slug"]}/' for f in FEATURES]
         paths += [f'/solutions/{s["slug"]}/' for s in SOLUTIONS]
         paths += [f'/reports/{g["slug"]}/' for g in GROUPS]
-        for prefix in ('', '/ar', '/fr'):
+        for prefix in ('', '/ar'):
             for path in paths:
                 with self.subTest(path=prefix + path):
                     self.assertEqual(self.client.get(prefix + path).status_code, 200)
@@ -227,9 +229,11 @@ class NewPagesTests(TestCase):
         self.assertIn('href="/reports/topline-financials/daily-flash/"', html)  # related report
         self.assertIn('"@type": "BreadcrumbList"', html)
         self.assertIn('"@type": "FAQPage"', html)
-        self.assertIn(f'<link rel="canonical" href="https://zyenth.com{url}">', html)
+        self.assertIn('"@type": "TechArticle"', html)
+        self.assertIn('<title>Executive Summary report for hotels: how to read it</title>', html)
+        self.assertIn(f'<link rel="canonical" href="https://roinsight.com{url}">', html)
         ar = self.client.get('/ar' + url).content.decode()
-        self.assertIn(f'<link rel="canonical" href="https://zyenth.com{url}">', ar)  # English guide is canonical
+        self.assertIn(f'<link rel="canonical" href="https://roinsight.com{url}">', ar)  # English guide is canonical
         self.assertIn('هذا الدليل متاح باللغة الإنجليزية حاليًا.', ar)
         self.assertIn(url, self.client.get('/reports/topline-financials/').content.decode())  # area page links it
         self.assertIn(url, self.client.get('/reports/').content.decode())  # catalogue links it
@@ -249,14 +253,29 @@ class NewPagesTests(TestCase):
         area = self.client.get('/reports/booking-activity-patterns/').content.decode()
         self.assertEqual(area.count('class="frame pv '), 6)  # one compact preview per report card
 
+    def test_titles_are_unique_and_fit_search_results(self):
+        """Each main page has its own title with search words in it, short enough not to be cut in results."""
+        import re
+        paths = ['/', '/platform/', '/reports/', '/solutions/', '/integrations/', '/pricing/', '/data-we-collect/',
+                 '/security/', '/about/', '/careers/', '/blog/', '/demo/', '/reports/booking-activity-patterns/']
+        for lang in ('', '/ar'):
+            titles = {}
+            for p in paths:
+                html = self.client.get(lang + p).content.decode()
+                title = re.search(r'<title>(.*?)</title>', html).group(1)
+                self.assertLessEqual(len(title), 66, f'{lang}{p}: {title}')
+                self.assertGreater(len(title), 20, f'{lang}{p}: {title}')
+                titles[title] = p
+            self.assertEqual(len(titles), len(paths))
+
     def test_guide_slugs_must_match(self):
         self.assertEqual(self.client.get('/reports/topline-financials/nope/').status_code, 404)
         self.assertEqual(self.client.get('/reports/benchmarking/daily-flash/').status_code, 404)  # wrong area
 
     def test_guides_in_sitemap_and_llms(self):
         body = self.client.get('/sitemap.xml').content.decode()
-        self.assertIn('https://zyenth.com/reports/forecasting-budget/forecast-accuracy/', body)
-        self.assertNotIn('https://zyenth.com/ar/reports/forecasting-budget/forecast-accuracy/', body)
+        self.assertIn('https://roinsight.com/reports/forecasting-budget/forecast-accuracy/', body)
+        self.assertNotIn('https://roinsight.com/ar/reports/forecasting-budget/forecast-accuracy/', body)
         self.assertIn('/reports/forecasting-budget/forecast-accuracy/', self.client.get('/llms.txt').content.decode())
 
     def test_unknown_slugs_are_404(self):
@@ -293,6 +312,9 @@ class NewPagesTests(TestCase):
         self.assertIn('149', html)
         self.assertIn('per property', html)
         self.assertIn('ابتداءً من', self.client.get('/ar/pricing/').content.decode())
+        # Only the plan with a set price becomes a schema.org offer.
+        self.assertEqual(html.count('"@type": "Offer"'), 1)
+        self.assertIn('"price": "149.00", "priceCurrency": "USD"', html)
         with self.assertRaises(ValidationError):
             Plan(slug='x', name='X', pricing='quote', price=10).full_clean()
 
@@ -305,8 +327,432 @@ class NewPagesTests(TestCase):
         body = self.client.get('/sitemap.xml').content.decode()
         for path in ('/pricing/', '/integrations/', '/data-we-collect/', '/about/',
                      '/platform/ai-forecasting/', '/solutions/restaurants/', '/reports/owner-reporting/'):
-            self.assertIn('https://zyenth.com' + path, body)
+            self.assertIn('https://roinsight.com' + path, body)
 
     def test_no_power_bi_wording(self):
         for path in ('/', '/platform/bi-reporting/', '/reports/', '/llms.txt'):
             self.assertNotIn('Power BI', self.client.get(path).content.decode())
+
+
+class BlogCoverTests(TestCase):
+    def test_cover_is_stable_per_slug_and_differs_between_posts(self):
+        from apps.blog.covers import cover_svg
+        self.assertEqual(cover_svg('pace-and-pickup'), cover_svg('pace-and-pickup'))
+        self.assertNotEqual(cover_svg('pace-and-pickup'), cover_svg('like-for-like'))
+        svg = cover_svg('owner-monthly-pack')
+        self.assertTrue(svg.startswith('<svg') and svg.endswith('</svg>'))
+        for colour in ('#E3A13A', '#F2C46D', '#0E4D64'):
+            self.assertNotIn(colour, svg)
+
+
+class SearchSignalsTests(TestCase):
+    """Canonical and hreflang agree, titles fit results, thin pages stay out of the index, JSON-LD has no empty values."""
+
+    def _head(self, path):
+        import re
+        html = self.client.get(path).content.decode()
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+        hreflang = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', html))
+        from html import unescape
+        title = unescape(re.search(r'<title>(.*?)</title>', html).group(1))
+        return html, canonical, hreflang, title
+
+    def test_english_only_guide_lists_only_english_alternates(self):
+        _html, canonical, hreflang, _t = self._head('/ar/reports/pricing-intelligence/smart-pricing/')
+        self.assertEqual(canonical, 'https://roinsight.com/reports/pricing-intelligence/smart-pricing/')
+        self.assertEqual(set(hreflang), {'en', 'x-default'})
+
+    def test_untranslated_legal_page_points_at_english(self):
+        Page.objects.create(language='en', slug='terms', title='Terms of use', description='The terms.', body='Text.')
+        _html, canonical, hreflang, _t = self._head('/ar/legal/terms/')
+        self.assertEqual(canonical, 'https://roinsight.com/legal/terms/')
+        self.assertEqual(set(hreflang), {'en', 'x-default'})
+        Page.objects.create(language='ar', slug='terms', title='شروط الاستخدام', description='الشروط.', body='نص.')
+        _html, canonical, hreflang, _t = self._head('/ar/legal/terms/')
+        self.assertEqual(canonical, 'https://roinsight.com/ar/legal/terms/')
+        self.assertEqual(set(hreflang), {'en', 'ar', 'x-default'})
+
+    def test_every_guide_title_fits_in_every_language(self):
+        from apps.web import guides
+        for lang in ('', '/ar'):
+            for area, report in guides.all_pages():
+                title = self._head(f'{lang}/reports/{area}/{report}/')[3]
+                self.assertLessEqual(len(title), 60, title)
+
+    def test_long_title_drops_the_brand(self):
+        import_post(POST_MD.replace('title: Test article', 'title: ' + 'A very long headline about hotel revenue ' * 2)
+                    .replace('slug: test-article', 'slug: long-one'), language='en')
+        self.assertNotIn('· ROInsight', self._head('/blog/long-one/')[3])
+        import_post(POST_MD.replace('title: Test article', 'title: ' + 'A very long headline about hotel revenue ' * 2
+                                    + '\nseo_title: Short hotel revenue title').replace('slug: test-article', 'slug: long-two'), language='en')
+        self.assertEqual(self._head('/blog/long-two/')[3], 'Short hotel revenue title · ROInsight')
+
+    def test_empty_category_is_noindex_and_not_in_sitemap(self):
+        from apps.blog.models import Category
+        import_post(POST_MD, language='en')
+        Category.objects.create(slug='empty', name='Empty')
+        self.assertIn('noindex', self._head('/blog/category/empty/')[0].split('</head>')[0])
+        self.assertIn('articles for hotel teams', self._head('/blog/category/data/')[3])
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('/blog/category/data/', body)
+        self.assertNotIn('/blog/category/empty/', body)
+
+    def test_team_byline_is_the_organization_and_no_empty_values(self):
+        import json
+        import re
+        import_post(POST_MD.replace('category: data', 'category: data\nauthor: roinsight-team'), language='en')
+        html = self.client.get('/blog/test-article/').content.decode()
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))['@graph']
+        post = next(g for g in graph if g['@type'] == 'BlogPosting')
+        self.assertEqual(post['author'], {'@id': 'https://roinsight.com/#organization'})
+        for node in graph:
+            self.assertFalse([k for k, v in node.items() if v in (None, '', [])], node['@type'])
+
+    def test_html_is_compressed(self):
+        response = self.client.get('/', HTTP_ACCEPT_ENCODING='gzip')
+        self.assertEqual(response['Content-Encoding'], 'gzip')
+
+
+GIF = (b'GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00,'
+       b'\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;')
+
+
+class CompanySectionsTests(TestCase):
+    """Team, offices and partners come from the admin and stay hidden while empty."""
+
+    def setUp(self):
+        import tempfile
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(__import__('shutil').rmtree, self.media, True)
+
+    def test_empty_sections_are_hidden(self):
+        html = self.client.get('/about/').content.decode()
+        for marker in ('id="team"', 'id="offices"', 'id="partners"'):
+            self.assertNotIn(marker, html)
+        self.assertNotIn('id="offices"', self.client.get('/contact/').content.decode())
+
+    def test_team_offices_and_partners_show(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from apps.web.models import Office, Partner, TeamMember
+        TeamMember.objects.create(name='Rana Haddad', role='Head of Revenue', role_ar='رئيسة الإيرادات',
+                                  linkedin_url='https://www.linkedin.com/in/rana', email='rana@roinsight.com')
+        TeamMember.objects.create(name='Hidden Person', role='X', is_active=False)
+        Office.objects.create(city='Dubai', country='UAE', address='Business Bay', is_headquarters=True,
+                              map_url='https://maps.example.com/dubai')
+        with self.settings(MEDIA_ROOT=self.media):
+            Partner.objects.create(name='Linked Partner', kind='systems', url='https://partner.example.com',
+                                   logo=SimpleUploadedFile('a.gif', GIF, 'image/gif'))
+            Partner.objects.create(name='Plain Hotel', kind='hotels', logo=SimpleUploadedFile('b.gif', GIF, 'image/gif'))
+        html = self.client.get('/about/').content.decode()
+        self.assertIn('Rana Haddad', html)
+        self.assertIn('href="https://www.linkedin.com/in/rana"', html)
+        self.assertIn('href="mailto:rana@roinsight.com"', html)
+        self.assertNotIn('Hidden Person', html)
+        self.assertIn('RH', html.replace('Rana Haddad', ''))  # initials stand in for the missing photo
+        self.assertIn('Headquarters', html)
+        self.assertIn('"@type": "Place"', html)
+        self.assertIn('href="https://partner.example.com"', html)
+        self.assertIn('alt="Plain Hotel"', html)
+        # Systems and Hotels have partners, so only those two groups are shown; the hotel logo is not a link
+        self.assertIn('Systems', html)
+        self.assertNotIn('Booking engines', html)
+        hotel = html[html.index('alt="Plain Hotel"') - 300:html.index('alt="Plain Hotel"')]
+        self.assertNotIn('<a ', hotel.rsplit('<li>', 1)[-1])
+        self.assertIn('رئيسة الإيرادات', self.client.get('/ar/about/').content.decode())
+        self.assertIn('id="offices"', self.client.get('/contact/').content.decode())
+
+
+@override_settings(LEADS_NOTIFY=[], TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
+class CareersTests(TestCase):
+    def setUp(self):
+        import shutil
+        import tempfile
+        cache.clear()
+        self.private = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.private, True)
+        override = override_settings(PRIVATE_MEDIA_ROOT=self.private)
+        override.enable()
+        self.addCleanup(override.disable)
+        from apps.careers.models import JobOpening
+        self.job = JobOpening.objects.create(slug='revenue-analyst', title='Revenue analyst', title_ar='محلل إيرادات',
+                                             summary='Build reports.', description='## The role\nYou build reports.')
+
+    def _data(self, resume=None, **extra):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        data = {'name': 'Sami', 'email': 'sami@example.com', 'consent': 'on', 'website': '',
+                'stamp': signing.dumps(int(time.time()) - 10, salt='leads.form'),
+                'resume': resume or SimpleUploadedFile('cv.pdf', b'%PDF-1.4 test', 'application/pdf')}
+        data.update(extra)
+        return data
+
+    def test_pages_in_every_language(self):
+        from apps.careers.models import JobOpening
+        JobOpening.objects.create(slug='closed-role', title='Closed role', summary='x', description='x', is_open=False)
+        JobOpening.objects.create(slug='expired-role', title='Expired role', summary='x', description='x',
+                                  closes_on=timezone.localdate() - timezone.timedelta(days=1))
+        for prefix in ('', '/ar'):
+            html = self.client.get(prefix + '/careers/').content.decode()
+            self.assertIn('/careers/revenue-analyst/', html)
+            self.assertNotIn('Closed role', html)
+            self.assertNotIn('Expired role', html)
+            self.assertEqual(self.client.get(prefix + '/careers/revenue-analyst/').status_code, 200)
+        self.assertEqual(self.client.get('/careers/closed-role/').status_code, 404)
+        self.assertEqual(self.client.get('/careers/expired-role/').status_code, 404)
+        self.assertContains(self.client.get('/ar/careers/revenue-analyst/'), 'محلل إيرادات')
+        self.assertContains(self.client.get('/careers/revenue-analyst/'), '"@type": "JobPosting"')
+        self.assertIn('https://roinsight.com/careers/revenue-analyst/', self.client.get('/sitemap.xml').content.decode())
+
+    def test_no_open_roles_offers_open_application(self):
+        self.job.delete()
+        html = self.client.get('/careers/').content.decode()
+        self.assertIn('No open positions right now.', html)
+        self.assertIn('name="resume"', html)
+
+    def test_application_is_saved_privately_and_mailed(self):
+        import os
+        r = self.client.post('/careers/revenue-analyst/', self._data())
+        self.assertRedirects(r, '/careers/thanks/')
+        from apps.careers.models import Application
+        app = Application.objects.get()
+        self.assertEqual((app.job, app.job_title, app.resume_name), (self.job, 'Revenue analyst', 'cv.pdf'))
+        path = app.resume.path
+        self.assertTrue(path.startswith(os.path.abspath(self.private)))
+        self.assertTrue(os.path.exists(path))
+        with self.assertRaises(ValueError):
+            app.resume.url
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertNotIn('%PDF', mail.outbox[0].body)
+        self.assertEqual(mail.outbox[0].attachments, [])
+        app.delete()
+        self.assertFalse(os.path.exists(path))
+
+    def test_open_application_has_no_job(self):
+        self.client.post('/careers/', self._data())
+        from apps.careers.models import Application
+        self.assertEqual(Application.objects.get().job, None)
+
+    def test_bad_files_are_refused(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from apps.careers.models import Application
+        for f in (SimpleUploadedFile('cv.exe', b'MZ....', 'application/octet-stream'),
+                  SimpleUploadedFile('cv.pdf', b'MZ not a pdf', 'application/pdf')):
+            r = self.client.post('/careers/', self._data(resume=f))
+            self.assertEqual(r.status_code, 200)
+        with self.settings(CAREERS_MAX_RESUME_MB=0):
+            self.client.post('/careers/', self._data())
+        self.assertEqual(Application.objects.count(), 0)
+
+    def test_resume_download_is_staff_only(self):
+        self.client.post('/careers/', self._data())
+        from apps.careers.models import Application
+        url = f'/manage/careers/application/{Application.objects.get().pk}/resume/'
+        self.assertEqual(self.client.get(url).status_code, 302)  # to the admin login
+        user = get_user_model().objects.create_superuser('boss', 'boss@example.com', 'pw')
+        self.client.force_login(user)
+        r = self.client.get(url)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('attachment', r['Content-Disposition'])
+        self.assertEqual(b''.join(r.streaming_content), b'%PDF-1.4 test')
+
+
+class TurnstileTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def _post(self, **extra):
+        data = {'name': 'Rana', 'email': 'rana@example.com', 'message': 'Hello', 'consent': 'on', 'website': '',
+                'stamp': signing.dumps(int(time.time()) - 10, salt='leads.form')}
+        data.update(extra)
+        return self.client.post('/contact/', data)
+
+    @override_settings(TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
+    def test_off_without_keys(self):
+        html = self.client.get('/contact/').content.decode()
+        self.assertNotIn('data-turnstile', html)
+        self.assertNotIn('Cloudflare', html)
+        self._post()
+        self.assertEqual(Lead.objects.count(), 1)
+
+    @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret')
+    def test_cloudflare_decides(self):
+        import io
+        import json
+        html = self.client.get('/contact/').content.decode()
+        self.assertIn('data-turnstile="site"', html)
+        self.assertIn('data-turnstile-action="contact"', html)
+        self.assertIn('data-turnstile-box', html)
+        self.assertIn('Spam check by Cloudflare Turnstile.', html)
+        self.assertNotIn('recaptcha', html.lower())
+
+        def cloudflare(success, action='contact'):
+            return mock.patch('apps.leads.turnstile.urllib.request.urlopen', return_value=io.BytesIO(
+                json.dumps({'success': success, 'action': action, 'error-codes': [] if success else ['invalid-input-response']}).encode()))
+        r = self._post()  # no token at all
+        self.assertContains(r, 'We could not confirm that you are a person.')
+        with cloudflare(False):
+            self._post(**{'cf-turnstile-response': 't'})
+        with cloudflare(True, action='demo'):   # a token made for another form
+            self._post(**{'cf-turnstile-response': 't'})
+        self.assertEqual(Lead.objects.count(), 0)
+        with cloudflare(True) as call:
+            self._post(**{'cf-turnstile-response': 't'})
+        self.assertEqual(Lead.objects.count(), 1)
+        url, body = call.call_args.args[:2]
+        self.assertEqual(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
+        self.assertIn(b'secret=secret', body)
+        with mock.patch('apps.leads.turnstile.urllib.request.urlopen', side_effect=OSError('down')):
+            self._post(**{'cf-turnstile-response': 't'}, email='b@example.com')
+        self.assertEqual(Lead.objects.count(), 2)  # Cloudflare unreachable: accepted, other checks still apply
+
+    @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret')
+    def test_demo_and_careers_forms_protected(self):
+        self.assertIn('data-turnstile-action="demo"', self.client.get('/demo/').content.decode())
+        self.assertIn('data-turnstile-action="apply"', self.client.get('/careers/').content.decode())
+
+
+class FrenchOffTests(TestCase):
+    """French is switched off for now: old /fr/ links move to English, French content stays out of the sitemap."""
+
+    def test_french_urls_redirect_to_english(self):
+        for old, new in (('/fr/', '/'), ('/fr', '/'), ('/fr/pricing/', '/pricing/'), ('/fr/blog/x/?utm_source=a', '/blog/x/?utm_source=a')):
+            r = self.client.get(old)
+            self.assertEqual((r.status_code, r['Location']), (301, new), old)
+
+    def test_french_content_is_not_listed(self):
+        import_post(POST_MD)
+        Post.objects.filter(language='en').update(language='fr', slug='article-fr')
+        Page.objects.create(language='fr', slug='terms', title="Conditions", body='Texte.')
+        body = self.client.get('/sitemap.xml').content.decode()
+        self.assertNotIn('/fr/', body)
+        html = self.client.get('/').content.decode()
+        self.assertNotIn('Français', html)
+
+
+class LegalPagesTests(TestCase):
+    def test_legal_name_is_set_by_default(self):
+        from apps.web.models import SiteSettings
+        self.assertEqual(SiteSettings.load().legal_name, 'ROI Technology LLC')
+        self.assertIn('ROI Technology LLC', self.client.get('/').content.decode())
+
+    def test_contact_details_by_default(self):
+        from apps.web.models import SiteSettings
+        s = SiteSettings.load()
+        self.assertEqual((s.contact_email, s.phone, s.registration),
+                         ('support@roinsight.com', '+971 50 325 0175', 'Trade licence No. 1208878'))
+        home = self.client.get('/').content.decode()
+        self.assertIn('href="tel:+971503250175"', home)
+        self.assertIn('Wasl Port, Jumeirah Street, Dubai, United Arab Emirates', home)
+        self.assertIn('Trade licence No. 1208878', home)
+        self.assertIn('"telephone": "+971503250175"', home)
+        self.assertIn('support@roinsight.com', self.client.get('/contact/').content.decode())
+        self.assertEqual(s.sales_email, 'support@roinsight.com')
+        self.assertNotIn('sales@roinsight.com', home)
+        self.assertEqual(home.count('mailto:support@roinsight.com'), 1)
+
+    def test_consultation_section_on_about_and_in_footer(self):
+        about = self.client.get('/about/').content.decode()
+        self.assertIn('id="consultation"', about)
+        self.assertIn('Revenue management consultation.', about)
+        self.assertIn('/about/#consultation', self.client.get('/').content.decode())
+        self.assertIn('استشارات إدارة الإيرادات', self.client.get('/ar/about/').content.decode())
+
+    def test_every_legal_page_renders_with_company_details_filled(self):
+        from django.core.management import call_command
+        from apps.web.models import SiteSettings
+        call_command('import_content', stdout=__import__('io').StringIO())
+        s = SiteSettings.load()
+        s.legal_name, s.address = 'ROI Technology LLC', 'Business Bay, Dubai'
+        s.save()
+        for slug in ('privacy', 'cookies', 'terms', 'modern-slavery', 'accessibility', 'company'):
+            html = self.client.get(f'/legal/{slug}/').content.decode()
+            self.assertNotIn('[[', html, slug)
+        company = self.client.get('/legal/company/').content.decode()
+        self.assertIn('ROI Technology LLC', company)
+        self.assertIn('Business Bay, Dubai', company)
+        self.assertNotIn('[[', self.client.get('/llms-full.txt').content.decode())
+        privacy = self.client.get('/legal/privacy/').content.decode()
+        for words in ('GDPR', 'Federal Decree-Law No. 45 of 2021', '12 months', 'Cloudflare Turnstile'):
+            self.assertIn(words, privacy)
+
+
+class DemoFiguresTests(TestCase):
+    """The product pictures use fictional data, but it must add up the way a revenue manager would check it."""
+
+    def test_dashboard_kpis_agree(self):
+        from apps.web.demo_data import dashboard
+        k = {x['label']: x for x in dashboard()['kpis']}
+        occ = float(k['Occupancy']['value'].rstrip('%')) / 100
+        adr = float(k['ADR']['value'].replace(',', ''))
+        self.assertEqual(k['RevPAR']['value'], f'{occ * adr:,.0f}')               # RevPAR = occupancy x ADR
+        self.assertTrue(k['Room revenue']['value'].startswith('USD '))
+        self.assertEqual([r[1] for r in k['Room revenue']['rows']], [r[1] for r in k['RevPAR']['rows']])
+
+    def test_no_aed_in_pictures(self):
+        import pathlib
+        for path in pathlib.Path('templates/visuals').glob('*.html'):
+            self.assertNotIn('AED', path.read_text(encoding='utf-8'), path.name)
+        self.assertNotIn('AED', pathlib.Path('apps/web/demo_data.py').read_text(encoding='utf-8'))
+
+    def test_stay_weekdays_match_the_calendar(self):
+        from apps.web.demo_data import stay
+        d = stay()
+        days = {c['day']: i for row in d['weeks'] for i, c in enumerate(row) if c}
+        names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        for label, *_rest in d['nights']:
+            name, day = label.split()
+            self.assertEqual(names[days[int(day)]], name)
+
+    def test_insights_page_and_post(self):
+        from django.core.management import call_command
+        call_command('import_content', stdout=__import__('io').StringIO())
+        html = self.client.get('/platform/insights/').content.decode()
+        self.assertIn('Which nights can take a higher rate?', html)
+        self.assertIn('AI Insights is in development', html)
+        self.assertEqual(self.client.get('/ar/platform/insights/').status_code, 200)
+        self.assertEqual(self.client.get('/blog/data-that-speaks/').status_code, 200)
+        self.assertEqual(self.client.get('/ar/blog/data-that-speaks/').status_code, 200)
+        self.assertIn('/platform/insights/', self.client.get('/sitemap.xml').content.decode())
+
+
+NO_TRACKING = dict(GA4_MEASUREMENT_ID='', CLARITY_PROJECT_ID='', SEARCH_CONSOLE_VERIFICATION='', BING_VERIFICATION='',
+                   PLAUSIBLE_DOMAIN='')
+
+
+class TrackingTests(TestCase):
+    """GA4, Clarity and search-engine codes come from .env; GA4/Clarity only behind the consent banner."""
+
+    @override_settings(**NO_TRACKING)
+    def test_nothing_without_ids(self):
+        html = self.client.get('/').content.decode()
+        for needle in ('analytics.js', 'data-consent', 'Cookie settings', 'googletagmanager', 'clarity.ms',
+                       'google-site-verification', 'msvalidate.01', 'plausible.io'):
+            self.assertNotIn(needle, html)
+        self.assertNotIn('generate_lead', self.client.get('/thanks/?kind=demo').content.decode())
+
+    @override_settings(**{**NO_TRACKING, 'GA4_MEASUREMENT_ID': 'G-TEST123', 'CLARITY_PROJECT_ID': 'clar1'})
+    def test_ids_render_behind_consent(self):
+        for path in ('/', '/ar/'):
+            html = self.client.get(path).content.decode()
+            self.assertIn('data-ga4="G-TEST123"', html)
+            self.assertIn('data-clarity="clar1"', html)
+            self.assertIn('data-consent hidden', html)
+            self.assertIn('data-consent-open', html)
+            # nothing from Google or Microsoft is in the page itself: analytics.js adds it after Accept
+            self.assertNotIn('googletagmanager.com', html)
+            self.assertNotIn('clarity.ms', html)
+        self.assertIn("zyTrack('generate_lead', { form: 'demo' })", self.client.get('/thanks/?kind=demo').content.decode())
+        self.assertIn("form: 'contact'", self.client.get('/thanks/').content.decode())
+
+    @override_settings(**{**NO_TRACKING, 'SEARCH_CONSOLE_VERIFICATION': 'gsc-env', 'BING_VERIFICATION': 'bing-env'})
+    def test_verification_from_env_wins(self):
+        from apps.web.models import SiteSettings
+        s = SiteSettings.load()
+        s.google_site_verification, s.bing_site_verification = 'gsc-admin', 'bing-admin'
+        s.save()
+        html = self.client.get('/').content.decode()
+        self.assertIn('name="google-site-verification" content="gsc-env"', html)
+        self.assertIn('name="msvalidate.01" content="bing-env"', html)
+        with self.settings(SEARCH_CONSOLE_VERIFICATION='', BING_VERIFICATION=''):
+            html = self.client.get('/').content.decode()
+            self.assertIn('content="gsc-admin"', html)
+            self.assertIn('content="bing-admin"', html)

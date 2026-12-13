@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET
 from apps.blog.models import Post
 
 from . import catalog, copy, guides
-from .models import CustomerLogo, Faq, Page, Plan, Testimonial
+from .models import CustomerLogo, Faq, Office, Page, Partner, Plan, SiteSettings, TeamMember, Testimonial
 
 public = cache_control(public=True, max_age=300)
 
@@ -31,6 +31,11 @@ def render_page(request, template, *, title, description, faq_page=None, crumbs=
     return render(request, template, ctx, status=status)
 
 
+def _open_jobs():
+    from apps.careers.models import JobOpening
+    return JobOpening.open_roles().count()
+
+
 def _catalog():
     return {'areas': catalog.areas(), 'teams': catalog.TEAMS, 'report_count': catalog.report_count()}
 
@@ -40,9 +45,9 @@ def _catalog():
 def home(request):
     return render_page(
         request, 'pages/home.html',
-        title=_('Hospitality data and revenue intelligence, on any PMS'),
-        description=_('Hotel, restaurant and finance data in one place: dashboards, AI forecasting and business '
-                      'intelligence reports for one property or a whole portfolio. Connected in one day.'),
+        title=_('Hospitality BI and revenue intelligence on any PMS'),
+        description=_('Hotel, restaurant and finance data in one place: a daily dashboard, 143 BI '
+                      'reports and AI forecasting, for one property or a portfolio. Live in one day.'),
         faq_page='home', is_home=True,
         posts=Post.listed()[:3],
         testimonials=Testimonial.current()[:3],
@@ -57,7 +62,7 @@ def home(request):
 def platform(request):
     return render_page(
         request, 'pages/platform.html',
-        title=_('The platform'),
+        title=_('Hotel BI platform: dashboard, reports and AI forecast'),
         description=_('One platform for hospitality data: performance dashboard, business intelligence reporting, AI '
                       'forecasting, code mappings, data health and access by property.'),
         faq_page='platform', crumbs=[(_('Platform'), None)], features=copy.FEATURES, also=copy.ALSO,
@@ -79,7 +84,7 @@ def feature(request, slug):
     return render_page(
         request, 'pages/feature.html', title=f['title'], description=f['description'],
         faq_page=f'platform-{slug}', crumbs=[(_('Platform'), 'web:platform'), (f['label'], None)],
-        f=f, others=others, **_catalog(),
+        f=f, others=others, questions=copy.INSIGHT_QUESTIONS, **_catalog(),
     )
 
 
@@ -88,9 +93,9 @@ def feature(request, slug):
 def reports(request):
     return render_page(
         request, 'pages/reports.html',
-        title=_('Hotel reports catalogue'),
-        description=_('Browse 143 hospitality reports in 27 areas: performance, pace and pickup, forecast, mix, '
-                      'distribution, owners, groups, F&B and more. Search by what you need to know.'),
+        title=_('143 hotel reports: revenue, pace, forecast and more'),
+        description=_('Browse 143 hotel reports in 27 areas: performance, pace and pickup, forecast, mix, distribution, '
+                      'owners, groups, F&B and more, each with a guide.'),
         faq_page='reports', crumbs=[(_('Reports'), None)], reports=copy.REPORTS,
         **_catalog(),
     )
@@ -122,10 +127,27 @@ def report_area(request, slug):
                          _('Only your daily PMS extract and the budgets and forecasts kept in the platform.')))
     return render_page(
         request, 'pages/report_area.html',
-        title=_('%(area)s reports') % {'area': area['name']}, description=str(area['description']),
+        title=_('%(area)s reports for hotels') % {'area': area['name']},
+        description=_area_description(area),
         crumbs=[(_('Reports'), 'web:reports'), (area['name'], None)],
         area=area, related=related, extra_faqs=faqs, **_catalog(),
     )
+
+
+def _area_description(area):
+    """The area's text plus its report count, when both fit in a search result (about 160 characters)."""
+    text = '%s %s' % (area['description'], _('%(count)s reports, each with a full guide.') % {'count': len(area['reports'])})
+    return text if len(text) <= 160 else str(area['description'])
+
+
+def _guide_title(name):
+    """The longest wording that keeps the page title under about 60 characters."""
+    for pattern in (_('%(report)s report for hotels: how to read it'), _('%(report)s report: how to read it'),
+                    _('%(report)s report for hotels')):
+        title = pattern % {'report': name}
+        if len(title) <= 60:
+            return title
+    return _('%(report)s report') % {'report': name}
 
 
 @require_GET
@@ -147,9 +169,9 @@ def report_guide(request, area, report):
         canonical = settings.SITE_URL + reverse('web:report_guide', args=[area, report])
     return render_page(
         request, 'pages/report_guide.html',
-        title=_('%(report)s report: guide') % {'report': r['name']}, description=page['summary'],
+        title=_guide_title(r['name']), description=page['summary'],
         crumbs=[(_('Reports'), 'web:reports'), (a['name'], ('web:report_area', a['slug'])), (r['name'], None)],
-        extra_faqs=faqs, source_text=source, english=english, canonical_url=canonical, **page,
+        extra_faqs=faqs, source_text=source, english=english, canonical_url=canonical, content_langs=['en'], **page,
     )
 
 
@@ -158,8 +180,8 @@ def report_guide(request, area, report):
 def solutions(request):
     return render_page(
         request, 'pages/solutions.html',
-        title=_('Solutions for hotels, groups, owners and restaurants'),
-        description=_('How hotels, hotel groups, owners and restaurants use Zyenth to read performance, compare '
+        title=_('Reporting for hotels, groups, owners and restaurants'),
+        description=_('How hotels, hotel groups, owners and restaurants use ROInsight to read performance, compare '
                       'properties like for like and plan ahead.'),
         faq_page='solutions', crumbs=[(_('Solutions'), None)], solutions=copy.SOLUTIONS,
     )
@@ -183,8 +205,8 @@ def solution(request, slug):
 def integrations(request):
     return render_page(
         request, 'pages/integrations.html',
-        title=_('Integrations: PMS, POS, finance and more'),
-        description=_('Zyenth connects to any hotel PMS, restaurant POS, finance and payroll systems, benchmark data '
+        title=_('Hotel data integrations: any PMS, POS and ERP'),
+        description=_('ROInsight connects to any hotel PMS, restaurant POS, finance and payroll systems, benchmark data '
                       'and Excel. Read-only, connected in one day.'),
         faq_page='integrations', crumbs=[(_('Integrations'), None)],
         integrations=copy.INTEGRATIONS, one_day=copy.ONE_DAY,
@@ -196,7 +218,7 @@ def integrations(request):
 def pricing(request):
     return render_page(
         request, 'pages/pricing.html',
-        title=_('Pricing'),
+        title=_('Pricing: plans for hotels, groups and owners'),
         description=_('Simple plans for one property or a whole portfolio. Pay for what you need, add any report '
                       'area to any plan, with a 30-day money-back guarantee.'),
         faq_page='pricing', crumbs=[(_('Pricing'), None)],
@@ -209,8 +231,8 @@ def pricing(request):
 def data_collected(request):
     return render_page(
         request, 'pages/data.html',
-        title=_('What data we collect'),
-        description=_('Exactly what hotel data Zyenth collects: reservations, stays, packages, blocks and codes. No '
+        title=_('What hotel data we collect (no guest PII)'),
+        description=_('Exactly what hotel data ROInsight collects: reservations, stays, packages, blocks and codes. No '
                       'guest names, e-mails, phone numbers or card details.'),
         faq_page='data', crumbs=[(_('Data we collect'), None)],
         datasets=copy.DATASETS, not_collected=copy.NOT_COLLECTED, dimensions=copy.DIMENSIONS, measures=copy.MEASURES,
@@ -222,10 +244,12 @@ def data_collected(request):
 def about(request):
     return render_page(
         request, 'pages/about.html',
-        title=_('About Zyenth'),
-        description=_('Zyenth is not here to compete with the big BI companies. We help you build the best commercial '
-                      'setup, for one property or an enterprise. Built for what\'s next.'),
-        faq_page='about', crumbs=[(_('About'), None)], promises=copy.PROMISES,
+        title=_('About us: a hospitality data company'),
+        description=_('ROInsight is a hospitality data company. We give hotels, groups and owners a commercial setup '
+                      'that works from day one: clean data, standard codes, ready reports and a forecast.'),
+        faq_page='about', crumbs=[(_('About'), None)], promises=copy.PROMISES, features=copy.FEATURES,
+        team=list(TeamMember.objects.filter(is_active=True)), offices=Office.active(),
+        partner_groups=Partner.groups(), open_jobs=_open_jobs(),
     )
 
 
@@ -234,7 +258,7 @@ def about(request):
 def security(request):
     return render_page(
         request, 'pages/security.html',
-        title=_('Security'),
+        title=_('Security: read-only, encrypted, access by property'),
         description=_('Read-only collection from your PMS, encrypted transfer, access by role and property, and a full '
                       'record of who opened what.'),
         faq_page='security', crumbs=[(_('Security'), None)],
@@ -247,8 +271,15 @@ def page(request, slug):
     obj = Page.get_for(slug, translation.get_language())
     if obj is None:
         raise Http404
+    # Only the languages the page is written in are alternates; a fallback (English text under /ar/) points its
+    # canonical URL at the version it shows, so search engines don't see three copies of one text.
+    langs = list(Page.objects.filter(slug=slug, is_published=True).values_list('language', flat=True))
+    extra = {'content_langs': langs}
+    if obj.language != translation.get_language():
+        with translation.override(obj.language):
+            extra['canonical_url'] = settings.SITE_URL + reverse('web:page', args=[slug])
     return render_page(request, 'pages/markdown_page.html', title=obj.title, description=obj.description,
-                       crumbs=[(obj.title, None)], obj=obj)
+                       crumbs=[(obj.title, None)], obj=obj, body_html=obj.html_with_company(SiteSettings.load()), **extra)
 
 
 def page_not_found(request, exception=None):

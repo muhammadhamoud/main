@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {% with title=seo_override.title|default:page_title description=seo_override.description|default:page_description %}
-  <title>{% block title %}{% if is_home %}Zyenth · {{ title }}{% else %}{{ title }} · Zyenth{% endif %}{% endblock %}</title>
+  <title>{% block title %}{% if is_home %}ROInsight · {{ title }}{% elif title|length > 48 %}{{ title }}{% else %}{{ title }} · ROInsight{% endif %}{% endblock %}</title>{# brand only while the whole title stays under about 60 characters #}
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
   {% if noindex or seo_override.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
-  {% block hreflang %}{% for l in languages %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.absolute }}">
-  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ languages.0.absolute }}">{% endblock %}
+  {% block hreflang %}{# Only languages the content is written in (content_langs, when a view sets it). #}{% for l in languages %}{% if not content_langs or l.code in content_langs %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.absolute }}">
+  {% endif %}{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ languages.0.absolute }}">{% endblock %}
 
   {% if seo_override.og_image %}{% with og=seo_override.og_image.url|absolute %}<meta property="og:image" content="{{ og }}"><meta name="twitter:image" content="{{ og }}">{% endwith %}
   {% elif page_image %}<meta property="og:image" content="{{ page_image|absolute }}"><meta name="twitter:image" content="{{ page_image|absolute }}">
@@ -17,15 +17,15 @@
   {% else %}{% with og_default=SITE_URL|add:'/static/img/og-default.png' %}<meta property="og:image" content="{{ og_default }}"><meta name="twitter:image" content="{{ og_default }}">{% endwith %}{% endif %}
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:type" content="{{ og_type|default:'website' }}">
-  <meta property="og:site_name" content="Zyenth">
+  <meta property="og:site_name" content="ROInsight">
   <meta property="og:title" content="{{ title }}">
   {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:locale" content="{% if LANG == 'ar' %}ar_AE{% elif LANG == 'fr' %}fr_FR{% else %}en_US{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   {% endwith %}
-  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
-  {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+  {% if GOOGLE_VERIFY %}<meta name="google-site-verification" content="{{ GOOGLE_VERIFY }}">{% endif %}
+  {% if BING_VERIFY %}<meta name="msvalidate.01" content="{{ BING_VERIFY }}">{% endif %}
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F4F8FB" media="(prefers-color-scheme: light)">
@@ -34,7 +34,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/icons/icon-192.png' %}">
   <link rel="apple-touch-icon" href="{% static 'img/icons/apple-touch-icon.png' %}">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="Zyenth blog" href="{% url 'blog:feed' %}">
+  <link rel="alternate" type="application/rss+xml" title="ROInsight blog" href="{% url 'blog:feed' %}">
 
   {% if IS_RTL %}<link rel="preload" href="{% static 'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% else %}<link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,11 @@
   (function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}
   if(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')})(document.documentElement)</script>
   <script src="{% static 'js/site.js' %}" defer></script>
-  {% if site.plausible_domain %}<script defer data-domain="{{ site.plausible_domain }}" src="https://plausible.io/js/script.outbound-links.js"></script>{% endif %}
+  {% if PLAUSIBLE_DOMAIN %}<script defer data-domain="{{ PLAUSIBLE_DOMAIN }}" src="https://plausible.io/js/script.outbound-links.js"></script>{% endif %}
+  {% if ANALYTICS_ON %}{# GA4 / Clarity: analytics.js loads them only after the visitor accepts (banner at the end of <body>) #}
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+  window.zyTrack=function(n,p){(window.zyQ=window.zyQ||[]).push([n,p||{}])}/* events wait here until consent */</script>
+  <script src="{% static 'js/analytics.js' %}" data-ga4="{{ GA4_ID }}" data-clarity="{{ CLARITY_ID }}" data-days="{{ CONSENT_DAYS }}" defer></script>{% endif %}
 
   <script type="application/ld+json">{% structured_data %}</script>
   {% block head %}{% endblock %}
@@ -64,5 +68,6 @@
     {% block content %}{% endblock %}
   </main>
   {% include 'partials/footer.html' %}
+  {% if ANALYTICS_ON %}{% include 'partials/consent_banner.html' %}{% endif %}
 </body>
 </html>

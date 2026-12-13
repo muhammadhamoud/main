@@ -9,9 +9,9 @@
     <div class="lg:col-span-4">
       <div class="lg:sticky lg:top-28">
         <div class="card p-7">
-          <p class="flex items-center gap-2 text-lg font-semibold">{% icon 'ban' 'h-6 w-6 text-bad' %} {% translate "We never collect" %}</p>
+          <p class="flex items-center gap-2 text-lg font-semibold">{% icon 'ban' 'h-6 w-6 text-brand-700' %} {% translate "We never collect" %}</p>
           <ul class="mt-5 space-y-2.5 text-ink-2">
-            {% for x in not_collected %}<li class="flex items-center gap-2.5">{% icon 'close' 'h-4 w-4 shrink-0 text-bad' '2.2' %}{{ x }}</li>{% endfor %}
+            {% for x in not_collected %}<li class="flex items-center gap-2.5">{% icon 'close' 'h-4 w-4 shrink-0 text-ink-3' '2.2' %}{{ x }}</li>{% endfor %}
           </ul>
           <p class="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-ink-2">{% translate "Guests appear only as internal profile numbers. If your policy needs it, any field can be removed from the export before go-live." %}</p>
         </div>

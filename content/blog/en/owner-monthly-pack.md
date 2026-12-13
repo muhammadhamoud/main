@@ -3,7 +3,7 @@ title: The owner monthly pack: what owners read
 slug: owner-monthly-pack
 description: Owners do not want forty pages. They want to know how the month closed, why, and what happens next. A simple structure for an owner pack that gets read.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: owner reporting, asset management, monthly pack
 date: 2026-12-04
 status: published
@@ -50,4 +50,4 @@ Segment detail, channel mix, account production, cost lines. Useful, but behind 
 
 The pack should take minutes, not days. That means the same data, the same rules and the same layout every month, so the team spends its time on the three stories, not on copying numbers.
 
-Zyenth's [Owner & Asset Reporting](/reports/owner-reporting/) area includes the monthly pack, the scorecard, outlook and risks, and the portfolio summary. See also our page for [owners and asset managers](/solutions/owners/).
+ROInsight's [Owner & Asset Reporting](/reports/owner-reporting/) area includes the monthly pack, the scorecard, outlook and risks, and the portfolio summary. See also our page for [owners and asset managers](/solutions/owners/).

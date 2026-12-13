@@ -1,15 +1,15 @@
 ---
 title: Why F&B belongs in the revenue meeting
 slug: fnb-in-the-revenue-meeting
-description: Rooms get a daily meeting. Restaurants get a monthly report. Putting outlet data next to rooms data changes pricing, packages and group decisions. Here is how to start.
+description: Rooms get a daily meeting, restaurants a monthly report. Putting outlet data next to rooms data changes pricing, packages and group decisions.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: F&B, restaurants, total revenue, TRevPAR
 date: 2026-12-08
 status: published
 translation_key: fnb-in-the-revenue-meeting
 ---
-In most hotels, rooms get a revenue meeting every morning. Restaurants get a report at month-end. That gap costs money.
+In most hotels, rooms get a revenue meeting every day. Restaurants get a report at month-end. That gap costs money.
 
 ## The rooms-only view misses value
 
@@ -39,10 +39,10 @@ You do not need every POS detail. Start with:
 
 ## Standalone restaurants too
 
-The same logic works for restaurants with no rooms: covers, checks and revenue by outlet and period, trended and compared across locations, every morning.
+The same logic works for restaurants with no rooms: covers, checks and revenue by outlet and period, trended and compared across locations, every day.
 
 ## Getting started
 
 The data already exists, in the POS. The work is putting it next to the rooms data, on the same dates and the same property codes.
 
-Zyenth brings POS data into the same place as your PMS data. See [restaurants and F&B](/solutions/restaurants/) and the [Ancillary & Packages reports](/reports/ancillary-revenue/).
+ROInsight brings POS data into the same place as your PMS data. See [restaurants and F&B](/solutions/restaurants/) and the [Ancillary & Packages reports](/reports/ancillary-revenue/).

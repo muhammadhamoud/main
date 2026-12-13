@@ -9,6 +9,6 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         response.setdefault('X-Content-Type-Options', 'nosniff')
         response.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
-        response.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()')
+        response.setdefault('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
         response.setdefault('Cross-Origin-Opener-Policy', 'same-origin')
         return response

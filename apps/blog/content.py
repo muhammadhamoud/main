@@ -4,11 +4,12 @@ A file starts with front matter:
 
     ---
     title: Like for like: comparing hotels fairly
+    seo_title: Like-for-like hotel comparison   # optional, shorter title for search results
     slug: like-for-like
     description: One or two sentences for search results and cards.
     language: en              # or from the folder: content/blog/<lang>/
     category: revenue-management
-    author: zyenth-team
+    author: roinsight-team
     tags: KPIs, portfolio
     date: 2026-12-01
     status: published         # or draft
@@ -66,6 +67,7 @@ def import_post(raw, *, language=None, source_path='', force=False):
     created = post is None
     post = post or Post(language=lang, slug=slug)
     post.title = title
+    post.seo_title = meta.get('seo_title', '')[:70]
     post.description = meta.get('description', '')[:220]
     post.body = body
     post.tags = meta.get('tags', '')
@@ -120,6 +122,9 @@ def import_tree(root=None, force=False):
         for path in sorted(base.rglob('*.md')):
             rel = path.relative_to(root).as_posix()
             folder_lang = path.parent.name if path.parent.name in LANGS else None
+            if folder_lang is None and path.parent.name in settings.LANGUAGE_NATIVE:
+                results.append((rel, 'skipped: language switched off'))
+                continue
             try:
                 obj, result = fn(path.read_text(encoding='utf-8'), language=folder_lang, source_path=rel, force=force)
                 results.append((rel, result))

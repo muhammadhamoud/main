@@ -1,6 +1,6 @@
 """The report catalogue shown on the site: every report area and report the portal offers.
 
-Copied from the portal (dajngo/bi apps/powerbi/embedded/data/report_catalog.py) and kept in step by hand. Two names
+Copied from the portal (django/bi apps/powerbi/embedded/data/report_catalog.py) and kept in step by hand. Two names
 that are third-party trademarks are made generic here. Area and report names are translated; report descriptions are
 English only for now, so pages in other languages show the names without them (see `areas()`).
 
@@ -29,12 +29,13 @@ SOURCES = {
     'rateshop': _('rate-shopping data'),
 }
 
-# Accent per first team: icon tile and card stripe.
+# Accent per first team: icon tile and card stripe. One hue (the brand blue), four depths, so areas stay
+# distinguishable without leaving the palette. Each tone is over 4:1 on its soft tile (icons need 3:1).
 TONES = {
     'revenue': ('#01579B', '#E4F0F9'),
-    'commercial': ('#5B45B0', '#EEEAFA'),
-    'finance': ('#9A6411', '#FBF0DC'),
-    'operations': ('#0E7468', '#DFF2EE'),
+    'commercial': ('#0277BD', '#E1F2FB'),
+    'finance': ('#023460', '#E2E9F1'),
+    'operations': ('#1A72B8', '#E8F1F9'),
 }
 
 GROUPS = [
@@ -44,7 +45,7 @@ GROUPS = [
         'description': _('The whole business on one page: where you stand, where you are heading and what needs you today.'),
         'reports': [
             ('executive-revenue-summary', _('Executive Summary'),
-             'Your morning briefing. Every department and every hotel with the trend behind it, and the movers flagged, so the first meeting starts with answers.'),
+             'Your daily briefing. Every department and every hotel with the trend behind it, and the movers flagged, so the first meeting starts with answers.'),
             ('daily-flash', _('Daily Flash'),
              'Yesterday in one glance: arrivals, departures, in-house guests, takings and pickup, ready before the coffee.'),
             ('actual-vs-budget', _('Actual vs Budget'),
@@ -143,7 +144,7 @@ GROUPS = [
         'description': _('Watch demand build night by night and act while there is still time to change the outcome.'),
         'reports': [
             ('booking-pickup', _('Pickup Monitor'),
-             'What came in since yesterday, last week or any day you choose, by stay date and segment. The first place to look every morning.'),
+             'What came in since yesterday, last week or any day you choose, by stay date and segment. The first place to look each day.'),
             ('pace-analysis', _('Pace vs Last Year'),
              "Are you ahead or behind? Today's position for every future night against the same point last year and against budget."),
             ('on-the-books-time-machine', _('On-the-Books Time Machine'),

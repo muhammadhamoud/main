@@ -7,12 +7,12 @@
   <h3 class="mt-5 text-[1.15rem] font-semibold tracking-tight text-ink">{{ a.name }}</h3>
   <p class="mt-2 line-clamp-3 text-[.93rem] leading-relaxed text-ink-2">{{ a.description }}</p>
   <ul class="mt-5 space-y-2 border-t border-line pt-4 text-[.9rem] text-ink">
-    {% for r in a.reports|slice:":4" %}<li class="flex items-start gap-2"><span class="mt-[.55rem] h-1.5 w-1.5 shrink-0 rounded-full" style="background:var(--tone)"></span><a class="hover:text-brand-700 hover:underline" href="{% url 'web:report_guide' a.slug r.slug %}">{{ r.name }}</a></li>{% endfor %}
+    {% for r in a.reports|slice:":4" %}<li class="flex items-start gap-2"><span class="mt-[.6rem] h-1.5 w-1.5 shrink-0 rounded-full" style="background:var(--tone)"></span><a class="inline-flex min-h-6 items-center hover:text-brand-700 hover:underline" href="{% url 'web:report_guide' a.slug r.slug %}">{{ r.name }}</a></li>{% endfor %}
     {% if a.count > 4 %}<li class="ps-3.5 text-ink-3">+ {{ a.count|add:"-4" }} {% translate "more" %}</li>{% endif %}
   </ul>
   <div class="mt-auto flex items-center justify-between gap-3 pt-6">
     {% if a.source %}<span class="source-chip source-extra" title="{% translate 'Also needs a feed from another system' %}">PMS + {{ a.source }}</span>
     {% else %}<span class="source-chip source-pms">{% translate "From your PMS data" %}</span>{% endif %}
-    <a href="{% url 'web:report_area' a.slug %}" class="link-arrow text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    <a href="{% url 'web:report_area' a.slug %}" class="link-arrow min-h-6 text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
   </div>
 </article>

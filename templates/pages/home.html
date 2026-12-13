@@ -9,8 +9,8 @@
   <span class="orb top-1/2 -start-24 h-72 w-72 bg-brand-300/40 dark:bg-brand-500/20" style="animation-delay:-8s" aria-hidden="true"></span>
   <div class="wrap relative grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-28">
     <div class="lg:col-span-6">
-      <p class="eyebrow reveal">{% translate "Hospitality intelligence, on any PMS" %}</p>
-      <h1 class="h1 reveal mt-6" style="--d:60ms">{% translate "Hospitality performance," %} <em class="shine">{% translate "clear by morning." %}</em></h1>
+      <p class="eyebrow eyebrow-pill reveal">{% translate "Hospitality intelligence, on any PMS" %}</p>
+      <h1 class="h1 reveal mt-6" style="--d:60ms">{% translate "Hospitality performance," %} <em class="shine">{% translate "clear every day." %}</em></h1>
       <p class="lead reveal mt-6 max-w-xl" style="--d:120ms">{% translate "Your hotel, restaurant and finance data in one place. Dashboards, AI forecasts and business intelligence reports, for one property or the whole portfolio." %}</p>
       <div class="reveal mt-9 flex flex-wrap gap-3" style="--d:180ms">
         <a class="btn-primary btn-lg" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
@@ -58,7 +58,7 @@
   <div class="wrap">
     <div class="grid gap-6 lg:grid-cols-12">
       <h2 class="h2 reveal lg:col-span-6">{% translate "One version of the numbers," %} <em>{% translate "for every property." %}</em></h2>
-      <p class="lead reveal lg:col-span-5 lg:col-start-8 lg:pt-3" style="--d:80ms">{% translate "Teams lose hours reconciling exports. Zyenth loads your data every day, applies one set of rules, and gives everyone the same answer." %}</p>
+      <p class="lead reveal lg:col-span-5 lg:col-start-8 lg:pt-3" style="--d:80ms">{% translate "Teams lose hours reconciling exports. ROInsight loads your data every day, applies one set of rules, and gives everyone the same answer." %}</p>
     </div>
     <div class="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
       <div class="reveal card card-hover p-8 sm:p-10">
@@ -85,12 +85,12 @@
   <div class="pointer-events-none absolute -end-32 -top-32 h-[520px] w-[520px] opacity-[.06]" aria-hidden="true">{% include 'partials/logo.html' with size='h-full w-full' color='text-white' %}</div>
   <div class="wrap relative grid gap-12 lg:grid-cols-12 lg:items-end">
     <div class="lg:col-span-7">
-      <p class="eyebrow reveal !text-sky">{% translate "Why Zyenth" %}</p>
-      <h2 class="h2 reveal mt-5 text-white">{% translate "Not another BI giant." %} <em>{% translate "Your commercial setup, done right." %}</em></h2>
+      <p class="eyebrow reveal !text-sky">{% translate "Why ROInsight" %}</p>
+      <h2 class="h2 reveal mt-5 text-white">{% translate "The commercial setup," %} <em>{% translate "already built." %}</em></h2>
     </div>
     <div class="reveal lg:col-span-5">
-      <p class="text-lg leading-relaxed text-white/75">{% translate "We are not here to compete with the big BI companies. We are here to give you the best commercial setup, whether you run one property or an enterprise. Built for what's next." %}</p>
-      <a href="{% url 'web:about' %}" class="link-arrow mt-6 !text-sky">{% translate "Why we built Zyenth" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+      <p class="text-lg leading-relaxed text-white/75">{% translate "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, 143 reports and a forecast, ready for one property or an enterprise." %}</p>
+      <a href="{% url 'web:about' %}" class="link-arrow mt-6 !text-sky">{% translate "Why we built ROInsight" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
   </div>
 </section>
@@ -100,7 +100,7 @@
   <div class="wrap">
     <div class="max-w-2xl">
       <p class="eyebrow reveal">{% translate "Inside the platform" %}</p>
-      <h2 class="h2 reveal mt-5">{% translate "Built for the morning meeting." %}</h2>
+      <h2 class="h2 reveal mt-5">{% translate "Built for the daily revenue meeting." %}</h2>
     </div>
     <div class="mt-12 grid gap-10 lg:grid-cols-12" data-tabs>
       <div class="lg:col-span-4" role="tablist" aria-label="{% translate 'Platform areas' %}" aria-orientation="vertical">
@@ -170,6 +170,24 @@
   </div>
 </section>
 
+{# ================================================================ insights, recommendations and alerts #}
+<section class="section">
+  <div class="wrap grid items-center gap-14 lg:grid-cols-12">
+    <div class="reveal order-2 lg:order-1 lg:col-span-7"><template data-lazy-view>{% include 'visuals/insights.html' %}</template></div>
+    <div class="order-1 lg:order-2 lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "Insights & alerts" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Your data speaks" %} <em>{% translate "before you ask." %}</em></h2>
+      <p class="lead reveal mt-6">{% translate "ROInsight takes the questions a revenue manager asks every day and answers them from your data: which nights to price up, which dates need help, whether budget is in reach." %}</p>
+      <ul class="reveal mt-8 space-y-3 text-ink-2">
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "13 questions checked after every daily load" %}</li>
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Alerts for risks, recommendations for opportunities" %}</li>
+        <li class="flex gap-3">{% icon 'check' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' '2' %} {% translate "Every answer shows the figures behind it" %}</li>
+      </ul>
+      <a href="{% url 'web:feature' 'insights' %}" class="link-arrow reveal mt-8">{% translate "See the questions it answers" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    </div>
+  </div>
+</section>
+
 {# ================================================================ connected in one day #}
 <section class="section dark-band">
   <div class="wrap">
@@ -183,8 +201,8 @@
     <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8" data-stagger>
       {% for when, what in one_day %}
       <li class="reveal relative border-t border-white/15 pt-8">
-        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-amber{% else %}bg-sky{% endif %}"></span>
-        <p class="font-mono text-xs {% if forloop.last %}text-amber{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
+        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-white ring-4 ring-sky/30{% else %}bg-sky{% endif %}"></span>
+        <p class="font-mono text-xs {% if forloop.last %}text-white{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
         <p class="mt-4 text-lg leading-relaxed text-white/80">{{ what }}</p>
       </li>
       {% endfor %}

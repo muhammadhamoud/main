@@ -112,29 +112,41 @@ def structured_data(context):
     title = context.get('page_title', '')
     description = context.get('page_description', '')
     org = {
-        '@type': 'Organization', '@id': org_id, 'name': 'Zyenth', 'url': site_url,
+        '@type': 'Organization', '@id': org_id, 'name': 'ROInsight', 'url': site_url,
         'logo': {'@type': 'ImageObject', 'url': site_url + static('img/icons/icon-512.png'), 'width': 512, 'height': 512},
         'description': 'Hospitality data in one place, on any PMS: dashboards, business intelligence reports, AI forecasting, budget and forecast.',
     }
     if s:
         if s.legal_name:
             org['legalName'] = s.legal_name
-        org['sameAs'] = [u for _n, u in s.social_links]
+        same_as = [u for _n, u in s.social_links]
+        if same_as:
+            org['sameAs'] = same_as
+        languages = [str(n) for _c, n in settings.LANGUAGES]
+        org['email'] = s.contact_email
+        if s.phone:
+            org['telephone'] = s.phone.replace(' ', '')
+        if s.address:
+            org['address'] = s.address
         org['contactPoint'] = [{'@type': 'ContactPoint', 'contactType': 'sales', 'email': s.sales_email,
-                                'availableLanguage': ['English', 'Arabic', 'French']}]
+                                'availableLanguage': languages},
+                               {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': s.contact_email,
+                                'availableLanguage': languages}]
+        if s.phone:
+            org['contactPoint'][1]['telephone'] = s.phone.replace(' ', '')
     graph = [
         org,
-        {'@type': 'WebSite', '@id': web_id, 'url': site_url, 'name': 'Zyenth', 'publisher': {'@id': org_id},
-         'inLanguage': ['en', 'ar', 'fr']},
+        {'@type': 'WebSite', '@id': web_id, 'url': site_url, 'name': 'ROInsight', 'publisher': {'@id': org_id},
+         'inLanguage': [c for c, _n in settings.LANGUAGES]},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': description,
          'isPartOf': {'@id': web_id}, 'inLanguage': lang},
     ]
     if context.get('is_home'):
         graph.append({
-            '@type': 'SoftwareApplication', 'name': 'Zyenth', 'applicationCategory': 'BusinessApplication',
+            '@type': 'SoftwareApplication', 'name': 'ROInsight', 'applicationCategory': 'BusinessApplication',
             'applicationSubCategory': 'Hospitality revenue management and business intelligence',
             'operatingSystem': 'Web browser', 'url': settings.APP_URL, 'publisher': {'@id': org_id},
-            'featureList': ['Performance dashboard', 'Business intelligence reporting', 'AI and machine learning forecasting', 'PMS code mappings',
+            'featureList': ['Performance dashboard', 'Revenue alerts and recommendations', 'Business intelligence reporting', 'AI and machine learning forecasting', 'PMS code mappings',
                             'Daily data health monitoring', 'Role-based access per property'],
         })
         # The main sections: a hint for the sitelinks search engines show under the home page result.
@@ -143,6 +155,48 @@ def structured_data(context):
             graph.append({'@type': 'ItemList', 'name': 'Main navigation', 'itemListElement': [
                 {'@type': 'SiteNavigationElement', 'position': i, 'name': str(it['label']), 'url': site_url + it['url']}
                 for i, it in enumerate(main, start=1)]})
+    plans = [p for p in (context.get('plans') or []) if p.shows_price]
+    if plans:
+        # Pricing page: only plans with a set price become offers (a custom quote has no price to state).
+        graph.append({
+            '@type': 'SoftwareApplication', 'name': 'ROInsight', 'applicationCategory': 'BusinessApplication',
+            'operatingSystem': 'Web browser', 'publisher': {'@id': org_id},
+            'offers': [{'@type': 'Offer', 'name': p.label, 'price': str(p.price), 'priceCurrency': p.currency,
+                        'url': url, 'category': 'subscription' if p.period != 'once' else 'one-off'} for p in plans],
+        })
+    guide, report = context.get('guide'), context.get('report')
+    if guide and report:
+        # Report guide: an article about one report, written in English whatever the page language.
+        graph.append({
+            '@type': 'TechArticle', 'headline': title, 'description': description, 'inLanguage': 'en',
+            'about': {'@type': 'Thing', 'name': str(report['name'])}, 'author': {'@id': org_id},
+            'publisher': {'@id': org_id}, 'mainEntityOfPage': {'@id': url + '#webpage'},
+            'audience': {'@type': 'Audience', 'audienceType': ', '.join(map(str, guide['who']))},
+        })
+    def place(o):
+        address = {'@type': 'PostalAddress', 'addressLocality': o.city_text, 'addressCountry': o.country_text}
+        if o.address_text:
+            address['streetAddress'] = o.address_text
+        return {'@type': 'Place', 'name': f'{o.city_text}, {o.country_text}', 'address': address}
+
+    offices = context.get('offices') or []
+    if offices:
+        org['location'] = [place(o) for o in offices]
+    job = context.get('job')
+    if job is not None:
+        # An open role (careers page): the fields search engines need for job listings.
+        posting = {
+            '@type': 'JobPosting', 'title': job.title_text, 'description': job.description_html,
+            'datePosted': job.created_at.date().isoformat(), 'employmentType': job.SCHEMA_TYPES[job.employment_type],
+            'hiringOrganization': {'@id': org_id}, 'directApply': True, 'url': url,
+        }
+        if job.closes_on:
+            posting['validThrough'] = job.closes_on.isoformat()
+        if job.office:
+            posting['jobLocation'] = place(job.office)
+        if job.workplace == 'remote':
+            posting['jobLocationType'] = 'TELECOMMUTE'
+        graph.append(posting)
     crumbs = context.get('crumbs') or []
     if crumbs:
         items = [{'@type': 'ListItem', 'position': 1, 'name': _('Home'), 'item': site_url + reverse('web:home')}]
@@ -157,17 +211,23 @@ def structured_data(context):
             {'@type': 'Question', 'name': f.question, 'acceptedAnswer': {'@type': 'Answer', 'text': f.answer}} for f in faqs]})
     post = context.get('post')
     if post is not None:
-        author = {'@type': 'Person', 'name': post.author.name} if post.author else {'@id': org_id}
+        # A named person with a public profile is a Person; a team byline ("ROInsight team") is the organization.
         if post.author and post.author.linkedin_url:
-            author['sameAs'] = [post.author.linkedin_url]
-        graph.append({
+            author = {'@type': 'Person', 'name': post.author.name, 'sameAs': [post.author.linkedin_url]}
+            if post.author.role:
+                author['jobTitle'] = post.author.role
+        else:
+            author = {'@id': org_id}
+        article = {
             '@type': 'BlogPosting', 'headline': post.title, 'description': post.description, 'inLanguage': post.language,
             'datePublished': post.published_at.isoformat(), 'dateModified': post.updated_at.isoformat(),
             'author': author, 'publisher': {'@id': org_id}, 'mainEntityOfPage': {'@id': url + '#webpage'},
             'image': site_url + (post.cover.url if post.cover else static('img/og-default.png')),
-            'keywords': post.tag_list, 'wordCount': len(post.body.split()),
-            'articleSection': post.category.label if post.category else None,
-        })
+            'keywords': post.tag_list, 'wordCount': len(post.body.split()), 'isPartOf': {'@id': web_id},
+        }
+        if post.category:
+            article['articleSection'] = str(post.category.label)
+        graph.append(article)
     return jsonld({'@context': 'https://schema.org', '@graph': graph})
 
 
@@ -176,3 +236,10 @@ def demo(name):
     """Fictional figures for a product picture: {% demo 'dashboard' as d %}."""
     from apps.web.demo_data import ALL
     return ALL[name]()
+
+
+@register.simple_tag
+def post_cover(post):
+    """Drawn cover chart for a post without a picture (apps/blog/covers.py): shape and numbers seeded by its slug."""
+    from apps.blog.covers import cover_svg
+    return cover_svg(getattr(post, 'slug', ''))

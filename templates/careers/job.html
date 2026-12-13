@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+<section class="relative overflow-hidden border-b border-line">
+  <div class="grid-bg pointer-events-none absolute inset-0 -top-24 opacity-70" aria-hidden="true"></div>
+  <div class="wrap relative pb-16 pt-10 sm:pt-14">
+    {% include 'partials/crumbs.html' %}
+    <p class="eyebrow eyebrow-pill reveal mt-10">{% if job.department_text %}{{ job.department_text }}{% else %}{% translate "Careers" %}{% endif %}</p>
+    <h1 class="h1 reveal mt-5 max-w-3xl" dir="auto">{{ job.title_text }}</h1>
+    <ul class="reveal mt-6 flex flex-wrap gap-x-6 gap-y-2 text-ink-2">
+      <li class="flex items-center gap-2">{% icon 'building' 'h-5 w-5 text-brand-700' %}{{ job.place_text }}</li>
+      <li class="flex items-center gap-2">{% icon 'briefcase' 'h-5 w-5 text-brand-700' %}{{ job.type_text }}</li>
+      <li class="flex items-center gap-2">{% icon 'globe' 'h-5 w-5 text-brand-700' %}{{ job.workplace_text }}</li>
+      {% if job.closes_on %}<li class="flex items-center gap-2">{% icon 'calendar' 'h-5 w-5 text-brand-700' %}{% translate "Apply by" %} {{ job.closes_on|date:"j F Y" }}</li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="lead" dir="auto">{{ job.summary_text }}</p>
+      <div class="prose-site prose prose-lg mt-8" dir="auto">{{ job.description_html|safe }}</div>
+      <a class="link-arrow mt-10" href="{% url 'careers:list' %}">{% translate "All open positions" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8" id="apply">
+      <div class="card p-6 sm:p-9 lg:sticky lg:top-28">
+        <h2 class="h3">{% translate "Apply for this role" %}</h2>
+        <div class="mt-6">{% include 'careers/_form.html' %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

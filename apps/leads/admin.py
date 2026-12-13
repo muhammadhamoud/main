@@ -37,7 +37,7 @@ class LeadAdmin(admin.ModelAdmin):
     @admin.action(description='Export selected leads to CSV (Excel)')
     def export_csv(self, request, queryset):
         response = HttpResponse(content_type='text/csv; charset=utf-8')
-        response['Content-Disposition'] = f'attachment; filename="zyenth-leads-{timezone.now():%Y%m%d}.csv"'
+        response['Content-Disposition'] = f'attachment; filename="roinsight-leads-{timezone.now():%Y%m%d}.csv"'
         response.write('\ufeff')  # Excel opens UTF-8 (Arabic names) correctly with a BOM
         writer = csv.writer(response)
         writer.writerow(EXPORT_FIELDS)

@@ -1,6 +1,6 @@
-/* Zyenth website: the only script (loaded with defer, no libraries).
+/* ROInsight website: the only script (loaded with defer, no libraries).
    Header shadow, mega menus, mobile drawer, product-tour tabs (panels after the first are <template>s,
-   inserted on first open), reveal on scroll, report-area carousel, catalogue search, and campaign fields on lead forms. */
+   inserted on first open), reveal on scroll, report-area carousel, catalogue search, campaign fields and the Turnstile check on lead forms. */
 (function () {
   'use strict';
   var d = document;
@@ -232,6 +232,55 @@
     put('source_page', sessionStorage.getItem('zy-landing') || location.pathname);
     put('referrer', sessionStorage.getItem('zy-ref') || d.referrer);
   }
+  /* Cloudflare Turnstile (only when a site key is set): Cloudflare's script loads when the visitor first touches a
+     form and the check runs in the background (managed widget, shown only if Cloudflare needs a click). The form is
+     sent as soon as a token exists. If the script cannot load, the form is sent after 8 s without a token and the
+     server answers with a message instead of the page hanging. */
+  var tsQueue = [], tsLoading = false;
+  function turnstileReady(fn) {
+    if (window.turnstile) { fn(); return; }
+    tsQueue.push(fn);
+    if (tsLoading) return;
+    tsLoading = true;
+    window.zyTurnstileLoaded = function () { tsQueue.splice(0).forEach(function (f) { f(); }); };
+    var s = d.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=zyTurnstileLoaded';
+    s.async = true;
+    d.head.appendChild(s);
+  }
+  d.querySelectorAll('form[data-turnstile]').forEach(function (f) {
+    var box = f.querySelector('[data-turnstile-box]'), widget = null, pending = false;
+    var button = f.querySelector('button[type=submit]');
+    var token = function () { var i = f.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; };
+    var send = function () { if (!pending) return; pending = false; f.submit(); };
+    var start = function () {
+      if (widget !== null || !box) return;
+      widget = false;
+      turnstileReady(function () {
+        widget = window.turnstile.render(box, {
+          sitekey: f.getAttribute('data-turnstile'),
+          action: f.getAttribute('data-turnstile-action') || 'lead',
+          appearance: 'interaction-only',
+          theme: d.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          callback: send,
+          'error-callback': function () { if (button) button.disabled = false; pending = false; }
+        });
+      });
+    };
+    f.addEventListener('focusin', start);
+    f.addEventListener('submit', function (e) {
+      if (token()) return;   // already checked: send as normal
+      e.preventDefault();
+      start();
+      pending = true;
+      if (button) button.disabled = true;
+      setTimeout(function () {
+        if (!pending) return;
+        if (!window.turnstile) { send(); return; }   // script blocked or down: the server explains
+        if (button) button.disabled = false;         // a click is needed in the box; callback sends the form
+      }, 8000);
+    });
+  });
   /* remember where the visit started, so the demo form knows which page brought the visitor */
   try {
     if (!sessionStorage.getItem('zy-landing')) {

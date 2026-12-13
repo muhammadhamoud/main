@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
+{% block head %}{% if ANALYTICS_ON %}{# GA4 key event (and a Clarity event); sent only if the visitor accepted analytics #}
+<script>zyTrack('generate_lead', { form: '{% if is_demo %}demo{% else %}contact{% endif %}' });</script>{% endif %}{% endblock %}
 {% block content %}
 <section class="wrap grid min-h-[60vh] place-items-center py-24 text-center">
   <div class="max-w-xl">

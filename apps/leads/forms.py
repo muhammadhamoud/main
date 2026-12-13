@@ -18,7 +18,7 @@ def new_stamp():
 class BaseLeadForm(forms.ModelForm):
     website = forms.CharField(required=False, label='', widget=forms.TextInput(attrs={'tabindex': '-1', 'autocomplete': 'off'}))
     stamp = forms.CharField(widget=forms.HiddenInput)
-    consent = forms.BooleanField(required=True, label=_('I agree to be contacted about Zyenth. No newsletters unless I ask.'))
+    consent = forms.BooleanField(required=True, label=_('I agree to be contacted about ROInsight. No newsletters unless I ask.'))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

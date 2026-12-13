@@ -27,8 +27,8 @@ ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS')
 
 # Public addresses. SITE_URL builds canonical links, the sitemap and llms.txt; APP_URL is the client portal.
-SITE_URL = env('SITE_URL', 'https://zyenth.com').rstrip('/')
-APP_URL = env('APP_URL', 'https://app.zyenth.com').rstrip('/')
+SITE_URL = env('SITE_URL', 'https://roinsight.com').rstrip('/')
+APP_URL = env('APP_URL', 'https://app.roinsight.com').rstrip('/')
 APP_SIGNIN_URL = env('APP_SIGNIN_URL', APP_URL + '/login')
 ADMIN_PATH = env('ADMIN_PATH', 'manage').strip('/') + '/'
 
@@ -44,11 +44,15 @@ INSTALLED_APPS = [
     'apps.web',
     'apps.blog',
     'apps.leads',
+    'apps.careers',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    # Compress HTML, XML and text answers (waitress and Passenger don't); static files come pre-compressed from
+    # WhiteNoise above. Django masks the CSRF token on every response, which covers the BREACH risk for forms.
+    'django.middleware.gzip.GZipMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -88,7 +92,7 @@ else:
     }}
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'zyenth-site'}}
+CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'roinsight-site'}}
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -96,9 +100,11 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
 ]
 
-# Languages: English at the root, Arabic under /ar/, French under /fr/.
+# Languages: English at the root, Arabic under /ar/. French is switched off for now (2026-12-09): its translations
+# (locale/fr) and content (content/*/fr) are kept. To bring it back, add ('fr', _('French')) here and 'fr' to LANGS in
+# scripts/i18n.py, fill the missing strings, and remove the /fr/ redirect in config/urls.py.
 LANGUAGE_CODE = 'en'
-LANGUAGES = [('en', _('English')), ('ar', _('Arabic')), ('fr', _('French'))]
+LANGUAGES = [('en', _('English')), ('ar', _('Arabic'))]
 LANGUAGE_NATIVE = {'en': 'English', 'ar': 'العربية', 'fr': 'Français'}
 RTL_LANGUAGES = {'ar'}
 LOCALE_PATHS = [BASE_DIR / 'locale']
@@ -112,6 +118,9 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = Path(env('MEDIA_ROOT', str(BASE_DIR / 'media')))
 SERVE_MEDIA = env_bool('SERVE_MEDIA', False)
+# Job applicants' résumés: kept outside MEDIA_ROOT so they are never public; staff download them from the admin.
+PRIVATE_MEDIA_ROOT = Path(env('PRIVATE_MEDIA_ROOT', str(BASE_DIR / 'var' / 'private')))
+CAREERS_MAX_RESUME_MB = 5
 STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
     'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
@@ -125,9 +134,23 @@ EMAIL_PORT = int(env('EMAIL_PORT', '587') or 587)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', 'Zyenth <no-reply@zyenth.com>')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', 'ROInsight <support@roinsight.com>')
 LEADS_NOTIFY = env_list('LEADS_NOTIFY')
 LEADS_RATE_LIMIT = int(env('LEADS_RATE_LIMIT', '5') or 5)   # forms per IP per hour
+# Cloudflare Turnstile on the demo, contact and job application forms. Both keys empty = off (development, tests).
+# Keys: Cloudflare dashboard > Turnstile (marketing/accounts/cloudflare_turnstile.md).
+TURNSTILE_SITE_KEY = env('TURNSTILE_SITE_KEY', '').strip()
+TURNSTILE_SECRET_KEY = env('TURNSTILE_SECRET_KEY', '').strip()
+
+# Analytics and search engines (same variable names as marketing/.env). Each one empty = left out of the page.
+# GA4 and Clarity load only after the visitor accepts analytics cookies in the banner (which appears only when one
+# of them is set). The verification codes and Plausible domain win over the values in Site settings when set here.
+GA4_MEASUREMENT_ID = env('GA4_MEASUREMENT_ID', '').strip()      # G-XXXXXXXXXX
+CLARITY_PROJECT_ID = env('CLARITY_PROJECT_ID', '').strip()
+SEARCH_CONSOLE_VERIFICATION = env('SEARCH_CONSOLE_VERIFICATION', '').strip()   # content="..." of the HTML tag
+BING_VERIFICATION = env('BING_VERIFICATION', '').strip()
+PLAUSIBLE_DOMAIN = env('PLAUSIBLE_DOMAIN', '').strip()
+ANALYTICS_CONSENT_DAYS = int(env('ANALYTICS_CONSENT_DAYS', '365') or 365)   # ask again after this
 
 # Where the Markdown content lives (blog posts and legal pages): `manage.py import_content` reads it.
 CONTENT_DIR = BASE_DIR / 'content'

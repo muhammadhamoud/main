@@ -15,30 +15,61 @@ def _path(values, width, height, lo=None, hi=None, pad=4):
     return line, area
 
 
+def _kpi_rows(actual, comps, kind):
+    """(label, change, bar %, good) against budget, forecast and last year. Occupancy changes are points, the rest %."""
+    rows = []
+    for label, comp in comps:
+        if kind == 'pts':
+            diff = (actual - comp) * 100
+            text = f'{diff:+.1f} pts'
+        else:
+            diff = (actual / comp - 1) * 100
+            text = f'{diff:+.1f}%'
+        good = diff >= 0
+        bar = round(min(comp / actual, 1) * 100) if good else 100
+        rows.append((label, text.replace('-', '\u2212'), bar, good))
+    return rows
+
+
 def dashboard():
-    # 30 days of room revenue (thousands) this year and last year, with weekends higher.
+    """This month for 3 properties (600 rooms, 30 days). Every figure comes from occupancy and ADR:
+    RevPAR = occupancy x ADR, and room revenue = RevPAR x available rooms, so revenue and RevPAR move by the same %."""
+    available = 600 * 30
+    occ, adr = 0.814, 205.0
+    comps = {'Budget': (0.783, 203.4), 'Forecast': (0.818, 201.0), 'Last year': (0.762, 199.2)}
+    revpar = occ * adr
+    revenue = revpar * available
+    revpar_of = {k: o * a for k, (o, a) in comps.items()}
+    kpis = [
+        {'label': 'Room revenue', 'value': f'USD {revenue / 1e6:.2f}M',
+         'rows': _kpi_rows(revenue, [(k, v * available) for k, v in revpar_of.items()], '%')},
+        {'label': 'RevPAR', 'value': f'{revpar:,.0f}', 'rows': _kpi_rows(revpar, list(revpar_of.items()), '%')},
+        {'label': 'Occupancy', 'value': f'{occ * 100:.1f}%', 'rows': _kpi_rows(occ, [(k, o) for k, (o, _a) in comps.items()], 'pts')},
+        {'label': 'ADR', 'value': f'{adr:,.0f}', 'rows': _kpi_rows(adr, [(k, a) for k, (_o, a) in comps.items()], '%')},
+    ]
+    # 30 days of room revenue this year and last year, weekends higher; last year lower by the same ratio as the cards.
     this_year = [round(118 + 34 * math.sin(i / 2.1) + (26 if i % 7 in (4, 5) else 0) + i * 1.2) for i in range(30)]
-    last_year = [round(v * (0.9 + 0.04 * math.cos(i / 3))) for i, v in enumerate(this_year)]
+    ly_ratio = revpar_of['Last year'] / revpar
+    last_year = [round(v * (ly_ratio + 0.04 * math.cos(i / 3))) for i, v in enumerate(this_year)]
     hi = max(this_year) * 1.05
     bars = [{'h': round(v / hi * 100), 'd': i * 22} for i, v in enumerate(this_year)]
     ly_line, _ = _path(last_year, 300, 100, 0, hi)
     return {
-        'kpis': [
-            {'label': 'Room revenue', 'value': 'AED 4.82M', 'rows': [('Budget', '+6.4%', 92, True), ('Forecast', '+2.1%', 97, True), ('Last year', '+11.8%', 88, True)]},
-            {'label': 'RevPAR', 'value': '612', 'rows': [('Budget', '+4.9%', 94, True), ('Forecast', '+1.6%', 98, True), ('Last year', '+9.7%', 90, True)]},
-            {'label': 'Occupancy', 'value': '81.4%', 'rows': [('Budget', '+3.1 pts', 96, True), ('Forecast', '−0.4 pts', 100, False), ('Last year', '+5.2 pts', 93, True)]},
-            {'label': 'ADR', 'value': '752', 'rows': [('Budget', '+0.8%', 99, True), ('Forecast', '+2.0%', 97, True), ('Last year', '+2.9%', 96, True)]},
-        ],
+        'kpis': kpis,
         'bars': bars,
         'ly_line': ly_line,
         'properties': [('Marina Bay Hotel', 'Up to date', True), ('Old Town Suites', 'Up to date', True), ('Palm Grove Resort', '1 day behind', False)],
     }
 
 
+WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+
 def stay():
-    # A month calendar of occupancy, Monday first; the 1st falls on a Thursday.
+    """One month at Marina Bay Hotel (250 rooms). Monday first; the 1st falls on a Thursday."""
+    rooms, first_weekday = 250, 3
     occ = [72, 78, 91, 94, 76, 70, 74, 79, 83, 96, 98, 81, 75, 77, 80, 86, 97, 99, 84, 73, 76, 82, 88, 95, 97, 85, 78, 74, 79, 90, 93]
-    cells = [None] * 3 + occ
+    cells = [None] * first_weekday + occ
     cells += [None] * (-len(cells) % 7)
     weeks = [cells[i:i + 7] for i in range(0, len(cells), 7)]
     day = 0
@@ -53,8 +84,17 @@ def stay():
                 tone = 'bg-brand-700 text-white' if v >= 95 else 'bg-brand-500 text-white' if v >= 88 else 'bg-brand-300 text-brand-950' if v >= 80 else 'bg-brand-100 text-brand-900'
                 row.append({'day': day, 'occ': v, 'tone': tone})
         out.append(row)
-    nights = [('Thu 10', '96%', '1,012', '+8.1%'), ('Fri 11', '98%', '1,086', '+6.4%'), ('Sat 18', '99%', '1,140', '+12.0%'), ('Sun 26', '85%', '742', '−3.2%')]
-    return {'weeks': out, 'nights': nights}
+
+    def label(d):
+        return f'{WEEKDAY_NAMES[(first_weekday + d - 1) % 7]} {d}'
+    # ADR per night in USD: busier nights sell higher.
+    watch = [(10, 276, '+8.1%'), (11, 296, '+6.4%'), (18, 311, '+12.0%'), (26, 202, '\u22123.2%')]
+    nights = [(label(d), f'{occ[d - 1]}%', f'{a:,}', v) for d, a, v in watch]
+    sold = sum(round(rooms * o / 100) for o in occ)
+    month_adr = 214.0
+    month_occ = sold / (rooms * len(occ))
+    return {'weeks': out, 'nights': nights, 'room_nights': f'{sold:,}', 'adr': f'{month_adr:,.0f}',
+            'occ': f'{month_occ * 100:.1f}%', 'revpar': f'{month_occ * month_adr:,.0f}'}
 
 
 def booking():
@@ -75,28 +115,29 @@ def booking():
 def mix():
     segments = [('Transient retail', 38, 'bg-brand-700'), ('Corporate negotiated', 21, 'bg-brand-500'),
                 ('Group', 16, 'bg-brand-300'), ('Wholesale', 14, 'bg-sky'), ('Other', 11, 'bg-amber')]
-    sources = [('BAR', 'Best available rate', '1,284', '781', '+4.2%'), ('CORP', 'Corporate negotiated', '702', '688', '+1.1%'),
-               ('GRP', 'Group block', '540', '612', '−2.7%'), ('WHL', 'Wholesale', '468', '549', '+6.9%'),
-               ('PKG', 'Package', '311', '864', '+3.5%')]
+    sources = [('BAR', 'Best available rate', '1,284', '213', '+4.2%'), ('CORP', 'Corporate negotiated', '702', '187', '+1.1%'),
+               ('GRP', 'Group block', '540', '167', '−2.7%'), ('WHL', 'Wholesale', '468', '149', '+6.9%'),
+               ('PKG', 'Package', '311', '235', '+3.5%')]
     return {'segments': segments, 'sources': sources}
 
 
 def detail():
-    rows = [('48213…', 'A. K.', '12 Dec', 3, 'DLXK', 'BAR', 'Transient retail', '2,412'),
-            ('48219…', 'M. R.', '12 Dec', 1, 'STDQ', 'CORP', 'Corporate', '689'),
-            ('48230…', 'S. H.', '13 Dec', 5, 'SUIT', 'PKG', 'Package', '6,840'),
-            ('48244…', 'L. D.', '13 Dec', 2, 'DLXK', 'WHL', 'Wholesale', '1,120'),
-            ('48251…', 'J. P.', '14 Dec', 4, 'STDT', 'GRP', 'Group', '2,288'),
-            ('48266…', 'N. A.', '14 Dec', 2, 'DLXK', 'BAR', 'Transient retail', '1,604')]
+    rows = [('48213…', 'A. K.', '12 Dec', 3, 'DLXK', 'BAR', 'Transient retail', '657'),
+            ('48219…', 'M. R.', '12 Dec', 1, 'STDQ', 'CORP', 'Corporate', '188'),
+            ('48230…', 'S. H.', '13 Dec', 5, 'SUIT', 'PKG', 'Package', '1,860'),
+            ('48244…', 'L. D.', '13 Dec', 2, 'DLXK', 'WHL', 'Wholesale', '304'),
+            ('48251…', 'J. P.', '14 Dec', 4, 'STDT', 'GRP', 'Group', '624'),
+            ('48266…', 'N. A.', '14 Dec', 2, 'DLXK', 'BAR', 'Transient retail', '436')]
     return {'rows': rows}
 
 
 def forecast():
     months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-    budget = [5.1, 5.4, 5.0, 4.2, 3.6, 2.9, 2.7, 2.8, 3.5, 4.4, 5.0, 5.6]
-    actual = [5.3, 5.6, 5.2, 4.1, 3.8, 3.0, 2.9, 3.0, 3.6, 4.7, None, None]
-    fcst = [None] * 9 + [4.7, 5.2, 5.9]
-    hi = 6.4
+    # USD M per month
+    budget = [1.39, 1.47, 1.36, 1.14, 0.98, 0.79, 0.74, 0.76, 0.95, 1.20, 1.36, 1.52]
+    actual = [1.44, 1.52, 1.42, 1.12, 1.03, 0.82, 0.79, 0.82, 0.98, 1.28, None, None]
+    fcst = [None] * 9 + [1.28, 1.42, 1.61]
+    hi = 1.75
     cols = []
     for i, m in enumerate(months):
         cols.append({'m': m, 'b': round(budget[i] / hi * 100), 'a': round(actual[i] / hi * 100) if actual[i] else None,
@@ -128,5 +169,23 @@ def access():
     return {'users': users}
 
 
+def insights():
+    """Findings as the portal's Recommendations page lists them: kind, severity, area, title, action, figures."""
+    findings = [
+        ('Recommendation', 'High', 'Pricing', 'Fri 14 to Sun 16 Feb are 88% booked, 31% ahead of last year',
+         'Raise the BAR on these nights and add a 2-night minimum on Saturday.', [('On the books', '88%'), ('vs LY', '+31%')]),
+        ('Alert', 'High', 'Demand', 'Tue 4 to Thu 6 Mar are 22% behind last year',
+         'Open a 3-night offer and push it to your best-producing channels.', [('Occupancy', '41%'), ('vs LY', '-22%')]),
+        ('Alert', 'Medium', 'Cancellations', 'Cancellations this week are 1.7× the usual',
+         'Check the group blocks and the non-refundable mix.', [('Room nights', '214'), ('Usual', '126')]),
+        ('Pattern', 'Low', 'Booking window', 'Guests book 6 days later than a year ago',
+         'Hold rates longer on short lead times.', [('Now', '18 days'), ('Last year', '24 days')]),
+    ]
+    tone = {'Alert': 'bg-[#FDF3EF] text-[#8E2F1F]', 'Recommendation': 'bg-brand-100 text-brand-900', 'Pattern': 'bg-paper text-ink-2'}
+    rows = [{'kind': k, 'severity': s, 'area': a, 'title': t, 'action': act, 'metrics': m, 'tone': tone[k]}
+            for k, s, a, t, act, m in findings]
+    return {'findings': rows, 'counts': [('Alerts', 2), ('Recommendation', 1), ('Pattern', 1)]}
+
+
 ALL = {'dashboard': dashboard, 'stay': stay, 'booking': booking, 'mix': mix, 'detail': detail, 'forecast': forecast,
-       'mappings': mappings, 'data': data_health, 'access': access}
+       'mappings': mappings, 'data': data_health, 'access': access, 'insights': insights}

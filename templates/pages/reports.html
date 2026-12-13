@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-{% translate "Report gallery" as eyebrow %}{% translate "The reports, <em>as your team sees them.</em>" as heading %}{% translate "Refreshed from your PMS every morning, filtered to the hotels each person may see. Figures below are sample data." as lead %}
+{% translate "Report gallery" as eyebrow %}{% translate "The reports, <em>as your team sees them.</em>" as heading %}{% translate "Refreshed daily from your PMS, filtered to the hotels each person may see. Figures below are sample data." as lead %}
 {% include 'partials/page_hero.html' %}
 
 <section class="border-b border-line bg-card">
@@ -19,7 +19,7 @@
       <p class="eyebrow reveal">{% translate "Browse by area" %}</p>
       <h2 class="h2 reveal mt-5">{% translate "Bring the question." %} <em>{% translate "There is a report for it." %}</em></h2>
     </div>
-    <p class="lead reveal lg:col-span-5">{% translate "From the morning briefing to the owner pack, every area your team works in has its own set of reports." %}</p>
+    <p class="lead reveal lg:col-span-5">{% translate "From the daily briefing to the owner pack, every area your team works in has its own reports." %}</p>
   </div>
   <div class="mt-10">{% include 'partials/area_carousel.html' with link='' %}</div>
 </section>
@@ -30,7 +30,7 @@
 </div>
 <div class="wrap">
   {% for r in reports %}
-  <section id="{{ r.id }}" class="grid gap-10 border-b border-line py-20 last:border-0 lg:grid-cols-12 lg:gap-14 lg:py-24" style="content-visibility:auto;contain-intrinsic-size:auto 700px">
+  <section id="{{ r.id }}" class="grid grid-cols-1 gap-10 border-b border-line py-20 last:border-0 lg:grid-cols-12 lg:gap-14 lg:py-24" style="content-visibility:auto;contain-intrinsic-size:auto 700px">
     <div class="lg:col-span-4">
       <div class="lg:sticky lg:top-28">
         <p class="index reveal">{{ forloop.counter|stringformat:"02d" }} / {{ reports|length|stringformat:"02d" }}</p>
@@ -42,14 +42,14 @@
         </ul>
       </div>
     </div>
-    <div class="reveal lg:col-span-8" style="--d:100ms">{% include 'visuals/'|add:r.visual|add:'.html' %}</div>
+    <div class="reveal min-w-0 lg:col-span-8" style="--d:100ms">{% include 'visuals/'|add:r.visual|add:'.html' %}</div>
   </section>
   {% endfor %}
 </div>
 
 <section class="border-t border-line bg-card">
   <div class="wrap grid gap-6 py-14 md:grid-cols-3">
-    <div class="flex gap-3">{% icon 'clock' 'h-6 w-6 shrink-0 text-brand-700' %}<p class="text-ink-2"><b class="text-ink">{% translate "Daily refresh." %}</b> {% translate "Reports follow each morning's PMS load." %}</p></div>
+    <div class="flex gap-3">{% icon 'clock' 'h-6 w-6 shrink-0 text-brand-700' %}<p class="text-ink-2"><b class="text-ink">{% translate "Daily refresh." %}</b> {% translate "Reports update after each daily PMS load." %}</p></div>
     <div class="flex gap-3">{% icon 'shield' 'h-6 w-6 shrink-0 text-brand-700' %}<p class="text-ink-2"><b class="text-ink">{% translate "Row-level access." %}</b> {% translate "Each user sees only their properties." %}</p></div>
     <div class="flex gap-3">{% icon 'layers' 'h-6 w-6 shrink-0 text-brand-700' %}<p class="text-ink-2"><b class="text-ink">{% translate "Your own reports too." %}</b> {% translate "We can add report groups built for you." %}</p></div>
   </div>

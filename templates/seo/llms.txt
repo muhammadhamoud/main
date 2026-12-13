@@ -1,10 +1,10 @@
-{% autoescape off %}# Zyenth
+{% autoescape off %}# ROInsight
 
-> Zyenth brings hospitality data into one place: hotel PMS data (any property management system, for example Oracle OPERA), restaurant POS, finance and other feeds. It turns them into a performance dashboard, {{ report_count }} business intelligence reports, an AI and machine learning forecast, standard code mappings and data-health monitoring, for one property or a whole portfolio. Connected in one day, read-only, no guest PII.
+> ROInsight brings hospitality data into one place: hotel PMS data (any property management system, for example Oracle OPERA), restaurant POS, finance and other feeds. It turns them into a performance dashboard, {{ report_count }} business intelligence reports, an AI and machine learning forecast, standard code mappings and data-health monitoring, for one property or a whole portfolio. Connected in one day, read-only, no guest PII.
 
 Key facts:
 - Who it is for: hotels, hotel groups and management companies, owners and asset managers, restaurants and F&B outlets.
-- Positioning: Zyenth does not compete with general BI vendors. It gives hospitality businesses a complete commercial setup, for one property or an enterprise.
+- Positioning: ROInsight does not compete with general BI vendors. It gives hospitality businesses a complete commercial setup, for one property or an enterprise.
 - Data source: a daily read-only export from each property's PMS (for Oracle OPERA, a scheduled query writing an XML file), collected over SFTP. Nothing is installed in the PMS and nothing is written back. POS, finance, payroll and benchmark feeds are added when connected.
 - Data collected:{% for icon, title, text in datasets %} {{ title }} ({{ text }}){% if not forloop.last %};{% endif %}{% endfor %}.
 - Never collected:{% for x in not_collected %} {{ x }}{% if not forloop.last %},{% endif %}{% endfor %}. Guests appear only as internal profile numbers.
@@ -13,11 +13,11 @@ Key facts:
 - Code mappings: market, source, rate, package and other codes mapped per property to short standard codes based on USALI.
 - Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; usage report.
 - Pricing: plans (Starter, Essentials, Enterprise) as a starting point; any report area or data feed can be added to any plan; 30-day money-back guarantee. {{ SITE_URL }}/pricing/
-- Languages of the website: English, Arabic, French.
+- Languages of the website: English, Arabic.
 - Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/
 
 ## Pages
-- [Home]({{ SITE_URL }}/): what Zyenth does, in one page
+- [Home]({{ SITE_URL }}/): what ROInsight does, in one page
 - [Platform]({{ SITE_URL }}/platform/): every part of the platform
 {% for f in features %}- [{{ f.label }}]({{ SITE_URL }}/platform/{{ f.slug }}/): {{ f.description }}
 {% endfor %}- [Report catalogue]({{ SITE_URL }}/reports/): {{ report_count }} reports in {{ areas|length }} areas

@@ -16,18 +16,19 @@ SETTINGS_CACHE_KEY = 'web:site-settings'
 
 class SiteSettings(models.Model):
     """One row (pk 1): contact details, social links, verification codes, the announcement bar."""
-    company_name = models.CharField(max_length=80, default='Zyenth')
-    legal_name = models.CharField(max_length=160, blank=True, help_text='Registered company name, shown in the footer and legal pages.')
-    contact_email = models.EmailField(default='hello@zyenth.com')
-    sales_email = models.EmailField(default='sales@zyenth.com', help_text='Also receives a copy of every demo request and contact message.')
-    phone = models.CharField(max_length=40, blank=True)
-    address = models.CharField(max_length=240, blank=True)
+    company_name = models.CharField(max_length=80, default='ROInsight')
+    legal_name = models.CharField(max_length=160, blank=True, default='ROI Technology LLC', help_text='Registered company name, shown in the footer and legal pages.')
+    contact_email = models.EmailField(default='support@roinsight.com')
+    sales_email = models.EmailField(default='support@roinsight.com', help_text='Also receives a copy of every demo request and contact message.')
+    phone = models.CharField(max_length=40, blank=True, default='+971 50 325 0175')
+    address = models.CharField(max_length=240, blank=True, default='Wasl Port, Jumeirah Street, Dubai, United Arab Emirates')
     linkedin_url = models.URLField(blank=True)
     x_url = models.URLField('X (Twitter) URL', blank=True)
     youtube_url = models.URLField(blank=True)
     instagram_url = models.URLField(blank=True)
     facebook_url = models.URLField(blank=True)
-    registration = models.CharField(max_length=160, blank=True, help_text='Trade licence or company number, shown in the footer.')
+    registration = models.CharField(max_length=160, blank=True, default='Trade licence No. 1208878', help_text='Trade licence or company number, shown in the footer.')
+    careers_email = models.EmailField(blank=True, help_text='Receives a notice of every job application. Empty = the contact e-mail.')
 
     announcement_en = models.CharField('Announcement (English)', max_length=160, blank=True,
                                        help_text='A thin bar above the menu. Empty = no bar.')
@@ -73,8 +74,8 @@ class SiteSettings(models.Model):
 class Faq(models.Model):
     PAGES = [('home', 'Home'), ('platform', 'Platform'), ('reports', 'Reports'), ('solutions', 'Solutions'),
              ('integrations', 'Integrations'), ('pricing', 'Pricing'), ('data', 'Data we collect'), ('security', 'Security'),
-             ('about', 'About'), ('demo', 'Book a demo'), ('contact', 'Contact'),
-             *[(f'platform-{s}', f'Platform: {s}') for s in ('dashboard', 'bi-reporting', 'ai-forecasting', 'code-mappings',
+             ('about', 'About'), ('careers', 'Careers'), ('demo', 'Book a demo'), ('contact', 'Contact'),
+             *[(f'platform-{s}', f'Platform: {s}') for s in ('dashboard', 'insights', 'bi-reporting', 'ai-forecasting', 'code-mappings',
                                                               'data-health', 'users-access')],
              *[(f'solutions-{s}', f'Solutions: {s}') for s in ('hotels', 'hotel-groups', 'owners', 'restaurants')]]
     language = models.CharField(max_length=5, choices=LANGUAGE_CHOICES, default='en')
@@ -130,6 +131,25 @@ class Page(models.Model):
     def get_absolute_url(self):
         with translation.override(self.language):
             return reverse('web:page', args=[self.slug])
+
+    TOKENS = ('legal_name', 'company_name', 'address', 'registration', 'contact_email', 'sales_email', 'careers_email', 'phone')
+
+    @classmethod
+    def fill_company(cls, text, site, html=True):
+        """Replaces [[legal_name]], [[address]], [[registration]], [[contact_email]], ... with the values in Site
+        settings, so legal pages never hard-code company details. An empty setting shows as a dash."""
+        from django.utils.html import escape
+        for token in cls.TOKENS:
+            value = getattr(site, token, '') or ''
+            if token == 'legal_name':
+                value = value or site.company_name
+            if token == 'careers_email':
+                value = value or site.contact_email
+            text = text.replace(f'[[{token}]]', (escape(value) if html else value) if value else '—')
+        return text
+
+    def html_with_company(self, site):
+        return self.fill_company(self.body_html, site)
 
     @classmethod
     def get_for(cls, slug, lang):
@@ -305,3 +325,113 @@ class Plan(models.Model):
     @property
     def feature_list(self):
         return [line.strip(' -•') for line in self.tr('features').splitlines() if line.strip(' -•')]
+
+
+class Translated:
+    """English fields are required; `<field>_ar` and `<field>_fr` fall back to English when empty (as Plan does)."""
+
+    def tr(self, field):
+        lang = (translation.get_language() or 'en').split('-')[0]
+        return (getattr(self, f'{field}_{lang}', '') if lang != 'en' else '') or getattr(self, field)
+
+
+class TeamMember(Translated, models.Model):
+    """A person on the About page. The team section stays hidden until at least one active member exists."""
+    name = models.CharField(max_length=120)
+    role = models.CharField(max_length=120, help_text='Job title, e.g. "Head of Revenue Management".')
+    role_ar = models.CharField(max_length=120, blank=True)
+    role_fr = models.CharField(max_length=120, blank=True)
+    bio = models.CharField(max_length=300, blank=True, help_text='One or two sentences. Optional.')
+    bio_ar = models.CharField(max_length=300, blank=True)
+    bio_fr = models.CharField(max_length=300, blank=True)
+    photo = models.ImageField(upload_to='team/', blank=True, help_text='Square, at least 400 × 400. Empty = initials.')
+    linkedin_url = models.URLField('LinkedIn profile', blank=True)
+    email = models.EmailField(blank=True, help_text='Shown on the site. Leave empty to hide.')
+    order = models.PositiveSmallIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return f'{self.name}, {self.role}'
+
+    @property
+    def initials(self):
+        return ''.join(part[0] for part in self.name.split()[:2]).upper()
+
+    @property
+    def role_text(self):
+        return self.tr('role')
+
+    @property
+    def bio_text(self):
+        return self.tr('bio')
+
+
+class Office(Translated, models.Model):
+    """An office on the About and Contact pages. Hidden until at least one active office exists."""
+    city = models.CharField(max_length=80)
+    city_ar = models.CharField(max_length=80, blank=True)
+    city_fr = models.CharField(max_length=80, blank=True)
+    country = models.CharField(max_length=80)
+    country_ar = models.CharField(max_length=80, blank=True)
+    country_fr = models.CharField(max_length=80, blank=True)
+    address = models.CharField(max_length=240, blank=True, help_text='Building, street, area.')
+    address_ar = models.CharField(max_length=240, blank=True)
+    address_fr = models.CharField(max_length=240, blank=True)
+    phone = models.CharField(max_length=40, blank=True)
+    email = models.EmailField(blank=True)
+    map_url = models.URLField('Map link', blank=True, help_text='A Google Maps (or other) link to the office.')
+    is_headquarters = models.BooleanField('Headquarters', default=False)
+    order = models.PositiveSmallIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-is_headquarters', 'order', 'city']
+
+    def __str__(self):
+        return f'{self.city}, {self.country}'
+
+    @property
+    def city_text(self):
+        return self.tr('city')
+
+    @property
+    def country_text(self):
+        return self.tr('country')
+
+    @property
+    def address_text(self):
+        return self.tr('address')
+
+    @classmethod
+    def active(cls):
+        return list(cls.objects.filter(is_active=True))
+
+
+class Partner(models.Model):
+    """A partner logo on the About page, grouped by kind. The partners section stays hidden until one is active.
+    Without a URL the logo is shown without a link."""
+    KINDS = [('systems', 'Systems'), ('booking-engines', 'Booking engines'), ('solutions', 'Solutions'), ('hotels', 'Hotels')]
+    name = models.CharField(max_length=120, help_text='Used as the logo\'s alt text.')
+    kind = models.CharField('Group', max_length=20, choices=KINDS, default='systems')
+    logo = models.FileField(upload_to='partners/', help_text='SVG or PNG on a transparent background, about 240 × 80.')
+    url = models.URLField('Website', blank=True, help_text='Empty = the logo is not a link.')
+    order = models.PositiveSmallIntegerField(default=10)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['kind', 'order', 'name']
+
+    def __str__(self):
+        return f'{self.name} ({self.get_kind_display()})'
+
+    @classmethod
+    def groups(cls):
+        """[(label, [partners])] in the order of KINDS, only groups that have an active partner."""
+        from django.utils.translation import gettext as _
+        labels = {'systems': _('Systems'), 'booking-engines': _('Booking engines'), 'solutions': _('Solutions'),
+                  'hotels': _('Hotels')}
+        rows = list(cls.objects.filter(is_active=True))
+        return [(labels[k], [p for p in rows if p.kind == k]) for k, _x in cls.KINDS if any(p.kind == k for p in rows)]

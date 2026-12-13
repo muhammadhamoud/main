@@ -63,6 +63,10 @@ msgid "Featured"
 msgstr "À la une"
 
 #: templates/blog/list.html
+msgid "All articles"
+msgstr "Tous les articles"
+
+#: templates/blog/list.html
 msgid "No article matches your search."
 msgstr "Aucun article ne correspond à votre recherche."
 
@@ -86,6 +90,86 @@ msgstr "Plus anciens"
 msgid "RSS feed"
 msgstr "Flux RSS"
 
+#: templates/careers/_form.html
+msgid "Apply for this role"
+msgstr ""
+
+#: templates/careers/_form.html
+msgid "Send my application"
+msgstr ""
+
+#: templates/careers/_form.html
+msgid "Only the people who handle hiring at ROInsight can open your résumé."
+msgstr ""
+
+#: templates/careers/job.html
+msgid "Careers"
+msgstr ""
+
+#: templates/careers/job.html
+msgid "Apply by"
+msgstr ""
+
+#: templates/careers/job.html
+msgid "All open positions"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Build what's next <em>with us.</em>"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "We are a team from revenue management, commercial, sales, marketing and data science, building the tools hotel teams open every morning."
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Open positions"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Roles we are hiring for."
+msgstr ""
+
+#: templates/careers/list.html
+msgid "View role"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "No open positions right now."
+msgstr ""
+
+#: templates/careers/list.html
+msgid "We still want to hear from people who know hospitality, data, or both. Send an open application below and we will contact you when a role fits."
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Open application"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Don't see your role?"
+msgstr ""
+
+#: templates/careers/list.html
+msgid "Send us your résumé and tell us what you would like to work on."
+msgstr ""
+
+#: templates/careers/thanks.html
+msgid "Application received."
+msgstr ""
+
+#: templates/careers/thanks.html
+msgid "Thank you. If your profile fits a role, we will contact you by e-mail."
+msgstr ""
+
+#: templates/careers/thanks.html
+msgid "About ROInsight"
+msgstr ""
+
+#: templates/careers/thanks.html
+msgid "Read the blog"
+msgstr "Lire le blog"
+
 #: templates/errors/404.html
 msgid "This page has checked out."
 msgstr "Cette page a fait son check-out."
@@ -98,41 +182,141 @@ msgstr "L'adresse est peut-être ancienne ou mal saisie."
 msgid "Go to the home page"
 msgstr "Aller à l'accueil"
 
-#: templates/errors/404.html
-msgid "Read the blog"
-msgstr "Lire le blog"
-
 #: templates/pages/about.html
 msgid "About"
 msgstr "À propos"
 
 #: templates/pages/about.html
-msgid "Not another BI giant. <em>Built for what's next.</em>"
-msgstr "Pas un géant de la BI de plus. <em>Conçu pour la suite.</em>"
+msgid "We build <em>what's next.</em>"
+msgstr "Nous construisons <em>la suite.</em>"
 
 #: templates/pages/about.html
-msgid "We help hospitality businesses build the best commercial setup, for one property or an enterprise."
-msgstr "Nous aidons les entreprises de l'hôtellerie et de la restauration à mettre en place le meilleur dispositif commercial, pour un établissement ou un groupe entier."
+msgid "ROInsight is a hospitality data company. We give hotels, groups, owners and restaurants a commercial setup that is already built, and we keep adding to it."
+msgstr "ROInsight est une entreprise de données pour l'hôtellerie. Nous donnons aux hôtels, groupes, propriétaires et restaurants un dispositif commercial déjà construit, et nous continuons à l'enrichir."
 
 #: templates/pages/about.html
-msgid "We are not here to compete with the big BI companies."
-msgstr "Nous ne sommes pas là pour concurrencer les grands éditeurs de BI."
+msgid "Commercial teams spend too many mornings building numbers when they should be using them."
+msgstr "Les équipes commerciales passent trop de matinées à fabriquer des chiffres au lieu de s'en servir."
 
 #: templates/pages/about.html
-msgid "They build tools for everyone. We build one thing for hospitality: a commercial setup that works the morning after you sign."
-msgstr "Ils créent des outils pour tout le monde. Nous créons une seule chose pour l'hôtellerie : un dispositif commercial qui fonctionne dès le lendemain de la signature."
+msgid "Your PMS, your restaurants and your finance system already hold the answers. Each one keeps them in its own format, with its own codes, so someone has to stitch them together by hand before every meeting."
+msgstr "Votre PMS, vos restaurants et votre système financier détiennent déjà les réponses. Chacun les garde dans son propre format, avec ses propres codes, et quelqu'un doit les assembler à la main avant chaque réunion."
 
 #: templates/pages/about.html
-msgid "Your PMS, your restaurants and your finance system already hold the answers. They just don't talk to each other. We bring them into one place, put every property on the same codes, and give your team the numbers before the first meeting."
-msgstr "Votre PMS, vos restaurants et votre système financier détiennent déjà les réponses. Ils ne se parlent simplement pas. Nous les réunissons en un seul endroit, mettons chaque établissement sur les mêmes codes et donnons les chiffres à votre équipe avant la première réunion."
+msgid "We take that work away. Each property sends a daily file, we check it, map its codes to one standard and load it, and your team opens the day with numbers that agree with each other."
+msgstr "Nous prenons ce travail en charge. Chaque établissement envoie un fichier quotidien : nous le vérifions, alignons ses codes sur un standard unique et le chargeons. Votre équipe commence la journée avec des chiffres cohérents entre eux."
+
+#: templates/pages/about.html
+msgid "We don't measure ourselves against other BI companies. We measure ourselves by your morning: whether the numbers arrived, and whether they helped someone make a better call."
+msgstr "Nous ne nous mesurons pas aux autres sociétés de BI. Nous nous mesurons à votre matinée : les chiffres sont-ils arrivés, et ont-ils aidé quelqu'un à prendre une meilleure décision ?"
 
 #: templates/pages/about.html
 msgid "One property or an enterprise, the platform is the same. You pay for what you use, and you can leave in the first 30 days with your money back."
 msgstr "Un établissement ou un groupe entier, la plateforme est la même. Vous payez ce que vous utilisez, et vous pouvez partir dans les 30 premiers jours en étant remboursé."
 
 #: templates/pages/about.html
-msgid "AI forecasting is here today, and more data sources are on the way. We are building for what's next, with you."
-msgstr "Les prévisions par IA sont déjà là, et d'autres sources de données arrivent. Nous construisons la suite, avec vous."
+msgid "Our mission"
+msgstr "Notre mission"
+
+#: templates/pages/about.html
+msgid "Give every hospitality business, from one hotel to a group, a commercial setup that works from the first morning."
+msgstr "Donner à chaque entreprise hôtelière, d'un hôtel à un groupe, un dispositif commercial qui fonctionne dès le premier matin."
+
+#: templates/pages/about.html
+msgid "That means clean data, one set of codes, ready reports and a forecast, with no BI project to run first."
+msgstr "Des données propres, un seul jeu de codes, des rapports prêts et une prévision, sans projet de BI à mener d'abord."
+
+#: templates/pages/about.html
+msgid "Our vision"
+msgstr "Notre vision"
+
+#: templates/pages/about.html
+msgid "Every commercial decision in hospitality, from tonight's rate to next year's budget, made on numbers the whole team trusts."
+msgstr "Chaque décision commerciale de l'hôtellerie, du prix de ce soir au budget de l'an prochain, prise sur des chiffres auxquels toute l'équipe fait confiance."
+
+#: templates/pages/about.html
+msgid "Rooms, restaurants and finance on the same page, so a meeting starts with the decision instead of an argument about whose spreadsheet is right."
+msgstr "Hébergement, restaurants et finance sur la même page : une réunion commence par la décision, pas par un débat sur le tableur qui a raison."
+
+#: templates/pages/about.html
+msgid "Who builds it"
+msgstr "Qui le construit"
+
+#: templates/pages/about.html
+msgid "Built by people who have sat in your meetings."
+msgstr "Construit par des gens qui ont siégé dans vos réunions."
+
+#: templates/pages/about.html
+msgid "Our team comes from revenue management, commercial, sales and marketing in hospitality, with a strong background in data science."
+msgstr "Notre équipe vient du revenue management, du commercial, des ventes et du marketing hôtelier, avec une solide formation en science des données."
+
+#: templates/pages/about.html
+msgid "We have answered the questions your stakeholders ask: the revenue manager checking pace, the general manager preparing for the owner, the owner comparing properties, sales looking for the next account. Each of them gets reports written for their question."
+msgstr "Nous avons nous-mêmes répondu aux questions de vos parties prenantes : le revenue manager qui suit le rythme des réservations, le directeur général qui prépare sa réunion avec le propriétaire, le propriétaire qui compare ses établissements, les ventes qui cherchent le prochain compte. Chacun reçoit des rapports écrits pour sa question."
+
+#: templates/pages/about.html
+msgid "We have done these jobs ourselves, so we start from what you are trying to decide. Then we shape the reports, the forecast and the way the numbers are presented around how your team works."
+msgstr "Nous avons exercé ces métiers, alors nous partons de ce que vous cherchez à décider. Puis nous adaptons les rapports, la prévision et la présentation des chiffres à la façon dont votre équipe travaille."
+
+#: templates/pages/about.html
+msgid "Our team"
+msgstr ""
+
+#: templates/pages/about.html
+msgid "LinkedIn profile"
+msgstr ""
+
+#: templates/pages/about.html
+msgid "E-mail"
+msgstr "E-mail"
+
+#: templates/pages/about.html
+msgid "What we build"
+msgstr "Ce que nous construisons"
+
+#: templates/pages/about.html
+msgid "Six tools on one set of data."
+msgstr "Six outils sur un seul jeu de données."
+
+#: templates/pages/about.html
+msgid "Each tool reads the same checked data and the same codes, so a number in a report matches the same number on the dashboard."
+msgstr "Chaque outil lit les mêmes données vérifiées et les mêmes codes : un chiffre dans un rapport correspond au même chiffre sur le tableau de bord."
+
+#: templates/pages/about.html
+msgid "What's next"
+msgstr "La suite"
+
+#: templates/pages/about.html
+msgid "We build it with the people who use it."
+msgstr "Nous la construisons avec ceux qui l'utilisent."
+
+#: templates/pages/about.html
+msgid "The AI forecast is live today. It retrains every night on your booking history and pace, and your team can add its own view on top."
+msgstr "La prévision par IA est en service aujourd'hui. Elle se réentraîne chaque nuit sur votre historique de réservations et votre rythme, et votre équipe peut y ajouter sa propre vision."
+
+#: templates/pages/about.html
+msgid "More data sources are on the way, so more of your business sits next to the rooms in one place. When a customer asks for a report we don't have yet, we build it."
+msgstr "D'autres sources de données arrivent, pour réunir une plus grande partie de votre activité à côté de l'hébergement. Quand un client demande un rapport que nous n'avons pas encore, nous le construisons."
+
+#: templates/pages/about.html
+msgid "Tell us what you need next. That list decides what we build."
+msgstr "Dites-nous ce dont vous avez besoin ensuite. Cette liste décide de ce que nous construisons."
+
+#: templates/pages/about.html
+msgid "See our open positions"
+msgstr ""
+
+#: templates/pages/about.html
+msgid "Join the team"
+msgstr ""
+
+#: templates/pages/about.html
+msgid "Partners"
+msgstr ""
+
+#: templates/pages/about.html
+msgid "The companies we work with."
+msgstr ""
 
 #: templates/pages/about.html
 msgid "Company"
@@ -151,10 +335,6 @@ msgid "Contact us"
 msgstr "Nous contacter"
 
 #: templates/pages/about.html
-msgid "E-mail"
-msgstr "E-mail"
-
-#: templates/pages/about.html
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -169,6 +349,10 @@ msgstr "Immatriculation"
 #: templates/pages/about.html
 msgid "Languages"
 msgstr "Langues"
+
+#: templates/pages/about.html
+msgid "Our offices"
+msgstr ""
 
 #: templates/pages/contact.html
 msgid "Contact"
@@ -197,6 +381,10 @@ msgstr "Se connecter à l'application"
 #: templates/pages/contact.html
 msgid "Send message"
 msgstr "Envoyer le message"
+
+#: templates/pages/contact.html
+msgid "Offices"
+msgstr ""
 
 #: templates/pages/data.html
 msgid "Data we collect"
@@ -411,8 +599,8 @@ msgid "for every property."
 msgstr "pour chaque établissement."
 
 #: templates/pages/home.html
-msgid "Teams lose hours reconciling exports. Zyenth loads your data every day, applies one set of rules, and gives everyone the same answer."
-msgstr "Les équipes perdent des heures à rapprocher des exports. Zyenth charge vos données chaque jour, applique un seul jeu de règles et donne à chacun la même réponse."
+msgid "Teams lose hours reconciling exports. ROInsight loads your data every day, applies one set of rules, and gives everyone the same answer."
+msgstr "Les équipes perdent des heures à rapprocher des exports. ROInsight charge vos données chaque jour, applique un seul jeu de règles et donne à chacun la même réponse."
 
 #: templates/pages/home.html
 msgid "Loaded every day"
@@ -439,24 +627,24 @@ msgid "Switch between a property, a cluster, a portfolio or everything you manag
 msgstr "Passez d'un établissement à un cluster, un portefeuille ou tout ce que vous gérez, en un clic."
 
 #: templates/pages/home.html
-msgid "Why Zyenth"
-msgstr "Pourquoi Zyenth"
+msgid "Why ROInsight"
+msgstr "Pourquoi ROInsight"
 
 #: templates/pages/home.html
-msgid "Not another BI giant."
-msgstr "Pas un géant de la BI de plus."
+msgid "Not another BI tool to build."
+msgstr "Pas un outil de BI de plus à construire."
 
 #: templates/pages/home.html
-msgid "Your commercial setup, done right."
-msgstr "Votre dispositif commercial, bien fait."
+msgid "Your commercial setup, ready."
+msgstr "Votre dispositif commercial, prêt."
 
 #: templates/pages/home.html
-msgid "We are not here to compete with the big BI companies. We are here to give you the best commercial setup, whether you run one property or an enterprise. Built for what's next."
-msgstr "Nous ne sommes pas là pour concurrencer les grands éditeurs de BI. Nous sommes là pour vous donner le meilleur dispositif commercial, que vous gériez un établissement ou un groupe entier. Conçu pour la suite."
+msgid "Big BI tools hand you a blank canvas and a project. We give you the commercial setup already built: clean data, one set of codes, 143 reports and a forecast, for one property or an enterprise. Built for what's next."
+msgstr "Les grands outils de BI vous donnent une page blanche et un projet. Nous vous donnons le dispositif commercial déjà construit : données propres, codes communs, 143 rapports et une prévision, pour un hôtel ou un groupe entier. Pensé pour la suite."
 
 #: templates/pages/home.html
-msgid "Why we built Zyenth"
-msgstr "Pourquoi nous avons créé Zyenth"
+msgid "Why we built ROInsight"
+msgstr "Pourquoi nous avons créé ROInsight"
 
 #: templates/pages/home.html
 msgid "Inside the platform"
@@ -673,10 +861,6 @@ msgstr "Sur le blog"
 #: templates/pages/home.html
 msgid "Notes on revenue and data"
 msgstr "Notes sur le revenue et les données"
-
-#: templates/pages/home.html
-msgid "All articles"
-msgstr "Tous les articles"
 
 #: templates/pages/integrations.html
 msgid "Integrations"
@@ -1167,8 +1351,8 @@ msgid "Home"
 msgstr "Accueil"
 
 #: templates/partials/cta.html
-msgid "See your own data in Zyenth."
-msgstr "Voyez vos propres données dans Zyenth."
+msgid "See your own data in ROInsight."
+msgstr "Voyez vos propres données dans ROInsight."
 
 #: templates/partials/cta.html
 msgid "In 30 minutes."
@@ -1263,8 +1447,8 @@ msgid "Browse the catalogue"
 msgstr "Parcourir le catalogue"
 
 #: templates/partials/header.html
-msgid "Your dashboards and reports are in the Zyenth app."
-msgstr "Vos tableaux de bord et rapports sont dans l'application Zyenth."
+msgid "Your dashboards and reports are in the ROInsight app."
+msgstr "Vos tableaux de bord et rapports sont dans l'application ROInsight."
 
 #: templates/partials/header.html
 msgid "Menu"
@@ -1278,21 +1462,133 @@ msgstr "Fermer le menu"
 msgid "We use these details only to answer you."
 msgstr "Nous utilisons ces informations uniquement pour vous répondre."
 
-#: apps/blog/views.py
-msgid "Zyenth blog"
-msgstr "Blog Zyenth"
+#: templates/partials/offices.html
+msgid "Headquarters"
+msgstr ""
+
+#: templates/partials/offices.html
+msgid "Open in maps"
+msgstr ""
+
+#: templates/partials/recaptcha_note.html
+msgid "This site is protected by reCAPTCHA; Google's terms apply:"
+msgstr ""
+
+#: templates/partials/recaptcha_note.html
+msgid "Privacy Policy"
+msgstr ""
+
+#: templates/partials/recaptcha_note.html
+msgid "Terms of Service"
+msgstr ""
 
 #: apps/blog/views.py
-msgid "Revenue management, hotel data and PMS, explained without jargon."
-msgstr "Revenue management, données hôtelières et PMS, expliqués sans jargon."
+msgid "Hotel revenue management blog"
+msgstr "Blog revenue management hôtelier"
 
-#: apps/leads/forms.py
-msgid "I agree to be contacted about Zyenth. No newsletters unless I ask."
-msgstr "J'accepte d'être contacté au sujet de Zyenth. Pas de newsletter sauf si je la demande."
+#: apps/blog/views.py
+msgid "ROInsight blog"
+msgstr "Blog ROInsight"
 
-#: apps/leads/forms.py
+#: apps/blog/views.py
+msgid "Revenue management, hotel KPIs, pace and pickup, forecasting and PMS data, explained in plain words for hotel teams."
+msgstr "Revenue management, KPI hôteliers, pace et pickup, prévisions et données PMS, expliqués simplement pour les équipes hôtelières."
+
+#: apps/blog/views.py
+msgid "%(category)s articles for hotel teams"
+msgstr "%(category)s : articles pour les équipes hôtelières"
+
+#: apps/blog/views.py
+msgid "%(category)s: articles for hotel revenue, commercial and finance teams, in plain words."
+msgstr "%(category)s : des articles pour les équipes revenus, commerciales et finance des hôtels, expliqués simplement."
+
+#: apps/careers/forms.py
+msgid "I agree that ROInsight keeps my application and résumé to consider me for roles."
+msgstr ""
+
+#: apps/careers/forms.py
 msgid "Full name"
 msgstr "Nom complet"
+
+#: apps/careers/forms.py
+msgid "Phone (optional)"
+msgstr "Téléphone (facultatif)"
+
+#: apps/careers/forms.py
+msgid "Where are you based? (optional)"
+msgstr ""
+
+#: apps/careers/forms.py
+msgid "LinkedIn profile (optional)"
+msgstr ""
+
+#: apps/careers/forms.py
+msgid "Tell us about yourself (optional)"
+msgstr ""
+
+#: apps/careers/forms.py
+msgid "Résumé (PDF or Word, up to 5 MB)"
+msgstr ""
+
+#: apps/careers/forms.py
+msgid "Please upload a PDF or Word file."
+msgstr ""
+
+#: apps/careers/forms.py
+msgid "The file is larger than 5 MB."
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Remote"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Full time"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Part time"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Contract"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Internship"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "On site"
+msgstr ""
+
+#: apps/careers/models.py
+msgid "Hybrid"
+msgstr ""
+
+#: apps/careers/views.py
+msgid "Too many messages from your network. Please try again in an hour or e-mail us."
+msgstr "Trop de messages depuis votre réseau. Réessayez dans une heure ou écrivez-nous."
+
+#: apps/careers/views.py
+msgid "Careers: jobs in hospitality data and revenue"
+msgstr ""
+
+#: apps/careers/views.py
+msgid "Open positions at ROInsight. Join a team from revenue management, commercial, sales, marketing and data science, or send an open application."
+msgstr ""
+
+#: apps/careers/views.py
+msgid "Application received"
+msgstr ""
+
+#: apps/careers/views.py
+msgid "%(title)s: open position"
+msgstr ""
+
+#: apps/leads/forms.py
+msgid "I agree to be contacted about ROInsight. No newsletters unless I ask."
+msgstr "J'accepte d'être contacté au sujet de ROInsight. Pas de newsletter sauf si je la demande."
 
 #: apps/leads/forms.py
 msgid "Work e-mail"
@@ -1305,10 +1601,6 @@ msgstr "Hôtel ou entreprise"
 #: apps/leads/forms.py
 msgid "Job title"
 msgstr "Fonction"
-
-#: apps/leads/forms.py
-msgid "Phone (optional)"
-msgstr "Téléphone (facultatif)"
 
 #: apps/leads/forms.py
 msgid "Country"
@@ -1347,20 +1639,24 @@ msgid "e.g. OPERA Cloud"
 msgstr "ex. OPERA Cloud"
 
 #: apps/leads/views.py
-msgid "See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with your PMS."
-msgstr "Découvrez Zyenth avec des données hôtelières d'exemple en 30 minutes, et obtenez des réponses directes sur la mise en place avec votre PMS."
+msgid "We could not confirm that you are a person. Please send the form again, or e-mail us."
+msgstr ""
 
 #: apps/leads/views.py
-msgid "Questions about Zyenth, partnerships or press. We reply within one working day."
-msgstr "Questions sur Zyenth, partenariats ou presse. Nous répondons sous un jour ouvré."
+msgid "Book a demo: hotel BI and forecasting"
+msgstr "Réserver une démo : BI et prévisions hôtelières"
+
+#: apps/leads/views.py
+msgid "See ROInsight with sample hotel data in 30 minutes: the dashboard, the reports and the AI forecast, with straight answers about setup with your PMS."
+msgstr "Découvrez ROInsight en 30 minutes sur des données d'exemple : tableau de bord, rapports et prévision IA, avec des réponses claires sur la connexion à votre PMS."
+
+#: apps/leads/views.py
+msgid "Questions about ROInsight, partnerships or press. We reply within one working day."
+msgstr "Questions sur ROInsight, partenariats ou presse. Nous répondons sous un jour ouvré."
 
 #: apps/leads/views.py
 msgid "Thank you"
 msgstr "Merci"
-
-#: apps/leads/views.py
-msgid "Too many messages from your network. Please try again in an hour or e-mail us."
-msgstr "Trop de messages depuis votre réseau. Réessayez dans une heure ou écrivez-nous."
 
 #: apps/web/catalog.py
 msgid "benchmark data"
@@ -2355,8 +2651,8 @@ msgid "Revenue, RevPAR, occupancy and ADR for every property, against budget, fo
 msgstr "Chiffre d'affaires, RevPAR, occupation et prix moyen pour chaque établissement, face au budget, à la prévision et à l'année précédente. Prêts avant la première réunion."
 
 #: apps/web/copy.py
-msgid "A hotel performance dashboard: revenue, RevPAR, occupancy and ADR for one property or a portfolio, against budget, forecast and last year, refreshed every morning."
-msgstr "Un tableau de bord de performance hôtelière : chiffre d'affaires, RevPAR, occupation et prix moyen pour un établissement ou un portefeuille, face au budget, à la prévision et à l'année précédente, actualisé chaque matin."
+msgid "A hotel performance dashboard: revenue, RevPAR, occupancy and ADR for one hotel or a portfolio, against budget, forecast and last year, every morning."
+msgstr "Tableau de bord hôtelier : CA, RevPAR, occupation et prix moyen par hôtel ou portefeuille, face au budget, à la prévision et à N-1, chaque matin."
 
 #: apps/web/copy.py
 msgid "BI reporting"
@@ -2380,7 +2676,7 @@ msgstr "143 rapports de business intelligence dans 27 domaines, sur des données
 
 #: apps/web/copy.py
 msgid "Business intelligence reporting for hotels and restaurants: 143 ready reports on pace, pickup, mix, forecast, owners and more, filtered by property and role."
-msgstr "Reporting de business intelligence pour hôtels et restaurants : 143 rapports prêts sur le rythme, le pickup, le mix, la prévision, les propriétaires et plus, filtrés par établissement et par rôle."
+msgstr "Reporting BI pour hôtels et restaurants : 143 rapports prêts sur le rythme, le pickup, le mix, la prévision, les propriétaires, par hôtel et par rôle."
 
 #: apps/web/copy.py
 msgid "AI forecasting"
@@ -2399,8 +2695,8 @@ msgid "A forecast that <em>learns every night.</em>"
 msgstr "Une prévision qui <em>apprend chaque nuit.</em>"
 
 #: apps/web/copy.py
-msgid "AI and machine learning hotel forecasting: a forecast for every night of the year ahead, retrained daily on your booking history and pace, with your own versions on top."
-msgstr "Prévision hôtelière par IA et machine learning : une prévision pour chaque nuit de l'année à venir, réentraînée chaque jour sur votre historique de réservations et votre rythme, avec vos propres versions par-dessus."
+msgid "AI and machine learning hotel forecasting: every night of the year ahead, retrained daily on your booking history and pace, with your own versions on top."
+msgstr "Prévision hôtelière par IA : chaque nuit de l'année à venir, réentraînée chaque jour sur vos réservations et votre rythme, avec vos propres versions."
 
 #: apps/web/copy.py
 msgid "Every property's codes mapped to one standard."
@@ -2408,7 +2704,7 @@ msgstr "Les codes de chaque établissement rattachés à un seul standard."
 
 #: apps/web/copy.py
 msgid "Standard code mappings for hotel portfolios"
-msgstr "Correspondance de codes standard pour les portefeuilles hôteliers"
+msgstr "Codes standard pour portefeuilles hôteliers"
 
 #: apps/web/copy.py
 msgid "Every property <em>speaks the same language.</em>"
@@ -2420,7 +2716,7 @@ msgstr "Les codes de marché, de source, de tarif et de forfait diffèrent d'un 
 
 #: apps/web/copy.py
 msgid "Map market, source, rate and package codes from every property to one USALI-based standard, so a hotel portfolio compares like for like."
-msgstr "Rattachez les codes de marché, de source, de tarif et de forfait de chaque établissement à un seul standard basé sur l'USALI, pour comparer un portefeuille hôtelier à périmètre comparable."
+msgstr "Rattachez les codes de marché, source, tarif et forfait de chaque hôtel à un standard basé sur l'USALI, pour comparer à périmètre constant."
 
 #: apps/web/copy.py
 msgid "Every daily file checked, every gap flagged."
@@ -2428,7 +2724,7 @@ msgstr "Chaque fichier contrôlé, chaque manque signalé."
 
 #: apps/web/copy.py
 msgid "Hotel data quality and daily load monitoring"
-msgstr "Qualité des données hôtelières et suivi des chargements quotidiens"
+msgstr "Qualité des données hôtelières et suivi quotidien"
 
 #: apps/web/copy.py
 msgid "Know the data is complete <em>before you trust it.</em>"
@@ -2440,7 +2736,7 @@ msgstr "Le fichier quotidien de chaque établissement est suivi : reçu, chargé
 
 #: apps/web/copy.py
 msgid "Daily data health for every property: each file tracked as received, loaded, late or missing, with gaps flagged and reloads in one click."
-msgstr "Santé des données au quotidien pour chaque établissement : chaque fichier suivi comme reçu, chargé, en retard ou manquant, avec les trous signalés et des rechargements en un clic."
+msgstr "Santé des données de chaque hôtel : chaque fichier suivi (reçu, chargé, en retard, manquant), trous signalés et rechargement en un clic."
 
 #: apps/web/copy.py
 msgid "Users & access"
@@ -2464,7 +2760,7 @@ msgstr "Organisations, clusters et portefeuilles reflètent la façon dont vous 
 
 #: apps/web/copy.py
 msgid "Property-level access for hospitality teams: organisations, clusters and portfolios, five roles, and a usage report of who opened what."
-msgstr "Accès par établissement pour les équipes hôtelières : organisations, clusters et portefeuilles, cinq rôles et un rapport d'utilisation indiquant qui a ouvert quoi."
+msgstr "Accès par établissement : organisations, clusters et portefeuilles, cinq rôles et un rapport d'utilisation indiquant qui a ouvert quoi."
 
 #: apps/web/copy.py
 msgid "Exchange rates"
@@ -2495,8 +2791,8 @@ msgid "Installable app"
 msgstr "Application installable"
 
 #: apps/web/copy.py
-msgid "Add Zyenth to a phone, tablet or desktop like a native app."
-msgstr "Ajoutez Zyenth à un téléphone, une tablette ou un ordinateur comme une application native."
+msgid "Add ROInsight to a phone, tablet or desktop like a native app."
+msgstr "Ajoutez ROInsight à un téléphone, une tablette ou un ordinateur comme une application native."
 
 #: apps/web/copy.py
 msgid "Help centre"
@@ -2559,8 +2855,8 @@ msgid "One hotel. <em>Every number in one place.</em>"
 msgstr "Un hôtel. <em>Tous les chiffres au même endroit.</em>"
 
 #: apps/web/copy.py
-msgid "Stop rebuilding the same spreadsheet every morning. Zyenth has it ready before the meeting starts."
-msgstr "Arrêtez de reconstruire le même tableur chaque matin. Zyenth l'a prêt avant le début de la réunion."
+msgid "Stop rebuilding the same spreadsheet every morning. ROInsight has it ready before the meeting starts."
+msgstr "Arrêtez de reconstruire le même tableur chaque matin. ROInsight l'a prêt avant le début de la réunion."
 
 #: apps/web/copy.py
 msgid "Hotel performance reporting without spreadsheets: dashboard, pace and pickup, machine-learning forecast and budget, from your PMS every morning."
@@ -2576,7 +2872,7 @@ msgstr "Comparez à périmètre constant."
 
 #: apps/web/copy.py
 msgid "Portfolio reporting for hotel groups and management companies"
-msgstr "Reporting de portefeuille pour les groupes hôteliers et les sociétés de gestion"
+msgstr "Reporting pour groupes hôteliers et sociétés de gestion"
 
 #: apps/web/copy.py
 msgid "Many properties. <em>The same rules for all.</em>"
@@ -2588,7 +2884,7 @@ msgstr "Chaque établissement rattaché aux mêmes codes, chaque chiffre calcul�
 
 #: apps/web/copy.py
 msgid "Portfolio reporting for hotel groups: one set of standard codes across every property, clusters and portfolios, and like-for-like comparisons."
-msgstr "Reporting de portefeuille pour les groupes hôteliers : un seul jeu de codes standard pour tous les établissements, clusters et portefeuilles, et des comparaisons à périmètre comparable."
+msgstr "Reporting de portefeuille pour groupes hôteliers : des codes standard pour tous les hôtels, clusters et portefeuilles, comparés à périmètre constant."
 
 #: apps/web/copy.py
 msgid "Owners & asset managers"
@@ -2636,7 +2932,7 @@ msgstr "Restaurants, bars et points de vente à côté de vos données hébergem
 
 #: apps/web/copy.py
 msgid "Restaurant and F&B reporting for hotels and standalone restaurants: revenue by outlet and meal period, covers, spend per guest and capture rate."
-msgstr "Reporting restaurants et F&B pour les hôtels et les restaurants indépendants : chiffre d'affaires par point de vente et par service, couverts, dépense par client et taux de captation."
+msgstr "Reporting F&B pour hôtels et restaurants : CA par point de vente et par service, couverts, dépense par client et taux de captation."
 
 #: apps/web/copy.py
 msgid "Any hotel PMS: reservations, stays, groups, packages, out-of-order rooms and codes. For example Oracle OPERA, V5 and Cloud."
@@ -2807,8 +3103,8 @@ msgid "Read-only collection. No guest names, e-mails or phone numbers."
 msgstr "Collecte en lecture seule. Ni noms, ni e-mails, ni numéros de téléphone de clients."
 
 #: apps/web/copy.py
-msgid "Built for what's next"
-msgstr "Conçu pour la suite"
+msgid "We build what's next"
+msgstr "Nous construisons la suite"
 
 #: apps/web/copy.py
 msgid "AI forecasting today, and more data sources on the way."
@@ -3127,6 +3423,14 @@ msgid "Each person sees only the properties they are given."
 msgstr "Chacun ne voit que les établissements qui lui sont attribués."
 
 #: apps/web/models.py
+msgid "Systems"
+msgstr ""
+
+#: apps/web/models.py
+msgid "Booking engines"
+msgstr ""
+
+#: apps/web/models.py
 msgid "per month"
 msgstr "par mois"
 
@@ -3159,72 +3463,104 @@ msgid "Who we are and what we are building."
 msgstr "Qui nous sommes et ce que nous construisons."
 
 #: apps/web/nav.py
+msgid "Open positions and open applications."
+msgstr ""
+
+#: apps/web/nav.py
 msgid "Questions about the platform or a partnership."
 msgstr "Questions sur la plateforme ou un partenariat."
+
+#: apps/web/views.py
+msgid "%(report)s report for hotels: how to read it"
+msgstr "Rapport %(report)s : comment le lire"
+
+#: apps/web/views.py
+msgid "%(report)s report: how to read it"
+msgstr "Rapport %(report)s : comment le lire"
+
+#: apps/web/views.py
+msgid "%(report)s report for hotels"
+msgstr "Rapport %(report)s pour hôtels"
+
+#: apps/web/views.py
+msgid "%(report)s report"
+msgstr "Rapport %(report)s"
 
 #: apps/web/views.py
 msgid "Only your daily PMS extract and the budgets and forecasts kept in the platform."
 msgstr "Uniquement votre extraction PMS quotidienne et les budgets et prévisions conservés dans la plateforme."
 
 #: apps/web/views.py
-msgid "Hospitality data and revenue intelligence, on any PMS"
-msgstr "Données hôtelières et intelligence revenue, sur n'importe quel PMS"
+msgid "Hospitality BI and revenue intelligence on any PMS"
+msgstr "BI hôtelière et intelligence revenue, sur tout PMS"
 
 #: apps/web/views.py
-msgid "Hotel, restaurant and finance data in one place: dashboards, AI forecasting and business intelligence reports for one property or a whole portfolio. Connected in one day."
-msgstr "Données hôtelières, de restauration et financières en un seul endroit : tableaux de bord, prévisions par IA et rapports de business intelligence pour un établissement ou tout un portefeuille. Connecté en un jour."
+msgid "Hotel, restaurant and finance data in one place: a daily dashboard, 143 BI reports and AI forecasting, for one property or a portfolio. Live in one day."
+msgstr "Données hôtel, restaurant et finance au même endroit : tableau de bord quotidien, 143 rapports BI et prévisions IA, pour un hôtel ou un portefeuille."
+
+#: apps/web/views.py
+msgid "Hotel BI platform: dashboard, reports and AI forecast"
+msgstr "Plateforme BI hôtelière : tableau de bord, rapports, IA"
 
 #: apps/web/views.py
 msgid "One platform for hospitality data: performance dashboard, business intelligence reporting, AI forecasting, code mappings, data health and access by property."
-msgstr "Une plateforme pour les données hôtelières : tableau de bord de performance, reporting de business intelligence, prévisions par IA, correspondance de codes, santé des données et accès par établissement."
+msgstr "Une plateforme pour les données hôtelières : tableau de bord, reporting BI, prévision par IA, codes standard, santé des données et accès par hôtel."
 
 #: apps/web/views.py
-msgid "Hotel reports catalogue"
-msgstr "Catalogue de rapports hôteliers"
+msgid "143 hotel reports: revenue, pace, forecast and more"
+msgstr "143 rapports hôteliers : revenu, pace, prévisions"
 
 #: apps/web/views.py
-msgid "Browse 143 hospitality reports in 27 areas: performance, pace and pickup, forecast, mix, distribution, owners, groups, F&B and more. Search by what you need to know."
-msgstr "Parcourez 143 rapports hôteliers dans 27 domaines : performance, rythme et pickup, prévision, mix, distribution, propriétaires, groupes, F&B et plus. Cherchez selon ce que vous voulez savoir."
+msgid "Browse 143 hotel reports in 27 areas: performance, pace and pickup, forecast, mix, distribution, owners, groups, F&B and more, each with a guide."
+msgstr "143 rapports hôteliers en 27 domaines : performance, rythme et pickup, prévision, mix, distribution, propriétaires, F&B et plus, chacun avec un guide."
 
 #: apps/web/views.py
 msgid "Your daily PMS extract, plus a feed from your %(source)s."
 msgstr "Votre extraction PMS quotidienne, plus un flux de votre %(source)s."
 
 #: apps/web/views.py
-msgid "Solutions for hotels, groups, owners and restaurants"
-msgstr "Solutions pour hôtels, groupes, propriétaires et restaurants"
+msgid "Reporting for hotels, groups, owners and restaurants"
+msgstr "Reporting hôtels, groupes, propriétaires, restaurants"
 
 #: apps/web/views.py
-msgid "How hotels, hotel groups, owners and restaurants use Zyenth to read performance, compare properties like for like and plan ahead."
-msgstr "Comment les hôtels, les groupes hôteliers, les propriétaires et les restaurants utilisent Zyenth pour lire la performance, comparer les établissements à périmètre comparable et anticiper."
+msgid "How hotels, hotel groups, owners and restaurants use ROInsight to read performance, compare properties like for like and plan ahead."
+msgstr "Comment hôtels, groupes, propriétaires et restaurants utilisent ROInsight pour lire la performance, comparer à périmètre constant et anticiper."
 
 #: apps/web/views.py
-msgid "Integrations: PMS, POS, finance and more"
-msgstr "Intégrations : PMS, caisses, finance et plus"
+msgid "Hotel data integrations: any PMS, POS and ERP"
+msgstr "Intégrations : tout PMS, caisse et ERP"
 
 #: apps/web/views.py
-msgid "Zyenth connects to any hotel PMS, restaurant POS, finance and payroll systems, benchmark data and Excel. Read-only, connected in one day."
-msgstr "Zyenth se connecte à tout PMS hôtelier, aux caisses de restaurant, aux systèmes financiers et de paie, aux données de benchmark et à Excel. En lecture seule, connecté en un jour."
+msgid "ROInsight connects to any hotel PMS, restaurant POS, finance and payroll systems, benchmark data and Excel. Read-only, connected in one day."
+msgstr "ROInsight se connecte à tout PMS, caisse de restaurant, système financier ou de paie, benchmark et Excel. En lecture seule, connecté en un jour."
+
+#: apps/web/views.py
+msgid "Pricing: plans for hotels, groups and owners"
+msgstr "Tarifs : offres pour hôtels, groupes et propriétaires"
 
 #: apps/web/views.py
 msgid "Simple plans for one property or a whole portfolio. Pay for what you need, add any report area to any plan, with a 30-day money-back guarantee."
-msgstr "Des formules simples pour un établissement ou tout un portefeuille. Payez ce dont vous avez besoin, ajoutez n'importe quel domaine de rapports à n'importe quelle formule, avec une garantie satisfait ou remboursé de 30 jours."
+msgstr "Des formules simples pour un hôtel ou un portefeuille. Ajoutez tout domaine de rapports à toute formule. Satisfait ou remboursé pendant 30 jours."
 
 #: apps/web/views.py
-msgid "What data we collect"
-msgstr "Les données que nous collectons"
+msgid "What hotel data we collect (no guest PII)"
+msgstr "Données hôtelières collectées (sans données clients)"
 
 #: apps/web/views.py
-msgid "Exactly what hotel data Zyenth collects: reservations, stays, packages, blocks and codes. No guest names, e-mails, phone numbers or card details."
-msgstr "Exactement les données hôtelières que collecte Zyenth : réservations, séjours, forfaits, blocs et codes. Ni noms de clients, ni e-mails, ni numéros de téléphone, ni données de carte."
+msgid "Exactly what hotel data ROInsight collects: reservations, stays, packages, blocks and codes. No guest names, e-mails, phone numbers or card details."
+msgstr "Les données hôtelières collectées : réservations, séjours, forfaits, blocs et codes. Ni noms de clients, ni e-mails, ni téléphones, ni cartes."
 
 #: apps/web/views.py
-msgid "About Zyenth"
-msgstr "À propos de Zyenth"
+msgid "About us: a hospitality data company"
+msgstr "À propos : une société de données hôtelières"
 
 #: apps/web/views.py
-msgid "Zyenth is not here to compete with the big BI companies. We help you build the best commercial setup, for one property or an enterprise. Built for what's next."
-msgstr "Zyenth n'est pas là pour concurrencer les grands éditeurs de BI. Nous vous aidons à bâtir le meilleur dispositif commercial, pour un établissement ou un groupe entier. Conçu pour la suite."
+msgid "ROInsight is a hospitality data company. We give hotels and groups a commercial setup that works from the first morning, and we build what's next."
+msgstr "ROInsight est une entreprise de données hôtelières : un dispositif commercial prêt dès le premier matin pour hôtels et groupes, et la suite à venir."
+
+#: apps/web/views.py
+msgid "Security: read-only, encrypted, access by property"
+msgstr "Sécurité : lecture seule, chiffrement, accès par hôtel"
 
 #: apps/web/views.py
 msgid "Read-only collection from your PMS, encrypted transfer, access by role and property, and a full record of who opened what."
@@ -3235,8 +3571,12 @@ msgid "Page not found"
 msgstr "Page introuvable"
 
 #: apps/web/views.py
-msgid "%(area)s reports"
-msgstr "Rapports %(area)s"
+msgid "%(area)s reports for hotels"
+msgstr "Rapports %(area)s pour hôtels"
+
+#: apps/web/views.py
+msgid "%(count)s reports, each with a full guide."
+msgstr "%(count)s rapports, chacun avec un guide complet."
 
 #: apps/web/views.py
 msgid "What does the %(report)s report show?"
@@ -3249,10 +3589,6 @@ msgstr "Qui utilise le rapport %(report)s ?"
 #: apps/web/views.py
 msgid "What data does the %(report)s report need?"
 msgstr "De quelles données le rapport %(report)s a-t-il besoin ?"
-
-#: apps/web/views.py
-msgid "%(report)s report: guide"
-msgstr "Rapport %(report)s : le guide"
 
 #: apps/web/views.py
 msgid "What data do %(area)s reports need?"

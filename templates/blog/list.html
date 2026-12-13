@@ -6,7 +6,7 @@
     {% include 'partials/crumbs.html' %}
     <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
-        <p class="eyebrow">{% translate "Blog" %}</p>
+        <p class="eyebrow eyebrow-pill">{% translate "Blog" %}</p>
         <h1 class="h1 mt-5">{% if category %}{{ category.label }}{% else %}{% translate "Notes on revenue," %} <em>{% translate "data and hotel systems." %}</em>{% endif %}</h1>
       </div>
       <form method="get" class="lg:col-span-4 lg:col-start-9" role="search">
@@ -16,8 +16,8 @@
     </div>
     {% if categories %}
     <nav class="mt-10 flex flex-wrap gap-2" aria-label="{% translate 'Categories' %}">
-      <a href="{% url 'blog:list' %}" class="chip {% if not category %}!bg-ink !text-paper !ring-ink{% endif %}">{% translate "All" %}</a>
-      {% for c in categories %}<a href="{% url 'blog:category' c.slug %}" class="chip {% if category.pk == c.pk %}!bg-ink !text-paper !ring-ink{% endif %}">{{ c.label }}</a>{% endfor %}
+      <a href="{% url 'blog:list' %}" class="team-chip {% if not category %}!bg-ink !text-paper !ring-ink{% endif %}"{% if not category %} aria-current="page"{% endif %}>{% translate "All" %}</a>
+      {% for c in categories %}<a href="{% url 'blog:category' c.slug %}" class="team-chip {% if category.pk == c.pk %}!bg-ink !text-paper !ring-ink{% endif %}"{% if category.pk == c.pk %} aria-current="page"{% endif %}>{{ c.label }}</a>{% endfor %}
     </nav>
     {% endif %}
   </div>
@@ -37,6 +37,7 @@
   {% endif %}
 
   {% if posts %}
+  <h2 class="sr-only">{% translate "All articles" %}</h2>
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {% for post in posts %}{% if post != featured %}{% include 'blog/_card.html' %}{% endif %}{% endfor %}
   </div>
@@ -52,7 +53,7 @@
   </nav>
   {% endif %}
 
-  <p class="mt-14 flex items-center gap-2 text-sm text-ink-3">{% icon 'rss' 'h-4 w-4' %} <a class="hover:text-ink" href="{% url 'blog:feed' %}">{% translate "RSS feed" %}</a></p>
+  <p class="mt-14 flex items-center gap-2 text-sm text-ink-3">{% icon 'rss' 'h-4 w-4' %} <a class="inline-flex min-h-6 items-center hover:text-ink" href="{% url 'blog:feed' %}">{% translate "RSS feed" %}</a></p>
 </section>
 {% include 'partials/cta.html' %}
 {% endblock %}

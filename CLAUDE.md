@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Marketing site for zyenth.com. [README.md](README.md) is the full reference (commands, content workflow, deployment). This file covers the rules that are easy to break.
+Marketing site for roinsight.com. [README.md](README.md) is the full reference (commands, content workflow, deployment). This file covers the rules that are easy to break.
 
 ## Layout
 

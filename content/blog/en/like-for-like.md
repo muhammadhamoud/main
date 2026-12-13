@@ -1,9 +1,10 @@
 ---
 title: Like for like: the only fair way to compare hotel performance
+seo_title: Like for like: the fair way to compare hotels
 slug: like-for-like
-description: A portfolio that looks 12% ahead of last year can be flat once you remove the hotel that wasn't open yet. How like-for-like comparison works, and why it should be the default.
+description: A portfolio 12% ahead of last year can be flat once you remove the hotel that wasn't open yet. How like-for-like works, and why it should be the default.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: KPIs, portfolio, RevPAR
 date: 2026-12-02
 status: published
@@ -36,7 +37,7 @@ Each of these can move a portfolio figure by several points, which is often more
 
 ## How we apply it
 
-In Zyenth, every comparison on the dashboard (budget, forecast and last year) is like for like by default. Before calculating a change, we check which properties have data on every day of both periods. Only those count, and the screen says so: *like for like: 4 of 5 properties*.
+In ROInsight, every comparison on the dashboard (budget, forecast and last year) is like for like by default. Before calculating a change, we check which properties have data on every day of both periods. Only those count, and the screen says so: *like for like: 4 of 5 properties*.
 
 The headline figure (this year's revenue) stays complete, because that number is real. Only the change is restricted to comparable hotels. That way nobody loses the total, and nobody is misled by the percentage.
 

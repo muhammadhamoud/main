@@ -17,11 +17,11 @@
     <div class="ui-card relative">
       {% if pv.kind == 'trend' %}
         <div class="flex items-center justify-between"><p class="ui-label">This year vs last year</p>
-          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-600"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Last year</span></p></div>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-600"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-300"></i>Last year</span></p></div>
         <div class="relative mt-2">
           <svg class="pv-chart w-full" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
             <g stroke="rgb(1 40 75 / .07)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 27H320M0 55H320M0 82H320"/></g>
-            <path class="pv-draw" pathLength="1" d="{{ pv.ly }}" fill="none" stroke="#E3A13A" stroke-width="1.8" stroke-dasharray="1 1" stroke-linecap="round"/>
+            <path class="pv-draw" pathLength="1" d="{{ pv.ly }}" fill="none" stroke="#7DB9E6" stroke-width="1.8" stroke-dasharray="1 1" stroke-linecap="round"/>
             <path class="pv-draw" pathLength="1" d="{{ pv.line }}" fill="none" stroke="#0D64A8" stroke-width="2.4" stroke-dasharray="1 1" stroke-linecap="round" style="--d:250ms"/>
           </svg>
           <span class="pv-dot" style="left:{{ pv.tip.x }}%;top:{{ pv.tip.y }}%"></span>
@@ -32,12 +32,12 @@
 
       {% elif pv.kind == 'bars' or pv.kind == 'pickup' %}
         <div class="flex items-center justify-between"><p class="ui-label">{% if pv.kind == 'pickup' %}Pickup by stay date{% else %}Actual vs target by month{% endif %}</p>
-          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>{% if pv.kind == 'pickup' %}Added{% else %}Actual{% endif %}</span>{% if pv.kind == 'pickup' %}<span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#E88B6E]"></i>Lost</span>{% else %}<span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Target</span>{% endif %}</p></div>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>{% if pv.kind == 'pickup' %}Added{% else %}Actual{% endif %}</span>{% if pv.kind == 'pickup' %}<span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#E88B6E]"></i>Lost</span>{% else %}<span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-900"></i>Target</span>{% endif %}</p></div>
         <div class="pv-plot relative mt-3 flex items-end gap-[3px]">
           {% for b in pv.bars %}
           <span class="relative flex h-full flex-1 items-end">
             <span class="pv-grow w-full rounded-t-[3px] {% if b.neg %}bg-[#E88B6E]{% else %}bg-brand-500{% endif %}" style="height:{{ b.h }}%;--d:{{ forloop.counter0 }}0ms"></span>
-            {% if b.t %}<span class="pv-fade absolute inset-x-0 h-0.5 bg-amber" style="bottom:{{ b.t }}%;--d:900ms"></span>{% endif %}
+            {% if b.t %}<span class="pv-fade absolute inset-x-0 h-0.5 bg-brand-900" style="bottom:{{ b.t }}%;--d:900ms"></span>{% endif %}
             {% if forloop.counter0 == pv.tip.i %}<span class="pv-tip" style="left:50%;bottom:{{ b.h }}%;top:auto">{{ pv.tip.text }}</span><span class="pv-cursor" style="left:50%;bottom:{{ b.h }}%;top:auto">{% include 'visuals/_cursor.svg' %}</span>{% endif %}
           </span>
           {% endfor %}

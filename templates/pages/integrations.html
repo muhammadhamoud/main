@@ -26,13 +26,13 @@
         <p class="eyebrow reveal !text-sky">{% translate "Your first day" %}</p>
         <h2 class="h2 reveal mt-5 text-white">{% translate "From first call" %} <em>{% translate "to first report." %}</em></h2>
       </div>
-      <p class="lead reveal !text-white/70 lg:col-span-5 lg:col-start-8 lg:pt-10">{% translate "No project plan, no consultants, no changes to your systems." %}</p>
+      <p class="lead reveal !text-white/70 lg:col-span-5 lg:col-start-8 lg:pt-10">{% translate "You don't need a project plan or consultants, and nothing changes in your systems." %}</p>
     </div>
     <ol class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8" data-stagger>
       {% for when, what in one_day %}
       <li class="reveal relative border-t border-white/15 pt-8">
-        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-amber{% else %}bg-sky{% endif %}"></span>
-        <p class="font-mono text-xs {% if forloop.last %}text-amber{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
+        <span class="absolute -top-[5px] start-0 h-2.5 w-2.5 rounded-full {% if forloop.last %}bg-white ring-4 ring-sky/30{% else %}bg-sky{% endif %}"></span>
+        <p class="font-mono text-xs {% if forloop.last %}text-white{% else %}text-sky{% endif %}">0{{ forloop.counter }} · {{ when }}</p>
         <p class="mt-4 text-lg leading-relaxed text-white/80">{{ what }}</p>
       </li>
       {% endfor %}

@@ -9,13 +9,18 @@ from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
-from apps.web.models import SiteSettings
+from apps.web.models import Office, SiteSettings
 from apps.web.views import render_page
 
+from . import turnstile
 from .forms import ContactForm, DemoForm
 from .models import Lead
 
 log = logging.getLogger(__name__)
+
+
+def robot_error():
+    return _('We could not confirm that you are a person. Please send the form again, or e-mail us.')
 
 
 def _ip(request):
@@ -45,13 +50,13 @@ def _notify(lead):
         lines += ['', lead.message]
     lines += ['', f'{settings.SITE_URL}/{settings.ADMIN_PATH}leads/lead/{lead.pk}/change/']
     try:
-        send_mail(f'[Zyenth] {lead.get_kind_display()}: {lead.company or lead.name}', '\n'.join(lines),
+        send_mail(f'[ROInsight] {lead.get_kind_display()}: {lead.company or lead.name}', '\n'.join(lines),
                   settings.DEFAULT_FROM_EMAIL, [a for a in to if a], fail_silently=False)
     except Exception:  # the lead is saved; a mail problem must not lose it or show an error to the visitor
         log.exception('Lead %s saved but the notification e-mail failed', lead.pk)
 
 
-def _handle(request, form_class, kind, template, title, description, faq_page=None):
+def _handle(request, form_class, kind, template, title, description, faq_page=None, crumb=None, **extra):
     if request.method == 'POST':
         form = form_class(request.POST)
         ip = _ip(request)
@@ -59,6 +64,8 @@ def _handle(request, form_class, kind, template, title, description, faq_page=No
             return redirect(reverse('leads:thanks'))   # say nothing to bots
         if _over_limit(ip):
             form.add_error(None, _('Too many messages from your network. Please try again in an hour or e-mail us.'))
+        elif not turnstile.passes(request, kind, ip):
+            form.add_error(None, robot_error())
         elif form.is_valid():
             lead = form.save(commit=False)
             lead.kind = kind
@@ -75,20 +82,22 @@ def _handle(request, form_class, kind, template, title, description, faq_page=No
     else:
         form = form_class()
     return render_page(request, template, title=title, description=description, faq_page=faq_page,
-                       crumbs=[(title, None)], form=form)
+                       crumbs=[(crumb or title, None)], form=form, captcha_action=kind, **extra)
 
 
 @never_cache
 def demo(request):
-    return _handle(request, DemoForm, Lead.DEMO, 'pages/demo.html', _('Book a demo'),
-                   _('See Zyenth with sample hotel data in 30 minutes, and get straight answers about setup with your PMS.'),
-                   faq_page='demo')
+    return _handle(request, DemoForm, Lead.DEMO, 'pages/demo.html', _('Book a demo: hotel BI and forecasting'),
+                   _('See ROInsight with sample hotel data in 30 minutes: the dashboard, the reports and the AI forecast, '
+                     'with straight answers about setup with your PMS.'),
+                   faq_page='demo', crumb=_('Book a demo'))
 
 
 @never_cache
 def contact(request):
     return _handle(request, ContactForm, Lead.CONTACT, 'pages/contact.html', _('Contact us'),
-                   _('Questions about Zyenth, partnerships or press. We reply within one working day.'))
+                   _('Questions about ROInsight, partnerships or press. We reply within one working day.'),
+                   offices=Office.active())
 
 
 def thanks(request):

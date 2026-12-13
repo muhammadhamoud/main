@@ -31,7 +31,7 @@ class StaticSitemap(Sitemap):
     def items(self):
         from . import catalog, copy
         names = ['web:home', 'web:platform', 'web:reports', 'web:solutions', 'web:integrations', 'web:pricing',
-                 'web:data', 'web:security', 'web:about', 'leads:demo', 'leads:contact', 'blog:list']
+                 'web:data', 'web:security', 'web:about', 'careers:list', 'leads:demo', 'leads:contact', 'blog:list']
         return ([(n, None) for n in names]
                 + [('web:feature', f['slug']) for f in copy.FEATURES]
                 + [('web:solution', s['slug']) for s in copy.SOLUTIONS]
@@ -51,7 +51,7 @@ class PostSitemap(Sitemap):
     priority = 0.7
 
     def items(self):
-        return Post.published().filter(noindex=False)
+        return Post.published().filter(noindex=False, language__in=[c for c, _n in settings.LANGUAGES])
 
     def lastmod(self, obj):
         return obj.updated_at
@@ -64,7 +64,8 @@ class CategorySitemap(Sitemap):
     priority = 0.4
 
     def items(self):
-        return list(Category.objects.all())
+        # Only categories with posts: an empty category page is thin and is marked noindex.
+        return list(Category.objects.filter(posts__in=Post.published().filter(noindex=False)).distinct())
 
     def location(self, obj):
         return reverse('blog:category', args=[obj.slug])
@@ -75,7 +76,7 @@ class PageSitemap(Sitemap):
     priority = 0.2
 
     def items(self):
-        return Page.objects.filter(is_published=True)
+        return Page.objects.filter(is_published=True, language__in=[c for c, _n in settings.LANGUAGES])
 
     def lastmod(self, obj):
         return obj.updated_at
@@ -97,4 +98,22 @@ class GuideSitemap(Sitemap):
             return reverse('web:report_guide', args=list(item))
 
 
-SITEMAPS = {'pages': StaticSitemap, 'guides': GuideSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap}
+class JobSitemap(Sitemap):
+    """Open roles, in every language (the role text falls back to English where no translation was entered)."""
+    i18n = True
+    alternates = True
+    changefreq = 'weekly'
+    priority = 0.5
+
+    def items(self):
+        from apps.careers.models import JobOpening
+        return list(JobOpening.open_roles())
+
+    def location(self, obj):
+        return reverse('careers:job', args=[obj.slug])
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+SITEMAPS = {'pages': StaticSitemap, 'guides': GuideSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap, 'jobs': JobSitemap}

@@ -1,9 +1,10 @@
 ---
 title: À périmètre constant : la seule façon juste de comparer des hôtels
+seo_title: Périmètre constant : comparer des hôtels équitablement
 slug: like-for-like
-description: Un portefeuille en hausse de 12 % sur un an peut être stable une fois retiré l'hôtel qui n'était pas encore ouvert. Comment fonctionne la comparaison à périmètre constant, et pourquoi elle doit être la règle.
+description: Un portefeuille en hausse de 12 % peut être stable une fois retiré l'hôtel qui n'était pas encore ouvert. Comment fonctionne le périmètre constant.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: KPI, portefeuille, RevPAR
 date: 2026-12-02
 status: published
@@ -35,7 +36,7 @@ Chacune peut déplacer un chiffre de portefeuille de plusieurs points, souvent p
 
 ## Comment nous l'appliquons
 
-Dans Zyenth, chaque comparaison du tableau de bord (budget, prévision et année précédente) est à périmètre constant par défaut. Avant de calculer une variation, nous vérifions quels établissements ont des données chaque jour des deux périodes. Seuls ceux-là comptent, et l'écran l'indique : *à périmètre constant : 4 établissements sur 5*.
+Dans ROInsight, chaque comparaison du tableau de bord (budget, prévision et année précédente) est à périmètre constant par défaut. Avant de calculer une variation, nous vérifions quels établissements ont des données chaque jour des deux périodes. Seuls ceux-là comptent, et l'écran l'indique : *à périmètre constant : 4 établissements sur 5*.
 
 Le chiffre principal reste complet, car il est réel. Seule la variation est limitée aux hôtels comparables.
 

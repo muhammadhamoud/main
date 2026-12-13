@@ -57,6 +57,8 @@ class Post(models.Model):
                                        help_text='Same value on every language version of one article. Empty = the slug.')
     slug = models.SlugField(max_length=120, allow_unicode=True)
     title = models.CharField(max_length=160)
+    seo_title = models.CharField(max_length=70, blank=True, help_text='Optional shorter title for search results '
+                                 '(about 60 characters). Empty = the title.')
     description = models.CharField(max_length=220, help_text='One or two sentences: the search result text and the card summary.')
     body = models.TextField(help_text='Markdown. Use ## for sections (they make the table of contents).')
     body_html = models.TextField(editable=False, blank=True)

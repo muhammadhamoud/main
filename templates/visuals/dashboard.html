@@ -1,9 +1,9 @@
 {% load site_tags %}{% demo 'dashboard' as d %}
 {# The portal's Dashboard, drawn in HTML. Fictional hotels and figures. The app itself is in English. #}
-<div class="frame" dir="ltr" lang="en" role="img" aria-label="Zyenth dashboard: room revenue, RevPAR, occupancy and ADR compared with budget, forecast and last year (sample data)">
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="ROInsight dashboard: room revenue, RevPAR, occupancy and ADR compared with budget, forecast and last year (sample data)">
   <div class="frame-bar">
-    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Zyenth</span>
-    <span class="frame-url">app.zyenth.com/dashboard</span>
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">ROInsight</span>
+    <span class="frame-url">app.roinsight.com/dashboard</span>
     <span class="hidden sm:inline text-white/80">All properties · 3</span>
   </div>
   <div class="frame-body">
@@ -36,13 +36,13 @@
       <div class="ui-card md:col-span-2">
         <div class="flex items-center justify-between">
           <p class="ui-label">Room revenue by day</p>
-          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-amber"></i>Last year</span></p>
+          <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>This year</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-300"></i>Last year</span></p>
         </div>
         <div class="relative mt-2 h-[104px]">
           <div class="absolute inset-0 flex items-end gap-[3px]">
             {% for b in d.bars %}<span class="bar-grow w-full rounded-t-[3px] {% if forloop.counter > 24 %}bg-brand-200{% else %}bg-brand-500{% endif %}" style="height:{{ b.h }}%;--d:{{ b.d }}ms"></span>{% endfor %}
           </div>
-          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ d.ly_line }}" fill="none" stroke="#E3A13A" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"/></svg>
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ d.ly_line }}" fill="none" stroke="#7DB9E6" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"/></svg>
         </div>
         <div class="mt-1 flex justify-between text-[9.5px] text-ink-3"><span>1</span><span>8</span><span>15</span><span>22</span><span>30</span></div>
       </div>

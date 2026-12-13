@@ -6,13 +6,13 @@
   <div class="wrap relative grid gap-14 pb-24 pt-10 sm:pt-14 lg:grid-cols-12">
     <div class="lg:col-span-5">
       {% include 'partials/crumbs.html' %}
-      <p class="eyebrow mt-10">{% translate "Contact" %}</p>
+      <p class="eyebrow eyebrow-pill mt-10">{% translate "Contact" %}</p>
       <h1 class="h1 mt-5">{% translate "Talk to a person." %}</h1>
       <p class="lead mt-6">{% translate "Questions about the platform, partnerships or press. We reply within one working day." %}</p>
       <dl class="mt-10 space-y-5">
         <div class="flex gap-4">{% icon 'mail' 'h-6 w-6 shrink-0 text-brand-700' %}<div><dt class="text-sm text-ink-3">{% translate "E-mail" %}</dt><dd><a class="link" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div></div>
         <div class="flex gap-4">{% icon 'calendar' 'h-6 w-6 shrink-0 text-brand-700' %}<div><dt class="text-sm text-ink-3">{% translate "Sales" %}</dt><dd><a class="link" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a></dd></div></div>
-        {% if site.phone %}<div class="flex gap-4">{% icon 'phone' 'h-6 w-6 shrink-0 text-brand-700' %}<div><dt class="text-sm text-ink-3">{% translate "Phone" %}</dt><dd dir="ltr" class="num">{{ site.phone }}</dd></div></div>{% endif %}
+        {% if site.phone %}<div class="flex gap-4">{% icon 'phone' 'h-6 w-6 shrink-0 text-brand-700' %}<div><dt class="text-sm text-ink-3">{% translate "Phone" %}</dt><dd dir="ltr" class="num"><a class="link" href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></dd></div></div>{% endif %}
         <div class="flex gap-4">{% icon 'key' 'h-6 w-6 shrink-0 text-brand-700' %}<div><dt class="text-sm text-ink-3">{% translate "Already a client?" %}</dt><dd><a class="link" href="{{ APP_SIGNIN_URL }}" rel="nofollow">{% translate "Sign in to the app" %}</a></dd></div></div>
       </dl>
     </div>
@@ -24,4 +24,13 @@
     </div>
   </div>
 </section>
+{% if offices %}
+<section class="section border-t border-line bg-paper-2/40" id="offices">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Offices" %}</p>
+    <h2 class="h2 reveal mt-5">{% translate "Our offices" %}</h2>
+    <div class="mt-12">{% include 'partials/offices.html' %}</div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

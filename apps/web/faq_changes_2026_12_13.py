@@ -1,0 +1,25 @@
+"""FAQ answers reworded on 2026-12-13 (no "morning" wording). Used by faq_content.py edits and migration web 0010:
+(page, language, old answer, new answer)."""
+CHANGES = [
+    ('home', 'en',
+     'One day. We set up the daily export with your team in the morning, load the first file in the afternoon, and your reports open the next morning.',
+     'One day. We set up the daily export with your team, load the first file the same day, and your reports open the next day.'),
+    ('platform-dashboard', 'en',
+     'Each property loads every morning after the night audit, so yesterday is in before the first meeting.',
+     'Each property loads once a day after the night audit, so yesterday is in before your first meeting.'),
+    ('solutions-hotels', 'en',
+     'The daily ones, yes: pace, pickup, forecast and budget tracking are ready every morning.',
+     'The daily ones, yes: pace, pickup, forecast and budget tracking are ready every day.'),
+    ('integrations', 'en',
+     'Yes. Export set up in the morning, first file loaded in the afternoon, reports open the next morning. History can follow later.',
+     'Yes. We set up the export and load the first file on day one, and your reports open on day two. History can follow later.'),
+    ('about', 'en',
+     'We are a hospitality data company. We measure ourselves by your morning, not against other BI tools: your numbers arrive on time, in one place, ready for the next decision.',
+     'We are a hospitality data company. We judge our work by whether your numbers arrive on time, in one place, ready for the next decision.'),
+    ('home', 'ar',
+     'يومًا واحدًا. نجهّز التصدير اليومي مع فريقك صباحًا، ونحمّل أول ملف بعد الظهر، وتفتح تقاريرك صباح اليوم التالي.',
+     'يومًا واحدًا. نجهّز التصدير اليومي مع فريقك ونحمّل أول ملف في اليوم نفسه، وتفتح تقاريرك في اليوم التالي.'),
+    ('integrations', 'ar',
+     'نعم. التصدير صباحًا، وأول ملف بعد الظهر، والتقارير صباح اليوم التالي. ويمكن تحميل البيانات السابقة لاحقًا.',
+     'نعم. نجهّز التصدير ونحمّل أول ملف في اليوم الأول، وتفتح التقارير في اليوم الثاني. ويمكن تحميل البيانات السابقة لاحقًا.'),
+]

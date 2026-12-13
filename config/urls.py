@@ -9,8 +9,8 @@ from django.views.static import serve
 from apps.web import seo_views
 from apps.web.sitemaps import SITEMAPS
 
-admin.site.site_header = 'Zyenth website'
-admin.site.site_title = 'Zyenth website'
+admin.site.site_header = 'ROInsight website'
+admin.site.site_title = 'ROInsight website'
 admin.site.index_title = 'Manage the website'
 
 handler404 = 'apps.web.views.page_not_found'
@@ -29,9 +29,14 @@ urlpatterns = [
     path('favicon.ico', RedirectView.as_view(url=settings.STATIC_URL + 'img/favicon.ico', permanent=True)),
 ]
 
-# Pages in three languages: English at the root, /ar/ and /fr/.
+# French is switched off: old /fr/ addresses (links, search results) move permanently to the English page.
+if 'fr' not in dict(settings.LANGUAGES):
+    urlpatterns.append(re_path(r'^fr(?:/(?P<rest>.*))?$', seo_views.retired_language))
+
+# Pages in every language: English at the root, Arabic under /ar/.
 urlpatterns += i18n_patterns(
     path('blog/', include('apps.blog.urls')),
+    path('careers/', include('apps.careers.urls')),
     path('', include('apps.leads.urls')),
     path('', include('apps.web.urls')),
     prefix_default_language=False,

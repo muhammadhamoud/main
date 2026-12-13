@@ -1,10 +1,10 @@
 ---
-title: Pace and pickup: the two numbers to read every morning
+title: Pace and pickup: the two numbers to read every day
 slug: pace-and-pickup
-description: Pickup tells you what changed since yesterday. Pace tells you whether you are ahead or behind. Read together, they tell you where to act today. A plain guide for hotel revenue teams.
+description: Pickup tells you what changed since yesterday, pace whether you are ahead or behind. Read together, they show where to act today.
 category: revenue-management
-author: zyenth-team
-tags: pace, pickup, forecasting, morning meeting
+author: roinsight-team
+tags: pace, pickup, forecasting, revenue meeting
 date: 2026-12-03
 status: published
 translation_key: pace-and-pickup
@@ -43,7 +43,7 @@ The useful view is both at once, night by night, for the weeks ahead:
 | Sat | 140 | +2 | −9 |
 | Sun | 64 | +5 | +4 |
 
-Friday is moving and ahead. Leave it. Saturday is barely moving and behind. That is where the team should spend its morning: price, a targeted offer, a call to a partner.
+Friday is moving and ahead. Leave it. Saturday is barely moving and behind. That is where the team should spend its time: price, a targeted offer, a call to a partner.
 
 ## Three mistakes to avoid
 
@@ -55,6 +55,6 @@ Friday is moving and ahead. Leave it. Saturday is barely moving and behind. That
 
 ## Getting it without spreadsheets
 
-Pace needs a snapshot of the books every day, kept forever. Most PMSs show today's position, not what was on the books last year at the same point. That is why teams end up exporting every morning.
+Pace needs a snapshot of the books every day, kept forever. Most PMSs show today's position, not what was on the books last year at the same point. That is why teams end up exporting every day.
 
-Zyenth keeps a daily snapshot of the business on the books for every future night, so pace and pickup are ready before the meeting, for every property. See the [Booking Pace & Pickup reports](/reports/booking-activity-patterns/).
+ROInsight keeps a daily snapshot of the business on the books for every future night, so pace and pickup are ready before the meeting, for every property. See the [Booking Pace & Pickup reports](/reports/booking-activity-patterns/).

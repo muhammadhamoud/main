@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n site_tags %}
+{% block content %}
+{% translate "Careers" as eyebrow %}{% translate "Build what's next <em>with us.</em>" as heading %}{% translate "We are a team from revenue management, commercial, sales, marketing and data science, building the tools hotel teams use every day." as lead %}
+{% include 'partials/page_hero.html' %}
+
+<section class="section" id="positions">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Open positions" %}</p>
+    {% if jobs %}
+    <h2 class="h2 reveal mt-5">{% translate "Roles we are hiring for." %}</h2>
+    <ul class="mt-12 grid gap-4" data-stagger>
+      {% for j in jobs %}
+      <li class="reveal">
+        <a href="{% url 'careers:job' j.slug %}" class="card card-hover flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 class="text-lg font-semibold tracking-tight" dir="auto">{{ j.title_text }}</h3>
+            <p class="mt-1 text-sm text-ink-3">{% if j.department_text %}{{ j.department_text }} · {% endif %}{{ j.place_text }} · {{ j.type_text }} · {{ j.workplace_text }}</p>
+            <p class="mt-2 max-w-2xl text-ink-2" dir="auto">{{ j.summary_text }}</p>
+          </div>
+          <span class="link-arrow shrink-0">{% translate "View role" %} {% icon 'arrow' 'h-4 w-4' %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <h2 class="h2 reveal mt-5">{% translate "No open positions right now." %}</h2>
+    <p class="lead reveal mt-5 max-w-2xl">{% translate "We still want to hear from people who know hospitality, data, or both. Send an open application below and we will contact you when a role fits." %}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section border-t border-line bg-paper-2/40" id="apply">
+  <div class="wrap grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "Open application" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Don't see your role?" %}</h2>
+      <p class="lead reveal mt-5">{% translate "Send us your résumé and tell us what you would like to work on." %}</p>
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      <div class="card p-6 sm:p-9">{% include 'careers/_form.html' %}</div>
+    </div>
+  </div>
+</section>
+
+{% include 'partials/faq.html' %}
+{% endblock %}

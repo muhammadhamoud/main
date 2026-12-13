@@ -1,9 +1,10 @@
 ---
 title: One language for every hotel: mapping Opera codes to standard codes
+seo_title: Mapping Opera codes to standard codes for every hotel
 slug: standard-codes
-description: Every Opera property invents its own market, source and rate codes. Comparing hotels starts with mapping them to one short standard. Here is a practical way to do it and keep it up to date.
+description: Every Opera property invents its own market, source and rate codes. Comparing hotels starts with mapping them to one short standard, kept up to date.
 category: data
-author: zyenth-team
+author: roinsight-team
 tags: Opera, mappings, USALI, segmentation
 date: 2026-11-24
 status: published
@@ -40,7 +41,7 @@ Each Opera code maps to exactly one standard code, per property. The same Opera 
 
 ## Keeping it up to date
 
-The first mapping is done once. After that, the work is the new codes people create every month. In Zyenth, new Opera codes appear automatically after the daily load, flagged as *to map*, and the dashboard shows the share of codes mapped. A code that isn't mapped still counts in totals; it just can't be placed in a segment until someone decides where it belongs.
+The first mapping is done once. After that, the work is the new codes people create every month. In ROInsight, new Opera codes appear automatically after the daily load, flagged as *to map*, and the dashboard shows the share of codes mapped. A code that isn't mapped still counts in totals; it just can't be placed in a segment until someone decides where it belongs.
 
 ## What you get
 

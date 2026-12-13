@@ -1,6 +1,6 @@
 /* =====================================================================================================
-   ZYENTH WEBSITE: design tokens and components. Source: assets/site.css. Build: `npm run build:css` -> static/css/site.css (committed;
-   the server has no npm). Brand colours match the portal (dajngo/bi static/css/theme.css): #01579B.
+   ROINSIGHT WEBSITE: design tokens and components. Source: assets/site.css. Build: `npm run build:css` -> static/css/site.css (committed;
+   the server has no npm). Brand colours match the portal (django/bi static/css/theme.css): #01579B.
 
      1. Tokens     colours, fonts
      2. Fonts      self-hosted (static/fonts), font-display: swap
@@ -16,16 +16,16 @@
 
 /* ---------------------------------------------------------------- 1. tokens */
 @theme {
-  /* The portal's "glass" palette (dajngo/bi static/css/theme.css), so the site and the app feel the same.
+  /* The portal's "glass" palette (django/bi static/css/theme.css), so the site and the app feel the same.
      Dark mode overrides these variables under .dark (section 1b); every utility follows. */
   --color-paper: #F4F8FB;      /* canvas top (portal --canvas-top) */
   --color-paper-2: #E6EEF5;    /* canvas bottom, bands */
   --color-card: #FFFFFF;
   --color-ink: #0B2236;        /* text (portal --ink) */
   --color-ink-2: #475E72;
-  --color-ink-3: #7D90A1;
+  --color-ink-3: #5B6E80;      /* small/meta text: 4.9:1 on paper, 4.5:1 on paper-2 (was #7D90A1, 3.1:1) */
   --color-line: rgb(1 40 75 / .10);
-  --color-night: #011E36;      /* dark bands (portal navbar, dark mode) */
+  --color-night: #011E36;     /* dark bands (portal navbar, dark mode) */
   --color-night-2: #023E6B;
   --color-brand-50: #EEF6FC;
   --color-brand-100: #D6EAF8;
@@ -72,7 +72,7 @@
   --color-card: #0E2232;
   --color-ink: #EAF2F8;
   --color-ink-2: #A2B5C5;
-  --color-ink-3: #6E8597;
+  --color-ink-3: #7F96A8;                        /* 5:1 on card (was #6E8597, 4.1:1) */
   --color-line: rgb(255 255 255 / .08);
   --color-night: #030C14;
   --color-night-2: #06192A;
@@ -90,14 +90,14 @@
   --shadow-card-hover: 0 26px 50px -24px rgb(0 0 0 / .95);
   --highlight: inset 0 1px 0 rgb(255 255 255 / .05);
   --header-bg: rgb(6 19 30 / .74);
-  --grad-head: linear-gradient(100deg, #A8D8F7 0%, #81D4FA 45%, #F2C46D 100%);
+  --grad-head: linear-gradient(100deg, #CBE8FB 0%, #81D4FA 50%, #4FB3EE 100%);   /* blue only */
   --grad-band: radial-gradient(60rem 26rem at 90% -20%, rgb(129 212 250 / .12), transparent 60%),
                linear-gradient(120deg, #030C14 0%, #06192A 55%, #0A2A45 100%);
 }
 /* Product pictures are screenshots of the light app: keep their colours in dark mode. */
 .dark .frame {
   --color-paper: #F4F8FB; --color-paper-2: #E6EEF5; --color-card: #FFFFFF; --color-ink: #0B2236; --color-ink-2: #475E72;
-  --color-ink-3: #7D90A1; --color-line: rgb(1 40 75 / .10); --color-brand-50: #EEF6FC; --color-brand-100: #D6EAF8;
+  --color-ink-3: #5B6E80; --color-line: rgb(1 40 75 / .10); --color-brand-50: #EEF6FC; --color-brand-100: #D6EAF8;
   --color-brand-200: #B0D5F1; --color-brand-300: #7DB9E6; --color-brand-700: #01579B; --color-brand-800: #014379;
   --color-brand-900: #023460; --color-amber-soft: #F7E7C8; color-scheme: light;
 }
@@ -148,7 +148,7 @@
 /* ---------------------------------------------------------------- 4. components */
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
-  .section { @apply py-20 sm:py-28; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .section { @apply py-16 sm:py-28; content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
   /* type */
   .display { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
@@ -158,7 +158,7 @@
   .h1, .h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
   .h1 em, .h2 em, .display em { font-style: normal; background: var(--grad-head); -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .06em; }
-  .dark-band .h1 em, .dark-band .h2 em { background-image: linear-gradient(100deg, #A8D8F7 0%, #81D4FA 45%, #F2C46D 100%); }
+  .dark-band .h1 em, .dark-band .h2 em { background-image: linear-gradient(100deg, #CBE8FB 0%, #81D4FA 50%, #4FB3EE 100%); }
   [dir="rtl"] .h1, [dir="rtl"] .h2 { font-family: var(--font-arabic); font-weight: 600; letter-spacing: 0; line-height: 1.22; }
   [dir="rtl"] .h1 em, [dir="rtl"] .h2 em { font-style: normal; }
   .h1 { @apply text-[2.35rem] sm:text-[3.25rem] lg:text-[3.6rem] xl:text-[3.9rem]; }
@@ -168,17 +168,18 @@
   .h3 { @apply text-lg font-semibold tracking-tight text-ink; }
   .lead { @apply text-lg leading-relaxed text-ink-2 sm:text-xl; }
   /* section label: a soft chip tinted from its own text colour, so it works on light, dark and blue bands */
-  .eyebrow { @apply inline-flex w-fit items-center gap-2 rounded-full py-1 ps-2.5 pe-3 text-[.7rem] font-semibold uppercase tracking-[.14em] text-brand-700;
+  /* section label: plain text with a short rule. Page heroes add .eyebrow-pill for the soft chip. */
+  .eyebrow { @apply inline-flex w-fit items-center gap-2.5 text-[.75rem] font-semibold uppercase tracking-[.16em] text-brand-700; }
+  .eyebrow::before { content: ""; @apply h-px w-5 shrink-0 bg-current opacity-60; }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .85rem; }
+  .eyebrow-pill { @apply gap-2 rounded-full py-1 ps-2.5 pe-3 tracking-[.14em];
     background: linear-gradient(135deg, color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, #81D4FA 14%, transparent));
     border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 6px 16px -10px color-mix(in srgb, currentColor 60%, transparent); }
-  .eyebrow::before { content: ""; @apply size-1.5 shrink-0 rounded-full bg-current;
-    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
-  .dark .eyebrow { box-shadow: 0 6px 16px -10px color-mix(in srgb, currentColor 60%, transparent); }
-  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .82rem; }
-  .eyebrow-sm { @apply gap-1.5 py-0.5 ps-2 pe-2.5 text-[.64rem] tracking-[.12em]; }
-  .eyebrow-sm::before { @apply size-1; }
-  .eyebrow-plain { @apply rounded-none border-0 p-0 text-[.74rem] tracking-[.16em]; background: none; box-shadow: none; }
+  .eyebrow-pill::before { @apply size-1.5 rounded-full opacity-100; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+  .dark .eyebrow-pill { box-shadow: 0 6px 16px -10px color-mix(in srgb, currentColor 60%, transparent); }
+  .eyebrow-sm { @apply gap-1.5 text-[.75rem] tracking-[.12em]; }
+  .eyebrow-sm::before { @apply w-3; }
   .eyebrow-plain::before { display: none; }
   .index { @apply font-mono text-xs text-ink-3 tabular-nums; }
 
@@ -229,7 +230,7 @@
   .card-hover:hover { transform: translateY(-3px); box-shadow: var(--highlight), var(--shadow-card-hover); }
   .rule { @apply border-t border-line; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-ink-2 ring-1 ring-line; }
-  .tag-soon { @apply inline-flex items-center rounded-full bg-amber-soft px-2 py-0.5 text-[.68rem] font-semibold uppercase tracking-wider text-[#8A5A12] dark:text-[#F2C46D]; }
+  .tag-soon { @apply inline-flex items-center rounded-full bg-brand-50 px-2 py-0.5 text-[.75rem] font-semibold uppercase tracking-wider text-brand-800 ring-1 ring-brand-200; }
   .grid-bg { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
              background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
   .dark-band { @apply text-white; background: var(--grad-band); }
@@ -269,12 +270,10 @@
     @apply block w-full rounded-xl border-0 bg-card px-3.5 py-3 text-[.95rem] text-ink ring-1 ring-line transition placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-brand-600; }
   .field .errorlist { @apply mt-1 text-sm text-bad; }
   .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  /* Cloudflare Turnstile: the box takes no room until Cloudflare needs the visitor to click (interaction-only) */
+  [data-turnstile-box]:empty { display: none; }
 
-  /* article */
-  .prose-site { @apply max-w-none text-ink-2; --tw-prose-body: var(--color-ink-2);
-    --tw-prose-headings: var(--color-ink); --tw-prose-links: var(--color-brand-700); --tw-prose-bold: var(--color-ink);
-    --tw-prose-quotes: var(--color-ink); --tw-prose-quote-borders: var(--color-amber); --tw-prose-counters: var(--color-ink-3);
-    --tw-prose-bullets: var(--color-brand-300); --tw-prose-hr: var(--color-line); --tw-prose-th-borders: var(--color-line); --tw-prose-td-borders: var(--color-line); }
+  /* article (the base .prose-site rule is unlayered, at the end of this file) */
   .prose-site h2 { @apply mt-14 text-[1.7rem] font-semibold tracking-tight; scroll-margin-top: 6rem; }
   .prose-site h3 { @apply mt-10 text-xl font-semibold tracking-tight; scroll-margin-top: 6rem; }
   .prose-site a { @apply decoration-brand-300 underline-offset-4; }
@@ -301,9 +300,9 @@
   .area-card::before { content: ""; @apply absolute inset-x-6 top-0 h-[3px] rounded-b-full; background: var(--tone); }
   .area-card:hover { transform: translateY(-3px); box-shadow: var(--highlight), var(--shadow-card-hover); }
   .area-icon { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl; background: var(--soft); color: var(--tone); }
-  .source-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[.72rem] font-semibold; }
+  .source-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[.75rem] font-semibold; }
   .source-pms { @apply bg-brand-50 text-brand-800; }
-  .source-extra { @apply bg-amber-soft text-[#7A4E0E] dark:text-[#F2C46D]; }
+  .source-extra { @apply border border-dashed border-brand-400 bg-transparent text-brand-800 dark:border-brand-300; }
   .area-block { @apply rounded-2xl transition; background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--highlight); scroll-margin-top: 6rem; }
   .area-block[open] { box-shadow: var(--highlight), var(--shadow-card); }
   .area-block > summary { @apply flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6; }
@@ -331,7 +330,7 @@
   @media (min-width: 768px) { .pv-chart, .pv-plot { height: 190px; } .pv-compact .pv-chart, .pv-compact .pv-plot { height: 104px; } }
   .pv-l0 { background: rgb(1 40 75 / .06); } .pv-l1 { background: #CFE4F4; } .pv-l2 { background: #8CC0E8; }
   .pv-l3 { background: #3C8FD0; color: #fff; } .pv-l4 { background: #0D5A99; color: #fff; }
-  .pv-s0 { background: #0D5A99; } .pv-s1 { background: #3C8FD0; } .pv-s2 { background: #8CC0E8; } .pv-s3 { background: #E3A13A; } .pv-s4 { background: #9DB4C8; }
+  .pv-s0 { background: #0D5A99; } .pv-s1 { background: #3C8FD0; } .pv-s2 { background: #8CC0E8; } .pv-s3 { background: #023460; } .pv-s4 { background: #9DB4C8; }
   .pv-pill { @apply inline-flex rounded-full px-2 py-0.5 text-[9.5px] font-semibold; }
   .pv-ok { background: #E3F4EC; color: #1E7A4E; } .pv-warn { background: #FBF0DC; color: #8F5A0B; } .pv-bad { background: #FBE6E0; color: #A83A26; }
   .pv-dot { @apply pointer-events-none absolute z-10 size-2.5 rounded-full bg-brand-700 ring-4 ring-brand-500/25; transform: translate(-50%, -50%); }
@@ -378,3 +377,20 @@
   .bar-grow { transform-origin: bottom; animation: grow 1s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
   @keyframes grow { from { transform: scaleY(.05); } }
 }
+
+/* ---------------------------------------------------------------- 6. article prose
+   Unlayered on purpose: the typography plugin's .prose sits in the utilities layer, which beats @layer components,
+   so a layered .prose-site lost its colours (dark grey text on the dark theme). Colours only: the width stays the
+   plugin's 65ch, which is what every page was laid out with. */
+.prose-site {
+  color: var(--color-ink-2);
+  --tw-prose-body: var(--color-ink-2); --tw-prose-headings: var(--color-ink); --tw-prose-links: var(--color-brand-700);
+  --tw-prose-bold: var(--color-ink); --tw-prose-quotes: var(--color-ink); --tw-prose-quote-borders: var(--color-brand-300);
+  --tw-prose-counters: var(--color-ink-3); --tw-prose-bullets: var(--color-brand-300); --tw-prose-hr: var(--color-line);
+  --tw-prose-th-borders: var(--color-line); --tw-prose-td-borders: var(--color-line);
+}
+
+/* ---------------------------------------------------------------- 7. Arabic letter spacing
+   Arabic letters join, so any tracking (eyebrows, uppercase labels, tight headings) breaks the word apart.
+   Unlayered so it beats the tracking utilities. Product pictures carry lang="en" and keep their spacing. */
+:where(:lang(ar)) { letter-spacing: normal; }

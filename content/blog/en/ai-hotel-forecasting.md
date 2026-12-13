@@ -1,9 +1,10 @@
 ---
 title: AI hotel forecasting: what machine learning does well, and what it needs from you
+seo_title: AI hotel forecasting: what machine learning needs from you
 slug: ai-hotel-forecasting
-description: Machine-learning forecasts can read years of bookings in seconds. They still need clean data, a way to show their accuracy, and a revenue manager on top. A practical guide.
+description: Machine-learning forecasts read years of bookings in seconds. They still need clean data, a visible accuracy score and a revenue manager on top.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: AI, machine learning, forecasting
 date: 2026-12-05
 status: published
@@ -25,7 +26,7 @@ From that, it estimates where each future night will end up: rooms, revenue, ADR
 
 ## What it does well
 
-**It never gets tired.** A model forecasts 365 nights for every property every morning. A person cannot.
+**It never gets tired.** A model forecasts 365 nights for every property every day. A person cannot.
 
 **It sees patterns people miss.** A booking curve that always speeds up 12 days before a certain event. A segment that books later every year. These show up in the data long before anyone notices them.
 
@@ -47,6 +48,6 @@ A good system tests every model on past months it did not see during training, a
 
 ## Where it fits in the day
 
-The forecast should not live in a separate tool. It should sit next to the budget, pace and pickup, so the morning question becomes: *where does the forecast say we land, how far is that from budget, and what are we doing about the gap?*
+The forecast should not live in a separate tool. It should sit next to the budget, pace and pickup, so the daily question becomes: *where does the forecast say we land, how far is that from budget, and what are we doing about the gap?*
 
-That is how Zyenth works: a [machine-learning forecast](/platform/ai-forecasting/) retrained every night, tested on your own history, with your versions and the budget alongside.
+That is how ROInsight works: a [machine-learning forecast](/platform/ai-forecasting/) retrained every night, tested on your own history, with your versions and the budget alongside.

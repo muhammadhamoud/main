@@ -18,6 +18,36 @@
   </div>
 </section>
 
+{% if f.slug == 'insights' %}
+<section class="section border-t border-line">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "It starts with questions" %}</p>
+    <h2 class="h2 reveal mt-5 max-w-3xl">{% translate "13 questions, asked of your data" %} <em>{% translate "after every daily load." %}</em></h2>
+    <p class="lead reveal mt-5 max-w-2xl">{% translate "You don't have to know where to look. Each question is checked against your bookings, pace, segments and budget. When the answer matters, it becomes a finding with an action and the numbers behind it. When there is too little data to be sure, it stays quiet." %}</p>
+    <ol class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {% for area, q in questions %}
+      <li class="reveal card flex items-start gap-3 p-5"><span class="num grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700">{{ forloop.counter }}</span><span class="font-medium leading-snug">{{ q }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section border-t border-line bg-paper-2/40">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="eyebrow reveal">{% translate "Coming next: AI Insights" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Ask in your own words." %} <em>{% translate "Get the answer with the figures." %}</em></h2>
+    </div>
+    <ul class="reveal space-y-4 text-ink-2 lg:col-span-6">
+      <li class="flex gap-3">{% icon 'sparkle' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' %} {% translate "A short summary of the period, in plain words, for a property, a cluster or the whole portfolio." %}</li>
+      <li class="flex gap-3">{% icon 'sparkle' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' %} {% translate "What changed and why: the days, segments and channels that moved revenue, occupancy and rate." %}</li>
+      <li class="flex gap-3">{% icon 'sparkle' 'h-5 w-5 shrink-0 text-brand-700 mt-0.5' %} {% translate "Ask a question about your data and get the answer with the figures behind it." %}</li>
+      <li class="text-sm text-ink-3">{% translate "AI Insights is in development. Alerts and recommendations work today." %}</li>
+    </ul>
+  </div>
+</section>
+{% endif %}
+
 {% if f.slug == 'bi-reporting' %}
 <section class="section overflow-hidden border-t border-line">
   <div class="wrap">
@@ -31,7 +61,7 @@
 <section class="section border-t border-line bg-paper-2/40">
   <div class="wrap">
     <h2 class="h2 reveal max-w-2xl">{% translate "More of the platform" %}</h2>
-    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
       {% for o in others %}
       <a href="{% url 'web:feature' o.slug %}" class="reveal card card-hover flex flex-col p-6">
         <span class="mega-icon">{% icon o.icon %}</span>

@@ -150,7 +150,7 @@ GUIDES = {
     # ---------------------------------------------------------------- Booking Pace & Pickup
     'booking-pickup': {
         'lead': 'The Pickup Monitor shows what came in since yesterday, last week or any day you choose, by stay date and '
-                'segment. It is the first place a revenue manager looks every morning.',
+                'segment. It is the first place a revenue manager looks each day.',
         'ask': ['How many rooms and how much revenue did we pick up since yesterday?',
                 'For which stay dates did the business come in?',
                 'Which segments and channels brought it?',

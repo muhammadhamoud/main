@@ -26,7 +26,7 @@ class Lead(models.Model):
                                              validators=[MinValueValidator(1), MaxValueValidator(1_000_000)], help_text='Total rooms across their properties.')
     pms = models.CharField('PMS', max_length=80, blank=True, help_text='The property management system they use.')
     message = models.TextField(blank=True)
-    consent = models.BooleanField(default=False, help_text='Agreed to be contacted about Zyenth.')
+    consent = models.BooleanField(default=False, help_text='Agreed to be contacted about ROInsight.')
 
     language = models.CharField(max_length=5, choices=LANGUAGE_CHOICES, default='en')
     source_page = models.CharField(max_length=240, blank=True)

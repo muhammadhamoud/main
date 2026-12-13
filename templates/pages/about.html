@@ -1,18 +1,18 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-{% translate "About" as eyebrow %}{% translate "Not another BI giant. <em>Built for what's next.</em>" as heading %}{% translate "We help hospitality businesses build the best commercial setup, for one property or an enterprise." as lead %}
+{% translate "About" as eyebrow %}{% translate "Built for <em>what's next.</em>" as heading %}{% translate "ROInsight is a hospitality data company. We give hotels, groups, owners and restaurants a commercial setup that is already built, and we keep adding to it." as lead %}
 {% include 'partials/page_hero.html' %}
 
 <section class="section">
   <div class="wrap grid gap-14 lg:grid-cols-12">
     <div class="lg:col-span-7">
       <div class="prose-site prose prose-lg reveal">
-        <p class="!text-2xl !leading-snug !text-ink" style="font-family:var(--font-display)">{% translate "We are not here to compete with the big BI companies." %}</p>
-        <p>{% translate "They build tools for everyone. We build one thing for hospitality: a commercial setup that works the morning after you sign." %}</p>
-        <p>{% translate "Your PMS, your restaurants and your finance system already hold the answers. They just don't talk to each other. We bring them into one place, put every property on the same codes, and give your team the numbers before the first meeting." %}</p>
+        <p class="!text-2xl !leading-snug !text-ink" style="font-family:var(--font-display)">{% translate "Commercial teams spend hours building numbers they should be using." %}</p>
+        <p>{% translate "Your PMS, your restaurants and your finance system already hold the answers. Each one keeps them in its own format, with its own codes, so someone has to stitch them together by hand before every meeting." %}</p>
+        <p>{% translate "We take that work away. Each property sends a daily file, we check it, map its codes to one standard and load it, and your team opens the day with numbers that agree with each other." %}</p>
+        <p>{% translate "We judge our work by two things: whether your numbers arrived on time, and whether they helped someone make a better call." %}</p>
         <p>{% translate "One property or an enterprise, the platform is the same. You pay for what you use, and you can leave in the first 30 days with your money back." %}</p>
-        <p>{% translate "AI forecasting is here today, and more data sources are on the way. We are building for what's next, with you." %}</p>
       </div>
     </div>
     <div class="lg:col-span-5">
@@ -28,7 +28,145 @@
   </div>
 </section>
 
+<section class="section border-t border-line">
+  <div class="wrap grid gap-5 md:grid-cols-2" data-stagger>
+    <div class="reveal card p-8">
+      <p class="eyebrow">{% translate "Our mission" %}</p>
+      <p class="mt-5 text-xl leading-snug text-ink" style="font-family:var(--font-display)">{% translate "Give every hospitality business, from one hotel to a group, a commercial setup that works from day one." %}</p>
+      <p class="mt-4 text-ink-2">{% translate "That means clean data, one set of codes, ready reports and a forecast, with no BI project to run first." %}</p>
+    </div>
+    <div class="reveal card p-8">
+      <p class="eyebrow">{% translate "Our vision" %}</p>
+      <p class="mt-5 text-xl leading-snug text-ink" style="font-family:var(--font-display)">{% translate "Every commercial decision in hospitality, from tonight's rate to next year's budget, made on numbers the whole team trusts." %}</p>
+      <p class="mt-4 text-ink-2">{% translate "Rooms, restaurants and finance on the same page, so a meeting starts with the decision instead of an argument about whose spreadsheet is right." %}</p>
+    </div>
+  </div>
+</section>
+
 <section class="section border-t border-line bg-paper-2/40">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "Who builds it" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Built by people who have sat in your meetings." %}</h2>
+    </div>
+    <div class="prose-site prose prose-lg reveal lg:col-span-7">
+      <p>{% translate "Our team comes from revenue management, commercial, sales and marketing in hospitality, with a strong background in data science." %}</p>
+      <p>{% translate "We have answered the questions your stakeholders ask: the revenue manager checking pace, the general manager preparing for the owner, the owner comparing properties, sales looking for the next account. Each of them gets reports written for their question." %}</p>
+      <p>{% translate "We have done these jobs ourselves, so we start from what you are trying to decide. Then we shape the reports, the forecast and the way the numbers are presented around how your team works." %}</p>
+    </div>
+    {% if team %}
+    <div class="lg:col-span-12" id="team">
+      <h3 class="h3 reveal mt-6">{% translate "Our team" %}</h3>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+        {% for m in team %}
+        <div class="reveal card flex flex-col p-6">
+          {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" width="80" height="80" loading="lazy" class="h-20 w-20 rounded-full object-cover">
+          {% else %}<span class="grid h-20 w-20 place-items-center rounded-full bg-brand-50 text-xl font-semibold text-brand-700" aria-hidden="true">{{ m.initials }}</span>{% endif %}
+          <h4 class="mt-5 font-semibold tracking-tight">{{ m.name }}</h4>
+          <p class="text-sm text-ink-2">{{ m.role_text }}</p>
+          {% if m.bio_text %}<p class="mt-3 text-sm leading-relaxed text-ink-2">{{ m.bio_text }}</p>{% endif %}
+          {% if m.linkedin_url or m.email %}
+          <div class="mt-auto flex gap-2 pt-5">
+            {% if m.linkedin_url %}<a href="{{ m.linkedin_url }}" target="_blank" rel="noopener" class="grid h-10 w-10 place-items-center rounded-full text-ink-2 ring-1 ring-line transition hover:text-brand-700" aria-label="{% translate 'LinkedIn profile' %}: {{ m.name }}">{% icon 'linkedin' %}</a>{% endif %}
+            {% if m.email %}<a href="mailto:{{ m.email }}" class="grid h-10 w-10 place-items-center rounded-full text-ink-2 ring-1 ring-line transition hover:text-brand-700" aria-label="{% translate 'E-mail' %}: {{ m.name }}">{% icon 'mail' %}</a>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section border-t border-line">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "What we build" %}</p>
+    <h2 class="h2 reveal mt-5 max-w-2xl">{% translate "Seven tools on one set of data." %}</h2>
+    <p class="lead reveal mt-5 max-w-2xl">{% translate "Each tool reads the same checked data and the same codes, so a number in a report matches the same number on the dashboard." %}</p>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {% for f in features %}
+      <a href="{% url 'web:feature' f.slug %}" class="reveal card card-hover flex flex-col p-6">
+        <span class="mega-icon">{% icon f.icon %}</span>
+        <h3 class="mt-5 font-semibold tracking-tight">{{ f.label }}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{{ f.short }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line bg-paper-2/40" id="consultation">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "Consultation" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "Revenue management consultation." %}</h2>
+      <p class="lead reveal mt-5">{% translate "If you want more than the software, our revenue management team can work alongside yours." %}</p>
+      <p class="reveal mt-8"><a class="btn-primary" href="{% url 'leads:contact' %}">{% translate "Talk to us about consultation" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a></p>
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:col-span-7" data-stagger>
+      <li class="reveal card p-6">
+        <h3 class="font-semibold tracking-tight">{% translate "Revenue strategy review" %}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{% translate "We go through your pricing, segments and channels with you and agree what to change first." %}</p>
+      </li>
+      <li class="reveal card p-6">
+        <h3 class="font-semibold tracking-tight">{% translate "Budget and forecast" %}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{% translate "We help you build the budget and forecast, then check them against pace every month." %}</p>
+      </li>
+      <li class="reveal card p-6">
+        <h3 class="font-semibold tracking-tight">{% translate "Revenue meetings" %}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{% translate "We set up your daily and weekly revenue meetings around the reports, so decisions are made on the numbers." %}</p>
+      </li>
+      <li class="reveal card p-6">
+        <h3 class="font-semibold tracking-tight">{% translate "Training for your team" %}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{% translate "We show your team how to read the reports and act on them, so the work carries on after we step back." %}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section border-t border-line">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{% translate "What's next" %}</p>
+      <h2 class="h2 reveal mt-5">{% translate "We build it with the people who use it." %}</h2>
+    </div>
+    <div class="prose-site prose prose-lg reveal lg:col-span-7">
+      <p>{% translate "The AI forecast is live today. It retrains every night on your booking history and pace, and your team can add its own view on top." %}</p>
+      <p>{% translate "More data sources are on the way, so more of your business sits next to the rooms in one place. When a customer asks for a report we don't have yet, we build it." %}</p>
+      <p>{% translate "Tell us what you need next. That list decides what we build." %}</p>
+      <p><a class="link-arrow not-prose" href="{% url 'careers:list' %}">{% if open_jobs %}{% translate "See our open positions" %}{% else %}{% translate "Join the team" %}{% endif %} {% icon 'arrow' 'h-4 w-4' %}</a></p>
+    </div>
+  </div>
+</section>
+
+{% if partner_groups %}
+<section class="section border-t border-line" id="partners">
+  <div class="wrap">
+    <p class="eyebrow reveal">{% translate "Partners" %}</p>
+    <h2 class="h2 reveal mt-5 max-w-2xl">{% translate "The companies we work with." %}</h2>
+    <div class="mt-12 grid gap-10">
+      {% for label, partners in partner_groups %}
+      <div class="reveal grid gap-5 lg:grid-cols-12 lg:items-center">
+        <h3 class="h3 lg:col-span-3">{{ label }}</h3>
+        <ul class="flex flex-wrap items-center gap-4 lg:col-span-9">
+          {% for p in partners %}
+          <li>
+            {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener" class="card card-hover grid h-20 w-44 place-items-center p-4" title="{{ p.name }}">
+            {% else %}<span class="card grid h-20 w-44 place-items-center p-4" title="{{ p.name }}">{% endif %}
+              <img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy" decoding="async" class="max-h-10 w-auto max-w-full object-contain dark:invert">
+            {% if p.url %}</a>{% else %}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section border-t border-line{% if partner_groups %} bg-paper-2/40{% endif %}">
   <div class="wrap grid gap-10 lg:grid-cols-12">
     <div class="lg:col-span-5">
       <p class="eyebrow">{% translate "Company" %}</p>
@@ -37,6 +175,7 @@
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn-primary" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a>
         <a class="btn-light" href="{% url 'leads:contact' %}">{% translate "Contact us" %}</a>
+        <a class="btn-light" href="{% url 'careers:list' %}">{% translate "Careers" %}</a>
       </div>
     </div>
     <dl class="card grid gap-6 p-8 sm:grid-cols-2 lg:col-span-7">
@@ -45,8 +184,14 @@
       {% if site.phone %}<div><dt class="text-sm text-ink-3">{% translate "Phone" %}</dt><dd class="num mt-1 font-semibold" dir="ltr"><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></dd></div>{% endif %}
       {% if site.address %}<div><dt class="text-sm text-ink-3">{% translate "Address" %}</dt><dd class="mt-1 font-semibold">{{ site.address }}</dd></div>{% endif %}
       {% if site.registration %}<div><dt class="text-sm text-ink-3">{% translate "Registration" %}</dt><dd class="mt-1 font-semibold">{{ site.registration }}</dd></div>{% endif %}
-      <div><dt class="text-sm text-ink-3">{% translate "Languages" %}</dt><dd class="mt-1 font-semibold">English · العربية · Français</dd></div>
+      <div><dt class="text-sm text-ink-3">{% translate "Languages" %}</dt><dd class="mt-1 font-semibold">English · العربية</dd></div>
     </dl>
+    {% if offices %}
+    <div class="lg:col-span-12" id="offices">
+      <h3 class="h3 mt-6">{% translate "Our offices" %}</h3>
+      <div class="mt-8">{% include 'partials/offices.html' %}</div>
+    </div>
+    {% endif %}
   </div>
 </section>
 

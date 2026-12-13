@@ -1,9 +1,10 @@
 ---
 title: Revenue management without guest PII: the data you need
+seo_title: Hotel revenue management without guest PII
 slug: hotel-data-without-pii
-description: You do not need guest names, e-mails or phone numbers to run revenue management. Here is the data that matters, and why keeping personal data out is the safer choice.
+description: You don't need guest names, e-mails or phone numbers to run revenue management. The data that matters, and why keeping personal data out is safer.
 category: data
-author: zyenth-team
+author: roinsight-team
 tags: data privacy, PII, hotel data, GDPR
 date: 2026-12-07
 status: published
@@ -49,8 +50,8 @@ If a reporting tool asks for these, ask why.
 2. **Can we remove a field before go-live?** The answer should be yes.
 3. **Do you write anything back to our systems?** For reporting, it should be no.
 
-## How Zyenth does it
+## How ROInsight does it
 
-Zyenth reads a daily export from your PMS, read-only. Guests appear only as internal profile numbers. No names, e-mails, phone numbers, addresses, passport numbers, card details or dates of birth. The export is defined field by field, so you can remove anything before go-live.
+ROInsight reads a daily export from your PMS, read-only. Guests appear only as internal profile numbers. No names, e-mails, phone numbers, addresses, passport numbers, card details or dates of birth. The export is defined field by field, so you can remove anything before go-live.
 
 See the full list on [what data we collect](/data-we-collect/).

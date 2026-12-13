@@ -29,7 +29,7 @@ def _text(body):
 @cache_control(public=True, max_age=3600)
 def robots_txt(request):
     rules = ['Allow: /', f'Disallow: /{settings.ADMIN_PATH}', 'Disallow: /thanks/', 'Disallow: /*/thanks/', '']
-    lines = ['# Zyenth: search engines and AI assistants are welcome.', '', 'User-agent: *', *rules]
+    lines = ['# ROInsight: search engines and AI assistants are welcome.', '', 'User-agent: *', *rules]
     lines += [f'User-agent: {agent}' for agent in AI_AGENTS] + rules
     lines += [f'Sitemap: {settings.SITE_URL}/sitemap.xml', f'# AI summary: {settings.SITE_URL}/llms.txt', '']
     return _text('\n'.join(lines))
@@ -58,11 +58,15 @@ def llms_txt(request):
 @cache_control(public=True, max_age=3600)
 def llms_full_txt(request):
     """The site's facts and every English post in full Markdown, for assistants that read one file."""
+    site = SiteSettings.load()
+    pages = list(Page.objects.filter(is_published=True, language='en'))
+    for p in pages:
+        p.body = Page.fill_company(p.body, site, html=False)
     with translation.override('en'):
         body = render_to_string('seo/llms-full.txt', {
-            'SITE_URL': settings.SITE_URL, 'APP_URL': settings.APP_URL, 'site': SiteSettings.load(),
+            'SITE_URL': settings.SITE_URL, 'APP_URL': settings.APP_URL, 'site': site,
             'posts': Post.published().filter(language='en', noindex=False),
-            'pages': Page.objects.filter(is_published=True, language='en'),
+            'pages': pages,
             **_facts(),
         })
     return _text(body)
@@ -82,7 +86,7 @@ def webmanifest(request):
     icons = [{'src': static(f'img/icons/{name}.png'), 'sizes': size, 'type': 'image/png', 'purpose': purpose}
              for name, size, purpose in (('icon-192', '192x192', 'any'), ('icon-512', '512x512', 'any'),
                                          ('icon-maskable-512', '512x512', 'maskable'))]
-    data = {'name': 'Zyenth', 'short_name': 'Zyenth', 'start_url': '/', 'display': 'browser',
+    data = {'name': 'ROInsight', 'short_name': 'ROInsight', 'start_url': '/', 'display': 'browser',
             'background_color': '#F6F4EF', 'theme_color': '#01579B', 'icons': icons}
     return HttpResponse(json.dumps(data), content_type='application/manifest+json')
 
@@ -92,3 +96,10 @@ def healthz(request):
     with connection.cursor() as cur:
         cur.execute('SELECT 1')
     return JsonResponse({'ok': True})
+
+
+def retired_language(request, rest=None):
+    """/fr/<path> -> /<path> (301) while French is switched off."""
+    from django.http import HttpResponsePermanentRedirect
+    query = request.META.get('QUERY_STRING', '')
+    return HttpResponsePermanentRedirect('/' + (rest or '') + ('?' + query if query else ''))

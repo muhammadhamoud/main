@@ -5,13 +5,13 @@
       <div class="lg:col-span-4">
         <a href="{% url 'web:home' %}" class="flex items-center gap-2.5 text-white">
           {% include 'partials/logo.html' with size='h-8 w-8' color='text-white' %}
-          <span class="text-xl font-semibold tracking-tight" style="font-family:var(--font-display)">Zyenth</span>
+          <span class="text-xl font-semibold tracking-tight" style="font-family:var(--font-display)">ROInsight</span>
         </a>
         <p class="mt-5 max-w-xs text-[.95rem] leading-relaxed text-white/65">{% translate "Hospitality data in one place. Any PMS, any size, built for what's next." %}</p>
         <address class="mt-6 space-y-2 text-[.93rem] not-italic text-white/65">
           {% if site.legal_name %}<p class="font-semibold text-white">{{ site.legal_name }}</p>{% endif %}
           {% if site.address %}<p class="flex gap-2">{% icon 'building' 'h-4 w-4 mt-1 shrink-0 text-sky' %}<span>{{ site.address }}</span></p>{% endif %}
-          <p class="flex gap-2">{% icon 'mail' 'h-4 w-4 mt-1 shrink-0 text-sky' %}<a class="hover:text-white" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+          <p class="flex gap-2">{% icon 'mail' 'h-4 w-4 mt-1 shrink-0 text-sky' %}<a class="inline-flex min-h-6 items-center hover:text-white" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
           {% if site.phone %}<p class="flex gap-2">{% icon 'phone' 'h-4 w-4 mt-1 shrink-0 text-sky' %}<a class="num hover:text-white" dir="ltr" href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></p>{% endif %}
           {% if site.registration %}<p class="text-white/45">{{ site.registration }}</p>{% endif %}
         </address>
@@ -41,6 +41,8 @@
           <p class="text-sm font-semibold text-white">{% translate "Company" %}</p>
           <ul class="mt-4 space-y-2.5 text-[.93rem] text-white/60">
             <li><a class="hover:text-white" href="{% url 'web:about' %}">{% translate "About" %}</a></li>
+            <li><a class="hover:text-white" href="{% url 'web:about' %}#consultation">{% translate "Revenue management consultation" %}</a></li>
+            <li><a class="hover:text-white" href="{% url 'careers:list' %}">{% translate "Careers" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'blog:list' %}">{% translate "Blog" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'web:data' %}">{% translate "Data we collect" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'web:security' %}">{% translate "Security" %}</a></li>
@@ -51,17 +53,18 @@
           <ul class="mt-4 space-y-2.5 text-[.93rem] text-white/60">
             <li><a class="hover:text-white" href="{% url 'leads:demo' %}">{% translate "Book a demo" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'leads:contact' %}">{% translate "Contact" %}</a></li>
-            <li><a class="hover:text-white" href="mailto:{{ site.sales_email }}">{{ site.sales_email }}</a></li>
+            {% if site.sales_email != site.contact_email %}<li><a class="hover:text-white" href="mailto:{{ site.sales_email }}">{{ site.sales_email }}</a></li>{% endif %}
             <li><a class="hover:text-white" href="{{ APP_SIGNIN_URL }}" rel="nofollow">{% translate "Client sign in" %}</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {% now "Y" %} {{ site.legal_name|default:"Zyenth" }}. {% translate "All rights reserved." %}</p>
+      <p>© {% now "Y" %} {{ site.legal_name|default:"ROInsight" }}. {% translate "All rights reserved." %}</p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        {% for p in footer_pages %}<a class="hover:text-white" href="{% url 'web:page' p.slug %}">{{ p.title }}</a>{% endfor %}
-        <span class="flex gap-3">{% for l in languages %}<a href="{{ l.url }}" hreflang="{{ l.code }}" class="{% if l.current %}text-white{% else %}hover:text-white{% endif %}">{{ l.name }}</a>{% endfor %}</span>
+        {% for p in footer_pages %}<a class="inline-flex min-h-6 items-center hover:text-white" href="{% url 'web:page' p.slug %}">{{ p.title }}</a>{% endfor %}
+        {% if ANALYTICS_ON %}<button type="button" class="inline-flex min-h-6 items-center hover:text-white" data-consent-open>{% translate "Cookie settings" %}</button>{% endif %}
+        <span class="flex gap-3">{% for l in languages %}<a href="{{ l.url }}" hreflang="{{ l.code }}" class="inline-flex min-h-6 items-center {% if l.current %}text-white{% else %}hover:text-white{% endif %}"{% if l.current %} aria-current="true"{% endif %}>{{ l.name }}</a>{% endfor %}</span>
       </div>
     </div>
   </div>

@@ -13,13 +13,13 @@
 <link rel="alternate" type="text/markdown" href="{% url 'blog:markdown' post.slug %}">
 {% endblock %}
 {% block content %}
-{% if not post.is_live %}<div class="bg-amber-soft py-2 text-center text-sm font-medium text-[#8A5A12]">{% translate "Preview: this post is not published yet." %}</div>{% endif %}
+{% if not post.is_live %}<div class="bg-brand-50 py-2 text-center text-sm font-medium text-brand-800 ring-1 ring-brand-100">{% translate "Preview: this post is not published yet." %}</div>{% endif %}
 <article {% if post.language != LANG %}lang="{{ post.language }}" dir="{% if post.language == 'ar' %}rtl{% else %}ltr{% endif %}"{% endif %}>
   <header class="border-b border-line">
     <div class="wrap max-w-4xl pb-12 pt-10 sm:pt-14">
       {% include 'partials/crumbs.html' %}
       <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-3">
-        {% if post.category %}<a href="{% url 'blog:category' post.category.slug %}" class="eyebrow hover:brightness-110">{{ post.category.label }}</a><span aria-hidden="true">·</span>{% endif %}
+        {% if post.category %}<a href="{% url 'blog:category' post.category.slug %}" class="eyebrow eyebrow-pill hover:brightness-110">{{ post.category.label }}</a><span aria-hidden="true">·</span>{% endif %}
         <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time><span aria-hidden="true">·</span>
         <span>{{ post.reading_time }} {% translate "min read" %}</span>
       </p>
@@ -28,7 +28,7 @@
       <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
         <p class="flex items-center gap-3 text-sm">
           {% if post.author.photo %}<img src="{{ post.author.photo.url }}" alt="" class="h-10 w-10 rounded-full object-cover" loading="lazy">{% else %}<span class="grid h-10 w-10 place-items-center rounded-full bg-brand-700 text-white">{% include 'partials/logo.html' with size='h-5 w-5' color='text-white' %}</span>{% endif %}
-          <span><span class="block font-semibold">{{ post.author.name|default:"Zyenth" }}</span>{% if post.author.role %}<span class="block text-ink-3">{{ post.author.role }}</span>{% endif %}</span>
+          <span><span class="block font-semibold">{{ post.author.name|default:"ROInsight" }}</span>{% if post.author.role %}<span class="block text-ink-3">{{ post.author.role }}</span>{% endif %}</span>
         </p>
         {% if translations %}<p class="flex items-center gap-2 text-sm text-ink-3">{% icon 'globe' 'h-4 w-4' %}{% for t in translations %}<a class="chip hover:!bg-card" href="{{ t.get_absolute_url }}" hreflang="{{ t.language }}" lang="{{ t.language }}">{{ t.get_language_display }}</a>{% endfor %}</p>{% endif %}
       </div>
@@ -42,7 +42,7 @@
     <aside class="hidden lg:col-span-3 lg:block">
       <nav class="sticky top-28 text-sm" aria-label="{% translate 'On this page' %}">
         <p class="text-xs font-semibold uppercase tracking-[.14em] text-ink-3">{% translate "On this page" %}</p>
-        <ul class="mt-4 space-y-2.5 border-s border-line">{% for id, title in post.toc %}<li><a href="#{{ id }}" class="-ms-px block border-s border-transparent ps-4 text-ink-2 hover:border-brand-700 hover:text-ink">{{ title }}</a></li>{% endfor %}</ul>
+        <ul class="mt-4 space-y-1 border-s border-line">{% for id, title in post.toc %}<li><a href="#{{ id }}" class="-ms-px block border-s border-transparent py-1 ps-4 text-ink-2 hover:border-brand-700 hover:text-ink">{{ title }}</a></li>{% endfor %}</ul>
       </nav>
     </aside>
     {% endif %}
@@ -50,7 +50,7 @@
       <div class="prose prose-lg prose-site">{{ post.body_html|safe }}</div>
       {% if post.tag_list %}<p class="mt-12 flex flex-wrap gap-2">{% for t in post.tag_list %}<a class="chip" href="{% url 'blog:list' %}?q={{ t|urlencode }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
       <aside class="mt-14 rounded-2xl bg-night p-8 text-white sm:p-10">
-        <p class="text-2xl font-semibold leading-snug tracking-tight" style="font-family:{% if LANG == 'ar' %}var(--font-arabic){% else %}var(--font-display){% endif %}">{% translate "See these numbers for your own hotels." %}</p>
+        <p class="text-2xl font-semibold leading-snug tracking-tight" style="font-family:{% if LANG == 'ar' %}var(--font-arabic){% else %}var(--font-display){% endif %}">{% translate "See these reports on sample hotel data." %}</p>
         <a class="btn-on-dark mt-6" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
       </aside>
     </div>

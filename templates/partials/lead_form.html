@@ -1,5 +1,5 @@
 {% load i18n %}
-<form method="post" class="grid gap-5" data-lead-form novalidate>
+<form method="post" class="grid gap-5" data-lead-form novalidate{% if TURNSTILE_SITE_KEY %} data-turnstile="{{ TURNSTILE_SITE_KEY }}" data-turnstile-action="{{ captcha_action|default:'lead' }}"{% endif %}>
   {% csrf_token %}
   {% if form.non_field_errors %}<div class="rounded-xl bg-[#FDF3EF] p-4 text-sm text-[#8E2F1F]" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
   <div class="hp" aria-hidden="true"><label for="id_website">Website</label>{{ form.website }}</div>
@@ -19,6 +19,8 @@
     <input type="checkbox" name="consent" id="id_consent" class="mt-0.5 h-4 w-4 rounded border-line text-brand-700 focus:ring-brand-600" {% if form.consent.value %}checked{% endif %} required>
     <span>{{ form.consent.label }}{% if form.consent.errors %}<span class="block text-bad">{{ form.consent.errors.0 }}</span>{% endif %}</span>
   </label>
+  {% include 'partials/turnstile_box.html' %}
   <button class="btn-primary btn-lg w-full sm:w-auto sm:justify-self-start" type="submit">{{ submit_label }}</button>
   <p class="text-xs text-ink-3">{% translate "We use these details only to answer you." %}{% for p in footer_pages %}{% if p.slug == 'privacy' %} <a class="link" href="{% url 'web:page' p.slug %}">{{ p.title }}</a>{% endif %}{% endfor %}</p>
+  {% include 'partials/turnstile_note.html' %}
 </form>

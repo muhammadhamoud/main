@@ -1,0 +1,22 @@
+{% load site_tags %}{% demo 'insights' as d %}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Recommendations: alerts, recommendations and patterns found in one property's data, each with an action and the figures behind it (sample data)">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Recommendations</span><span class="frame-url">app.roinsight.com/recommendations</span></div>
+  <div class="frame-body">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="ui-label">What matters today · Marina Bay Hotel</p>
+      <p class="flex gap-2">{% for label, n in d.counts %}<span class="ui-pill bg-white">{{ n }} {{ label }}</span>{% endfor %}</p>
+    </div>
+    <div class="mt-2 grid gap-2">
+      {% for f in d.findings %}
+      <div class="ui-card">
+        <div class="flex flex-wrap items-center gap-1.5"><span class="ui-pill {{ f.tone }}">{{ f.kind }}</span><span class="ui-pill bg-paper text-ink-2">{{ f.severity }}</span><span class="text-[10px] text-ink-3">{{ f.area }}</span></div>
+        <p class="mt-1.5 text-[12px] font-semibold text-ink">{{ f.title }}</p>
+        <div class="mt-1 flex flex-wrap items-end justify-between gap-2">
+          <p class="text-[10.5px] text-ink-2">→ {{ f.action }}</p>
+          <p class="flex gap-3 text-[10px] text-ink-3">{% for label, value in f.metrics %}<span>{{ label }} <b class="num text-ink">{{ value }}</b></span>{% endfor %}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -3,7 +3,7 @@ title: Occupancy, ADR and RevPAR: hotel KPIs in plain words
 slug: hotel-kpis-explained
 description: The three numbers every hotel report starts with, what each one hides, and why you always need to read them together. With simple examples.
 category: revenue-management
-author: zyenth-team
+author: roinsight-team
 tags: KPIs, ADR, RevPAR, occupancy
 date: 2026-12-06
 status: published
@@ -60,4 +60,4 @@ Occupancy is down. ADR is up a lot. RevPAR is up 8%. The hotel chose rate over v
 
 When you compare periods or properties, only count properties with data for the whole period. One hotel that opened mid-year can make a group look far better than it is. We wrote about it in [Like for like](/blog/like-for-like/).
 
-Zyenth's [dashboard](/platform/dashboard/) shows all three for every property and any period, against budget, forecast and last year, like for like.
+ROInsight's [dashboard](/platform/dashboard/) shows all three for every property and any period, against budget, forecast and last year, like for like.

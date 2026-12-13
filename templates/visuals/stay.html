@@ -15,7 +15,7 @@
         <thead><tr><th>Night</th><th>Occ</th><th>ADR</th><th class="text-right">vs LY</th></tr></thead>
         <tbody>{% for n, o, a, v in d.nights %}<tr><td class="font-medium">{{ n }}</td><td>{{ o }}</td><td>{{ a }}</td><td class="text-right {% if '−' in v %}ui-down{% else %}ui-up{% endif %}">{{ v }}</td></tr>{% endfor %}</tbody>
       </table>
-      <div class="mt-3 rounded-lg bg-brand-50 p-2.5 text-[10.5px] text-brand-900">Room nights <b class="num">23,418</b> · ADR <b class="num">752</b> · RevPAR <b class="num">612</b></div>
+      <div class="mt-3 rounded-lg bg-brand-50 p-2.5 text-[10.5px] text-brand-900">Room nights <b class="num">{{ d.room_nights }}</b> · Occ <b class="num">{{ d.occ }}</b> · ADR <b class="num">{{ d.adr }}</b> · RevPAR <b class="num">{{ d.revpar }}</b></div>
     </div>
   </div>
 </div>

@@ -1,0 +1,11 @@
+{% load i18n %}{# Shown by static/js/analytics.js until the visitor chooses; "Cookie settings" in the footer opens it again. #}
+<div data-consent hidden role="region" aria-label="{% translate "Cookie choice" %}" class="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:end-4 sm:bottom-4 sm:max-w-md">
+  <div class="rounded-2xl bg-card p-5 text-ink shadow-xl ring-1 ring-line">
+    <p class="text-[.95rem] font-semibold">{% translate "Can we measure your visit?" %}</p>
+    <p class="mt-2 text-[.9rem] leading-relaxed text-ink-2">{% translate "With your OK, Google Analytics and Microsoft Clarity set cookies that show us which pages help and where people get stuck. No advertising. You can change your mind at any time." %} <a class="underline hover:text-ink" href="{% url 'web:page' 'cookies' %}">{% translate "Cookie policy" %}</a></p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="button" class="btn-primary" data-consent-choice="granted">{% translate "Accept" %}</button>
+      <button type="button" class="btn-light" data-consent-choice="denied">{% translate "Reject" %}</button>
+    </div>
+  </div>
+</div>

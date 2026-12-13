@@ -1,0 +1,24 @@
+{% load i18n %}{# The application form, for one role (job set) or an open application. #}
+<form method="post" enctype="multipart/form-data" class="grid gap-5" data-lead-form novalidate{% if TURNSTILE_SITE_KEY %} data-turnstile="{{ TURNSTILE_SITE_KEY }}" data-turnstile-action="apply"{% endif %}>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="rounded-xl bg-[#FDF3EF] p-4 text-sm text-[#8E2F1F]" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="hp" aria-hidden="true"><label for="id_website">Website</label>{{ form.website }}</div>
+  {{ form.stamp }}
+  <div class="grid gap-5 sm:grid-cols-2">
+    {% for field in form.visible_fields %}{% if field.name != 'website' and field.name != 'consent' %}
+    <div class="field {% if field.name == 'message' or field.name == 'resume' or field.name == 'linkedin_url' %}sm:col-span-2{% endif %}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-brand-700" aria-hidden="true">*</span>{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  <label class="flex items-start gap-3 text-sm text-ink-2">
+    <input type="checkbox" name="consent" id="id_consent" class="mt-0.5 h-4 w-4 rounded border-line text-brand-700 focus:ring-brand-600" {% if form.consent.value %}checked{% endif %} required>
+    <span>{{ form.consent.label }}{% if form.consent.errors %}<span class="block text-bad">{{ form.consent.errors.0 }}</span>{% endif %}</span>
+  </label>
+  {% include 'partials/turnstile_box.html' %}
+  <button class="btn-primary btn-lg w-full sm:w-auto sm:justify-self-start" type="submit">{% if job %}{% translate "Apply for this role" %}{% else %}{% translate "Send my application" %}{% endif %}</button>
+  <p class="text-xs text-ink-3">{% translate "Only the people who handle hiring at ROInsight can open your résumé." %}{% for p in footer_pages %}{% if p.slug == 'privacy' %} <a class="link" href="{% url 'web:page' p.slug %}">{{ p.title }}</a>{% endif %}{% endfor %}</p>
+  {% include 'partials/turnstile_note.html' %}
+</form>

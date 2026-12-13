@@ -15,6 +15,20 @@ def strip_language(path):
     return path
 
 
+def tracking(s):
+    """Analytics ids and search-engine codes: .env first, then Site settings. ANALYTICS_ON = the consent banner shows."""
+    ga4, clarity = settings.GA4_MEASUREMENT_ID, settings.CLARITY_PROJECT_ID
+    return {
+        'GA4_ID': ga4,
+        'CLARITY_ID': clarity,
+        'ANALYTICS_ON': bool(ga4 or clarity),
+        'CONSENT_DAYS': settings.ANALYTICS_CONSENT_DAYS,
+        'GOOGLE_VERIFY': settings.SEARCH_CONSOLE_VERIFICATION or s.google_site_verification,
+        'BING_VERIFY': settings.BING_VERIFICATION or s.bing_site_verification,
+        'PLAUSIBLE_DOMAIN': settings.PLAUSIBLE_DOMAIN or s.plausible_domain,
+    }
+
+
 def site(request):
     lang = translation.get_language() or settings.LANGUAGE_CODE
     path = request.path
@@ -30,6 +44,8 @@ def site(request):
         'SITE_URL': settings.SITE_URL,
         'APP_URL': settings.APP_URL,
         'APP_SIGNIN_URL': settings.APP_SIGNIN_URL,
+        'TURNSTILE_SITE_KEY': settings.TURNSTILE_SITE_KEY if settings.TURNSTILE_SECRET_KEY else '',
+        **tracking(s),
         'LANG': lang,
         'IS_RTL': lang in settings.RTL_LANGUAGES,
         'languages': languages,

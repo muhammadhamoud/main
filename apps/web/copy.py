@@ -13,13 +13,23 @@ FEATURES = [
     {'slug': 'dashboard', 'icon': 'gauge', 'visual': 'dashboard',
      'label': _('Performance dashboard'), 'short': _('Revenue, RevPAR, occupancy and ADR against budget and last year.'),
      'title': _('Hotel performance dashboard'),
-     'h1': _('Every morning, <em>the numbers you need.</em>'),
+     'h1': _('Your numbers, <em>ready every day.</em>'),
      'lead': _('Revenue, RevPAR, occupancy and ADR for every property, against budget, forecast and last year. Ready before the first meeting.'),
-     'description': _('A hotel performance dashboard: revenue, RevPAR, occupancy and ADR for one property or a portfolio, against budget, forecast and last year, refreshed every morning.'),
+     'description': _('A hotel performance dashboard: revenue, RevPAR, occupancy and ADR for one hotel or a portfolio, against budget, forecast and last year, updated daily.'),
      'blocks': [(_('Any period'), _('This month, month to date, year to date, last year, the last 12 months or your own dates.')),
                 (_('Like for like'), _('Only properties with data for the whole period count, so one late property cannot skew a comparison.')),
                 (_('One property or all'), _('Switch between a property, a cluster, a portfolio or the whole group.')),
                 (_('Data you can trust'), _('If a property\'s data is late, the dashboard tells you.'))]},
+    {'slug': 'insights', 'icon': 'search', 'visual': 'insights',
+     'label': _('Insights & alerts'), 'short': _('Alerts and recommendations from your own data, every day.'),
+     'title': _('Hotel revenue alerts and recommendations, every day'),
+     'h1': _('Know what to act on, <em>every day.</em>'),
+     'lead': _('After each daily load, ROInsight checks your data against the questions a revenue manager asks: which nights can take a higher rate, where you are behind last year, whether you will make budget. Each answer is an alert or a recommendation, with the figures behind it.'),
+     'description': _('Hotel revenue alerts and recommendations: every day ROInsight checks pace, pickup, cancellations, segments and budget, and tells you what to act on and why.'),
+     'blocks': [(_('Alerts'), _('Risks that need attention: soft dates, a jump in cancellations, a budget gap, data that arrived late.')),
+                (_('Recommendations'), _('Opportunities to act on, such as raising rates on nights that are filling fast.')),
+                (_('Patterns'), _('What the figures show over time: booking window, length of stay, your weakest night of the week.')),
+                (_('What matters today'), _('Findings ranked by size and urgency, with the top three first. Mark each one done or dismiss it.'))]},
     {'slug': 'bi-reporting', 'icon': 'chart', 'visual': 'stay',
      'label': _('BI reporting'), 'short': _('143 business intelligence reports in 27 areas.'),
      'title': _('Business intelligence reporting for hospitality'),
@@ -35,7 +45,7 @@ FEATURES = [
      'title': _('AI and machine learning forecasting for hotels'),
      'h1': _('A forecast that <em>learns every night.</em>'),
      'lead': _('Machine-learning models read your booking history, pace and events, then forecast every night of the year ahead. Your team adds its own view on top.'),
-     'description': _('AI and machine learning hotel forecasting: a forecast for every night of the year ahead, retrained daily on your booking history and pace, with your own versions on top.'),
+     'description': _('AI and machine learning hotel forecasting: every night of the year ahead, retrained daily on your booking history and pace, with your own versions on top.'),
      'blocks': [(_('Retrained every day'), _('The models learn from the latest bookings, cancellations and pace every night.')),
                 (_('Tested on your history'), _('Each forecast is checked against past months, so you see how accurate it is.')),
                 (_('Your call on top'), _('Keep your own forecast versions. The one in force feeds the dashboard.')),
@@ -43,7 +53,7 @@ FEATURES = [
     {'slug': 'code-mappings', 'icon': 'layers', 'visual': 'mappings',
      'label': _('Code mappings'), 'short': _('Every property\'s codes mapped to one standard.'),
      'title': _('Standard code mappings for hotel portfolios'),
-     'h1': _('Every property <em>speaks the same language.</em>'),
+     'h1': _('One set of codes <em>for every property.</em>'),
      'lead': _('Market, source, rate and package codes differ from property to property. Map them once to one standard, based on USALI, and compare cleanly.'),
      'description': _('Map market, source, rate and package codes from every property to one USALI-based standard, so a hotel portfolio compares like for like.'),
      'blocks': [(_('New codes flagged'), _('A new code in your PMS shows up straight away, waiting to be mapped.')),
@@ -72,11 +82,29 @@ FEATURES = [
                 (_('Every view filtered'), _('Each person sees only the properties they are given.'))]},
 ]
 
+# The questions the portal's recommendation rules answer after each daily load (django/bi apps/recommendations/engine.py,
+# one per rule). Keep this list in step with the rules: the site must not promise a check the portal does not run.
+INSIGHT_QUESTIONS = [
+    ('Pricing', _('Which nights can take a higher rate?')),
+    ('Demand', _('Which dates are falling behind last year?')),
+    ('Pickup', _('Is pickup speeding up or slowing down this week?')),
+    ('Cancellations', _('Are cancellations rising?')),
+    ('Segments', _('Which segments are growing, and which are shrinking?')),
+    ('Rate', _('Are we buying occupancy with rate, or the other way round?')),
+    ('Booking window', _('Are guests booking later than a year ago?')),
+    ('Length of stay', _('Are stays getting shorter?')),
+    ('Weekdays', _('Which night of the week is the weakest?')),
+    ('Accounts', _('Does one account hold too much of our business?')),
+    ('Budget', _('Will we make budget this month and next?')),
+    ('No-shows', _('Are no-shows going up?')),
+    ('Data', _('Is the data fresh enough to trust?')),
+]
+
 ALSO = [
     ('globe', _('Exchange rates'), _('Report a mixed-currency portfolio in one currency, at your own rates.')),
     ('mail', _('Notifications'), _('Alerts, report notices and announcements to the right people.')),
     ('download', _('Excel in and out'), _('Property setup, mappings, budgets and forecasts as workbooks.')),
-    ('phone', _('Installable app'), _('Add Zyenth to a phone, tablet or desktop like a native app.')),
+    ('phone', _('Installable app'), _('Add ROInsight to a phone, tablet or desktop like a native app.')),
     ('book', _('Help centre'), _('Guides inside the app, written for revenue teams.')),
     ('sparkle', _('AI insights'), _('Plain-language explanations of what changed and why.')),
 ]
@@ -104,9 +132,9 @@ SOLUTIONS = [
      'label': _('Hotels'), 'short': _('One property, every number in one place.'),
      'title': _('Revenue and performance reporting for hotels'),
      'h1': _('One hotel. <em>Every number in one place.</em>'),
-     'lead': _('Stop rebuilding the same spreadsheet every morning. Zyenth has it ready before the meeting starts.'),
-     'description': _('Hotel performance reporting without spreadsheets: dashboard, pace and pickup, machine-learning forecast and budget, from your PMS every morning.'),
-     'points': [_('A dashboard ready before the morning meeting'),
+     'lead': _('Stop rebuilding the same spreadsheet every day. ROInsight has it ready before your first meeting.'),
+     'description': _('Hotel performance reporting without spreadsheets: dashboard, pace and pickup, machine-learning forecast and budget, updated daily from your PMS.'),
+     'points': [_('A dashboard ready before your first meeting'),
                 _('Pace and pickup without exporting from your PMS'),
                 _('A forecast you can adjust, and a budget you can track'),
                 _('Reports for revenue, sales, finance and operations')],
@@ -158,9 +186,9 @@ INTEGRATIONS = [
 ]
 
 ONE_DAY = [
-    (_('Morning'), _('We set up a read-only daily export with your team. Nothing is installed in your systems.')),
-    (_('Afternoon'), _('The first file is loaded and your codes are mapped to the standard.')),
-    (_('Next morning'), _('Your dashboard and reports open on your own data.')),
+    (_('Day 1: set up'), _('We set up a read-only daily export with your team. Nothing is installed in your systems.')),
+    (_('Day 1: first load'), _('We load the first file and map your codes to the standard.')),
+    (_('Day 2: live'), _('Your dashboard and reports open on your own data.')),
 ]
 
 DATASETS = [

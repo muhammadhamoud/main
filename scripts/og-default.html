@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Source of static/img/og-default.png (the share image, 1200 x 630). Render it with: node scripts/render_og.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../static/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Jakarta"; font-weight: 200 800; src: url("../static/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; box-sizing: border-box; padding: 76px 80px 70px; color: #fff; font-family: "Inter", sans-serif;
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(26,114,184,.35), transparent 60%),
+      radial-gradient(700px 400px at 0% 100%, rgba(13,100,168,.30), transparent 60%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 40px 40px,
+      #01213D;
+  }
+  .mark { display: block; filter: brightness(0) invert(1); }
+  .brand { display: flex; align-items: center; gap: 16px; font-family: "Jakarta", sans-serif; font-weight: 600; font-size: 38px; letter-spacing: -.02em; }
+  .brand .mark { width: 56px; height: 56px; }
+  .ghost { position: absolute; right: -120px; bottom: -150px; width: 560px; height: 560px; opacity: .07; }
+  .eyebrow { margin-top: 70px; font-size: 20px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #7DB9E6; }
+  h1 { margin: 20px 0 0; font-family: "Jakarta", sans-serif; font-weight: 700; font-size: 74px; line-height: 1.05; letter-spacing: -.03em; }
+  h1 em { font-style: normal; color: #7DB9E6; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 60px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #B0D5F1; }
+  .foot b { color: #fff; font-weight: 600; }
+  .foot span + span::before { content: "·"; margin: 0 18px; color: #4596D3; }
+</style>
+</head>
+<body>
+  <img class="mark ghost" src="../static/img/logo-mark.svg" alt="">
+  <div class="brand"><img class="mark" src="../static/img/logo-mark.svg" alt="">ROInsight</div>
+  <p class="eyebrow">Hospitality intelligence, on any PMS</p>
+  <h1>Hospitality performance,<br><em>clear every day.</em></h1>
+  <div class="foot">
+    <div><span>Dashboards</span><span>AI forecasts</span><span>Business intelligence reports</span></div>
+    <b>roinsight.com</b>
+  </div>
+</body>
+</html>

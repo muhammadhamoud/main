@@ -1,0 +1,19 @@
+{% load i18n site_tags %}{# Office cards. Include only when `offices` is not empty. #}
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+  {% for o in offices %}
+  <div class="reveal card flex flex-col p-6">
+    <div class="flex items-start justify-between gap-3">
+      <span class="mega-icon">{% icon 'building' %}</span>
+      {% if o.is_headquarters %}<span class="eyebrow-pill eyebrow !text-[.7rem]">{% translate "Headquarters" %}</span>{% endif %}
+    </div>
+    <h3 class="mt-5 text-lg font-semibold tracking-tight">{{ o.city_text }}</h3>
+    <p class="text-ink-2">{{ o.country_text }}</p>
+    {% if o.address_text %}<p class="mt-3 text-sm leading-relaxed text-ink-2">{{ o.address_text }}</p>{% endif %}
+    <div class="mt-4 space-y-1.5 text-sm">
+      {% if o.phone %}<p class="flex items-center gap-2">{% icon 'phone' 'h-4 w-4 shrink-0 text-brand-700' %}<a class="num link" dir="ltr" href="tel:{{ o.phone|cut:' ' }}">{{ o.phone }}</a></p>{% endif %}
+      {% if o.email %}<p class="flex items-center gap-2">{% icon 'mail' 'h-4 w-4 shrink-0 text-brand-700' %}<a class="link" href="mailto:{{ o.email }}">{{ o.email }}</a></p>{% endif %}
+    </div>
+    {% if o.map_url %}<a class="link-arrow mt-auto pt-5 text-sm" href="{{ o.map_url }}" target="_blank" rel="noopener">{% translate "Open in maps" %} {% icon 'arrow' 'h-4 w-4' %}</a>{% endif %}
+  </div>
+  {% endfor %}
+</div>

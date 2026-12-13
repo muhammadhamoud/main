@@ -1,15 +1,16 @@
 ---
-title: From Opera to the morning meeting: what happens to your data overnight
+title: From Opera to your daily meeting: what happens to your data overnight
+seo_title: From Opera to your daily meeting: your data overnight
 slug: opera-to-morning-meeting
 description: How a nightly Opera extract becomes a dashboard that is ready before the team arrives, and the checks along the way.
 category: pms
-author: zyenth-team
+author: roinsight-team
 tags: Opera, data quality, SFTP
 date: 2026-11-15
 status: published
 translation_key: opera-to-morning-meeting
 ---
-Revenue teams ask two questions about any reporting tool: *where do the numbers come from?* and *can I trust them this morning?* This is how it works in Zyenth, step by step.
+Revenue teams ask two questions about any reporting tool: *where do the numbers come from?* and *can I trust them today?* This is how it works in ROInsight, step by step.
 
 ## 1. Opera writes one file
 
@@ -45,4 +46,4 @@ The *Data management* page shows each property's file for each business date: lo
 
 ## Where reporting problems come from
 
-Most reporting problems are not calculation errors. They are a missing day, a file loaded twice, or a code nobody mapped. Zyenth shows each of these, so the revenue manager can check the data before the meeting.
+Most reporting problems are not calculation errors. They are a missing day, a file loaded twice, or a code nobody mapped. ROInsight shows each of these, so the revenue manager can check the data before the meeting.
