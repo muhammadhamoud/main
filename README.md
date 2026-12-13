@@ -157,6 +157,8 @@ The server has no npm and no gettext, so **commit the built `static/css/site.css
 
 Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405 post-processed, hashed `site.<hash>.css`), `/`, `/ar/`, `/blog/`, `/demo/` return 200 and an unknown page 404.
 
+**MySQL on cPanel:** the database must be utf8mb4, or Arabic can't be stored. Check with `python manage.py mysql_utf8mb4`; convert with `--apply` (after a backup), then `migrate`, `seed_site --fix-arabic` and `import_content`. In phpMyAdmin the same is `ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` plus `ALTER TABLE <name> CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` for each table (with `SET FOREIGN_KEY_CHECKS = 0;` around them).
+
 ## 8. Roadmap
 
 | Item | Status |
@@ -193,6 +195,7 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 
 | Date | Change |
 |---|---|
+| 2026-12-14 | **MySQL and Arabic.** The server's MySQL database was created as latin1, so `migrate` failed with error 1267 "Illegal mix of collations" (a data migration compared stored text with Arabic) and Arabic text saved there could have become "????". New command `python manage.py mysql_utf8mb4 [--apply]` converts the database and every table to utf8mb4 (report only without `--apply`); the same SQL for phpMyAdmin is in section 7. New `seed_site --fix-arabic` reloads Arabic FAQs and category names that hold no Arabic letters (good Arabic text is kept). The MySQL connection now always uses `charset=utf8mb4` and `STRICT_TRANS_TABLES`, so bad text fails instead of being stored as "????". `config/settings/__init__.py` (PyMySQL standing in for mysqlclient) now skips quietly when PyMySQL isn't installed, and `PyMySQL>=1.1` is in `requirements.txt`. 2 new tests, 70 in all (run on SQLite). Not run against a real MySQL server here. |
 | 2026-12-14 | **One e-mail address: support@roinsight.com** (owner's decision). The sender (`DEFAULT_FROM_EMAIL`) is now `ROInsight <support@roinsight.com>` (was no-reply@) in `base.py` and `.env.example`, so replies reach a real inbox. Contact, sales and lead notifications were already support@; job application notices use it too because `careers_email` is empty and falls back to the contact e-mail. No other roinsight.com address is left on the site. 68 tests. |
 | 2026-12-14 | **sales@roinsight.com replaced by support@roinsight.com** (owner's decision): new default for Site settings `sales_email`, and migration `web 0016` switches it where it still holds sales@. Demo and contact notifications now go to support@ (recipients are de-duplicated with `LEADS_NOTIFY`); `llms.txt` and the JSON-LD sales contact point use it too. The footer's Contact us column hides the sales address when it is the same as the main e-mail, so support@ shows once. 68 tests. |
 | 2026-12-14 | Trade licence (owner's decision): Site settings `registration` is **Trade licence No. 1208878** (new default; migration `web 0015` fills it where empty). Shown in the footer, About and, through `[[registration]]`, the company information and privacy pages. 68 tests. |

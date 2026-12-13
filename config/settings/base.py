@@ -90,6 +90,10 @@ else:
         'ENGINE': DB_ENGINE, 'NAME': env('DB_NAME'), 'USER': env('DB_USER'), 'PASSWORD': env('DB_PASSWORD'),
         'HOST': env('DB_HOST', 'localhost'), 'PORT': env('DB_PORT', ''), 'CONN_MAX_AGE': 60,
     }}
+    if 'mysql' in DB_ENGINE:
+        # utf8mb4 so Arabic is stored as typed; strict mode so bad text fails loudly instead of becoming "????".
+        # A database created as latin1 must be converted once: python manage.py mysql_utf8mb4 --apply.
+        DATABASES['default']['OPTIONS'] = {'charset': 'utf8mb4', 'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"}
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'roinsight-site'}}

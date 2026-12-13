@@ -628,6 +628,27 @@ class FrenchOffTests(TestCase):
         self.assertNotIn('Français', html)
 
 
+class MysqlArabicRepairTests(TestCase):
+    def test_utf8mb4_command_refuses_other_databases(self):
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+        with self.assertRaises(CommandError):
+            call_command('mysql_utf8mb4', stdout=__import__('io').StringIO())
+
+    def test_fix_arabic_reloads_damaged_faqs_and_keeps_good_ones(self):
+        from django.core.management import call_command
+        from apps.web.faq_content import FAQS
+        from apps.web.models import Faq
+        Faq.objects.create(language='ar', page='home', question='???? ????', answer='????', order=10)
+        Faq.objects.create(language='ar', page='about', question='سؤال كتبه المحرر', answer='جواب', order=10)
+        call_command('seed_site', fix_arabic=True, stdout=__import__('io').StringIO())
+        home = list(Faq.objects.filter(language='ar', page='home'))
+        self.assertEqual(len(home), len(FAQS['ar']['home']))
+        self.assertFalse(any('??' in f.question for f in home))
+        self.assertEqual(list(Faq.objects.filter(language='ar', page='about').values_list('question', flat=True)),
+                         ['سؤال كتبه المحرر'])
+
+
 class LegalPagesTests(TestCase):
     def test_legal_name_is_set_by_default(self):
         from apps.web.models import SiteSettings

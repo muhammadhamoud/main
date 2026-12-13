@@ -1,6 +1,7 @@
 """First-run content that lives in the database: blog category names in three languages, the default author, and
 the FAQs of every page and the three starting pricing plans. Safe to run again: it only adds what is missing and never
-overwrites edits made in the admin. `--refresh-faqs` replaces all FAQs with the ones in apps/web/faq_content.py."""
+overwrites edits made in the admin. `--refresh-faqs` replaces all FAQs with the ones in apps/web/faq_content.py.
+`--fix-arabic` repairs Arabic text that a latin1 MySQL database turned into "????" (run after mysql_utf8mb4)."""
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -16,17 +17,30 @@ CATEGORIES = [
     ('product', 'Product news', 'أخبار المنتج', 'Nouveautés', 40),
 ]
 
+
+def has_arabic(text):
+    return any('\u0600' <= ch <= '\u06ff' for ch in text or '')
+
+
 class Command(BaseCommand):
     help = 'Add first-run content (categories, author, FAQs) and import content/ Markdown. Never overwrites admin edits.'
 
     def add_arguments(self, parser):
         parser.add_argument('--refresh-faqs', action='store_true',
                             help='Delete every FAQ and load the ones in apps/web/faq_content.py (loses admin edits to FAQs).')
+        parser.add_argument('--fix-arabic', action='store_true',
+                            help='Reload Arabic FAQs and category names that hold no Arabic letters (e.g. "????" '
+                                 'left by a latin1 MySQL database). Arabic text that is fine is kept.')
 
     def handle(self, *args, **opts):
         if opts['refresh_faqs']:
             deleted, _x = Faq.objects.all().delete()
             self.stdout.write(f'FAQs deleted: {deleted}')
+        if opts['fix_arabic']:
+            # A page with any damaged Arabic FAQ loses all its Arabic FAQs, so the loop below reloads it whole and in order.
+            pages = {f.page for f in Faq.objects.filter(language='ar') if not has_arabic(f.question)}
+            removed, _x = Faq.objects.filter(language='ar', page__in=pages).delete()
+            self.stdout.write(f'Arabic FAQs reloaded on {len(pages)} pages ({removed} damaged or partial rows removed)')
         plans = 0
         for row in PLANS:
             _p, created = Plan.objects.get_or_create(slug=row['slug'], defaults={k: v for k, v in row.items() if k != 'slug'})
@@ -38,7 +52,7 @@ class Command(BaseCommand):
             if not created:
                 # A category made by the importer has a placeholder name: fill in what is still empty.
                 changed = False
-                if not cat.name_ar:
+                if not cat.name_ar or (opts['fix_arabic'] and not has_arabic(cat.name_ar)):
                     cat.name_ar, changed = ar, True
                 if not cat.name_fr:
                     cat.name_fr, changed = fr, True
