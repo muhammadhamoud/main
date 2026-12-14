@@ -777,3 +777,28 @@ class TrackingTests(TestCase):
             html = self.client.get('/').content.decode()
             self.assertIn('content="gsc-admin"', html)
             self.assertIn('content="bing-admin"', html)
+
+
+class StaticReferencesTests(TestCase):
+    """Every file named in {% static %} or static('...') must exist. In production a missing one is a 500
+    ("Missing staticfiles manifest entry"), as happened when img/og-default.png was deleted."""
+
+    def test_every_static_reference_exists(self):
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        from django.contrib.staticfiles import finders
+
+        pattern = re.compile(r"""(?:{%\s*static\s+|\bstatic\()\s*['"]([^'"{}]+)['"]""")
+        roots = [Path(settings.BASE_DIR) / 'templates', Path(settings.BASE_DIR) / 'apps']
+        missing = []
+        for root in roots:
+            for path in root.rglob('*'):
+                if path.suffix not in ('.html', '.py', '.txt', '.xml') or 'migrations' in path.parts:
+                    continue
+                for name in pattern.findall(path.read_text(encoding='utf-8', errors='ignore')):
+                    if not finders.find(name):
+                        missing.append(f'{path.relative_to(settings.BASE_DIR)}: {name}')
+        self.assertEqual(missing, [])
+        # base.html builds this one as a plain path, so the pattern above can't see it.
+        self.assertTrue(finders.find('img/og-default.png'))
