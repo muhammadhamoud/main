@@ -82,6 +82,89 @@ FEATURES = [
                 (_('Every view filtered'), _('Each person sees only the properties they are given.'))]},
 ]
 
+FEATURES += [
+    {'slug': 'presentations', 'icon': 'megaphone', 'visual': 'presentations',
+     'label': _('Presentations'), 'short': _('Build the meeting deck from your figures. Present it or download PowerPoint.'),
+     'title': _('Hotel meeting presentations with PowerPoint export'),
+     'h1': _('The meeting deck, <em>built from your figures.</em>'),
+     'lead': _('Pick the slides you need: dashboard figures, open recommendations, key figures from any report group. Choose the period and the currency, then present in the browser or download a PowerPoint.'),
+     'description': _('Build hotel meeting decks from your own figures: dashboard cards, recommendations and report key figures. Present full screen or download PowerPoint.'),
+     'blocks': [(_('Drag in the slides'), _('Pick slides from a library and put them in your order. Your deck is saved for the next meeting.')),
+                (_('Any period, any currency'), _('Month by month, month to date, year to date, the full year or the last 12 months, in the currency you choose.')),
+                (_('Present in the browser'), _('Full-screen 16:9 slides that you move through with the arrow keys.')),
+                (_('PowerPoint you can edit'), _('The same deck as a PowerPoint file, with native charts your team can change.'))]},
+    {'slug': 'meetings', 'icon': 'clipboard', 'visual': 'meetings',
+     'label': _('Meetings & activities'), 'short': _('Minutes per property, and every action item followed to done.'),
+     'title': _('Meeting minutes and action tracking for hotel teams'),
+     'h1': _('From the meeting <em>to done.</em>'),
+     'lead': _('Write the commercial meeting minutes in ROInsight. Tick the action items that matter and they move to one activities list, each with a person responsible and a deadline. Reminders go out on their own.'),
+     'description': _('Minutes for hotel commercial meetings: discussion points tagged by segment, channel or account, action items with owners, deadlines and daily reminders.'),
+     'blocks': [(_('Minutes with a shape'), _('Summary, attendance, discussion points, action items, decisions and a closing note for every meeting.')),
+                (_('Tagged to your codes'), _('Tag a discussion point with a segment, channel, account, room type or loyalty level from your standard codes.')),
+                (_('Reminders on their own'), _('The person responsible hears when an item becomes theirs, the day before it is due, and once if it runs late.')),
+                (_('Who delivers'), _('A calendar of deadlines and a leaderboard per person: done on time, done late, open and overdue.'))]},
+    {'slug': 'strategy', 'icon': 'trend', 'visual': 'strategy',
+     'label': _('Strategies'), 'short': _('Each property\'s commercial plan, with an owner and progress.'),
+     'title': _('Hotel commercial strategy tracking by property'),
+     'h1': _('The plan, <em>where the team can see it.</em>'),
+     'lead': _('Write down what each property will do and why, who owns it, the target and the dates. Update status and progress as the plan moves, next to the minutes and actions it came from.'),
+     'description': _('Track each hotel\'s commercial strategies: what you will do and why, the owner, target, dates, status and progress, next to meeting minutes and actions.'),
+     'blocks': [(_('One card per strategy'), _('What you will do and why, with a target in your own words.')),
+                (_('An owner for each'), _('A colleague who can open the property, or a typed name for someone outside the platform.')),
+                (_('Status and progress'), _('Not started, in progress, on hold or done, with progress from 0 to 100%.')),
+                (_('Tagged like the minutes'), _('The same segment, channel and account tags as the meeting minutes, so plans and actions line up.'))]},
+]
+
+# /ai/: the AI assistant (django/bi apps/insights). Facts to keep in step with the portal: Claude reads data only through
+# five portal tools (performance, breakdown, on the books, recommendations, chart), never SQL; access is checked by the
+# portal on every call; only totals leave the server; daily question limit per user; answers arrive whole (no streaming);
+# data is loaded daily, not live. Recommendations are fixed rules, not AI.
+AI = {
+    'examples': [
+        ('pace', _('Pace'), _('How are the next 3 months pacing against same time last year?')),
+        ('segments', _('Segments'), _('Which segments drove revenue this year to date?')),
+        ('focus', _('This week'), _('What should I focus on this week?')),
+    ],
+    'answer': [
+        ('sparkle', _('The answer first'), _('A few sentences that say what happened, with the numbers in them.')),
+        ('grid', _('Tables when they help'), _('Months, segments or properties side by side, against last year, budget or forecast.')),
+        ('chart', _('A chart from the same figures'), _('Claude can draw a bar or line chart under the answer. It uses only figures it has already read.')),
+        ('eye', _('How this was calculated'), _('Each answer lists the data it read: which tool, which properties, which dates, and what came back.')),
+        ('pulse', _('The next question'), _('The conversation keeps its context, so "and for February?" works.')),
+        ('globe', _('English or Arabic'), _('Ask in Arabic and the answer comes back in Arabic.')),
+    ],
+    'steps': [
+        (_('You ask'), _('In your own words, about one hotel, a cluster or every property you can open.')),
+        (_('Claude chooses the data'), _('It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own.')),
+        (_('The portal checks your access'), _('Each tool refuses a property outside your access before any query runs. A query stops after 20 seconds and returns at most 400 rows.')),
+        (_('Only totals go to the model'), _('Room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.')),
+        (_('The answer comes back with its working'), _('Usually within a minute: the answer, a table or chart when it helps, and the list of data it read.')),
+    ],
+    'why': [
+        ('database', _('Same numbers as your dashboard'), _('The tools read the checked summaries behind your dashboard and reports, so an answer agrees with the report you open next.')),
+        ('lock', _('Access checked on every call'), _('The portal checks your properties each time Claude asks for data. Your conversations are visible to you only.')),
+        ('bed', _('Hotel logic built in'), _('Same time last year is the same weekday 364 days earlier, as it stood then. Pickup, budget and the system forecast are part of the tools.')),
+        ('sliders', _('Costs you can predict'), _('Each user has a daily question limit, and the cost of every answer is recorded.')),
+    ],
+    'auto': [
+        ('search', _('13 checks after every load'), _('As soon as a property\'s new data is in, ROInsight checks pace, pickup, cancellations, segments, budget and more.')),
+        ('sparkle', _('A forecast retrained daily'), _('The machine-learning forecast learns from the latest bookings every day.')),
+        ('megaphone', _('A notification for what matters'), _('A new high-priority finding sends one notification to the property\'s users.')),
+        ('clock', _('Reminders for actions'), _('Action items from your meetings remind their owner before the deadline, and once when late.')),
+    ],
+    'next': [
+        (_('Answers as they are written'), _('The answer will appear line by line, so you can start reading straight away.')),
+        (_('A daily summary for each property'), _('A short written summary of each property\'s figures, ready when you open the platform.')),
+        (_('Comments and files on actions'), _('Discuss an action item and attach the file behind it. The right people are notified.')),
+    ],
+    'roles': [
+        (_('Revenue manager'), _('Which segments are behind for March, and by how much?'), _('The pace check that used to take an export and a pivot table.')),
+        (_('General manager'), _('How did we do last month against budget?'), _('One answer before the owners\' call, with the table to share.')),
+        (_('Cluster or group director'), _('Compare occupancy, ADR and RevPAR of my hotels this month.'), _('Every hotel on the same rules, side by side.')),
+        (_('Owner or asset manager'), _('Is RevPAR ahead of last year, year to date?'), _('A straight answer for the properties you own, and only those.')),
+    ],
+}
+
 # The questions the portal's recommendation rules answer after each daily load (django/bi apps/recommendations/engine.py,
 # one per rule). Keep this list in step with the rules: the site must not promise a check the portal does not run.
 INSIGHT_QUESTIONS = [

@@ -1,0 +1,66 @@
+{% load site_tags %}{% with name='ai_'|add:ex %}{% demo name as c %}
+{# The portal's AI Insights page (/insights), drawn in HTML: question, the data tools Claude called, the answer with its table and chart, and "How this was calculated". Fictional figures. Loops on an 18 s cycle (assets/site.css, ai-*). #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="AI Insights: the question &quot;{{ c.question }}&quot; answered with figures, a table and a chart (sample data)">
+  <div class="frame-bar">
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">AI Insights</span>
+    <span class="frame-url">app.roinsight.com/insights</span>
+    <span class="hidden sm:inline text-white/80">Marina Bay Hotel</span>
+  </div>
+  <div class="frame-body">
+    <div class="flex justify-end">
+      <p class="max-w-[88%] rounded-2xl rounded-br-md bg-brand-700 px-3 py-2 text-[11.5px] leading-snug text-white"><span class="ai-type block">{{ c.question }}</span></p>
+    </div>
+    <div class="mt-2.5 space-y-1">
+      {% for tool, detail in c.steps %}
+      <div class="ai-s{{ forloop.counter }} flex items-center gap-2 text-[10.5px]">
+        <span class="relative grid h-3.5 w-3.5 shrink-0 place-items-center"><span class="ai-spin absolute inset-0"></span><svg class="ai-done h-3.5 w-3.5 text-good" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <b class="shrink-0 font-semibold text-ink">{{ tool }}</b><span class="truncate text-ink-3">{{ detail }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="ui-card relative mt-2.5">
+      <p class="ai-think absolute start-3 top-3 items-center gap-1.5 text-[11px] text-ink-3"><span class="logo-mark h-3 w-3 text-brand-600"></span>Claude is reading your data
+        <span class="flex gap-0.5"><i class="pv-pop h-1 w-1 rounded-full bg-brand-400"></i><i class="pv-pop h-1 w-1 rounded-full bg-brand-400" style="--d:150ms"></i><i class="pv-pop h-1 w-1 rounded-full bg-brand-400" style="--d:300ms"></i></span></p>
+      <p class="ai-s4 text-[11.5px] leading-relaxed text-ink-2">{% for part in c.answer %}{% if forloop.counter|divisibleby:2 %}<b class="font-semibold text-ink">{{ part }}</b>{% else %}{{ part }}{% endif %}{% endfor %}</p>
+
+      {% if c.rows %}
+      <table class="ui-table ai-s5 mt-2">
+        <thead><tr>{% for h in c.head %}<th class="{% if not forloop.first %}text-right{% endif %}">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in c.rows %}<tr>{% for cell in r.cells %}<td class="{% if forloop.first %}font-medium{% else %}text-right{% endif %}{% if forloop.counter0 == r.vs %} {% if r.neg %}ui-down{% else %}ui-up{% endif %}{% endif %}">{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      {% endif %}
+
+      {% if c.todo %}
+      <ol class="ai-s5 mt-2 space-y-1.5">
+        {% for sev, title, why in c.todo %}
+        <li class="flex gap-2 rounded-lg bg-paper/70 p-2"><span class="num grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-brand-700 text-[9px] font-bold text-white">{{ forloop.counter }}</span>
+          <span class="min-w-0"><span class="flex flex-wrap items-center gap-1.5"><b class="text-[11px] font-semibold text-ink">{{ title }}</b><span class="ui-pill {% if sev == 'High' %}bg-[#FDF3EF] text-[#8E2F1F]{% else %}bg-amber-soft text-[#8A5A12]{% endif %}">{{ sev }}</span></span>
+          <span class="block text-[10.5px] text-ink-3">{{ why }}</span></span></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      {% if c.bars %}
+      <div class="ai-s5 mt-2.5">
+        <div class="flex h-[76px] items-end gap-4 border-b border-[rgb(1_40_75/.08)] px-2">
+          {% for b in c.bars %}<div class="flex h-full flex-1 items-end justify-center gap-1"><span class="ai-bar w-1/3 rounded-t-[3px] bg-brand-600" style="height:{{ b.a }}%;--d:{{ b.d }}ms"></span><span class="ai-bar w-1/3 rounded-t-[3px] bg-brand-200" style="height:{{ b.b }}%;--d:{{ b.d }}ms"></span></div>{% endfor %}
+        </div>
+        <div class="mt-1 flex gap-4 px-2 text-center text-[9.5px] text-ink-3">{% for b in c.bars %}<span class="flex-1">{{ b.label }}</span>{% endfor %}</div>
+        <p class="mt-1 flex gap-3 text-[9.5px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-600"></i>{{ c.legend.0 }}</span><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-200"></i>{{ c.legend.1 }}</span></p>
+      </div>
+      {% endif %}
+
+      {% if c.hbars %}
+      <ul class="ai-s5 mt-2.5 space-y-1">
+        {% for b in c.hbars %}<li class="flex items-center gap-2"><span class="w-[92px] shrink-0 truncate text-[10px] text-ink-2">{{ b.label }}</span><span class="h-2.5 flex-1"><span class="ai-barx block h-full rounded-full bg-brand-500" style="width:{{ b.w }}%;--d:{{ b.d }}ms"></span></span></li>{% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="ai-s6 mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[rgb(1_40_75/.06)] pt-2 text-[10px] text-ink-3">
+        <span class="flex items-center gap-1 font-medium text-brand-700"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>How this was calculated · {{ c.calc }}</span>
+        <span class="flex items-center gap-2.5"><span>38 questions left today</span><span class="flex gap-1"><span class="rounded-full px-1.5 ring-1 ring-[rgb(1_40_75/.12)]">Helpful</span><span class="rounded-full px-1.5 ring-1 ring-[rgb(1_40_75/.12)]">Not helpful</span></span></span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endwith %}

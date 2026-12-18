@@ -1,0 +1,37 @@
+{% load site_tags %}{% demo 'presentations' as d %}
+{# The portal's Presentations page: slide library, the user's deck, and the slide on screen. Fictional figures. #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Presentations: a meeting deck built from dashboard figures and recommendations, ready to present or download as PowerPoint (sample data)">
+  <div class="frame-bar">
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Presentations</span>
+    <span class="frame-url">app.roinsight.com/presentations</span>
+  </div>
+  <div class="frame-body">
+    <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5 text-[10px]"><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">‹ Nov 2026 ›</span><span class="ui-pill bg-brand-700 text-white">MTD</span><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">USD</span></div>
+      <div class="flex gap-1.5 text-[10px] font-semibold"><span class="pv-pop rounded-lg bg-brand-700 px-2.5 py-1 text-white" style="--d:600ms">Present</span><span class="pv-pop rounded-lg bg-white px-2.5 py-1 text-brand-800 ring-1 ring-brand-300" style="--d:750ms">PowerPoint</span></div>
+    </div>
+    <div class="grid gap-2.5 md:grid-cols-12">
+      <div class="ui-card hidden md:col-span-3 md:block">
+        <p class="ui-label">Slide library</p>
+        <ul class="mt-1.5 space-y-1">{% for s in d.library %}<li class="flex items-center gap-1.5 rounded-md bg-paper/70 px-1.5 py-1 text-[10px] text-ink-2"><span class="text-ink-3">⋮⋮</span><span class="truncate">{{ s }}</span><span class="ms-auto font-semibold text-brand-700">+</span></li>{% endfor %}</ul>
+      </div>
+      <div class="ui-card md:col-span-3">
+        <p class="ui-label">Your presentation</p>
+        <ol class="mt-1.5 space-y-1">{% for s, on in d.deck %}<li class="pv-in flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[10px] {% if on %}bg-brand-50 font-semibold text-brand-900 ring-1 ring-brand-300{% else %}bg-paper/70 text-ink-2{% endif %}" style="--d:{{ forloop.counter0 }}80ms"><span class="num text-ink-3">{{ forloop.counter }}</span><span class="truncate">{{ s }}</span></li>{% endfor %}</ol>
+      </div>
+      <div class="md:col-span-6">
+        <div class="aspect-[16/9] rounded-lg bg-white p-3 shadow-[0_12px_30px_-18px_rgb(1_40_75/.5)] ring-1 ring-[rgb(1_40_75/.1)]">
+          <div class="flex items-center justify-between border-b-2 border-brand-700 pb-1"><p class="text-[11px] font-semibold text-ink">Dashboard · November 2026</p><p class="text-[9px] text-ink-3">Marina Bay Hotel · MTD</p></div>
+          <div class="mt-2 grid grid-cols-3 gap-1.5">
+            {% for label, value, delta in d.kpis %}<div class="pv-in rounded-md bg-paper/80 p-1.5" style="--d:{{ forloop.counter0 }}90ms"><p class="text-[8.5px] uppercase tracking-wider text-ink-3">{{ label }}</p><p class="num text-[12px] font-semibold text-ink">{{ value }}</p><p class="text-[8.5px] ui-up">{{ delta }}</p></div>{% endfor %}
+          </div>
+          <div class="mt-2 flex h-[44px] items-end gap-1.5 md:h-[52px]">
+            {% for b in d.bars %}<div class="flex h-full flex-1 items-end gap-[2px]"><span class="bar-grow flex-1 rounded-t-[2px] bg-brand-600" style="height:{{ b.a }}%;--d:{{ b.d }}ms"></span><span class="bar-grow flex-1 rounded-t-[2px] bg-brand-200" style="height:{{ b.b }}%;--d:{{ b.d }}ms"></span></div>{% endfor %}
+          </div>
+          <div class="mt-0.5 flex gap-1.5 text-center text-[8px] text-ink-3">{% for b in d.bars %}<span class="flex-1">{{ b.m }}</span>{% endfor %}</div>
+        </div>
+        <p class="mt-1.5 text-center text-[9.5px] text-ink-3">Slide 1 of 3 · ← → to move · full screen</p>
+      </div>
+    </div>
+  </div>
+</div>

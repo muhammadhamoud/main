@@ -1,0 +1,30 @@
+{% load site_tags %}{% demo 'strategies' as d %}
+{# The portal's Strategies tab (/strategies): one card per strategy, typed and updated by the team. Fictional names. #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Strategies: each commercial strategy with its statement, tag, owner, target, dates, status and progress (sample data)">
+  <div class="frame-bar">
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Strategy &amp; Activities</span>
+    <span class="frame-url">app.roinsight.com/strategies</span>
+  </div>
+  <div class="frame-body">
+    <div class="mb-2.5 flex items-center justify-between gap-2">
+      <div class="flex gap-1 text-[10px] font-semibold"><span class="rounded-md px-2 py-1 text-ink-3">Activities</span><span class="rounded-md px-2 py-1 text-ink-3">Meeting minutes</span><span class="rounded-md bg-brand-700 px-2 py-1 text-white">Strategies</span></div>
+      <span class="hidden text-[10px] text-ink-3 sm:inline">Marina Bay Hotel · 3 strategies</span>
+    </div>
+    <div class="grid gap-2.5 md:grid-cols-3">
+      {% for title, tag, owner, target, dates, status, pct in d.cards %}
+      <div class="ui-card pv-in flex flex-col" style="--d:{{ forloop.counter0 }}120ms">
+        <div class="flex items-start justify-between gap-2"><p class="text-[12px] font-semibold leading-snug text-ink">{{ title }}</p>
+          <span class="ui-pill shrink-0 {% if status == 'In progress' %}bg-brand-100 text-brand-900{% else %}bg-paper text-ink-2{% endif %}">{{ status }}</span></div>
+        <span class="mt-1.5 self-start ui-pill bg-brand-50 text-brand-800">{{ tag }}</span>
+        <dl class="mt-2 space-y-1 text-[10px]">
+          <div class="flex gap-2"><dt class="w-12 shrink-0 text-ink-3">Target</dt><dd class="text-ink-2">{{ target }}</dd></div>
+          <div class="flex gap-2"><dt class="w-12 shrink-0 text-ink-3">Owner</dt><dd class="text-ink-2">{{ owner }}</dd></div>
+          <div class="flex gap-2"><dt class="w-12 shrink-0 text-ink-3">Dates</dt><dd class="text-ink-2">{{ dates }}</dd></div>
+        </dl>
+        <div class="mt-auto pt-2.5"><div class="flex justify-between text-[9.5px] text-ink-3"><span>Progress</span><span class="num font-semibold text-ink">{{ pct }}%</span></div>
+          <div class="ui-track mt-0.5"><span class="ui-fill pv-growx origin-left" style="width:{{ pct }}%;--d:{{ forloop.counter0 }}150ms"></span></div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

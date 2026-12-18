@@ -402,6 +402,142 @@ msgstr "اللغات"
 msgid "Our offices"
 msgstr "مكاتبنا"
 
+#: templates/pages/ai.html
+msgid "AI assistant"
+msgstr "المساعد الذكي"
+
+#: templates/pages/ai.html
+msgid "Ask your hotels a question. <em>Get the answer with the figures.</em>"
+msgstr "اسأل فنادقك سؤالًا. <em>واحصل على الإجابة بالأرقام.</em>"
+
+#: templates/pages/ai.html
+msgid "Type a question in your own words. Claude, the AI model from Anthropic, reads your hotel data through tools ROInsight controls, then answers with the numbers, a table or a chart, and shows the data it used."
+msgstr "اكتب سؤالك بكلماتك. يقرأ Claude، نموذج الذكاء الاصطناعي من Anthropic، بيانات فنادقك عبر أدوات يتحكم بها ROInsight، ثم يجيب بالأرقام أو بجدول أو برسم بياني، ويعرض البيانات التي استخدمها."
+
+#: templates/pages/ai.html
+msgid "See it answer"
+msgstr "شاهده يجيب"
+
+#: templates/pages/ai.html
+msgid "Three questions"
+msgstr "ثلاثة أسئلة"
+
+#: templates/pages/ai.html
+msgid "a revenue team asks every week."
+msgstr "يطرحها فريق الإيرادات كل أسبوع."
+
+#: templates/pages/ai.html
+msgid "Example questions"
+msgstr "أسئلة نموذجية"
+
+#: templates/pages/ai.html
+msgid "Sample data. A real answer usually takes 10 to 60 seconds; the pictures are sped up."
+msgstr "بيانات نموذجية. تستغرق الإجابة الفعلية عادةً من 10 إلى 60 ثانية، والصور هنا مُسرَّعة."
+
+#: templates/pages/ai.html
+msgid "What you get back"
+msgstr "ما الذي تحصل عليه"
+
+#: templates/pages/ai.html
+msgid "An answer you can check,"
+msgstr "إجابة يمكنك التحقق منها،"
+
+#: templates/pages/ai.html
+msgid "and take into the meeting."
+msgstr "وأخذها إلى الاجتماع."
+
+#: templates/pages/ai.html
+msgid "Behind the answer"
+msgstr "خلف الإجابة"
+
+#: templates/pages/ai.html
+msgid "Claude writes the answer."
+msgstr "Claude يكتب الإجابة."
+
+#: templates/pages/ai.html
+msgid "ROInsight decides what it can read."
+msgstr "وROInsight يقرر ما يمكنه قراءته."
+
+#: templates/pages/ai.html
+msgid "The model never connects to your database. It asks the platform for figures, and the platform checks every request against your access before it answers."
+msgstr "لا يتصل النموذج بقاعدة بياناتك أبدًا. يطلب الأرقام من المنصة، والمنصة تتحقق من كل طلب مقابل صلاحياتك قبل أن تجيب."
+
+#: templates/pages/ai.html
+msgid "Why ROInsight"
+msgstr "لماذا ROInsight"
+
+#: templates/pages/ai.html
+msgid "An assistant that knows hotels"
+msgstr "مساعد يعرف الفنادق"
+
+#: templates/pages/ai.html
+msgid "and knows its limits."
+msgstr "ويعرف حدوده."
+
+#: templates/pages/ai.html
+msgid "A general chatbot can talk about RevPAR. It cannot tell you yours, and it does not know which hotels you are allowed to see."
+msgstr "يستطيع أي روبوت محادثة عام أن يتحدث عن RevPAR، لكنه لا يعرف رقمك أنت، ولا يعرف الفنادق المسموح لك برؤيتها."
+
+#: templates/pages/ai.html
+msgid "Automatic, every day"
+msgstr "تلقائيًا، كل يوم"
+
+#: templates/pages/ai.html
+msgid "Some work is done"
+msgstr "بعض العمل يُنجَز"
+
+#: templates/pages/ai.html
+msgid "before anyone asks."
+msgstr "قبل أن يسأل أحد."
+
+#: templates/pages/ai.html
+msgid "After each property's daily load, these run on their own. Ask Claude what to focus on this week and it reads the same findings for you."
+msgstr "بعد التحميل اليومي لكل عقار، تعمل هذه المهام وحدها. اسأل Claude عمّا يجب التركيز عليه هذا الأسبوع، فيقرأ الملاحظات نفسها نيابةً عنك."
+
+#: templates/pages/ai.html
+msgid "See the 13 daily checks"
+msgstr "اطّلع على الفحوص اليومية الثلاثة عشر"
+
+#: templates/pages/ai.html
+msgid "Who it helps"
+msgstr "لمن يفيد"
+
+#: templates/pages/ai.html
+msgid "The same assistant,"
+msgstr "المساعد نفسه،"
+
+#: templates/pages/ai.html
+msgid "a different question for each role."
+msgstr "وسؤال مختلف لكل دور."
+
+#: templates/pages/ai.html
+msgid "What we are building"
+msgstr "ما نبنيه الآن"
+
+#: templates/pages/ai.html
+msgid "with the teams who use it."
+msgstr "مع الفرق التي تستخدمه."
+
+#: templates/pages/ai.html
+msgid "These are planned, not yet in the platform. Customers tell us what to build next, and that decides the order."
+msgstr "هذه مخطط لها، وليست في المنصة بعد. يخبرنا العملاء بما نبنيه تاليًا، وهذا ما يحدد الترتيب."
+
+#: templates/pages/ai.html
+msgid "Planned"
+msgstr "مخطط له"
+
+#: templates/pages/ai.html
+msgid "New features are announced on the blog and in its RSS feed."
+msgstr "نعلن عن الميزات الجديدة في المدونة وفي خلاصة RSS الخاصة بها."
+
+#: templates/pages/ai.html
+msgid "Product news"
+msgstr "أخبار المنتج"
+
+#: templates/pages/ai.html
+msgid "From the answer to the action"
+msgstr "من الإجابة إلى التنفيذ"
+
 #: templates/pages/contact.html
 msgid "Contact"
 msgstr "تواصل معنا"
@@ -575,8 +711,8 @@ msgid "You don't have to know where to look. Each question is checked against yo
 msgstr "لا تحتاج إلى أن تعرف أين تبحث. يُفحص كل سؤال على حجوزاتك ووتيرتها وشرائحك وميزانيتك. وعندما تكون الإجابة مهمة، تتحول إلى ملاحظة مع إجراء والأرقام التي تستند إليها. وعندما لا تكفي البيانات للتأكد، يبقى السؤال صامتًا."
 
 #: templates/pages/feature.html
-msgid "Coming next: AI Insights"
-msgstr "قريبًا: AI Insights"
+msgid "New: AI assistant"
+msgstr "جديد: المساعد الذكي"
 
 #: templates/pages/feature.html
 msgid "Ask in your own words."
@@ -587,20 +723,12 @@ msgid "Get the answer with the figures."
 msgstr "واحصل على الإجابة مع الأرقام."
 
 #: templates/pages/feature.html
-msgid "A short summary of the period, in plain words, for a property, a cluster or the whole portfolio."
-msgstr "ملخص قصير للفترة بكلمات بسيطة، لفندق أو مجموعة أو المحفظة كلها."
+msgid "The checks above are fixed rules, so you can always see why a finding appeared. When you have a question of your own, ask Claude. It reads the same data, and these findings too."
+msgstr "الفحوص أعلاه قواعد ثابتة، لذا ترى دائمًا سبب ظهور كل ملاحظة. وإن كان لديك سؤال خاص بك، فاسأل Claude. فهو يقرأ البيانات نفسها، وهذه الملاحظات أيضًا."
 
 #: templates/pages/feature.html
-msgid "What changed and why: the days, segments and channels that moved revenue, occupancy and rate."
-msgstr "ما الذي تغيّر ولماذا: الأيام والشرائح والقنوات التي حرّكت الإيرادات والإشغال والسعر."
-
-#: templates/pages/feature.html
-msgid "Ask a question about your data and get the answer with the figures behind it."
-msgstr "اطرح سؤالًا عن بياناتك واحصل على الإجابة مع الأرقام التي تستند إليها."
-
-#: templates/pages/feature.html
-msgid "AI Insights is in development. Alerts and recommendations work today."
-msgstr "AI Insights قيد التطوير. التنبيهات والتوصيات تعمل اليوم."
+msgid "See the AI assistant answer"
+msgstr "شاهد المساعد الذكي يجيب"
 
 #: templates/pages/feature.html
 msgid "Report catalogue"
@@ -717,10 +845,6 @@ msgstr "من عقار واحد إلى المجموعة"
 #: templates/pages/home.html
 msgid "Switch between a property, a cluster, a portfolio or everything you manage, in one click."
 msgstr "انتقل بين فندق أو مجموعة فنادق أو محفظة أو كل ما تديره، بنقرة واحدة."
-
-#: templates/pages/home.html
-msgid "Why ROInsight"
-msgstr "لماذا ROInsight"
 
 #: templates/pages/home.html
 msgid "The commercial setup,"
@@ -865,6 +989,26 @@ msgstr "كل إجابة تعرض الأرقام التي تستند إليها"
 #: templates/pages/home.html
 msgid "See the questions it answers"
 msgstr "اطّلع على الأسئلة التي يجيب عنها"
+
+#: templates/pages/home.html
+msgid "New in ROInsight"
+msgstr "جديد في ROInsight"
+
+#: templates/pages/home.html
+msgid "From the question"
+msgstr "من السؤال"
+
+#: templates/pages/home.html
+msgid "to the action."
+msgstr "إلى التنفيذ."
+
+#: templates/pages/home.html
+msgid "Ask Claude about your figures, put the answer in front of the team, then follow what the meeting decided until it is done."
+msgstr "اسأل Claude عن أرقامك، واعرض الإجابة على الفريق، ثم تابع ما قرره الاجتماع حتى يُنجَز."
+
+#: templates/pages/home.html
+msgid "Ask your data in plain words. Answers come with the figures."
+msgstr "اسأل بياناتك بكلمات بسيطة. تأتي الإجابات مع الأرقام."
 
 #: templates/pages/home.html
 msgid "How it works"
@@ -2935,6 +3079,74 @@ msgid "Property-level access for hospitality teams: organisations, clusters and 
 msgstr "وصول حسب العقار لفرق الضيافة: مؤسسات ومجموعات ومحافظ، وخمسة أدوار، وتقرير استخدام يبيّن من فتح ماذا."
 
 #: apps/web/copy.py
+msgid "Presentations"
+msgstr "العروض التقديمية"
+
+#: apps/web/copy.py
+msgid "Build the meeting deck from your figures. Present it or download PowerPoint."
+msgstr "أنشئ عرض الاجتماع من أرقامك. اعرضه أو نزّله بصيغة PowerPoint."
+
+#: apps/web/copy.py
+msgid "Hotel meeting presentations with PowerPoint export"
+msgstr "عروض اجتماعات الفنادق مع تصدير PowerPoint"
+
+#: apps/web/copy.py
+msgid "The meeting deck, <em>built from your figures.</em>"
+msgstr "عرض الاجتماع، <em>مبني من أرقامك.</em>"
+
+#: apps/web/copy.py
+msgid "Pick the slides you need: dashboard figures, open recommendations, key figures from any report group. Choose the period and the currency, then present in the browser or download a PowerPoint."
+msgstr "اختر الشرائح التي تحتاجها: أرقام لوحة المؤشرات، والتوصيات المفتوحة، والأرقام الأساسية من أي مجموعة تقارير. حدّد الفترة والعملة، ثم اعرض في المتصفح أو نزّل ملف PowerPoint."
+
+#: apps/web/copy.py
+msgid "Build hotel meeting decks from your own figures: dashboard cards, recommendations and report key figures. Present full screen or download PowerPoint."
+msgstr "أنشئ عروض اجتماعات الفنادق من أرقامك: بطاقات لوحة المؤشرات والتوصيات والأرقام الأساسية للتقارير. اعرض بملء الشاشة أو نزّل ملف PowerPoint."
+
+#: apps/web/copy.py
+msgid "Meetings & activities"
+msgstr "الاجتماعات والأنشطة"
+
+#: apps/web/copy.py
+msgid "Minutes per property, and every action item followed to done."
+msgstr "محاضر لكل عقار، وكل إجراء متابَع حتى إنجازه."
+
+#: apps/web/copy.py
+msgid "Meeting minutes and action tracking for hotel teams"
+msgstr "محاضر الاجتماعات ومتابعة الإجراءات لفرق الفنادق"
+
+#: apps/web/copy.py
+msgid "From the meeting <em>to done.</em>"
+msgstr "من الاجتماع <em>إلى الإنجاز.</em>"
+
+#: apps/web/copy.py
+msgid "Write the commercial meeting minutes in ROInsight. Tick the action items that matter and they move to one activities list, each with a person responsible and a deadline. Reminders go out on their own."
+msgstr "اكتب محاضر الاجتماع التجاري في ROInsight. حدّد الإجراءات المهمة فتنتقل إلى قائمة أنشطة واحدة، لكلٍّ منها مسؤول وموعد نهائي. وتُرسل التذكيرات وحدها."
+
+#: apps/web/copy.py
+msgid "Minutes for hotel commercial meetings: discussion points tagged by segment, channel or account, action items with owners, deadlines and daily reminders."
+msgstr "محاضر للاجتماعات التجارية في الفنادق: نقاط نقاش موسومة بالشريحة أو القناة أو الحساب، وإجراءات لها مسؤولون ومواعيد نهائية وتذكيرات يومية."
+
+#: apps/web/copy.py
+msgid "Each property's commercial plan, with an owner and progress."
+msgstr "الخطة التجارية لكل عقار، مع مسؤول ونسبة تقدّم."
+
+#: apps/web/copy.py
+msgid "Hotel commercial strategy tracking by property"
+msgstr "متابعة الاستراتيجيات التجارية للفنادق حسب العقار"
+
+#: apps/web/copy.py
+msgid "The plan, <em>where the team can see it.</em>"
+msgstr "الخطة، <em>حيث يراها الفريق.</em>"
+
+#: apps/web/copy.py
+msgid "Write down what each property will do and why, who owns it, the target and the dates. Update status and progress as the plan moves, next to the minutes and actions it came from."
+msgstr "اكتب ما سيفعله كل عقار ولماذا، ومن المسؤول، والهدف والتواريخ. حدّث الحالة ونسبة التقدّم مع سير الخطة، بجانب المحاضر والإجراءات التي انبثقت منها."
+
+#: apps/web/copy.py
+msgid "Track each hotel's commercial strategies: what you will do and why, the owner, target, dates, status and progress, next to meeting minutes and actions."
+msgstr "تابع الاستراتيجيات التجارية لكل فندق: ما ستفعله ولماذا، والمسؤول والهدف والتواريخ والحالة ونسبة التقدّم، بجانب محاضر الاجتماعات والإجراءات."
+
+#: apps/web/copy.py
 msgid "Which nights can take a higher rate?"
 msgstr "أي الليالي تحتمل سعرًا أعلى؟"
 
@@ -3335,6 +3547,254 @@ msgid "AI forecasting today, and more data sources on the way."
 msgstr "توقّعات الذكاء الاصطناعي اليوم، ومصادر بيانات أكثر في الطريق."
 
 #: apps/web/copy.py
+msgid "Pace"
+msgstr "وتيرة الحجز"
+
+#: apps/web/copy.py
+msgid "How are the next 3 months pacing against same time last year?"
+msgstr "كيف تسير وتيرة الحجز للأشهر الثلاثة القادمة مقارنة بالفترة نفسها من العام الماضي؟"
+
+#: apps/web/copy.py
+msgid "Segments"
+msgstr "الشرائح"
+
+#: apps/web/copy.py
+msgid "Which segments drove revenue this year to date?"
+msgstr "ما الشرائح التي حققت الإيرادات منذ بداية العام حتى الآن؟"
+
+#: apps/web/copy.py
+msgid "This week"
+msgstr "هذا الأسبوع"
+
+#: apps/web/copy.py
+msgid "What should I focus on this week?"
+msgstr "على ماذا أركّز هذا الأسبوع؟"
+
+#: apps/web/copy.py
+msgid "The answer first"
+msgstr "الإجابة أولًا"
+
+#: apps/web/copy.py
+msgid "A few sentences that say what happened, with the numbers in them."
+msgstr "بضع جمل تقول ما حدث، والأرقام فيها."
+
+#: apps/web/copy.py
+msgid "Tables when they help"
+msgstr "جداول عند الحاجة"
+
+#: apps/web/copy.py
+msgid "Months, segments or properties side by side, against last year, budget or forecast."
+msgstr "أشهر أو شرائح أو عقارات جنبًا إلى جنب، مقارنة بالعام الماضي أو الميزانية أو التوقعات."
+
+#: apps/web/copy.py
+msgid "A chart from the same figures"
+msgstr "رسم بياني من الأرقام نفسها"
+
+#: apps/web/copy.py
+msgid "Claude can draw a bar or line chart under the answer. It uses only figures it has already read."
+msgstr "يستطيع Claude رسم مخطط أعمدة أو خطي أسفل الإجابة، ولا يستخدم إلا أرقامًا قرأها بالفعل."
+
+#: apps/web/copy.py
+msgid "How this was calculated"
+msgstr "كيف حُسبت الإجابة"
+
+#: apps/web/copy.py
+msgid "Each answer lists the data it read: which tool, which properties, which dates, and what came back."
+msgstr "تعرض كل إجابة البيانات التي قرأتها: أي أداة، وأي عقارات، وأي تواريخ، وما الذي عاد."
+
+#: apps/web/copy.py
+msgid "The next question"
+msgstr "السؤال التالي"
+
+#: apps/web/copy.py
+msgid "The conversation keeps its context, so \"and for February?\" works."
+msgstr "تحتفظ المحادثة بسياقها، فيكفي أن تسأل \"وماذا عن فبراير؟\"."
+
+#: apps/web/copy.py
+msgid "English or Arabic"
+msgstr "بالعربية أو الإنجليزية"
+
+#: apps/web/copy.py
+msgid "Ask in Arabic and the answer comes back in Arabic."
+msgstr "اسأل بالعربية وتأتيك الإجابة بالعربية."
+
+#: apps/web/copy.py
+msgid "You ask"
+msgstr "أنت تسأل"
+
+#: apps/web/copy.py
+msgid "In your own words, about one hotel, a cluster or every property you can open."
+msgstr "بكلماتك، عن فندق واحد أو مجموعة أو كل العقارات التي يمكنك فتحها."
+
+#: apps/web/copy.py
+msgid "Claude chooses the data"
+msgstr "Claude يختار البيانات"
+
+#: apps/web/copy.py
+msgid "It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own."
+msgstr "يختار من خمس أدوات في المنصة: الأداء، والتقسيمات، والحجوزات المؤكدة، والتوصيات، والرسوم البيانية. ولا يستطيع كتابة استعلامات قاعدة بيانات من عنده."
+
+#: apps/web/copy.py
+msgid "The portal checks your access"
+msgstr "المنصة تتحقق من صلاحياتك"
+
+#: apps/web/copy.py
+msgid "Each tool refuses a property outside your access before any query runs. A query stops after 20 seconds and returns at most 400 rows."
+msgstr "ترفض كل أداة أي عقار خارج صلاحياتك قبل تشغيل أي استعلام. ويتوقف الاستعلام بعد 20 ثانية ولا يعيد أكثر من 400 صف."
+
+#: apps/web/copy.py
+msgid "Only totals go to the model"
+msgstr "المجاميع فقط تذهب إلى النموذج"
+
+#: apps/web/copy.py
+msgid "Room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers."
+msgstr "الليالي الفندقية والإيرادات والأسعار والنسب. أما أسماء الضيوف وتفاصيل الحجوزات فتبقى على خوادمنا."
+
+#: apps/web/copy.py
+msgid "The answer comes back with its working"
+msgstr "تعود الإجابة مع طريقة الوصول إليها"
+
+#: apps/web/copy.py
+msgid "Usually within a minute: the answer, a table or chart when it helps, and the list of data it read."
+msgstr "عادةً خلال دقيقة: الإجابة، وجدول أو رسم بياني عند الحاجة، وقائمة البيانات التي قرأها."
+
+#: apps/web/copy.py
+msgid "Same numbers as your dashboard"
+msgstr "الأرقام نفسها في لوحة مؤشراتك"
+
+#: apps/web/copy.py
+msgid "The tools read the checked summaries behind your dashboard and reports, so an answer agrees with the report you open next."
+msgstr "تقرأ الأدوات الملخصات المدققة التي تقوم عليها لوحة المؤشرات والتقارير، فتتطابق الإجابة مع التقرير الذي تفتحه بعدها."
+
+#: apps/web/copy.py
+msgid "Access checked on every call"
+msgstr "التحقق من الصلاحيات عند كل طلب"
+
+#: apps/web/copy.py
+msgid "The portal checks your properties each time Claude asks for data. Your conversations are visible to you only."
+msgstr "تتحقق المنصة من عقاراتك في كل مرة يطلب فيها Claude بيانات. ومحادثاتك لا يراها أحد غيرك."
+
+#: apps/web/copy.py
+msgid "Hotel logic built in"
+msgstr "منطق الفنادق مدمج"
+
+#: apps/web/copy.py
+msgid "Same time last year is the same weekday 364 days earlier, as it stood then. Pickup, budget and the system forecast are part of the tools."
+msgstr "الفترة نفسها من العام الماضي تعني يوم الأسبوع نفسه قبل 364 يومًا، كما كان حينها. والحجوزات الجديدة والميزانية وتوقعات النظام جزء من الأدوات."
+
+#: apps/web/copy.py
+msgid "Costs you can predict"
+msgstr "تكلفة يمكن توقّعها"
+
+#: apps/web/copy.py
+msgid "Each user has a daily question limit, and the cost of every answer is recorded."
+msgstr "لكل مستخدم حد يومي للأسئلة، وتُسجَّل تكلفة كل إجابة."
+
+#: apps/web/copy.py
+msgid "13 checks after every load"
+msgstr "13 فحصًا بعد كل تحميل"
+
+#: apps/web/copy.py
+msgid "As soon as a property's new data is in, ROInsight checks pace, pickup, cancellations, segments, budget and more."
+msgstr "بمجرد وصول البيانات الجديدة لأي عقار، يفحص ROInsight وتيرة الحجز والحجوزات الجديدة والإلغاءات والشرائح والميزانية وغيرها."
+
+#: apps/web/copy.py
+msgid "A forecast retrained daily"
+msgstr "توقعات يُعاد تدريبها يوميًا"
+
+#: apps/web/copy.py
+msgid "The machine-learning forecast learns from the latest bookings every day."
+msgstr "تتعلّم توقعات التعلّم الآلي من أحدث الحجوزات كل يوم."
+
+#: apps/web/copy.py
+msgid "A notification for what matters"
+msgstr "إشعار لما يهم"
+
+#: apps/web/copy.py
+msgid "A new high-priority finding sends one notification to the property's users."
+msgstr "أي ملاحظة جديدة عالية الأولوية ترسل إشعارًا واحدًا إلى مستخدمي العقار."
+
+#: apps/web/copy.py
+msgid "Reminders for actions"
+msgstr "تذكيرات بالإجراءات"
+
+#: apps/web/copy.py
+msgid "Action items from your meetings remind their owner before the deadline, and once when late."
+msgstr "إجراءات اجتماعاتك تذكّر المسؤول عنها قبل الموعد النهائي، ومرة واحدة عند التأخر."
+
+#: apps/web/copy.py
+msgid "Answers as they are written"
+msgstr "إجابات تظهر أثناء كتابتها"
+
+#: apps/web/copy.py
+msgid "The answer will appear line by line, so you can start reading straight away."
+msgstr "ستظهر الإجابة سطرًا بسطر، فتبدأ القراءة فورًا."
+
+#: apps/web/copy.py
+msgid "A daily summary for each property"
+msgstr "ملخص يومي لكل عقار"
+
+#: apps/web/copy.py
+msgid "A short written summary of each property's figures, ready when you open the platform."
+msgstr "ملخص مكتوب قصير لأرقام كل عقار، جاهز عندما تفتح المنصة."
+
+#: apps/web/copy.py
+msgid "Comments and files on actions"
+msgstr "تعليقات وملفات على الإجراءات"
+
+#: apps/web/copy.py
+msgid "Discuss an action item and attach the file behind it. The right people are notified."
+msgstr "ناقش أي إجراء وأرفق الملف المتعلق به، ويصل الإشعار إلى الأشخاص المعنيين."
+
+#: apps/web/copy.py
+msgid "Revenue manager"
+msgstr "مدير الإيرادات"
+
+#: apps/web/copy.py
+msgid "Which segments are behind for March, and by how much?"
+msgstr "ما الشرائح المتأخرة في مارس، وبكم؟"
+
+#: apps/web/copy.py
+msgid "The pace check that used to take an export and a pivot table."
+msgstr "مراجعة الوتيرة التي كانت تحتاج إلى تصدير وجدول محوري."
+
+#: apps/web/copy.py
+msgid "General manager"
+msgstr "المدير العام"
+
+#: apps/web/copy.py
+msgid "How did we do last month against budget?"
+msgstr "كيف كان أداؤنا الشهر الماضي مقارنة بالميزانية؟"
+
+#: apps/web/copy.py
+msgid "One answer before the owners' call, with the table to share."
+msgstr "إجابة واحدة قبل مكالمة المالكين، مع جدول جاهز للمشاركة."
+
+#: apps/web/copy.py
+msgid "Cluster or group director"
+msgstr "مدير مجموعة أو منطقة"
+
+#: apps/web/copy.py
+msgid "Compare occupancy, ADR and RevPAR of my hotels this month."
+msgstr "قارن نسبة الإشغال وADR وRevPAR لفنادقي هذا الشهر."
+
+#: apps/web/copy.py
+msgid "Every hotel on the same rules, side by side."
+msgstr "كل الفنادق بالقواعد نفسها، جنبًا إلى جنب."
+
+#: apps/web/copy.py
+msgid "Owner or asset manager"
+msgstr "مالك أو مدير أصول"
+
+#: apps/web/copy.py
+msgid "Is RevPAR ahead of last year, year to date?"
+msgstr "هل RevPAR أعلى من العام الماضي منذ بداية العام؟"
+
+#: apps/web/copy.py
+msgid "A straight answer for the properties you own, and only those."
+msgstr "إجابة مباشرة عن العقارات التي تملكها، ولا شيء غيرها."
+
+#: apps/web/copy.py
 msgid "Are we ahead of budget this month?"
 msgstr "هل نحن متقدمون على الميزانية هذا الشهر؟"
 
@@ -3678,6 +4138,102 @@ msgstr "كل عرض مُصفّى"
 msgid "Each person sees only the properties they are given."
 msgstr "يرى كل شخص العقارات الممنوحة له فقط."
 
+#: apps/web/copy.py
+msgid "Drag in the slides"
+msgstr "اسحب الشرائح"
+
+#: apps/web/copy.py
+msgid "Pick slides from a library and put them in your order. Your deck is saved for the next meeting."
+msgstr "اختر الشرائح من مكتبة ورتّبها كما تريد. يُحفظ عرضك للاجتماع التالي."
+
+#: apps/web/copy.py
+msgid "Any period, any currency"
+msgstr "أي فترة، أي عملة"
+
+#: apps/web/copy.py
+msgid "Month by month, month to date, year to date, the full year or the last 12 months, in the currency you choose."
+msgstr "شهرًا بشهر، أو منذ بداية الشهر، أو منذ بداية العام، أو العام كاملًا، أو آخر 12 شهرًا، بالعملة التي تختارها."
+
+#: apps/web/copy.py
+msgid "Present in the browser"
+msgstr "اعرض في المتصفح"
+
+#: apps/web/copy.py
+msgid "Full-screen 16:9 slides that you move through with the arrow keys."
+msgstr "شرائح بملء الشاشة بمقاس 16:9 تتنقل بينها بمفاتيح الأسهم."
+
+#: apps/web/copy.py
+msgid "PowerPoint you can edit"
+msgstr "ملف PowerPoint قابل للتعديل"
+
+#: apps/web/copy.py
+msgid "The same deck as a PowerPoint file, with native charts your team can change."
+msgstr "العرض نفسه في ملف PowerPoint، مع رسوم بيانية أصلية يستطيع فريقك تعديلها."
+
+#: apps/web/copy.py
+msgid "Minutes with a shape"
+msgstr "محاضر بهيكل واضح"
+
+#: apps/web/copy.py
+msgid "Summary, attendance, discussion points, action items, decisions and a closing note for every meeting."
+msgstr "ملخص وحضور ونقاط نقاش وإجراءات وقرارات وملاحظة ختامية لكل اجتماع."
+
+#: apps/web/copy.py
+msgid "Tagged to your codes"
+msgstr "موسومة برموزك"
+
+#: apps/web/copy.py
+msgid "Tag a discussion point with a segment, channel, account, room type or loyalty level from your standard codes."
+msgstr "ضع على نقطة النقاش وسم شريحة أو قناة أو حساب أو نوع غرفة أو مستوى ولاء من رموزك الموحدة."
+
+#: apps/web/copy.py
+msgid "Reminders on their own"
+msgstr "تذكيرات تلقائية"
+
+#: apps/web/copy.py
+msgid "The person responsible hears when an item becomes theirs, the day before it is due, and once if it runs late."
+msgstr "يُبلَّغ المسؤول عندما يُسند إليه الإجراء، وقبل موعده بيوم، ومرة واحدة إذا تأخر."
+
+#: apps/web/copy.py
+msgid "Who delivers"
+msgstr "من يُنجز"
+
+#: apps/web/copy.py
+msgid "A calendar of deadlines and a leaderboard per person: done on time, done late, open and overdue."
+msgstr "تقويم للمواعيد النهائية ولوحة ترتيب لكل شخص: أُنجز في موعده، أُنجز متأخرًا، مفتوح، متأخر."
+
+#: apps/web/copy.py
+msgid "One card per strategy"
+msgstr "بطاقة لكل استراتيجية"
+
+#: apps/web/copy.py
+msgid "What you will do and why, with a target in your own words."
+msgstr "ما ستفعله ولماذا، مع هدف بكلماتك."
+
+#: apps/web/copy.py
+msgid "An owner for each"
+msgstr "مسؤول لكل واحدة"
+
+#: apps/web/copy.py
+msgid "A colleague who can open the property, or a typed name for someone outside the platform."
+msgstr "زميل يستطيع فتح العقار، أو اسم مكتوب لشخص من خارج المنصة."
+
+#: apps/web/copy.py
+msgid "Status and progress"
+msgstr "الحالة ونسبة التقدّم"
+
+#: apps/web/copy.py
+msgid "Not started, in progress, on hold or done, with progress from 0 to 100%."
+msgstr "لم تبدأ، قيد التنفيذ، معلّقة، أو منجزة، مع نسبة تقدّم من 0 إلى 100%."
+
+#: apps/web/copy.py
+msgid "Tagged like the minutes"
+msgstr "موسومة مثل المحاضر"
+
+#: apps/web/copy.py
+msgid "The same segment, channel and account tags as the meeting minutes, so plans and actions line up."
+msgstr "وسوم الشرائح والقنوات والحسابات نفسها المستخدمة في محاضر الاجتماعات، فتتوافق الخطط مع الإجراءات."
+
 #: apps/web/models.py
 msgid "Systems"
 msgstr "الأنظمة"
@@ -3726,6 +4282,10 @@ msgstr "الوظائف المتاحة والطلبات المفتوحة."
 msgid "Questions about the platform or a partnership."
 msgstr "أسئلة عن المنصة أو الشراكة."
 
+#: apps/web/nav.py
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
+
 #: apps/web/views.py
 msgid "%(report)s report for hotels: how to read it"
 msgstr "تقرير %(report)s للفنادق: كيف تقرؤه"
@@ -3761,6 +4321,14 @@ msgstr "منصة ذكاء أعمال للفنادق: لوحة وتقارير و�
 #: apps/web/views.py
 msgid "One platform for hospitality data: performance dashboard, business intelligence reporting, AI forecasting, code mappings, data health and access by property."
 msgstr "منصة واحدة لبيانات الضيافة: لوحة الأداء، وتقارير ذكاء الأعمال، والتوقعات بالذكاء الاصطناعي، وربط الرموز، وصحة البيانات، والوصول حسب العقار."
+
+#: apps/web/views.py
+msgid "AI for hotels: ask your data, get answers with figures"
+msgstr "الذكاء الاصطناعي للفنادق: اسأل بياناتك واحصل على إجابات بالأرقام"
+
+#: apps/web/views.py
+msgid "Ask about your hotels in plain words. Claude reads your checked data through safe tools and answers with figures, tables and charts."
+msgstr "اسأل عن فنادقك بكلمات بسيطة. يقرأ Claude بياناتك المدققة عبر أدوات آمنة ويجيب بالأرقام والجداول والرسوم البيانية."
 
 #: apps/web/views.py
 msgid "143 hotel reports: revenue, pace, forecast and more"

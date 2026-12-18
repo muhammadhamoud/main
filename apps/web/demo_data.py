@@ -187,5 +187,91 @@ def insights():
     return {'findings': rows, 'counts': [('Alerts', 2), ('Recommendation', 1), ('Pattern', 1)]}
 
 
+def ai_chat():
+    """Three AI Insights conversations, as the portal's /insights page shows them: the question, the data tools the
+    model called (the portal's five tools: performance, breakdown, on the books, recommendations, chart), the answer,
+    a table and a chart. Figures are fictional but add up (pace % and segment totals)."""
+    pace_rows = [('Jan 2027', 3020, 2850, 84), ('Feb 2027', 2560, 2530, 61), ('Mar 2027', 2140, 2410, 22)]
+    top = 3200
+    pace = {
+        'question': 'How are the next 3 months pacing against same time last year?',
+        'steps': [('On the books', 'Marina Bay Hotel · Jan to Mar 2027 · by month'),
+                  ('On the books', 'Marina Bay Hotel · March 2027 · by segment'),
+                  ('Chart', 'On the books against same time last year')],
+        'answer': ['January and February are ahead of last year. March is behind: ',
+                   '2,140 room nights on the books against 2,410', ' at this point last year (−11%). Most of the gap is ',
+                   'Corporate, 190 nights behind', '. Leisure is level.'],
+        'head': ['Month', 'On the books', 'STLY', 'vs STLY', 'Pickup 7d'],
+        'rows': [{'cells': [m, f'{otb:,}', f'{ly:,}', f'{(otb / ly - 1) * 100:+.1f}%'.replace('-', '−'), f'+{p}'], 'neg': otb < ly, 'vs': 3}
+                 for m, otb, ly, p in pace_rows],
+        'bars': [{'label': m[:3], 'a': round(otb / top * 100), 'b': round(ly / top * 100), 'd': i * 120}
+                 for i, (m, otb, ly, _p) in enumerate(pace_rows)],
+        'legend': ('On the books', 'Same time last year'),
+        'calc': '3 steps · 1.8 s',
+    }
+    seg_rows = [('Leisure transient', 6.84, 9.4, 312), ('Corporate', 3.12, -7.5, 268), ('Groups', 2.47, 18.2, 241),
+                ('Wholesale', 1.58, 3.1, 198), ('Other', 0.61, 1.0, 225)]
+    segments = {
+        'question': 'Which segments drove revenue this year to date?',
+        'steps': [('Breakdown', 'Room revenue by segment · year to date · against last year'),
+                  ('Chart', 'Revenue by segment')],
+        'answer': ['Leisure transient brought the most revenue, ', 'USD 6.84M, up 9.4%', ' on last year. Groups grew fastest (',
+                   '+18.2%', '). Corporate is the only segment behind, down 7.5%, mostly on fewer room nights; its rate held.'],
+        'head': ['Segment', 'Revenue (USD)', 'vs LY', 'ADR'],
+        'rows': [{'cells': [n, f'{v:.2f}M', f'{c:+.1f}%'.replace('-', '−'), f'{adr}'], 'neg': c < 0, 'vs': 2} for n, v, c, adr in seg_rows],
+        'hbars': [{'label': n, 'w': round(v / 6.84 * 100), 'd': i * 110} for i, (n, v, _c, _a) in enumerate(seg_rows)],
+        'calc': '2 steps · 1.1 s',
+    }
+    focus = {
+        'question': 'What should I focus on this week?',
+        'steps': [('Recommendations', 'Open findings · Marina Bay Hotel'),
+                  ('Performance', 'Next 30 days against last year')],
+        'answer': ['Three things, most urgent first. The next 30 days are ', '78% booked, 4 points ahead', ' of last year.'],
+        'todo': [('High', 'Raise rates on Fri 14 to Sun 16 Feb', '88% booked, 31% ahead of last year.'),
+                  ('High', 'Help Tue 4 to Thu 6 Mar', '22% behind last year. Corporate is most of the gap.'),
+                  ('Medium', 'Check this week\'s cancellations', '214 room nights, 1.7 times a usual week (126).')],
+        'calc': '2 steps · 0.9 s',
+    }
+    return {'pace': pace, 'segments': segments, 'focus': focus}
+
+
+def presentations():
+    """The deck builder: slide library, the user's deck, and the slide on screen (dashboard top cards)."""
+    library = ['Dashboard · top cards', 'Open recommendations', 'Topline · key figures', 'Segmentation · top segments',
+               'Booking pace · key figures', 'Channels · top sources']
+    deck = [('Dashboard · top cards', True), ('Open recommendations', False), ('Segmentation · top segments', False)]
+    kpis = [('Room revenue', 'USD 4.28M', '+6.1% vs budget'), ('Room nights', '17,617', '+3.4% vs LY'),
+            ('ADR', 'USD 243', '+2.6% vs LY')]
+    bars = [{'m': m, 'a': a, 'b': b, 'd': i * 90} for i, (m, a, b) in
+            enumerate([('Jul', 62, 58), ('Aug', 66, 61), ('Sep', 71, 69), ('Oct', 84, 78), ('Nov', 92, 85), ('Dec', 88, 90)])]
+    return {'library': library, 'deck': deck, 'kpis': kpis, 'bars': bars}
+
+
+def meetings():
+    """One meeting's minutes and the activities list it feeds (portal: /strategies, Activities and Meeting minutes)."""
+    points = [('Segment', 'Corporate', 'March corporate pace 25% behind last year.'),
+              ('Channel', 'Wholesale', 'Wholesale cancellations doubled last week.'),
+              ('Account', 'Northwind Airways', 'Contract renewal due before April.')]
+    actions = [(True, 'Corporate', 'Call top 5 corporate accounts about March', 'Lina H.', 'Done 16 Dec', 'done'),
+               (False, 'Wholesale', 'Review non-refundable mix with the channel manager', 'Omar K.', 'Before next meeting', 'open'),
+               (False, 'Northwind Airways', 'Send renewal proposal with 2027 rates', 'Sara M.', '20 Dec', 'open'),
+               (False, 'Leisure', 'Launch 3-night offer for 4 to 6 March', 'Omar K.', '15 Dec', 'late')]
+    board = [('Lina H.', 92), ('Sara M.', 81), ('Omar K.', 64)]
+    return {'points': points, 'actions': actions, 'board': board}
+
+
+def strategies():
+    """Strategy cards as the team types them: statement, tag, owner, target, dates, status, progress."""
+    cards = [('Win back corporate demand for Q1', 'Segment · Corporate', 'Lina H.',
+              'Corporate room nights back to last year by March', 'Jan to Mar 2027', 'In progress', 45),
+             ('Grow direct bookings', 'Channel · Brand website', 'Omar K.',
+              'Direct share from 18% to 24% of room revenue', 'Jan to Jun 2027', 'In progress', 30),
+             ('Renew key airline contract', 'Account · Northwind Airways', 'Sara M.',
+              'Signed before April at 2027 rates', 'Dec 2026 to Mar 2027', 'Not started', 0)]
+    return {'cards': cards}
+
+
 ALL = {'dashboard': dashboard, 'stay': stay, 'booking': booking, 'mix': mix, 'detail': detail, 'forecast': forecast,
-       'mappings': mappings, 'data': data_health, 'access': access, 'insights': insights}
+       'mappings': mappings, 'data': data_health, 'access': access, 'insights': insights, 'ai_chat': ai_chat,
+       'ai_pace': lambda: ai_chat()['pace'], 'ai_segments': lambda: ai_chat()['segments'],
+       'ai_focus': lambda: ai_chat()['focus'], 'presentations': presentations, 'meetings': meetings, 'strategies': strategies}

@@ -13,6 +13,7 @@
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-solutions" data-mega="mega-solutions">
         {% translate "Solutions" %} {% icon 'chevron' 'h-4 w-4 transition-transform' %}
       </button>
+      <a class="nav-link" href="{% url 'web:ai' %}">{% icon 'sparkle' 'h-4 w-4 text-brand-600' %} {% translate "AI" %}</a>
       <a class="nav-link" href="{% url 'web:reports' %}">{% translate "Reports" %}</a>
       <a class="nav-link" href="{% url 'web:pricing' %}">{% translate "Pricing" %}</a>
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-resources" data-mega="mega-resources">

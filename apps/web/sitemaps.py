@@ -25,12 +25,12 @@ class StaticSitemap(Sitemap):
     alternates = True
     x_default = True
     changefreq = 'weekly'
-    PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:reports': 0.9, 'web:pricing': 0.9, 'leads:demo': 0.8,
+    PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:ai': 0.9, 'web:reports': 0.9, 'web:pricing': 0.9, 'leads:demo': 0.8,
                 'web:feature': 0.8, 'web:solution': 0.8, 'web:report_area': 0.7}
 
     def items(self):
         from . import catalog, copy
-        names = ['web:home', 'web:platform', 'web:reports', 'web:solutions', 'web:integrations', 'web:pricing',
+        names = ['web:home', 'web:platform', 'web:ai', 'web:reports', 'web:solutions', 'web:integrations', 'web:pricing',
                  'web:data', 'web:security', 'web:about', 'careers:list', 'leads:demo', 'leads:contact', 'blog:list']
         return ([(n, None) for n in names]
                 + [('web:feature', f['slug']) for f in copy.FEATURES]

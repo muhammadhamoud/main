@@ -53,6 +53,7 @@ def home(request):
         testimonials=Testimonial.current()[:3],
         logos=list(CustomerLogo.objects.filter(is_active=True)),
         one_day=copy.ONE_DAY,
+        new_features=[f for f in copy.FEATURES if f['slug'] in ('presentations', 'meetings', 'strategy')],
         **_catalog(),
     )
 
@@ -66,6 +67,19 @@ def platform(request):
         description=_('One platform for hospitality data: performance dashboard, business intelligence reporting, AI '
                       'forecasting, code mappings, data health and access by property.'),
         faq_page='platform', crumbs=[(_('Platform'), None)], features=copy.FEATURES, also=copy.ALSO,
+    )
+
+
+@require_GET
+@public
+def ai(request):
+    return render_page(
+        request, 'pages/ai.html',
+        title=_('AI for hotels: ask your data, get answers with figures'),
+        description=_('Ask about your hotels in plain words. Claude reads your checked data through safe tools and answers '
+                      'with figures, tables and charts.'),
+        faq_page='ai', crumbs=[(_('AI'), None)], ai=copy.AI,
+        related=[f for f in copy.FEATURES if f['slug'] in ('insights', 'presentations', 'meetings', 'strategy')],
     )
 
 

@@ -339,6 +339,8 @@
   .pv-tip b { @apply me-1 font-semibold text-sky; }
   .pv-cursor { @apply pointer-events-none absolute z-30; transform: translate(-2px, -2px); }
   .pv-compact .pv-tip, .pv-compact .pv-cursor, .pv-compact .pv-dot { display: none; }
+  /* AI conversation pictures: the "reading your data" line only shows while the picture animates. */
+  .ai-think { display: none; }
 }
 
 /* ---------------------------------------------------------------- 5. motion */
@@ -374,6 +376,34 @@
   @keyframes pv-tip { 0%, 44% { opacity: 0; transform: translate(-50%, calc(-100% - 4px)) scale(.94); } 50%, 84% { opacity: 1; transform: translate(-50%, calc(-100% - 12px)); } 90%, 100% { opacity: 0; } }
   @keyframes pv-tip-dot { 0%, 40% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 46%, 86% { opacity: 1; transform: translate(-50%, -50%); } 92%, 100% { opacity: 0; } }
   @keyframes pv-cursor { 0%, 24% { opacity: 0; transform: translate(90px, 70px); } 30% { opacity: 1; } 42%, 84% { opacity: 1; transform: translate(-2px, -2px); } 86% { transform: translate(-2px, -2px) scale(.88); } 88% { transform: translate(-2px, -2px); } 94%, 100% { opacity: 0; transform: translate(40px, 30px); } }
+  /* AI conversation pictures (visuals/ai_chat.html): one 18 s cycle told in order. The question types in, Claude
+     reads the data (each tool call appears, a spinner turns into a check), then the answer, its table, its chart and
+     "How this was calculated" appear. A delay only offsets the first loop, so each step has its own keyframes. */
+  .ai-type { animation: ai-type 18s steps(28, end) infinite; }
+  .ai-think { display: flex; animation: ai-think 18s ease infinite; }
+  .ai-s1 { animation: ai-s1 18s var(--ease-out-soft) infinite; } .ai-s2 { animation: ai-s2 18s var(--ease-out-soft) infinite; }
+  .ai-s3 { animation: ai-s3 18s var(--ease-out-soft) infinite; } .ai-s4 { animation: ai-s4 18s var(--ease-out-soft) infinite; }
+  .ai-s5 { animation: ai-s5 18s var(--ease-out-soft) infinite; } .ai-s6 { animation: ai-s6 18s var(--ease-out-soft) infinite; }
+  .ai-spin { display: inline-block; animation: ai-spin-hide 18s linear infinite; }
+  .ai-spin::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 9999px; border: 1.5px solid #8CC0E8; border-top-color: transparent; animation: ai-rotate .8s linear infinite; }
+  .ai-done { animation: ai-done 18s ease infinite; }
+  .ai-bar { transform-origin: bottom; animation: ai-bar 18s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .ai-barx { transform-origin: left; animation: ai-barx 18s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
+  .ai-pulse { animation: ai-pulse 7.5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+  @keyframes ai-type { 0%, 1% { clip-path: inset(0 100% 0 0); opacity: 1; } 9%, 95% { clip-path: inset(0 0 0 0); opacity: 1; } 98%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+  @keyframes ai-think { 0%, 10% { opacity: 0; } 12%, 33% { opacity: 1; } 35%, 100% { opacity: 0; } }
+  @keyframes ai-s1 { 0%, 12% { opacity: 0; transform: translateY(6px); } 15%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-s2 { 0%, 18% { opacity: 0; transform: translateY(6px); } 21%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-s3 { 0%, 24% { opacity: 0; transform: translateY(6px); } 27%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-s4 { 0%, 34% { opacity: 0; transform: translateY(8px); } 38%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-s5 { 0%, 42% { opacity: 0; transform: translateY(8px); } 46%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-s6 { 0%, 54% { opacity: 0; transform: translateY(6px); } 58%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-spin-hide { 0%, 33% { opacity: 1; } 35%, 100% { opacity: 0; } }
+  @keyframes ai-rotate { to { transform: rotate(360deg); } }
+  @keyframes ai-done { 0%, 33% { opacity: 0; transform: scale(.4); } 36%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+  @keyframes ai-bar { 0%, 44% { transform: scaleY(.03); opacity: .4; } 52%, 95% { transform: scaleY(1); opacity: 1; } 98%, 100% { transform: scaleY(.03); opacity: 0; } }
+  @keyframes ai-barx { 0%, 44% { transform: scaleX(.02); opacity: .4; } 52%, 95% { transform: scaleX(1); opacity: 1; } 98%, 100% { transform: scaleX(.02); opacity: 0; } }
+  @keyframes ai-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(26 114 184 / 0); border-color: var(--color-line); } 8%, 16% { box-shadow: 0 0 0 6px rgb(26 114 184 / .12); border-color: var(--color-brand-500); } 24% { box-shadow: 0 0 0 0 rgb(26 114 184 / 0); border-color: var(--color-line); } }
   /* Product pictures (templates/visuals) loop the same way. */
   .bar-grow { transform-origin: bottom; animation: pv-grow 9s var(--ease-out-soft) infinite; animation-delay: var(--d, 0ms); }
 }

@@ -1,0 +1,36 @@
+{% load site_tags %}{% demo 'meetings' as d %}
+{# The portal's Meeting minutes and Activities tabs (/strategies): tagged discussion points, action items with an owner and a deadline, and the leaderboard. Fictional names. #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Meeting minutes and activities: discussion points tagged by segment, channel and account, action items with owners and deadlines, and who delivers on time (sample data)">
+  <div class="frame-bar">
+    <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Strategy &amp; Activities</span>
+    <span class="frame-url">app.roinsight.com/strategies</span>
+  </div>
+  <div class="frame-body">
+    <div class="mb-2.5 flex gap-1 text-[10px] font-semibold"><span class="rounded-md bg-brand-700 px-2 py-1 text-white">Activities</span><span class="rounded-md px-2 py-1 text-ink-3">Meeting minutes</span><span class="rounded-md px-2 py-1 text-ink-3">Strategies</span></div>
+    <div class="grid gap-2.5 md:grid-cols-12">
+      <div class="ui-card md:col-span-5">
+        <div class="flex items-center justify-between"><p class="ui-label">Commercial meeting · 11 Dec</p><span class="text-[9.5px] text-ink-3">Marina Bay Hotel</span></div>
+        <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-3">Key discussion points</p>
+        <ul class="mt-1 space-y-1.5">
+          {% for kind, tag, text in d.points %}<li class="pv-in" style="--d:{{ forloop.counter0 }}90ms"><span class="ui-pill bg-brand-50 text-brand-800">{{ kind }} · {{ tag }}</span><span class="mt-0.5 block text-[10.5px] text-ink-2">{{ text }}</span></li>{% endfor %}
+        </ul>
+        <div class="mt-2 flex items-center gap-1.5 rounded-lg bg-brand-50 p-1.5 text-[10px] font-semibold text-brand-900"><span class="pv-pop grid h-3.5 w-3.5 place-items-center rounded bg-brand-700 text-[8px] text-white" style="--d:500ms">✓</span>Save and move selected to Activities</div>
+      </div>
+      <div class="ui-card md:col-span-7">
+        <div class="flex items-center justify-between"><p class="ui-label">Activities</p><p class="flex gap-1 text-[9.5px]"><span class="ui-pill bg-brand-700 text-white">Open</span><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">Overdue</span><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">Mine</span></p></div>
+        <table class="ui-table mt-1.5">
+          <thead><tr><th></th><th>Section</th><th>Action item</th><th>Responsible</th><th class="text-right">Deadline</th></tr></thead>
+          <tbody>{% for done, tag, action, who, when, state in d.actions %}<tr class="pv-in" style="--d:{{ forloop.counter0 }}70ms">
+            <td><span class="grid h-3.5 w-3.5 place-items-center rounded ring-1 {% if done %}bg-good text-white ring-good{% else %}bg-white ring-[rgb(1_40_75/.2)]{% endif %} text-[8px]">{% if done %}✓{% endif %}</span></td>
+            <td><span class="ui-pill bg-brand-50 text-brand-800">{{ tag }}</span></td>
+            <td class="max-w-[130px] truncate sm:max-w-[230px] {% if done %}text-ink-3 line-through{% endif %}">{{ action }}</td><td>{{ who }}</td>
+            <td class="text-right">{% if state == 'late' %}<span class="ui-pill bg-[#FDF3EF] text-[#8E2F1F]">Overdue · {{ when }}</span>{% else %}<span class="text-ink-3">{{ when }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
+        </table>
+        <div class="mt-2 border-t border-[rgb(1_40_75/.06)] pt-2">
+          <p class="ui-label">Done on time · this quarter</p>
+          <ul class="mt-1 space-y-1">{% for who, pct in d.board %}<li class="flex items-center gap-2 text-[10px]"><span class="w-14 shrink-0">{{ who }}</span><span class="ui-track flex-1"><span class="ui-fill pv-growx origin-left" style="width:{{ pct }}%;--d:{{ forloop.counter0 }}90ms"></span></span><span class="w-8 text-right font-semibold num">{{ pct }}%</span></li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

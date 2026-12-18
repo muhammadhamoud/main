@@ -19,6 +19,7 @@ Key facts:
 ## Pages
 - [Home]({{ SITE_URL }}/): what ROInsight does, in one page
 - [Platform]({{ SITE_URL }}/platform/): every part of the platform
+- [AI assistant]({{ SITE_URL }}/ai/): ask about your hotels in plain words; Claude (Anthropic) reads your checked data through tools ROInsight controls and answers with figures, tables and charts. Access is checked on every request; only totals are sent to the model.
 {% for f in features %}- [{{ f.label }}]({{ SITE_URL }}/platform/{{ f.slug }}/): {{ f.description }}
 {% endfor %}- [Report catalogue]({{ SITE_URL }}/reports/): {{ report_count }} reports in {{ areas|length }} areas
 {% for a in areas %}- [{{ a.name }} reports]({{ SITE_URL }}/reports/{{ a.slug }}/): {{ a.description }} Reports: {% for r in a.reports %}{{ r.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.

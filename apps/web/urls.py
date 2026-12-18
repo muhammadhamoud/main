@@ -8,6 +8,7 @@ app_name = 'web'
 urlpatterns = [
     path('', views.home, name='home'),
     path('platform/', views.platform, name='platform'),
+    path('ai/', views.ai, name='ai'),
     path('platform/<slug:slug>/', views.feature, name='feature'),
     path('reports/', views.reports, name='reports'),
     path('reports/<slug:slug>/', views.report_area, name='report_area'),

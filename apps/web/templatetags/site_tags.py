@@ -136,7 +136,8 @@ def structured_data(context):
             org['contactPoint'][1]['telephone'] = s.phone.replace(' ', '')
     graph = [
         org,
-        {'@type': 'WebSite', '@id': web_id, 'url': site_url, 'name': 'ROInsight', 'publisher': {'@id': org_id},
+        {'@type': 'WebSite', '@id': web_id, 'url': site_url, 'name': 'ROInsight', 'alternateName': 'roinsight.com',
+         'publisher': {'@id': org_id},
          'inLanguage': [c for c, _n in settings.LANGUAGES]},
         {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': description,
          'isPartOf': {'@id': web_id}, 'inLanguage': lang},
@@ -147,7 +148,8 @@ def structured_data(context):
             'applicationSubCategory': 'Hospitality revenue management and business intelligence',
             'operatingSystem': 'Web browser', 'url': settings.APP_URL, 'publisher': {'@id': org_id},
             'featureList': ['Performance dashboard', 'Revenue alerts and recommendations', 'Business intelligence reporting', 'AI and machine learning forecasting', 'PMS code mappings',
-                            'Daily data health monitoring', 'Role-based access per property'],
+                            'Daily data health monitoring', 'Role-based access per property', 'AI assistant that answers questions about hotel data',
+                            'Meeting presentations with PowerPoint export', 'Meeting minutes and action tracking', 'Commercial strategy tracking'],
         })
         # The main sections: a hint for the sitelinks search engines show under the home page result.
         main = (context.get('menus') or {}).get('main') or []

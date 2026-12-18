@@ -53,9 +53,9 @@ Most revenue meetings start by building the picture: pulling reports, lining up 
 
 The judgement stays with your team. ROInsight makes sure nobody misses the question.
 
-## What comes next: AI Insights
+## Ask your own question
 
-Alerts and recommendations work today. The next step is **AI Insights**, which is in development: a short summary of any period in plain words, for a property, a cluster or a whole portfolio, and the option to type your own question and get the answer with the figures behind it.
+Since December 2026 you can also type your own question, in English or Arabic, and get the answer with the figures behind it, for a property, a cluster or a whole portfolio. The [AI assistant](/ai/) reads the same data as these alerts, and the alerts too. A short daily summary for each property is next.
 
 Your data has always had something to say. We're building ROInsight so you hear it first.
 

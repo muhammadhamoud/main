@@ -74,9 +74,10 @@ class SiteSettings(models.Model):
 class Faq(models.Model):
     PAGES = [('home', 'Home'), ('platform', 'Platform'), ('reports', 'Reports'), ('solutions', 'Solutions'),
              ('integrations', 'Integrations'), ('pricing', 'Pricing'), ('data', 'Data we collect'), ('security', 'Security'),
-             ('about', 'About'), ('careers', 'Careers'), ('demo', 'Book a demo'), ('contact', 'Contact'),
+             ('about', 'About'), ('ai', 'AI'), ('careers', 'Careers'), ('demo', 'Book a demo'), ('contact', 'Contact'),
              *[(f'platform-{s}', f'Platform: {s}') for s in ('dashboard', 'insights', 'bi-reporting', 'ai-forecasting', 'code-mappings',
-                                                              'data-health', 'users-access')],
+                                                              'data-health', 'users-access', 'presentations',
+                                                              'meetings', 'strategy')],
              *[(f'solutions-{s}', f'Solutions: {s}') for s in ('hotels', 'hotel-groups', 'owners', 'restaurants')]]
     language = models.CharField(max_length=5, choices=LANGUAGE_CHOICES, default='en')
     page = models.CharField(max_length=40, choices=PAGES, default='home')

@@ -5,6 +5,30 @@ Report-area pages also get questions built from the catalogue (apps/web/views.py
 
 FAQS = {
     'en': {
+        'ai': [
+            ('Which AI model answers the questions?', 'Claude, made by Anthropic. ROInsight sends it your question and the figures it asks for, through Anthropic\'s API.'),
+            ('Can the AI see hotels I don\'t have access to?', 'No. Claude can only ask the platform for figures, and the platform checks every request against the properties you may open before any query runs. Your conversations are visible to you only.'),
+            ('Does it send guest details to the AI?', 'No. The tools return totals: room nights, revenue, rates and percentages. Guest names and reservation details are never sent.'),
+            ('How fresh are the answers?', 'As fresh as your data. Each property loads once a day from the PMS, so answers cover everything up to the last business date loaded.'),
+            ('How long does an answer take?', 'Usually 10 to 60 seconds, depending on how much data the question needs. Answers that appear as they are written are planned.'),
+            ('Is there a limit on questions?', 'Each user has a daily question limit, so costs stay predictable. We set it with you.'),
+            ('Are the daily recommendations made by AI?', 'No. They come from 13 fixed rules with set thresholds, so you can see exactly why each one appeared. The AI assistant can read them for you when you ask.'),
+        ],
+        'platform-presentations': [
+            ('Which slides can I add?', 'The dashboard top cards, the open recommendations, and the key figures and top breakdowns of each report group your property subscribes to.'),
+            ('Can I download the deck?', 'Yes. The same deck downloads as a PowerPoint file on a plain white template, with native charts you can edit and slide numbers.'),
+            ('Does each person have their own deck?', 'Yes. Your deck is saved for you and opens as you left it. Download the PowerPoint to share it.'),
+        ],
+        'platform-meetings': [
+            ('Who can read and edit the minutes?', 'Everyone who can open the property. Only the person who wrote an entry, or an Owner or Admin, can delete it.'),
+            ('Can an action belong to someone without an account?', 'Yes. Type their name as the person responsible. Notifications go to people with an account.'),
+            ('How do reminders work?', 'A daily check sends a notification in the platform the day before a deadline, on the day, and once when an item is overdue.'),
+        ],
+        'platform-strategy': [
+            ('Is progress measured against our figures automatically?', 'No. The team sets the status and progress, and writes the target in its own words.'),
+            ('Can we see every hotel\'s strategies together?', 'Yes. With a portfolio or cluster selected, the list shows each hotel\'s strategies with a property column.'),
+            ('How do strategies connect to the meetings?', 'They sit in the same place as the minutes and activities, with the same segment, channel and account tags.'),
+        ],
         'home': [
             ('Do you work with my PMS?', 'Yes. ROInsight works with any hotel PMS that can send a daily export, including Oracle OPERA V5 and OPERA Cloud. Tell us yours and we will confirm on the call.'),
             ('How long does it take to connect?', 'One day. We set up the daily export with your team, load the first file the same day, and your reports open the next day.'),
@@ -19,7 +43,7 @@ FAQS = {
         ],
         'platform-insights': [
             ('Where do the alerts and recommendations come from?', 'From your own data. After each daily load, ROInsight checks 13 questions against your bookings, pace, segments, forecast and budget, and lists what it finds, highest impact first.'),
-            ('Is this the same as AI Insights?', 'No. Alerts and recommendations work today. AI Insights, which summarises a period in plain words and answers questions you type, is in development.'),
+            ('Is this the same as the AI assistant?', 'No. Alerts and recommendations come from fixed rules that run after each daily load, so you can always see why a finding appeared. The AI assistant answers questions you type, and can read these findings for you. [See the AI assistant](/ai/).'),
             ('Can we act on a finding and close it?', 'Yes. Mark a finding done or dismiss it. If the same situation comes back on a later day, it is recognised as the same finding.'),
         ],
         'platform-dashboard': [
@@ -115,9 +139,33 @@ FAQS = {
         ],
     },
     'ar': {
+        'ai': [
+            ('أي نموذج ذكاء اصطناعي يجيب عن الأسئلة؟', 'Claude من شركة Anthropic. يرسل ROInsight سؤالك والأرقام التي يطلبها النموذج عبر واجهة Anthropic البرمجية.'),
+            ('هل يرى الذكاء الاصطناعي فنادق لا أملك صلاحية عليها؟', 'لا. لا يستطيع Claude إلا أن يطلب الأرقام من المنصة، والمنصة تتحقق من كل طلب مقابل العقارات المسموح لك بفتحها قبل تشغيل أي استعلام. ومحادثاتك لا يراها أحد غيرك.'),
+            ('هل تُرسل بيانات الضيوف إلى الذكاء الاصطناعي؟', 'لا. الأدوات تعيد مجاميع فقط: الليالي الفندقية والإيرادات والأسعار والنسب. أسماء الضيوف وتفاصيل الحجوزات لا تُرسل أبدًا.'),
+            ('ما مدى حداثة الإجابات؟', 'بحداثة بياناتك. كل عقار يُحمَّل مرة يوميًا من نظام إدارة العقار، فتغطي الإجابات كل شيء حتى آخر تاريخ عمل محمَّل.'),
+            ('كم تستغرق الإجابة؟', 'عادةً من 10 إلى 60 ثانية، حسب حجم البيانات التي يحتاجها السؤال. ونعمل على إجابات تظهر أثناء كتابتها.'),
+            ('هل هناك حد لعدد الأسئلة؟', 'لكل مستخدم حد يومي للأسئلة، لتبقى التكلفة متوقعة. نحدده معك.'),
+            ('هل التوصيات اليومية من صنع الذكاء الاصطناعي؟', 'لا. هي نتاج 13 قاعدة ثابتة بحدود محددة، فترى بالضبط سبب ظهور كل واحدة. ويستطيع المساعد الذكي قراءتها لك عندما تسأل.'),
+        ],
+        'platform-presentations': [
+            ('ما الشرائح التي يمكنني إضافتها؟', 'البطاقات الرئيسية في لوحة المؤشرات، والتوصيات المفتوحة، والأرقام الأساسية وأهم التقسيمات لكل مجموعة تقارير يشترك فيها عقارك.'),
+            ('هل يمكنني تنزيل العرض؟', 'نعم. يُنزَّل العرض نفسه ملفَّ PowerPoint بقالب أبيض بسيط، مع رسوم بيانية أصلية قابلة للتعديل وأرقام للشرائح.'),
+            ('هل لكل شخص عرضه الخاص؟', 'نعم. يُحفظ عرضك لك ويفتح كما تركته. نزّل ملف PowerPoint لمشاركته.'),
+        ],
+        'platform-meetings': [
+            ('من يستطيع قراءة المحاضر وتعديلها؟', 'كل من يستطيع فتح العقار. ولا يحذف السجل إلا من كتبه أو مستخدم بدور مالك أو مسؤول.'),
+            ('هل يمكن إسناد إجراء إلى شخص بلا حساب؟', 'نعم. اكتب اسمه بوصفه المسؤول. تصل الإشعارات إلى من لديهم حساب.'),
+            ('كيف تعمل التذكيرات؟', 'فحص يومي يرسل إشعارًا داخل المنصة قبل الموعد النهائي بيوم، وفي يومه، ومرة واحدة عند التأخر.'),
+        ],
+        'platform-strategy': [
+            ('هل يُقاس التقدّم مقابل أرقامنا تلقائيًا؟', 'لا. يحدد الفريق الحالة ونسبة التقدّم، ويكتب الهدف بكلماته.'),
+            ('هل نرى استراتيجيات كل الفنادق معًا؟', 'نعم. عند اختيار محفظة أو مجموعة، تعرض القائمة استراتيجيات كل فندق مع عمود للعقار.'),
+            ('كيف ترتبط الاستراتيجيات بالاجتماعات؟', 'هي في المكان نفسه مع المحاضر والأنشطة، وتحمل وسوم الشرائح والقنوات والحسابات نفسها.'),
+        ],
         'platform-insights': [
             ('من أين تأتي التنبيهات والتوصيات؟', 'من بياناتك أنت. بعد كل تحميل يومي، يطرح ROInsight ثلاثة عشر سؤالًا على حجوزاتك ووتيرتها وشرائحك وتوقعاتك وميزانيتك، ويعرض ما يجده مرتّبًا من الأعلى أثرًا.'),
-            ('هل هذا هو نفسه AI Insights؟', 'لا. التنبيهات والتوصيات تعمل اليوم. أما AI Insights، الذي يلخّص الفترة بكلمات بسيطة ويجيب عن الأسئلة التي تكتبها، فهو قيد التطوير.'),
+            ('هل هذا هو نفسه المساعد الذكي؟', 'لا. التنبيهات والتوصيات تأتي من قواعد ثابتة تعمل بعد كل تحميل يومي، لذا ترى دائمًا سبب ظهور كل ملاحظة. أما المساعد الذكي فيجيب عن الأسئلة التي تكتبها، ويمكنه قراءة هذه الملاحظات نيابةً عنك. [تعرّف على المساعد الذكي](/ar/ai/).'),
             ('هل يمكننا التعامل مع ملاحظة وإغلاقها؟', 'نعم. علّم الملاحظة كمنجزة أو تجاهلها. وإذا عاد الوضع نفسه في يوم لاحق، فإنه يُعرف بوصفه الملاحظة نفسها.'),
         ],
         'home': [

@@ -257,7 +257,8 @@ class NewPagesTests(TestCase):
         """Each main page has its own title with search words in it, short enough not to be cut in results."""
         import re
         paths = ['/', '/platform/', '/reports/', '/solutions/', '/integrations/', '/pricing/', '/data-we-collect/',
-                 '/security/', '/about/', '/careers/', '/blog/', '/demo/', '/reports/booking-activity-patterns/']
+                 '/security/', '/about/', '/careers/', '/blog/', '/demo/', '/reports/booking-activity-patterns/', '/ai/',
+                 '/platform/presentations/', '/platform/meetings/', '/platform/strategy/']
         for lang in ('', '/ar'):
             titles = {}
             for p in paths:
@@ -728,7 +729,7 @@ class DemoFiguresTests(TestCase):
         call_command('import_content', stdout=__import__('io').StringIO())
         html = self.client.get('/platform/insights/').content.decode()
         self.assertIn('Which nights can take a higher rate?', html)
-        self.assertIn('AI Insights is in development', html)
+        self.assertIn('New: AI assistant', html)
         self.assertEqual(self.client.get('/ar/platform/insights/').status_code, 200)
         self.assertEqual(self.client.get('/blog/data-that-speaks/').status_code, 200)
         self.assertEqual(self.client.get('/ar/blog/data-that-speaks/').status_code, 200)
@@ -802,3 +803,35 @@ class StaticReferencesTests(TestCase):
         self.assertEqual(missing, [])
         # base.html builds this one as a plain path, so the pattern above can't see it.
         self.assertTrue(finders.find('img/og-default.png'))
+
+
+class AiPageTests(TestCase):
+    def test_ai_page_in_both_languages(self):
+        for prefix in ('', '/ar'):
+            with self.subTest(prefix=prefix):
+                html = self.client.get(prefix + '/ai/').content.decode()
+                self.assertIn('How this was calculated', html)  # inside the English product picture
+                for key in ('pace', 'segments', 'focus'):
+                    self.assertIn(f'id="panel-ai-{key}"', html)
+        self.assertContains(self.client.get('/ar/ai/'), 'المساعد الذكي')
+
+    def test_ai_in_menus_sitemap_and_sitelinks_hint(self):
+        home = self.client.get('/').content.decode()
+        self.assertIn('href="/ai/"', home)
+        self.assertIn('"url": "https://roinsight.com/ai/"', home)  # SiteNavigationElement
+        self.assertIn('"alternateName": "roinsight.com"', home)
+        self.assertIn('https://roinsight.com/ai/', self.client.get('/sitemap.xml').content.decode())
+
+    def test_new_features_on_home_and_ai_no_longer_in_development(self):
+        home = self.client.get('/').content.decode()
+        for slug in ('presentations', 'meetings', 'strategy'):
+            self.assertIn(f'href="/platform/{slug}/"', home)
+        insights = self.client.get('/platform/insights/').content.decode()
+        self.assertNotIn('in development', insights)
+        self.assertIn('href="/ai/"', insights)
+
+    def test_every_ai_answer_picture_renders_its_table_or_list(self):
+        from django.template.loader import render_to_string
+        for ex, marker in (('pace', '2,140'), ('segments', 'Leisure transient'), ('focus', 'Raise rates')):
+            with self.subTest(ex=ex):
+                self.assertIn(marker, render_to_string('visuals/ai_chat.html', {'ex': ex}))
