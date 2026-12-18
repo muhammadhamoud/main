@@ -156,6 +156,19 @@ The server has no npm and no gettext, so **commit the built `static/css/site.css
    - **IIS / Windows:** `python serve.py` (waitress, `PORT` default 8010) behind an IIS reverse proxy.
 4. `python manage.py check --deploy` should only warn about HSTS subdomains/preload (left off on purpose, because `app.roinsight.com` is a separate site).
 
+**Updating the live site (cPanel).** In `~/roinsight.com/main/`, with the app's virtualenv active:
+
+```bash
+git pull
+python manage.py migrate
+python manage.py seed_site          # adds FAQs for new pages, then runs import_content
+python manage.py import_content     # new or changed posts and legal pages
+python manage.py collectstatic --noinput
+touch ~/roinsight.com/tmp/restart.txt   # restart: Passenger reloads the app on the next request
+```
+
+The restart file sits in the Passenger app root, the folder that holds `passenger_wsgi.py` (`~/roinsight.com/`); create `tmp/` there once with `mkdir -p ~/roinsight.com/tmp`. The **Restart** button on the cPanel *Setup Python App* page does the same. Without a restart the site keeps running the old code and templates. On IIS, restart the `serve.py` process instead.
+
 Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405 post-processed, hashed `site.<hash>.css`), `/`, `/ar/`, `/blog/`, `/demo/` return 200 and an unknown page 404.
 
 **MySQL on cPanel:** the database must be utf8mb4, or Arabic can't be stored. Check with `python manage.py mysql_utf8mb4`; convert with `--apply` (after a backup), then `migrate`, `seed_site --fix-arabic` and `import_content`. In phpMyAdmin the same is `ALTER DATABASE CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` plus `ALTER TABLE <name> CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;` for each table (with `SET FOREIGN_KEY_CHECKS = 0;` around them).
