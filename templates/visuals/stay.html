@@ -6,16 +6,16 @@
       <div class="flex items-center justify-between"><p class="ui-label">Occupancy by stay date</p><p class="text-[10px] text-ink-3">Marina Bay Hotel</p></div>
       <div class="mt-2 grid grid-cols-7 gap-1 text-center text-[9px] font-semibold text-ink-3">{% for w in 'MTWTFSS' %}<span>{{ w }}</span>{% endfor %}</div>
       <div class="mt-1 grid gap-1">
-        {% for week in d.weeks %}<div class="grid grid-cols-7 gap-1">{% for c in week %}{% if c %}<span class="rounded-md py-1.5 text-center {{ c.tone }}"><span class="block text-[8.5px] opacity-70">{{ c.day }}</span><span class="block text-[10.5px] font-semibold num">{{ c.occ }}</span></span>{% else %}<span></span>{% endif %}{% endfor %}</div>{% endfor %}
+        {% for week in d.weeks %}<div class="grid grid-cols-7 gap-1">{% for c in week %}{% if c %}<span class="pv-pop rounded-md py-1.5 text-center {{ c.tone }}" style="--d:{{ c.day }}5ms"><span class="block text-[8.5px] opacity-70">{{ c.day }}</span><span class="block text-[10.5px] font-semibold num">{{ c.occ }}</span></span>{% else %}<span></span>{% endif %}{% endfor %}</div>{% endfor %}
       </div>
     </div>
     <div class="ui-card md:col-span-2">
       <p class="ui-label">Nights to watch</p>
       <table class="ui-table mt-1.5">
         <thead><tr><th>Night</th><th>Occ</th><th>ADR</th><th class="text-right">vs LY</th></tr></thead>
-        <tbody>{% for n, o, a, v in d.nights %}<tr><td class="font-medium">{{ n }}</td><td>{{ o }}</td><td>{{ a }}</td><td class="text-right {% if '−' in v %}ui-down{% else %}ui-up{% endif %}">{{ v }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for n, o, a, v in d.nights %}<tr class="pv-in" style="--d:{{ forloop.counter }}20ms"><td class="font-medium">{{ n }}</td><td>{{ o }}</td><td>{{ a }}</td><td class="text-right {% if '−' in v %}ui-down{% else %}ui-up{% endif %}">{{ v }}</td></tr>{% endfor %}</tbody>
       </table>
-      <div class="mt-3 rounded-lg bg-brand-50 p-2.5 text-[10.5px] text-brand-900">Room nights <b class="num">{{ d.room_nights }}</b> · Occ <b class="num">{{ d.occ }}</b> · ADR <b class="num">{{ d.adr }}</b> · RevPAR <b class="num">{{ d.revpar }}</b></div>
+      <div class="pv-fade mt-3 rounded-lg bg-brand-50 p-2.5 text-[10.5px] text-brand-900">Room nights <b class="num">{{ d.room_nights }}</b> · Occ <b class="num">{{ d.occ }}</b> · ADR <b class="num">{{ d.adr }}</b> · RevPAR <b class="num">{{ d.revpar }}</b></div>
     </div>
   </div>
 </div>

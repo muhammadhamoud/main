@@ -4,13 +4,13 @@
   <div class="frame-body">
     <div class="ui-card">
       <div class="flex items-center justify-between"><p class="ui-label">Segment share of room revenue</p><p class="text-[10px] text-ink-3">Standard codes · all properties</p></div>
-      <div class="mt-2 flex h-3.5 overflow-hidden rounded-full">{% for name, v, tone in d.segments %}<span class="{{ tone }}" style="width:{{ v }}%"></span>{% endfor %}</div>
+      <div class="pv-growx origin-left mt-2 flex h-3.5 overflow-hidden rounded-full">{% for name, v, tone in d.segments %}<span class="{{ tone }}" style="width:{{ v }}%"></span>{% endfor %}</div>
       <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-ink-2">{% for name, v, tone in d.segments %}<span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-sm {{ tone }}"></i>{{ name }} <b class="num">{{ v }}%</b></span>{% endfor %}</div>
     </div>
     <div class="ui-card mt-2.5">
       <table class="ui-table">
         <thead><tr><th>Code</th><th>Description</th><th class="text-right">Nights</th><th class="text-right">ADR</th><th class="text-right">vs LY</th></tr></thead>
-        <tbody>{% for code, desc, n, adr, v in d.sources %}<tr><td><span class="ui-pill bg-brand-50 text-brand-800 font-mono">{{ code }}</span></td><td>{{ desc }}</td><td class="text-right">{{ n }}</td><td class="text-right">{{ adr }}</td><td class="text-right {% if '−' in v %}ui-down{% else %}ui-up{% endif %}">{{ v }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for code, desc, n, adr, v in d.sources %}<tr class="pv-in" style="--d:{{ forloop.counter }}20ms"><td><span class="ui-pill bg-brand-50 text-brand-800 font-mono">{{ code }}</span></td><td>{{ desc }}</td><td class="text-right">{{ n }}</td><td class="text-right">{{ adr }}</td><td class="text-right {% if '−' in v %}ui-down{% else %}ui-up{% endif %}">{{ v }}</td></tr>{% endfor %}</tbody>
       </table>
     </div>
   </div>

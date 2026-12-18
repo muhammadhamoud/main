@@ -6,7 +6,7 @@
     <div class="ui-card overflow-x-auto">
       <table class="ui-table min-w-[460px]">
         <thead><tr><th>Conf.</th><th>Guest</th><th>Arrival</th><th class="text-right">Nights</th><th>Room</th><th>Rate</th><th>Segment</th><th class="text-right">Revenue</th></tr></thead>
-        <tbody>{% for c, g, a, n, r, rate, seg, rev in d.rows %}<tr><td class="font-mono text-ink-3">{{ c }}</td><td>{{ g }}</td><td>{{ a }}</td><td class="text-right">{{ n }}</td><td class="font-mono">{{ r }}</td><td><span class="ui-pill bg-brand-50 font-mono text-brand-800">{{ rate }}</span></td><td>{{ seg }}</td><td class="text-right font-semibold">{{ rev }}</td></tr>{% endfor %}</tbody>
+        <tbody>{% for c, g, a, n, r, rate, seg, rev in d.rows %}<tr class="pv-in" style="--d:{{ forloop.counter0 }}20ms"><td class="font-mono text-ink-3">{{ c }}</td><td>{{ g }}</td><td>{{ a }}</td><td class="text-right">{{ n }}</td><td class="font-mono">{{ r }}</td><td><span class="ui-pill bg-brand-50 font-mono text-brand-800">{{ rate }}</span></td><td>{{ seg }}</td><td class="text-right font-semibold">{{ rev }}</td></tr>{% endfor %}</tbody>
       </table>
     </div>
   </div>

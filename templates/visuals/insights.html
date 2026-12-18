@@ -8,7 +8,7 @@
     </div>
     <div class="mt-2 grid gap-2">
       {% for f in d.findings %}
-      <div class="ui-card">
+      <div class="ui-card pv-in" style="--d:{{ forloop.counter0 }}50ms">
         <div class="flex flex-wrap items-center gap-1.5"><span class="ui-pill {{ f.tone }}">{{ f.kind }}</span><span class="ui-pill bg-paper text-ink-2">{{ f.severity }}</span><span class="text-[10px] text-ink-3">{{ f.area }}</span></div>
         <p class="mt-1.5 text-[12px] font-semibold text-ink">{{ f.title }}</p>
         <div class="mt-1 flex flex-wrap items-end justify-between gap-2">

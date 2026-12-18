@@ -8,9 +8,9 @@
       <svg class="mt-2 h-[140px] w-full md:h-[196px]" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="pace-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1A72B8" stop-opacity=".22"/><stop offset="1" stop-color="#1A72B8" stop-opacity="0"/></linearGradient></defs>
         <g stroke="rgb(1 40 75 / .07)" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 30H320M0 60H320M0 90H320"/></g>
-        <path d="{{ d.otb_area }}" fill="url(#pace-fill)"/>
-        <path d="{{ d.ly_line }}" fill="none" stroke="#7DB9E6" stroke-width="1.8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
-        <path d="{{ d.otb_line }}" fill="none" stroke="#0D64A8" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+        <path class="pv-fade" style="--d:600ms" d="{{ d.otb_area }}" fill="url(#pace-fill)"/>
+        <path class="pv-fade" d="{{ d.ly_line }}" fill="none" stroke="#7DB9E6" stroke-width="1.8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+        <path class="pv-draw" pathLength="1" stroke-dasharray="1 1" style="--d:200ms" d="{{ d.otb_line }}" fill="none" stroke="#0D64A8" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
       </svg>
       <div class="flex justify-between text-[9.5px] text-ink-3"><span>90 days before</span><span>60</span><span>30</span><span>Arrival</span></div>
     </div>
@@ -22,7 +22,7 @@
       </div>
       <div class="ui-card">
         <p class="ui-label">Channel</p>
-        <ul class="mt-1.5 space-y-1">{% for name, v in d.channels %}<li class="flex items-center gap-2"><span class="w-20 truncate text-[10px]">{{ name }}</span><span class="ui-track flex-1"><span class="ui-fill" style="width:{{ v }}%"></span></span><span class="w-7 text-right text-[10px] font-semibold num">{{ v }}%</span></li>{% endfor %}</ul>
+        <ul class="mt-1.5 space-y-1">{% for name, v in d.channels %}<li class="flex items-center gap-2"><span class="w-20 truncate text-[10px]">{{ name }}</span><span class="ui-track flex-1"><span class="ui-fill pv-growx origin-left" style="width:{{ v }}%;--d:{{ forloop.counter0 }}90ms"></span></span><span class="w-7 text-right text-[10px] font-semibold num">{{ v }}%</span></li>{% endfor %}</ul>
       </div>
     </div>
   </div>

@@ -25,7 +25,7 @@
           {% for name, delta, pct, good in k.rows %}
           <div>
             <div class="flex justify-between text-[10px]"><span class="text-ink-3">{{ name }}</span><span class="{% if good %}ui-up{% else %}ui-down{% endif %}">{{ delta }}</span></div>
-            <div class="ui-track mt-0.5"><span class="ui-fill {% if not good %}!bg-amber{% endif %}" style="width:{{ pct }}%"></span></div>
+            <div class="ui-track mt-0.5"><span class="ui-fill pv-growx origin-left {% if not good %}!bg-amber{% endif %}" style="width:{{ pct }}%;--d:{{ forloop.parentloop.counter0 }}{{ forloop.counter0 }}0ms"></span></div>
           </div>
           {% endfor %}
         </div>
@@ -42,7 +42,7 @@
           <div class="absolute inset-0 flex items-end gap-[3px]">
             {% for b in d.bars %}<span class="bar-grow w-full rounded-t-[3px] {% if forloop.counter > 24 %}bg-brand-200{% else %}bg-brand-500{% endif %}" style="height:{{ b.h }}%;--d:{{ b.d }}ms"></span>{% endfor %}
           </div>
-          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="{{ d.ly_line }}" fill="none" stroke="#7DB9E6" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"/></svg>
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="pv-fade" style="--d:400ms" d="{{ d.ly_line }}" fill="none" stroke="#7DB9E6" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"/></svg>
         </div>
         <div class="mt-1 flex justify-between text-[9.5px] text-ink-3"><span>1</span><span>8</span><span>15</span><span>22</span><span>30</span></div>
       </div>
@@ -50,12 +50,12 @@
         <p class="ui-label">Data status</p>
         <ul class="mt-2 space-y-2">
           {% for name, status, ok in d.properties %}
-          <li class="flex items-center justify-between gap-2"><span class="truncate">{{ name }}</span><span class="ui-pill {% if ok %}bg-[#E3F4EC] text-good{% else %}bg-amber-soft text-[#8A5A12]{% endif %}">{{ status }}</span></li>
+          <li class="flex items-center justify-between gap-2"><span class="truncate">{{ name }}</span><span class="pv-pop ui-pill {% if ok %}bg-[#E3F4EC] text-good{% else %}bg-amber-soft text-[#8A5A12]{% endif %}">{{ status }}</span></li>
           {% endfor %}
         </ul>
         <div class="mt-3 border-t border-[rgb(1_40_75/.06)] pt-2.5">
           <p class="ui-label">Codes mapped</p>
-          <div class="mt-1 flex items-center gap-2"><div class="ui-track flex-1"><span class="ui-fill" style="width:94%"></span></div><span class="font-semibold num">94%</span></div>
+          <div class="mt-1 flex items-center gap-2"><div class="ui-track flex-1"><span class="ui-fill pv-growx origin-left" style="width:94%;--d:500ms"></span></div><span class="font-semibold num">94%</span></div>
         </div>
       </div>
     </div>

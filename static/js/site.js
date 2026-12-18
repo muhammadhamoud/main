@@ -81,8 +81,16 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+  /* product pictures loop while on screen and pause off screen (.frame.is-live, assets/site.css "motion") */
+  var liveIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('is-live', en.isIntersecting); });
+  }, { threshold: 0.15 }) : null;
   function watch(root) {
     root.querySelectorAll('.reveal:not(.is-in)').forEach(function (el) { if (io) io.observe(el); else el.classList.add('is-in'); });
+    root.querySelectorAll('.frame:not([data-live])').forEach(function (el) {
+      el.setAttribute('data-live', '');
+      if (liveIo) liveIo.observe(el); else el.classList.add('is-live');
+    });
   }
   watch(d);
 
