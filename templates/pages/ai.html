@@ -12,7 +12,7 @@
       <p class="eyebrow reveal">{% translate "See it answer" %}</p>
       <h2 class="h2 reveal mt-5">{% translate "Three questions" %} <em>{% translate "a revenue team asks every week." %}</em></h2>
     </div>
-    <div class="mt-12 grid gap-10 lg:grid-cols-12" data-tabs>
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12" data-tabs>
       <div class="lg:col-span-4" role="tablist" aria-label="{% translate 'Example questions' %}" aria-orientation="vertical">
         {% for key, label, question in ai.examples %}
         <button type="button" role="tab" id="tab-ai-{{ key }}" aria-controls="panel-ai-{{ key }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" class="tour-tab group" data-tab{% if not forloop.first %} tabindex="-1"{% endif %}>
@@ -21,7 +21,7 @@
         {% endfor %}
         <p class="mt-6 ps-5 text-sm text-ink-3">{% translate "Sample data. A real answer usually takes 10 to 60 seconds; the pictures are sped up." %}</p>
       </div>
-      <div class="lg:col-span-8">
+      <div class="min-w-0 lg:col-span-8">
         {% for key, label, question in ai.examples %}
         <div role="tabpanel" id="panel-ai-{{ key }}" aria-labelledby="tab-ai-{{ key }}" data-panel{% if not forloop.first %} hidden{% endif %}>{% if forloop.first %}{% include 'visuals/ai_chat.html' with ex=key %}{% else %}<template data-lazy>{% include 'visuals/ai_chat.html' with ex=key %}</template>{% endif %}</div>
         {% endfor %}
@@ -68,6 +68,7 @@
       </li>
       {% endfor %}
     </ol>
+    <p class="reveal mt-10 flex items-start gap-3 text-white/80">{% icon 'shield' 'h-5 w-5 shrink-0 text-sky mt-0.5' %} {% translate "Your data does not train the AI. It is used to answer your question and nothing else." %}</p>
   </div>
 </section>
 

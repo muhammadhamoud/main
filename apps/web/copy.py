@@ -124,6 +124,8 @@ AI = {
         ('pace', _('Pace'), _('How are the next 3 months pacing against same time last year?')),
         ('segments', _('Segments'), _('Which segments drove revenue this year to date?')),
         ('focus', _('This week'), _('What should I focus on this week?')),
+        ('forecast', _('Forecast'), _('Forecast the next three months for me.')),
+        ('month', _('This month'), _('Will we achieve the forecast this month?')),
     ],
     'answer': [
         ('sparkle', _('The answer first'), _('A few sentences that say what happened, with the numbers in them.')),
@@ -137,7 +139,7 @@ AI = {
         (_('You ask'), _('In your own words, about one hotel, a cluster or every property you can open.')),
         (_('The AI Agent chooses the data'), _('It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own.')),
         (_('The portal checks your access'), _('Each tool refuses a property outside your access before any query runs. A query stops after 20 seconds and returns at most 400 rows.')),
-        (_('Only totals go to the model'), _('Room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.')),
+        (_('Only totals go to the model'), _('Room nights, revenue, rates and percentages, and none of it is used to train the AI. Guest names and reservation details stay on our servers.')),
         (_('The answer comes back with its working'), _('Usually within a minute: the answer, a table or chart when it helps, and the list of data it read.')),
     ],
     'why': [

@@ -6,6 +6,7 @@ Report-area pages also get questions built from the catalogue (apps/web/views.py
 FAQS = {
     'en': {
         'ai': [
+            ('Is our data used to train the AI?', 'No. Your data is used to answer your question and nothing else. It does not train the AI model, ours or anyone else\'s.'),
             ('Does the AI Agent connect to our database?', 'No. It can only ask ROInsight for figures through five tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own.'),
             ('Can the AI see hotels I don\'t have access to?', 'No. The AI Agent can only ask the platform for figures, and the platform checks every request against the properties you may open before any query runs. Your conversations are visible to you only.'),
             ('Does it send guest details to the AI?', 'No. The tools return totals: room nights, revenue, rates and percentages. Guest names and reservation details are never sent.'),
@@ -140,6 +141,7 @@ FAQS = {
     },
     'ar': {
         'ai': [
+            ('هل تُستخدم بياناتنا لتدريب الذكاء الاصطناعي؟', 'لا. تُستخدم بياناتك للإجابة عن سؤالك فقط، ولا تُستخدم في تدريب أي نموذج ذكاء اصطناعي، لا نموذجنا ولا غيره.'),
             ('هل يتصل وكيل الذكاء الاصطناعي بقاعدة بياناتنا؟', 'لا. لا يستطيع إلا أن يطلب الأرقام من ROInsight عبر خمس أدوات: الأداء، والتقسيمات، والحجوزات المؤكدة، والتوصيات، والرسوم البيانية. ولا يستطيع كتابة استعلامات قاعدة بيانات من عنده.'),
             ('هل يرى الذكاء الاصطناعي فنادق لا أملك صلاحية عليها؟', 'لا. لا يستطيع وكيل الذكاء الاصطناعي إلا أن يطلب الأرقام من المنصة، والمنصة تتحقق من كل طلب مقابل العقارات المسموح لك بفتحها قبل تشغيل أي استعلام. ومحادثاتك لا يراها أحد غيرك.'),
             ('هل تُرسل بيانات الضيوف إلى الذكاء الاصطناعي؟', 'لا. الأدوات تعيد مجاميع فقط: الليالي الفندقية والإيرادات والأسعار والنسب. أسماء الضيوف وتفاصيل الحجوزات لا تُرسل أبدًا.'),

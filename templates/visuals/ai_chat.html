@@ -50,6 +50,13 @@
       </div>
       {% endif %}
 
+      {% if c.stack %}
+      <div class="ai-s5 mt-2.5">
+        <div class="flex h-3 overflow-hidden rounded-full bg-[rgb(1_40_75/.06)]">{% for s in c.stack %}<span class="ai-barx h-full {% if s.tone == 'gap' %}border border-dashed border-[#E88B6E] bg-[#FDF3EF]{% else %}{{ s.tone }}{% endif %}" style="width:{{ s.w }}%;--d:{% widthratio forloop.counter0 1 180 %}ms"></span>{% endfor %}</div>
+        <p class="mt-1.5 flex flex-wrap gap-3 text-[9.5px] text-ink-3">{% for s in c.stack %}<span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm {% if s.tone == 'gap' %}border border-dashed border-[#E88B6E] bg-[#FDF3EF]{% else %}{{ s.tone }}{% endif %}"></i>{{ s.label }}</span>{% endfor %}<span class="ms-auto">Forecast = 100%</span></p>
+      </div>
+      {% endif %}
+
       {% if c.hbars %}
       <ul class="ai-s5 mt-2.5 space-y-1">
         {% for b in c.hbars %}<li class="flex items-center gap-2"><span class="w-[92px] shrink-0 truncate text-[10px] text-ink-2">{{ b.label }}</span><span class="h-2.5 flex-1"><span class="ai-barx block h-full rounded-full bg-brand-500" style="width:{{ b.w }}%;--d:{{ b.d }}ms"></span></span></li>{% endfor %}

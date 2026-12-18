@@ -232,7 +232,56 @@ def ai_chat():
                   ('Medium', 'Check this week\'s cancellations', '214 room nights, 1.7 times a usual week (126).')],
         'calc': '2 steps · 0.9 s',
     }
-    return {'pace': pace, 'segments': segments, 'focus': focus}
+    # Forecast for the next three months: the AI Agent reads the system (machine-learning) forecast and the budget through
+    # the performance tool. Room nights continue the pace example (forecast above what is on the books). 122 rooms.
+    rooms = 122
+    fc_rows = [('Jan 2027', 31, 3190, 252, 770), ('Feb 2027', 28, 2780, 248, 660), ('Mar 2027', 31, 2450, 231, 610)]
+    fc = [(m, rn, rn / (rooms * days) * 100, adr, rn * adr / 1000, bud) for m, days, rn, adr, bud in fc_rows]
+    fc_rn = sum(r[1] for r in fc)
+    fc_rev = sum(r[4] for r in fc)
+    fc_bud = sum(r[5] for r in fc)
+    pct = lambda a, b: f'{(a / b - 1) * 100:+.1f}%'.replace('-', '−')
+    top_rev = max(max(r[4], r[5]) for r in fc) * 1.08
+    forecast_ = {
+        'question': 'Forecast the next three months for me.',
+        'steps': [('Performance', 'Marina Bay Hotel · Jan to Mar 2027 · system forecast and budget'),
+                  ('On the books', 'Marina Bay Hotel · Jan to Mar 2027 · by month'),
+                  ('Chart', 'Forecast against budget')],
+        'answer': ['The system forecast expects ', f'{fc_rn:,} room nights and USD {fc_rev / 1000:.2f}M', ' in room revenue over the next three months, ',
+                   f'{pct(fc_rev, fc_bud)} against budget', f'. January and February are ahead. March is the weak month: {fc[2][2]:.0f}% occupancy, '
+                   f'{pct(fc[2][4], fc[2][5]).lstrip("−")} below its budget.'],
+        'head': ['Month', 'Nights', 'Occ', 'ADR', 'Revenue', 'vs budget'],
+        'rows': [{'cells': [m, f'{rn:,}', f'{occ:.0f}%', f'{adr}', f'{rev:,.0f}K', pct(rev, bud)], 'neg': rev < bud, 'vs': 5}
+                 for m, rn, occ, adr, rev, bud in fc],
+        'bars': [{'label': m[:3], 'a': round(rev / top_rev * 100), 'b': round(bud / top_rev * 100), 'd': i * 120}
+                 for i, (m, _rn, _o, _a, rev, bud) in enumerate(fc)],
+        'legend': ('Forecast', 'Budget'),
+        'calc': '3 steps · 1.6 s',
+    }
+    # Will we achieve this month's forecast? Business date 18 Dec: actual to date + on the books for the rest of the month,
+    # against the forecast, and how much last year picked up on the same remaining dates.
+    target, actual, otb, adr_now, ly_pickup = 1120, 610, 455, 262, 260
+    gap = target - actual - otb
+    gap_rn = round(gap * 1000 / adr_now, -1)
+    month = {
+        'question': 'Will we achieve the forecast this month?',
+        'steps': [('Performance', 'Marina Bay Hotel · December 2026 · month to date and forecast'),
+                  ('On the books', 'Marina Bay Hotel · 19 to 31 Dec · pickup last 7 days'),
+                  ('Performance', 'December 2025 · same dates last year')],
+        'answer': ['Very likely, if the last two weeks pick up like last year. ', f'USD {actual + otb:,}K is already secured',
+                   f', {(actual + otb) / target * 100:.0f}% of the USD {target / 1000:.2f}M forecast. The gap is ',
+                   f'USD {gap}K, about {gap_rn:,.0f} room nights', f' at today\'s ADR of USD {adr_now}. Last year the same dates picked up '
+                   f'{ly_pickup} room nights in the final 13 days.'],
+        'head': ['December', 'USD', 'Share'],
+        'rows': [{'cells': [label, f'{v:,}K', f'{v / target * 100:.0f}%'], 'neg': neg, 'vs': 2 if neg else -1}
+                 for label, v, neg in (('Actual, 1 to 18 Dec', actual, False), ('On the books, 19 to 31 Dec', otb, False),
+                                       ('Still to find', gap, True), ('Forecast', target, False))],
+        'stack': [{'label': 'Actual', 'w': round(actual / target * 100, 1), 'tone': 'bg-brand-700'},
+                  {'label': 'On the books', 'w': round(otb / target * 100, 1), 'tone': 'bg-brand-400'},
+                  {'label': 'Still to find', 'w': round(gap / target * 100, 1), 'tone': 'gap'}],
+        'calc': '3 steps · 1.4 s',
+    }
+    return {'pace': pace, 'segments': segments, 'focus': focus, 'forecast': forecast_, 'month': month}
 
 
 def presentations():
@@ -274,4 +323,5 @@ def strategies():
 ALL = {'dashboard': dashboard, 'stay': stay, 'booking': booking, 'mix': mix, 'detail': detail, 'forecast': forecast,
        'mappings': mappings, 'data': data_health, 'access': access, 'insights': insights, 'ai_chat': ai_chat,
        'ai_pace': lambda: ai_chat()['pace'], 'ai_segments': lambda: ai_chat()['segments'],
-       'ai_focus': lambda: ai_chat()['focus'], 'presentations': presentations, 'meetings': meetings, 'strategies': strategies}
+       'ai_focus': lambda: ai_chat()['focus'], 'ai_forecast': lambda: ai_chat()['forecast'],
+       'ai_month': lambda: ai_chat()['month'], 'presentations': presentations, 'meetings': meetings, 'strategies': strategies}

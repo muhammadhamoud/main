@@ -811,7 +811,7 @@ class AiPageTests(TestCase):
             with self.subTest(prefix=prefix):
                 html = self.client.get(prefix + '/ai/').content.decode()
                 self.assertIn('How this was calculated', html)  # inside the English product picture
-                for key in ('pace', 'segments', 'focus'):
+                for key in ('pace', 'segments', 'focus', 'forecast', 'month'):
                     self.assertIn(f'id="panel-ai-{key}"', html)
         self.assertContains(self.client.get('/ar/ai/'), 'وكيل الذكاء الاصطناعي')
 
@@ -832,9 +832,14 @@ class AiPageTests(TestCase):
 
     def test_every_ai_answer_picture_renders_its_table_or_list(self):
         from django.template.loader import render_to_string
-        for ex, marker in (('pace', '2,140'), ('segments', 'Leisure transient'), ('focus', 'Raise rates')):
+        for ex, marker in (('pace', '2,140'), ('segments', 'Leisure transient'), ('focus', 'Raise rates'),
+                           ('forecast', '8,420'), ('month', 'Still to find')):
             with self.subTest(ex=ex):
                 self.assertIn(marker, render_to_string('visuals/ai_chat.html', {'ex': ex}))
+
+    def test_ai_page_says_data_does_not_train_the_ai(self):
+        self.assertContains(self.client.get('/ai/'), 'Your data does not train the AI')
+        self.assertContains(self.client.get('/ar/ai/'), 'لا تُستخدم في تدريب الذكاء الاصطناعي')
 
     def test_the_model_is_not_named_on_the_site(self):
         """The site says "AI Agent" (the owner's decision, 2026-12-19). robots.txt still names AI crawlers such as ClaudeBot."""

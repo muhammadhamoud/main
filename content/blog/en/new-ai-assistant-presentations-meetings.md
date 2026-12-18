@@ -17,7 +17,7 @@ Most revenue meetings follow the same loop. Someone pulls the numbers, someone b
 
 The new AI Agent answers questions about your hotels. Type "How are the next 3 months pacing against same time last year?" and it reads your on-the-books figures, compares them with last year and replies in a few sentences, with a table and a chart when they help.
 
-The AI Agent does not connect to your database. It can ask ROInsight for figures through five tools (performance, breakdowns, on the books, recommendations and charts), and ROInsight checks every request against the properties you may open before a query runs. Only totals go to the model: room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.
+The AI Agent does not connect to your database. It can ask ROInsight for figures through five tools (performance, breakdowns, on the books, recommendations and charts), and ROInsight checks every request against the properties you may open before a query runs. Only totals go to the model: room nights, revenue, rates and percentages. None of it is used to train the AI. Guest names and reservation details stay on our servers.
 
 Every answer has a "How this was calculated" panel that lists the data it read, so you can check a number before you repeat it in a meeting. Ask in Arabic and the answer comes back in Arabic. A typical answer takes 10 to 60 seconds.
 

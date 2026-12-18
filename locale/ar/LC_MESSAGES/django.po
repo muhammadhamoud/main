@@ -463,6 +463,10 @@ msgid "The model never connects to your database. It asks the platform for figur
 msgstr "لا يتصل النموذج بقاعدة بياناتك أبدًا. يطلب الأرقام من المنصة، والمنصة تتحقق من كل طلب مقابل صلاحياتك قبل أن تجيب."
 
 #: templates/pages/ai.html
+msgid "Your data does not train the AI. It is used to answer your question and nothing else."
+msgstr "بياناتك لا تُستخدم في تدريب الذكاء الاصطناعي. تُستخدم للإجابة عن سؤالك فقط."
+
+#: templates/pages/ai.html
 msgid "Why ROInsight"
 msgstr "لماذا ROInsight"
 
@@ -3575,6 +3579,22 @@ msgid "What should I focus on this week?"
 msgstr "على ماذا أركّز هذا الأسبوع؟"
 
 #: apps/web/copy.py
+msgid "Forecast"
+msgstr "التوقعات"
+
+#: apps/web/copy.py
+msgid "Forecast the next three months for me."
+msgstr "أعطني توقعات الأشهر الثلاثة القادمة."
+
+#: apps/web/copy.py
+msgid "This month"
+msgstr "هذا الشهر"
+
+#: apps/web/copy.py
+msgid "Will we achieve the forecast this month?"
+msgstr "هل سنحقق التوقعات هذا الشهر؟"
+
+#: apps/web/copy.py
 msgid "The answer first"
 msgstr "الإجابة أولًا"
 
@@ -3651,8 +3671,8 @@ msgid "Only totals go to the model"
 msgstr "المجاميع فقط تذهب إلى النموذج"
 
 #: apps/web/copy.py
-msgid "Room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers."
-msgstr "الليالي الفندقية والإيرادات والأسعار والنسب. أما أسماء الضيوف وتفاصيل الحجوزات فتبقى على خوادمنا."
+msgid "Room nights, revenue, rates and percentages, and none of it is used to train the AI. Guest names and reservation details stay on our servers."
+msgstr "الليالي الفندقية والإيرادات والأسعار والنسب المئوية، ولا يُستخدم شيء منها في تدريب الذكاء الاصطناعي. أما أسماء الضيوف وتفاصيل الحجوزات فتبقى على خوادمنا."
 
 #: apps/web/copy.py
 msgid "The answer comes back with its working"
