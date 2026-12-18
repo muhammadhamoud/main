@@ -55,7 +55,7 @@ The judgement stays with your team. ROInsight makes sure nobody misses the quest
 
 ## Ask your own question
 
-Since December 2026 you can also type your own question, in English or Arabic, and get the answer with the figures behind it, for a property, a cluster or a whole portfolio. The [AI assistant](/ai/) reads the same data as these alerts, and the alerts too. A short daily summary for each property is next.
+Since December 2026 you can also type your own question, in English or Arabic, and get the answer with the figures behind it, for a property, a cluster or a whole portfolio. The [AI Agent](/ai/) reads the same data as these alerts, and the alerts too. A short daily summary for each property is next.
 
 Your data has always had something to say. We're building ROInsight so you hear it first.
 

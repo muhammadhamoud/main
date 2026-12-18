@@ -1,5 +1,5 @@
 {% load site_tags %}{% with name='ai_'|add:ex %}{% demo name as c %}
-{# The portal's AI Insights page (/insights), drawn in HTML: question, the data tools Claude called, the answer with its table and chart, and "How this was calculated". Fictional figures. Loops on an 18 s cycle (assets/site.css, ai-*). #}
+{# The portal's AI Insights page (/insights), drawn in HTML: question, the data tools the AI Agent called, the answer with its table and chart, and "How this was calculated". Fictional figures. Loops on an 18 s cycle (assets/site.css, ai-*). #}
 <div class="frame" dir="ltr" lang="en" role="img" aria-label="AI Insights: the question &quot;{{ c.question }}&quot; answered with figures, a table and a chart (sample data)">
   <div class="frame-bar">
     <span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">AI Insights</span>
@@ -19,7 +19,7 @@
       {% endfor %}
     </div>
     <div class="ui-card relative mt-2.5">
-      <p class="ai-think absolute start-3 top-3 items-center gap-1.5 text-[11px] text-ink-3"><span class="logo-mark h-3 w-3 text-brand-600"></span>Claude is reading your data
+      <p class="ai-think absolute start-3 top-3 items-center gap-1.5 text-[11px] text-ink-3"><span class="logo-mark h-3 w-3 text-brand-600"></span>AI Agent is reading your data
         <span class="flex gap-0.5"><i class="pv-pop h-1 w-1 rounded-full bg-brand-400"></i><i class="pv-pop h-1 w-1 rounded-full bg-brand-400" style="--d:150ms"></i><i class="pv-pop h-1 w-1 rounded-full bg-brand-400" style="--d:300ms"></i></span></p>
       <p class="ai-s4 text-[11.5px] leading-relaxed text-ink-2">{% for part in c.answer %}{% if forloop.counter|divisibleby:2 %}<b class="font-semibold text-ink">{{ part }}</b>{% else %}{{ part }}{% endif %}{% endfor %}</p>
 

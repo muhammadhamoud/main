@@ -10,7 +10,7 @@ def _item(label, url_name, desc='', icon='', args=None):
     return {'label': label, 'url_name': url_name, 'desc': desc, 'icon': icon, 'args': args or []}
 
 
-PLATFORM = ([_item(_('AI assistant'), 'web:ai', _('Ask your data in plain words. Answers come with the figures.'), 'sparkle')]
+PLATFORM = ([_item(_('AI Agent'), 'web:ai', _('Ask your data in plain words. Answers come with the figures.'), 'sparkle')]
             + [_item(f['label'], 'web:feature', f['short'], f['icon'], [f['slug']]) for f in copy.FEATURES])
 
 SOLUTIONS = [_item(s['label'], 'web:solution', s['short'], s['icon'], [s['slug']]) for s in copy.SOLUTIONS]

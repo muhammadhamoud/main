@@ -188,15 +188,15 @@
   </div>
 </section>
 
-{# ================================================================ new: AI assistant, presentations, meetings, strategies #}
+{# ================================================================ new: AI Agent, presentations, meetings, strategies #}
 <section class="section border-y border-line bg-paper-2/40" id="new">
   <div class="wrap grid items-center gap-14 lg:grid-cols-12">
     <div class="lg:col-span-5">
       <p class="eyebrow eyebrow-pill reveal">{% translate "New in ROInsight" %}</p>
       <h2 class="h2 reveal mt-5">{% translate "From the question" %} <em>{% translate "to the action." %}</em></h2>
-      <p class="lead reveal mt-6">{% translate "Ask Claude about your figures, put the answer in front of the team, then follow what the meeting decided until it is done." %}</p>
+      <p class="lead reveal mt-6">{% translate "Ask the AI Agent about your figures, put the answer in front of the team, then follow what the meeting decided until it is done." %}</p>
       <ul class="mt-8 grid gap-3" data-stagger>
-        <li class="reveal"><a href="{% url 'web:ai' %}" class="card card-hover flex items-start gap-4 p-4"><span class="mega-icon shrink-0">{% icon 'sparkle' %}</span><span><span class="block font-semibold tracking-tight">{% translate "AI assistant" %}</span><span class="block text-sm text-ink-2">{% translate "Ask your data in plain words. Answers come with the figures." %}</span></span></a></li>
+        <li class="reveal"><a href="{% url 'web:ai' %}" class="card card-hover flex items-start gap-4 p-4"><span class="mega-icon shrink-0">{% icon 'sparkle' %}</span><span><span class="block font-semibold tracking-tight">{% translate "AI Agent" %}</span><span class="block text-sm text-ink-2">{% translate "Ask your data in plain words. Answers come with the figures." %}</span></span></a></li>
         {% for f in new_features %}
         <li class="reveal"><a href="{% url 'web:feature' f.slug %}" class="card card-hover flex items-start gap-4 p-4"><span class="mega-icon shrink-0">{% icon f.icon %}</span><span><span class="block font-semibold tracking-tight">{{ f.label }}</span><span class="block text-sm text-ink-2">{{ f.short }}</span></span></a></li>
         {% endfor %}

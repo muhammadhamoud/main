@@ -729,7 +729,7 @@ class DemoFiguresTests(TestCase):
         call_command('import_content', stdout=__import__('io').StringIO())
         html = self.client.get('/platform/insights/').content.decode()
         self.assertIn('Which nights can take a higher rate?', html)
-        self.assertIn('New: AI assistant', html)
+        self.assertIn('New: AI Agent', html)
         self.assertEqual(self.client.get('/ar/platform/insights/').status_code, 200)
         self.assertEqual(self.client.get('/blog/data-that-speaks/').status_code, 200)
         self.assertEqual(self.client.get('/ar/blog/data-that-speaks/').status_code, 200)
@@ -813,7 +813,7 @@ class AiPageTests(TestCase):
                 self.assertIn('How this was calculated', html)  # inside the English product picture
                 for key in ('pace', 'segments', 'focus'):
                     self.assertIn(f'id="panel-ai-{key}"', html)
-        self.assertContains(self.client.get('/ar/ai/'), 'المساعد الذكي')
+        self.assertContains(self.client.get('/ar/ai/'), 'وكيل الذكاء الاصطناعي')
 
     def test_ai_in_menus_sitemap_and_sitelinks_hint(self):
         home = self.client.get('/').content.decode()
@@ -835,3 +835,21 @@ class AiPageTests(TestCase):
         for ex, marker in (('pace', '2,140'), ('segments', 'Leisure transient'), ('focus', 'Raise rates')):
             with self.subTest(ex=ex):
                 self.assertIn(marker, render_to_string('visuals/ai_chat.html', {'ex': ex}))
+
+    def test_the_model_is_not_named_on_the_site(self):
+        """The site says "AI Agent" (the owner's decision, 2026-12-19). robots.txt still names AI crawlers such as ClaudeBot."""
+        from django.core.management import call_command
+        call_command('import_content', stdout=__import__('io').StringIO())
+        paths = ['/', '/ai/', '/platform/', '/platform/insights/', '/blog/new-ai-assistant-presentations-meetings/',
+                 '/blog/data-that-speaks/', '/llms.txt']
+        for prefix in ('', '/ar'):
+            for path in paths:
+                if prefix and path == '/llms.txt':
+                    continue
+                with self.subTest(path=prefix + path):
+                    resp = self.client.get(prefix + path)
+                    self.assertEqual(resp.status_code, 200)
+                    html = resp.content.decode()
+                    self.assertNotIn('Claude', html)
+                    self.assertNotIn('Anthropic', html)
+        self.assertContains(self.client.get('/ar/blog/new-ai-assistant-presentations-meetings/'), 'وكيل الذكاء الاصطناعي')

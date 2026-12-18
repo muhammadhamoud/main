@@ -115,7 +115,7 @@ FEATURES += [
                 (_('Tagged like the minutes'), _('The same segment, channel and account tags as the meeting minutes, so plans and actions line up.'))]},
 ]
 
-# /ai/: the AI assistant (django/bi apps/insights). Facts to keep in step with the portal: Claude reads data only through
+# /ai/: the AI Agent (django/bi apps/insights; the site does not name the model). Facts to keep in step with the portal: it reads data only through
 # five portal tools (performance, breakdown, on the books, recommendations, chart), never SQL; access is checked by the
 # portal on every call; only totals leave the server; daily question limit per user; answers arrive whole (no streaming);
 # data is loaded daily, not live. Recommendations are fixed rules, not AI.
@@ -128,21 +128,21 @@ AI = {
     'answer': [
         ('sparkle', _('The answer first'), _('A few sentences that say what happened, with the numbers in them.')),
         ('grid', _('Tables when they help'), _('Months, segments or properties side by side, against last year, budget or forecast.')),
-        ('chart', _('A chart from the same figures'), _('Claude can draw a bar or line chart under the answer. It uses only figures it has already read.')),
+        ('chart', _('A chart from the same figures'), _('The AI Agent can draw a bar or line chart under the answer. It uses only figures it has already read.')),
         ('eye', _('How this was calculated'), _('Each answer lists the data it read: which tool, which properties, which dates, and what came back.')),
         ('pulse', _('The next question'), _('The conversation keeps its context, so "and for February?" works.')),
         ('globe', _('English or Arabic'), _('Ask in Arabic and the answer comes back in Arabic.')),
     ],
     'steps': [
         (_('You ask'), _('In your own words, about one hotel, a cluster or every property you can open.')),
-        (_('Claude chooses the data'), _('It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own.')),
+        (_('The AI Agent chooses the data'), _('It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own.')),
         (_('The portal checks your access'), _('Each tool refuses a property outside your access before any query runs. A query stops after 20 seconds and returns at most 400 rows.')),
         (_('Only totals go to the model'), _('Room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.')),
         (_('The answer comes back with its working'), _('Usually within a minute: the answer, a table or chart when it helps, and the list of data it read.')),
     ],
     'why': [
         ('database', _('Same numbers as your dashboard'), _('The tools read the checked summaries behind your dashboard and reports, so an answer agrees with the report you open next.')),
-        ('lock', _('Access checked on every call'), _('The portal checks your properties each time Claude asks for data. Your conversations are visible to you only.')),
+        ('lock', _('Access checked on every call'), _('The portal checks your properties each time the AI Agent asks for data. Your conversations are visible to you only.')),
         ('bed', _('Hotel logic built in'), _('Same time last year is the same weekday 364 days earlier, as it stood then. Pickup, budget and the system forecast are part of the tools.')),
         ('sliders', _('Costs you can predict'), _('Each user has a daily question limit, and the cost of every answer is recorded.')),
     ],

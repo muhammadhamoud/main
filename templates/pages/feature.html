@@ -35,10 +35,10 @@
 <section class="section border-t border-line bg-paper-2/40">
   <div class="wrap grid items-center gap-14 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <p class="eyebrow reveal">{% translate "New: AI assistant" %}</p>
+      <p class="eyebrow reveal">{% translate "New: AI Agent" %}</p>
       <h2 class="h2 reveal mt-5">{% translate "Ask in your own words." %} <em>{% translate "Get the answer with the figures." %}</em></h2>
-      <p class="lead reveal mt-6">{% translate "The checks above are fixed rules, so you can always see why a finding appeared. When you have a question of your own, ask Claude. It reads the same data, and these findings too." %}</p>
-      <a href="{% url 'web:ai' %}" class="link-arrow reveal mt-8">{% translate "See the AI assistant answer" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+      <p class="lead reveal mt-6">{% translate "The checks above are fixed rules, so you can always see why a finding appeared. When you have a question of your own, ask the AI Agent. It reads the same data, and these findings too." %}</p>
+      <a href="{% url 'web:ai' %}" class="link-arrow reveal mt-8">{% translate "See the AI Agent answer" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
     <div class="reveal lg:col-span-7" style="--d:100ms"><template data-lazy-view>{% include 'visuals/ai_chat.html' with ex='focus' %}</template></div>
   </div>

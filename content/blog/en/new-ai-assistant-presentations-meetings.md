@@ -1,8 +1,8 @@
 ---
-title: New in ROInsight: an AI assistant, meeting decks, minutes and strategies
-seo_title: New: AI assistant, presentations and meeting minutes
+title: New in ROInsight: an AI Agent, meeting decks, minutes and strategies
+seo_title: New: AI Agent, presentations and meeting minutes
 slug: new-ai-assistant-presentations-meetings
-description: Ask Claude about your hotel figures, build the meeting deck in a few clicks, and follow every action from the minutes to done. What is new and how it works.
+description: Ask the AI Agent about your hotel figures, build the meeting deck in a few clicks, and follow every action from the minutes to done. What is new and how it works.
 category: product
 author: roinsight-team
 tags: product news, AI, presentations, meetings
@@ -15,13 +15,13 @@ Most revenue meetings follow the same loop. Someone pulls the numbers, someone b
 
 ## Ask your data in plain words
 
-The new AI assistant answers questions about your hotels. Type "How are the next 3 months pacing against same time last year?" and Claude, the AI model from Anthropic, reads your on-the-books figures, compares them with last year and replies in a few sentences, with a table and a chart when they help.
+The new AI Agent answers questions about your hotels. Type "How are the next 3 months pacing against same time last year?" and it reads your on-the-books figures, compares them with last year and replies in a few sentences, with a table and a chart when they help.
 
-Claude does not connect to your database. It can ask ROInsight for figures through five tools (performance, breakdowns, on the books, recommendations and charts), and ROInsight checks every request against the properties you may open before a query runs. Only totals go to the model: room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.
+The AI Agent does not connect to your database. It can ask ROInsight for figures through five tools (performance, breakdowns, on the books, recommendations and charts), and ROInsight checks every request against the properties you may open before a query runs. Only totals go to the model: room nights, revenue, rates and percentages. Guest names and reservation details stay on our servers.
 
 Every answer has a "How this was calculated" panel that lists the data it read, so you can check a number before you repeat it in a meeting. Ask in Arabic and the answer comes back in Arabic. A typical answer takes 10 to 60 seconds.
 
-[See the AI assistant answer three questions on sample data](/ai/).
+[See the AI Agent answer three questions on sample data](/ai/).
 
 ## The meeting deck, built from your figures
 

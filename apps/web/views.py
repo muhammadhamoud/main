@@ -76,7 +76,7 @@ def ai(request):
     return render_page(
         request, 'pages/ai.html',
         title=_('AI for hotels: ask your data, get answers with figures'),
-        description=_('Ask about your hotels in plain words. Claude reads your checked data through safe tools and answers '
+        description=_('Ask about your hotels in plain words. The AI Agent reads your checked data through safe tools and answers '
                       'with figures, tables and charts.'),
         faq_page='ai', crumbs=[(_('AI'), None)], ai=copy.AI,
         related=[f for f in copy.FEATURES if f['slug'] in ('insights', 'presentations', 'meetings', 'strategy')],

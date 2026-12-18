@@ -403,16 +403,16 @@ msgid "Our offices"
 msgstr "مكاتبنا"
 
 #: templates/pages/ai.html
-msgid "AI assistant"
-msgstr "المساعد الذكي"
+msgid "AI Agent"
+msgstr "وكيل الذكاء الاصطناعي"
 
 #: templates/pages/ai.html
 msgid "Ask your hotels a question. <em>Get the answer with the figures.</em>"
 msgstr "اسأل فنادقك سؤالًا. <em>واحصل على الإجابة بالأرقام.</em>"
 
 #: templates/pages/ai.html
-msgid "Type a question in your own words. Claude, the AI model from Anthropic, reads your hotel data through tools ROInsight controls, then answers with the numbers, a table or a chart, and shows the data it used."
-msgstr "اكتب سؤالك بكلماتك. يقرأ Claude، نموذج الذكاء الاصطناعي من Anthropic، بيانات فنادقك عبر أدوات يتحكم بها ROInsight، ثم يجيب بالأرقام أو بجدول أو برسم بياني، ويعرض البيانات التي استخدمها."
+msgid "Type a question in your own words. The AI Agent reads your hotel data through tools ROInsight controls, then answers with the numbers, a table or a chart, and shows the data it used."
+msgstr "اكتب سؤالك بكلماتك. يقرأ وكيل الذكاء الاصطناعي بيانات فنادقك عبر أدوات يتحكم بها ROInsight، ثم يجيب بالأرقام أو بجدول أو برسم بياني، ويعرض البيانات التي استخدمها."
 
 #: templates/pages/ai.html
 msgid "See it answer"
@@ -451,8 +451,8 @@ msgid "Behind the answer"
 msgstr "خلف الإجابة"
 
 #: templates/pages/ai.html
-msgid "Claude writes the answer."
-msgstr "Claude يكتب الإجابة."
+msgid "The AI Agent writes the answer."
+msgstr "وكيل الذكاء الاصطناعي يكتب الإجابة."
 
 #: templates/pages/ai.html
 msgid "ROInsight decides what it can read."
@@ -467,8 +467,8 @@ msgid "Why ROInsight"
 msgstr "لماذا ROInsight"
 
 #: templates/pages/ai.html
-msgid "An assistant that knows hotels"
-msgstr "مساعد يعرف الفنادق"
+msgid "An AI Agent that knows hotels"
+msgstr "وكيل ذكاء اصطناعي يعرف الفنادق"
 
 #: templates/pages/ai.html
 msgid "and knows its limits."
@@ -491,8 +491,8 @@ msgid "before anyone asks."
 msgstr "قبل أن يسأل أحد."
 
 #: templates/pages/ai.html
-msgid "After each property's daily load, these run on their own. Ask Claude what to focus on this week and it reads the same findings for you."
-msgstr "بعد التحميل اليومي لكل عقار، تعمل هذه المهام وحدها. اسأل Claude عمّا يجب التركيز عليه هذا الأسبوع، فيقرأ الملاحظات نفسها نيابةً عنك."
+msgid "After each property's daily load, these run on their own. Ask the AI Agent what to focus on this week and it reads the same findings for you."
+msgstr "بعد التحميل اليومي لكل عقار، تعمل هذه المهام وحدها. اسأل وكيل الذكاء الاصطناعي عمّا يجب التركيز عليه هذا الأسبوع، فيقرأ الملاحظات نفسها نيابةً عنك."
 
 #: templates/pages/ai.html
 msgid "See the 13 daily checks"
@@ -503,8 +503,8 @@ msgid "Who it helps"
 msgstr "لمن يفيد"
 
 #: templates/pages/ai.html
-msgid "The same assistant,"
-msgstr "المساعد نفسه،"
+msgid "The same AI Agent,"
+msgstr "وكيل الذكاء الاصطناعي نفسه،"
 
 #: templates/pages/ai.html
 msgid "a different question for each role."
@@ -711,8 +711,8 @@ msgid "You don't have to know where to look. Each question is checked against yo
 msgstr "لا تحتاج إلى أن تعرف أين تبحث. يُفحص كل سؤال على حجوزاتك ووتيرتها وشرائحك وميزانيتك. وعندما تكون الإجابة مهمة، تتحول إلى ملاحظة مع إجراء والأرقام التي تستند إليها. وعندما لا تكفي البيانات للتأكد، يبقى السؤال صامتًا."
 
 #: templates/pages/feature.html
-msgid "New: AI assistant"
-msgstr "جديد: المساعد الذكي"
+msgid "New: AI Agent"
+msgstr "جديد: وكيل الذكاء الاصطناعي"
 
 #: templates/pages/feature.html
 msgid "Ask in your own words."
@@ -723,12 +723,12 @@ msgid "Get the answer with the figures."
 msgstr "واحصل على الإجابة مع الأرقام."
 
 #: templates/pages/feature.html
-msgid "The checks above are fixed rules, so you can always see why a finding appeared. When you have a question of your own, ask Claude. It reads the same data, and these findings too."
-msgstr "الفحوص أعلاه قواعد ثابتة، لذا ترى دائمًا سبب ظهور كل ملاحظة. وإن كان لديك سؤال خاص بك، فاسأل Claude. فهو يقرأ البيانات نفسها، وهذه الملاحظات أيضًا."
+msgid "The checks above are fixed rules, so you can always see why a finding appeared. When you have a question of your own, ask the AI Agent. It reads the same data, and these findings too."
+msgstr "الفحوص أعلاه قواعد ثابتة، لذا ترى دائمًا سبب ظهور كل ملاحظة. وإن كان لديك سؤال خاص بك، فاسأل وكيل الذكاء الاصطناعي. فهو يقرأ البيانات نفسها، وهذه الملاحظات أيضًا."
 
 #: templates/pages/feature.html
-msgid "See the AI assistant answer"
-msgstr "شاهد المساعد الذكي يجيب"
+msgid "See the AI Agent answer"
+msgstr "شاهد وكيل الذكاء الاصطناعي يجيب"
 
 #: templates/pages/feature.html
 msgid "Report catalogue"
@@ -1003,8 +1003,8 @@ msgid "to the action."
 msgstr "إلى التنفيذ."
 
 #: templates/pages/home.html
-msgid "Ask Claude about your figures, put the answer in front of the team, then follow what the meeting decided until it is done."
-msgstr "اسأل Claude عن أرقامك، واعرض الإجابة على الفريق، ثم تابع ما قرره الاجتماع حتى يُنجَز."
+msgid "Ask the AI Agent about your figures, put the answer in front of the team, then follow what the meeting decided until it is done."
+msgstr "اسأل وكيل الذكاء الاصطناعي عن أرقامك، واعرض الإجابة على الفريق، ثم تابع ما قرره الاجتماع حتى يُنجَز."
 
 #: templates/pages/home.html
 msgid "Ask your data in plain words. Answers come with the figures."
@@ -1705,6 +1705,10 @@ msgstr "الرئيسية"
 #: templates/partials/header.html
 msgid "Main"
 msgstr "القائمة الرئيسية"
+
+#: templates/partials/header.html
+msgid "AI"
+msgstr "الذكاء الاصطناعي"
 
 #: templates/partials/header.html
 msgid "Resources"
@@ -3591,8 +3595,8 @@ msgid "A chart from the same figures"
 msgstr "رسم بياني من الأرقام نفسها"
 
 #: apps/web/copy.py
-msgid "Claude can draw a bar or line chart under the answer. It uses only figures it has already read."
-msgstr "يستطيع Claude رسم مخطط أعمدة أو خطي أسفل الإجابة، ولا يستخدم إلا أرقامًا قرأها بالفعل."
+msgid "The AI Agent can draw a bar or line chart under the answer. It uses only figures it has already read."
+msgstr "يستطيع وكيل الذكاء الاصطناعي رسم مخطط أعمدة أو خطي أسفل الإجابة، ولا يستخدم إلا أرقامًا قرأها بالفعل."
 
 #: apps/web/copy.py
 msgid "How this was calculated"
@@ -3627,8 +3631,8 @@ msgid "In your own words, about one hotel, a cluster or every property you can o
 msgstr "بكلماتك، عن فندق واحد أو مجموعة أو كل العقارات التي يمكنك فتحها."
 
 #: apps/web/copy.py
-msgid "Claude chooses the data"
-msgstr "Claude يختار البيانات"
+msgid "The AI Agent chooses the data"
+msgstr "وكيل الذكاء الاصطناعي يختار البيانات"
 
 #: apps/web/copy.py
 msgid "It picks from five portal tools: performance, breakdowns, on the books, recommendations and charts. It cannot write database queries of its own."
@@ -3671,8 +3675,8 @@ msgid "Access checked on every call"
 msgstr "التحقق من الصلاحيات عند كل طلب"
 
 #: apps/web/copy.py
-msgid "The portal checks your properties each time Claude asks for data. Your conversations are visible to you only."
-msgstr "تتحقق المنصة من عقاراتك في كل مرة يطلب فيها Claude بيانات. ومحادثاتك لا يراها أحد غيرك."
+msgid "The portal checks your properties each time the AI Agent asks for data. Your conversations are visible to you only."
+msgstr "تتحقق المنصة من عقاراتك في كل مرة يطلب فيها وكيل الذكاء الاصطناعي بيانات. ومحادثاتك لا يراها أحد غيرك."
 
 #: apps/web/copy.py
 msgid "Hotel logic built in"
@@ -4282,10 +4286,6 @@ msgstr "الوظائف المتاحة والطلبات المفتوحة."
 msgid "Questions about the platform or a partnership."
 msgstr "أسئلة عن المنصة أو الشراكة."
 
-#: apps/web/nav.py
-msgid "AI"
-msgstr "الذكاء الاصطناعي"
-
 #: apps/web/views.py
 msgid "%(report)s report for hotels: how to read it"
 msgstr "تقرير %(report)s للفنادق: كيف تقرؤه"
@@ -4327,8 +4327,8 @@ msgid "AI for hotels: ask your data, get answers with figures"
 msgstr "الذكاء الاصطناعي للفنادق: اسأل بياناتك واحصل على إجابات بالأرقام"
 
 #: apps/web/views.py
-msgid "Ask about your hotels in plain words. Claude reads your checked data through safe tools and answers with figures, tables and charts."
-msgstr "اسأل عن فنادقك بكلمات بسيطة. يقرأ Claude بياناتك المدققة عبر أدوات آمنة ويجيب بالأرقام والجداول والرسوم البيانية."
+msgid "Ask about your hotels in plain words. The AI Agent reads your checked data through safe tools and answers with figures, tables and charts."
+msgstr "اسأل عن فنادقك بكلمات بسيطة. يقرأ وكيل الذكاء الاصطناعي بياناتك المدققة عبر أدوات آمنة ويجيب بالأرقام والجداول والرسوم البيانية."
 
 #: apps/web/views.py
 msgid "143 hotel reports: revenue, pace, forecast and more"
