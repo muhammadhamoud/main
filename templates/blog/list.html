@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-<section class="border-b border-line">
-  <div class="wrap pb-12 pt-10 sm:pt-14">
+<section class="relative overflow-hidden border-b border-line">
+  <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
+  <div class="hero-glow opacity-80" aria-hidden="true"></div>
+  <div class="wrap relative pb-12 pt-10 sm:pt-14">
     {% include 'partials/crumbs.html' %}
     <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">

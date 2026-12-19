@@ -2,7 +2,8 @@
 {% load i18n site_tags %}
 {% block content %}
 <section class="relative overflow-hidden border-b border-line">
-  <div class="grid-bg pointer-events-none absolute inset-0 -top-24 opacity-70" aria-hidden="true"></div>
+  <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
+  <div class="hero-glow opacity-80" aria-hidden="true"></div>
   <div class="wrap relative pb-16 pt-10 sm:pt-14">
     {% include 'partials/crumbs.html' %}
     <p class="eyebrow eyebrow-pill reveal mt-10">{% if job.department_text %}{{ job.department_text }}{% else %}{% translate "Careers" %}{% endif %}</p>

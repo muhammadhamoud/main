@@ -172,7 +172,7 @@
     hero.addEventListener('pointermove', function (e) { var r = pc.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
     hero.addEventListener('pointerdown', function (e) {
-      if (still || e.target.closest('a,button')) return;
+      if (still || e.target.closest('a,button,input,textarea,select,label,summary')) return;
       var r = pc.getBoundingClientRect();
       for (var k = 0; k < 4; k++) dots.push(make(e.clientX - r.left, e.clientY - r.top));
       if (dots.length > 160) dots.splice(0, dots.length - 160);

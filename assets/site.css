@@ -301,6 +301,23 @@
     box-shadow: 0 -20px 80px var(--accent-glow), inset 0 30px 60px var(--accent-glow); animation: dawn 7s ease-in-out infinite; }
   .accent { color: var(--accent); }
 
+  /* ---- "night glow" on every page (2026-12-20). Scoped to <main>, so the navbar keeps its look. */
+  main .eyebrow:not(.eyebrow-sm) { @apply text-sm font-semibold normal-case tracking-normal; color: var(--accent); }
+  [dir="rtl"] main .eyebrow:not(.eyebrow-sm) { font-size: .9rem; }
+  main .dark-band .eyebrow:not(.eyebrow-sm) { color: var(--color-sky); }
+  main .eyebrow-pill { @apply rounded-none border-0 bg-transparent p-0 shadow-none; background: none; border: 0; box-shadow: none; }
+  main .eyebrow-pill::before { display: none; }
+  main .h1:not(.dark-band *) em, main .h2:not(.dark-band *) em, main .display:not(.dark-band *) em { background: none; color: inherit; -webkit-text-fill-color: currentColor; padding: 0; }
+  main .mega-icon { @apply rounded-xl; color: var(--accent); border: 1px solid var(--surface-border); --tw-ring-shadow: 0 0 #0000;
+    background: radial-gradient(circle at 30% 20%, var(--accent-glow-2), transparent 70%), var(--surface); box-shadow: 0 0 20px var(--accent-glow); }
+  main .btn-primary, .dark main .btn-primary { color: #fff; background: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+  main .btn-primary:hover, .dark main .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, #fff); }
+  main .btn-light { background: var(--surface); border: 1px solid var(--surface-border); --tw-ring-shadow: 0 0 #0000; backdrop-filter: blur(14px); }
+  main .btn-light:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  main .card-hover:hover, main a.card:hover, main .area-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: var(--highlight), 0 0 32px var(--accent-glow); }
+  main .card, main .area-card, main .area-block { backdrop-filter: blur(14px); }
+  main .link-arrow:not(.dark-band *) { color: var(--accent); }
+
   /* forms */
   .field label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .field input:not([type=checkbox]), .field select, .field textarea {
