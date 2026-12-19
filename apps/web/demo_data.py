@@ -138,17 +138,62 @@ def booking_insights():
 
 
 def forecast():
-    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-    # USD M per month
-    budget = [1.39, 1.47, 1.36, 1.14, 0.98, 0.79, 0.74, 0.76, 0.95, 1.20, 1.36, 1.52]
-    actual = [1.44, 1.52, 1.42, 1.12, 1.03, 0.82, 0.79, 0.82, 0.98, 1.28, None, None]
-    fcst = [None] * 9 + [1.28, 1.42, 1.61]
-    hi = 1.75
-    cols = []
-    for i, m in enumerate(months):
-        cols.append({'m': m, 'b': round(budget[i] / hi * 100), 'a': round(actual[i] / hi * 100) if actual[i] else None,
-                     'f': round(fcst[i] / hi * 100) if fcst[i] else None, 'd': i * 40})
-    return {'cols': cols}
+    """AI forecast picture: one hotel's occupancy every night, Jan 2025 to Dec 2027. Dots are actual nights up to
+    today (9 Dec 2026), the line and band are the forecast for the next 12 months, the dashed line is the trend.
+    Fictional and seeded, so the page is the same on every load; the side figures are worked out from these numbers."""
+    import datetime as dt
+    import math
+    import random
+    rnd = random.Random(2026)
+    first, today, last = dt.date(2025, 1, 1), dt.date(2026, 12, 9), dt.date(2027, 12, 31)
+    n = (last - first).days + 1
+    t0 = (today - first).days
+    week = [-4, -1, 1, 4, 8, 7, -7]                       # Mon..Sun lift, points of occupancy
+    events = {(12, 30): 9, (12, 31): 18, (1, 1): 8}      # New Year
+    for day in range(10, 15):
+        events[(2, day)] = 13                             # trade fair, second week of February
+    W, H, top = 600.0, 170.0, 10.0
+
+    def occ(i, noise=True):
+        d = first + dt.timedelta(days=i)
+        doy = d.timetuple().tm_yday
+        a = 2 * math.pi * (doy - 15) / 365.25
+        v = 66 + 3 * i / 365.25 + 12 * math.cos(a) + 4 * math.cos(2 * a) + week[d.weekday()] + events.get((d.month, d.day), 0)
+        if noise:
+            v += rnd.gauss(0, 3.2)
+        return max(25.0, min(99.0, v))
+
+    def x(i):
+        return round(i / (n - 1) * W, 1)
+
+    def y(v):
+        return round(H - v / 100 * (H - top), 1)
+
+    actual = [occ(i) for i in range(t0)]
+    fc = [occ(i, noise=False) for i in range(t0, n)]
+    dots = ''.join('M%s %sh0' % (x(i), y(v)) for i, v in enumerate(actual))
+    line = 'M' + ' L'.join('%s %s' % (x(t0 + k), y(v)) for k, v in enumerate(fc))   # every night: the weekly pattern shows
+    smooth = [sum(fc[max(0, k - 3):k + 4]) / len(fc[max(0, k - 3):k + 4]) for k in range(len(fc))]  # 7-night average for the range
+    step = list(range(0, len(fc), 4)) + [len(fc) - 1]
+    width = [9 + 5 * k / len(fc) for k in range(len(fc))]                    # the range widens further out
+    upper = ['%s %s' % (x(t0 + k), y(min(100, smooth[k] + width[k]))) for k in step]
+    lower = ['%s %s' % (x(t0 + k), y(max(0, smooth[k] - width[k]))) for k in reversed(step)]
+    band = 'M' + ' L'.join(upper + lower) + ' Z'
+    trend = 'M0 %s L%s %s' % (y(66 + 0), W, y(66 + 3 * (n - 1) / 365.25 + 0))
+    event_x = [x((dt.date(yr, mo, dd) - first).days) for yr in (2025, 2026, 2027) for mo, dd in ((2, 12), (12, 31))]
+    ticks = [(round((dt.date(yr, mo, 1) - first).days / (n - 1) * 100, 2), '%s %s' % (dt.date(yr, mo, 1).strftime('%b'), yr))
+             for yr in (2025, 2026, 2027) for mo in (1, 7)]
+    by_day = [[] for _ in range(7)]
+    for i, v in enumerate(actual):
+        by_day[(first + dt.timedelta(days=i)).weekday()].append(v)
+    avg = [sum(b) / len(b) for b in by_day]
+    names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    lo, hi = min(avg), max(avg)
+    days = [{'d': names[k], 'v': round(v), 'h': round(30 + 70 * (v - lo) / (hi - lo)), 'top': v == hi, 'dl': k * 60} for k, v in enumerate(avg)]
+    grid = [('%d%%' % g, round(y(g) / H * 100, 1)) for g in (25, 50, 75, 100)]
+    return {'grid': grid, 'dots': dots, 'line': line, 'band': band, 'trend': trend, 'events': event_x, 'ticks': ticks,
+            'today': round(t0 / (n - 1) * 100, 2), 'days': days, 'busiest': names[avg.index(hi)],
+            'weekend_lift': round(hi - lo)}
 
 
 def mappings():
