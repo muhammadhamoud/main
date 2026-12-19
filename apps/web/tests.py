@@ -4,7 +4,7 @@ from unittest import mock
 from django.contrib.auth import get_user_model
 from django.core import mail, signing
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import TestCase, TransactionTestCase, override_settings
 from django.utils import timezone
 
 from apps.blog.content import import_post
@@ -190,10 +190,36 @@ class LeadTests(TestCase):
         self.assertEqual(Lead.objects.count(), 2)
 
     def test_mail_failure_keeps_the_lead(self):
-        with mock.patch('apps.leads.views.send_mail', side_effect=OSError('smtp down')):
+        with mock.patch('apps.leads.notify.send_mail', side_effect=OSError('smtp down')):
             r = self.client.post('/demo/', self._data())
         self.assertEqual(r.status_code, 302)
-        self.assertEqual(Lead.objects.count(), 1)
+        lead = Lead.objects.get()
+        self.assertIsNone(lead.notified_at)
+        self.assertIn('OSError: smtp down', lead.notify_error)
+
+    def test_mail_result_recorded_and_resent(self):
+        from io import StringIO
+        from datetime import timedelta
+        from django.core.management import call_command
+        self.client.post('/demo/', self._data())
+        lead = Lead.objects.get()
+        self.assertIsNotNone(lead.notified_at)
+        self.assertEqual(lead.notify_error, '')
+        # a lead whose thread never sent: the command sends it once, and only once
+        Lead.objects.update(notified_at=None, created_at=timezone.now() - timedelta(minutes=5))
+        mail.outbox.clear()
+        out = StringIO()
+        call_command('send_lead_mails', stdout=out)
+        self.assertIn('1 sent, 0 failed.', out.getvalue())
+        self.assertEqual(len(mail.outbox), 1)
+        call_command('send_lead_mails', stdout=StringIO())
+        self.assertEqual(len(mail.outbox), 1)
+        # admin action
+        self.client.force_login(get_user_model().objects.create_superuser('boss', 'boss@example.com', 'x'))
+        from django.conf import settings
+        r = self.client.post(f'/{settings.ADMIN_PATH}leads/lead/', {'action': 'send_mail_again', '_selected_action': [lead.pk]}, follow=True)
+        self.assertContains(r, '1 e-mail(s) sent.')
+        self.assertEqual(len(mail.outbox), 2)
 
 
 class NewPagesTests(TestCase):
@@ -624,20 +650,6 @@ class TurnstileTests(TestCase):
             r = self._post(**{'cf-turnstile-response': 't'}, email='other@example.com')
         self.assertContains(r, 'We could not confirm that you are a person.')
 
-    @override_settings(LEADS_MAIL_IN_BACKGROUND=True, LEADS_NOTIFY=['sales@example.com'],
-                       TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
-    def test_mail_sent_in_background_thread(self):
-        import threading
-        from apps.leads import background
-        threads, real_run = [], background.run
-        with mock.patch('apps.leads.views.background.run', side_effect=lambda *a, **k: threads.append(real_run(*a, **k))):
-            self._post()
-        self.assertEqual(Lead.objects.count(), 1)   # saved in the request
-        self.assertIsInstance(threads[0], threading.Thread)
-        threads[0].join(5)
-        self.assertEqual(len(mail.outbox), 1)
-        self.assertIn('Contact message from Rana', mail.outbox[0].body)
-
     @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret')
     def test_demo_and_careers_forms_protected(self):
         self.assertIn('data-turnstile-action="demo"', self.client.get('/demo/').content.decode())
@@ -904,3 +916,31 @@ class AdminListTests(TestCase):
         self.client.force_login(get_user_model().objects.create_superuser('boss', 'boss@example.com', 'x'))
         for url in ('leads/lead/', 'careers/application/', 'blog/post/'):
             self.assertEqual(self.client.get(f'/{settings.ADMIN_PATH}{url}').status_code, 200, url)
+
+
+@override_settings(LEADS_MAIL_IN_BACKGROUND=True, LEADS_NOTIFY=['sales@example.com'],
+                   TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
+class BackgroundMailTests(TransactionTestCase):
+    """Real commits, as on the server: the thread sends the e-mail and records the result on the lead."""
+    def test_mail_sent_in_background_thread(self):
+        import threading
+        from apps.leads import background
+        cache.clear()
+        threads, real_run = [], background.run
+        data = {'name': 'Rana', 'email': 'rana@example.com', 'message': 'Hello', 'consent': 'on', 'website': '',
+                'stamp': signing.dumps(int(time.time()) - 10, salt='leads.form')}
+        with mock.patch('apps.leads.notify.background.run', side_effect=lambda *a, **k: threads.append(real_run(*a, **k))):
+            self.client.post('/contact/', data)
+        self.assertEqual(Lead.objects.count(), 1)   # saved in the request
+        self.assertIsInstance(threads[0], threading.Thread)
+        threads[0].join(5)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('Contact message from Rana', mail.outbox[0].body)
+        self.assertIsNotNone(Lead.objects.get().notified_at)
+
+    def test_no_thread_allowed_sends_in_the_request(self):
+        from apps.leads import background
+        done = []
+        with mock.patch('apps.leads.background.threading.Thread.start', side_effect=RuntimeError("can't start new thread")):
+            self.assertIsNone(background.run('x', done.append, 1))
+        self.assertEqual(done, [1])

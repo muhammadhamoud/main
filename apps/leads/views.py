@@ -4,17 +4,16 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.core.cache import cache
-from django.core.mail import send_mail
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
-from apps.web.models import Office, SiteSettings
+from apps.web.models import Office
 from apps.web.views import render_page
 
-from . import background, turnstile
+from . import notify, turnstile
 from .forms import ContactForm, DemoForm
 from .models import Lead
 
@@ -55,30 +54,6 @@ def _over_limit(ip):
     return False
 
 
-def _notify(lead):
-    s = SiteSettings.load()
-    to = list(dict.fromkeys([*settings.LEADS_NOTIFY, s.sales_email]))
-    lines = [f'{lead.get_kind_display()} from {lead.name} <{lead.email}>', '']
-    for label, value in (('Company', lead.company), ('Job title', lead.job_title), ('Phone', lead.phone),
-                         ('Country', lead.country), ('Hotels', lead.property_count), ('Rooms', lead.room_count), ('PMS', lead.pms),
-                         ('Language', lead.language), ('Page', lead.source_page), ('Campaign', lead.utm_campaign)):
-        if value:
-            lines.append(f'{label}: {value}')
-    if lead.message:
-        lines += ['', lead.message]
-    lines += ['', f'{settings.SITE_URL}/{settings.ADMIN_PATH}leads/lead/{lead.pk}/change/']
-    # the lead is saved; the e-mail goes in the background, and a mail problem is logged, never shown to the visitor
-    background.run(f'lead-{lead.pk}-mail', _send, lead.pk, f'[ROInsight] {lead.get_kind_display()}: {lead.company or lead.name}',
-                   '\n'.join(lines), [a for a in to if a])
-
-
-def _send(lead_pk, subject, body, to):
-    try:
-        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, to, fail_silently=False)
-    except Exception:
-        log.exception('Lead %s saved but the notification e-mail failed', lead_pk)
-
-
 def _handle(request, form_class, kind, template, title, description, faq_page=None, crumb=None, **extra):
     if request.method == 'POST':
         form = form_class(request.POST)
@@ -105,7 +80,7 @@ def _handle(request, form_class, kind, template, title, description, faq_page=No
             for key in ('utm_source', 'utm_medium', 'utm_campaign'):
                 setattr(lead, key, request.POST.get(key, '')[:120])
             lead.save()
-            _notify(lead)
+            notify.send(lead)
             return redirect(reverse('leads:thanks') + ('?kind=demo' if kind == Lead.DEMO else ''))
     else:
         form = form_class()

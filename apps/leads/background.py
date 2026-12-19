@@ -31,5 +31,10 @@ def run(name, fn, *args, **kwargs):
             log.exception('Job %s failed', name)
         return None
     thread = threading.Thread(target=job, name=f'roinsight-{name}', daemon=False)
-    thread.start()
+    try:
+        thread.start()
+    except RuntimeError:   # shared hosting can refuse a new thread (process limit): do the job now instead
+        log.warning('Could not start a thread for %s; running it in the request', name)
+        job()
+        return None
     return thread

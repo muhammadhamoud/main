@@ -1,47 +1,20 @@
 import logging
 import os
 
-from django.conf import settings
-from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
-from apps.leads import background, turnstile
+from apps.leads import notify, turnstile
 from apps.leads.views import already_saved, robot_error, _ip, _over_limit
-from apps.web.models import SiteSettings
 from apps.web.views import render_page
 
 from .forms import ApplicationForm
 from .models import Application, JobOpening
 
 log = logging.getLogger(__name__)
-
-
-def _notify(app):
-    """A short notice to the hiring inbox. The résumé is not attached: it stays on the server, behind the admin."""
-    s = SiteSettings.load()
-    lines = [f'{app.job_title or "Open application"}: {app.name} <{app.email}>', '']
-    for label, value in (('Phone', app.phone), ('Based in', app.location), ('LinkedIn', app.linkedin_url),
-                         ('Language', app.language)):
-        if value:
-            lines.append(f'{label}: {value}')
-    if app.message:
-        lines += ['', app.message]
-    lines += ['', f'{settings.SITE_URL}/{settings.ADMIN_PATH}careers/application/{app.pk}/change/']
-    # the application is saved; the e-mail goes in the background and a mail problem is only logged
-    background.run(f'application-{app.pk}-mail', _send, app.pk,
-                   f'[ROInsight careers] {app.job_title or "Open application"}: {app.name}', '\n'.join(lines),
-                   [s.careers_email or s.contact_email])
-
-
-def _send(app_pk, subject, body, to):
-    try:
-        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [a for a in to if a], fail_silently=False)
-    except Exception:
-        log.exception('Application %s saved but the notification e-mail failed', app_pk)
 
 
 def _apply(request, job):
@@ -69,7 +42,7 @@ def _apply(request, job):
         app.ip_address = ip
         app.user_agent = request.META.get('HTTP_USER_AGENT', '')[:300]
         app.save()
-        _notify(app)
+        notify.send(app)
         return form, redirect(reverse('careers:thanks'))
     return form, None
 

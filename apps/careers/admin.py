@@ -7,6 +7,8 @@ from django.utils.html import format_html
 
 from apps.web.admin import LanguageFieldsetsAdmin
 
+from apps.leads.admin import resend
+
 from .models import Application, JobOpening
 
 
@@ -34,22 +36,32 @@ class JobOpeningAdmin(LanguageFieldsetsAdmin):
 
 @admin.register(Application)
 class ApplicationAdmin(admin.ModelAdmin):
-    list_display = ['created_at', 'name', 'job_title', 'status', 'email', 'location', 'language']
+    list_display = ['created_at', 'name', 'job_title', 'status', 'email', 'location', 'language', 'emailed']
+    actions = ['send_mail_again']
     list_filter = ['status', 'job', 'language', 'created_at']
     list_editable = ['status']
     search_fields = ['name', 'email', 'job_title', 'message', 'notes']
     # no date_hierarchy: on MySQL without time zone tables (cPanel) it needs CONVERT_TZ and the list fails with a 500
     readonly_fields = ['job', 'job_title', 'name', 'email', 'phone', 'location', 'linkedin_url', 'message', 'resume_link',
-                       'consent', 'language', 'ip_address', 'user_agent', 'created_at', 'updated_at']
+                       'consent', 'language', 'ip_address', 'user_agent', 'created_at', 'updated_at', 'notified_at', 'notify_error']
     fieldsets = [
         ('Follow-up', {'fields': ['status', 'notes']}),
         ('Application', {'fields': ['job', 'job_title', 'name', 'email', 'phone', 'location', 'linkedin_url', 'message',
                                     'resume_link', 'consent']}),
+        ('Notification e-mail', {'fields': ['notified_at', 'notify_error']}),
         ('Where it came from', {'classes': ['collapse'], 'fields': ['language', 'ip_address', 'user_agent', 'created_at', 'updated_at']}),
     ]
 
     def has_add_permission(self, request):
         return False
+
+    @admin.display(description='E-mailed', boolean=True, ordering='notified_at')
+    def emailed(self, obj):
+        return obj.notified_at is not None
+
+    @admin.action(description='Send the notification e-mail again')
+    def send_mail_again(self, request, queryset):
+        resend(self, request, queryset)
 
     @admin.display(description='Résumé')
     def resume_link(self, obj):

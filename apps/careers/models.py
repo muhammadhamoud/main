@@ -123,6 +123,8 @@ class Application(models.Model):
     ip_address = models.GenericIPAddressField(null=True, blank=True)
     user_agent = models.CharField(max_length=300, blank=True)
     notes = models.TextField(blank=True, help_text='Internal notes (never shown to the applicant).')
+    notified_at = models.DateTimeField('E-mailed at', null=True, blank=True, help_text='When the notification e-mail was accepted by the mail server.')
+    notify_error = models.CharField('E-mail error', max_length=300, blank=True, help_text='Why the last notification e-mail failed.')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
