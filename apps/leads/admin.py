@@ -17,7 +17,7 @@ class LeadAdmin(admin.ModelAdmin):
     list_filter = ['status', 'kind', 'property_count', 'language', 'created_at']
     list_editable = ['status']
     search_fields = ['name', 'email', 'company', 'message', 'notes']
-    date_hierarchy = 'created_at'
+    # no date_hierarchy: on MySQL without time zone tables (cPanel) it needs CONVERT_TZ and the list fails with a 500
     actions = ['export_csv', 'mark_contacted', 'mark_spam']
     readonly_fields = ['kind', 'name', 'email', 'company', 'job_title', 'phone', 'country', 'property_count', 'room_count',
                        'pms', 'message', 'consent', 'language', 'source_page', 'referrer', 'utm_source',

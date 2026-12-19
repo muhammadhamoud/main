@@ -32,10 +32,10 @@ class MarkdownUploadForm(forms.Form):
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
     list_display = ['title', 'language', 'status_badge', 'published_at', 'category', 'featured', 'reading_time', 'open']
-    list_filter = ['status', 'language', 'category', 'featured']
+    list_filter = ['status', 'language', 'category', 'featured', 'published_at']
     search_fields = ['title', 'description', 'body', 'tags']
     prepopulated_fields = {'slug': ['title']}
-    date_hierarchy = 'published_at'
+    # no date_hierarchy: on MySQL without time zone tables (cPanel) it needs CONVERT_TZ and the list fails with a 500
     actions = ['publish', 'unpublish']
     readonly_fields = ['source_path', 'updated_at']
     change_list_template = 'admin/blog/post/change_list.html'

@@ -891,3 +891,16 @@ class AiPageTests(TestCase):
                     self.assertNotIn('Claude', html)
                     self.assertNotIn('Anthropic', html)
         self.assertContains(self.client.get('/ar/blog/new-ai-assistant-presentations-meetings/'), 'وكيل الذكاء الاصطناعي')
+
+
+class AdminListTests(TestCase):
+    def test_no_date_hierarchy_and_lists_open(self):
+        """date_hierarchy needs MySQL time zone tables, which cPanel doesn't have: the list then fails with a 500."""
+        from django.conf import settings
+        from django.contrib import admin
+        for model, model_admin in admin.site._registry.items():
+            self.assertIsNone(model_admin.date_hierarchy, f'{model.__name__}Admin uses date_hierarchy')
+        Lead.objects.create(name='Rana', email='rana@example.com')
+        self.client.force_login(get_user_model().objects.create_superuser('boss', 'boss@example.com', 'x'))
+        for url in ('leads/lead/', 'careers/application/', 'blog/post/'):
+            self.assertEqual(self.client.get(f'/{settings.ADMIN_PATH}{url}').status_code, 200, url)

@@ -38,7 +38,7 @@ class ApplicationAdmin(admin.ModelAdmin):
     list_filter = ['status', 'job', 'language', 'created_at']
     list_editable = ['status']
     search_fields = ['name', 'email', 'job_title', 'message', 'notes']
-    date_hierarchy = 'created_at'
+    # no date_hierarchy: on MySQL without time zone tables (cPanel) it needs CONVERT_TZ and the list fails with a 500
     readonly_fields = ['job', 'job_title', 'name', 'email', 'phone', 'location', 'linkedin_url', 'message', 'resume_link',
                        'consent', 'language', 'ip_address', 'user_agent', 'created_at', 'updated_at']
     fieldsets = [
