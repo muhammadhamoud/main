@@ -121,14 +121,20 @@ def mix():
     return {'segments': segments, 'sources': sources}
 
 
-def detail():
-    rows = [('48213…', 'A. K.', '12 Dec', 3, 'DLXK', 'BAR', 'Transient retail', '657'),
-            ('48219…', 'M. R.', '12 Dec', 1, 'STDQ', 'CORP', 'Corporate', '188'),
-            ('48230…', 'S. H.', '13 Dec', 5, 'SUIT', 'PKG', 'Package', '1,860'),
-            ('48244…', 'L. D.', '13 Dec', 2, 'DLXK', 'WHL', 'Wholesale', '304'),
-            ('48251…', 'J. P.', '14 Dec', 4, 'STDT', 'GRP', 'Group', '624'),
-            ('48266…', 'N. A.', '14 Dec', 2, 'DLXK', 'BAR', 'Transient retail', '436')]
-    return {'rows': rows}
+def booking_insights():
+    """How each segment books, as totals: no single reservation, guest or confirmation number is ever shown."""
+    rows = [('Transient retail', 'Direct web', 2140, 2.4, 21, 212),
+            ('Corporate', 'GDS', 1180, 1.8, 9, 188),
+            ('Wholesale', 'Wholesale', 980, 5.2, 68, 151),
+            ('Group', 'Phone & e-mail', 860, 3.0, 94, 171),
+            ('Package', 'Direct web', 620, 4.1, 46, 264),
+            ('Leisure OTA', 'OTA', 450, 2.2, 14, 205)]
+    total = sum(r[2] for r in rows)
+    top = max(r[2] for r in rows)
+    return {'rows': [{'segment': seg, 'channel': ch, 'nights': f'{n:,}', 'share': round(n / total * 100), 'bar': round(n / top * 100),
+                      'los': f'{los:.1f}', 'lead': lead, 'adr': adr, 'revenue': f'{n * adr / 1000:,.1f}k'}
+                     for seg, ch, n, los, lead, adr in rows],
+            'nights': f'{total:,}'}
 
 
 def forecast():
@@ -320,7 +326,7 @@ def strategies():
     return {'cards': cards}
 
 
-ALL = {'dashboard': dashboard, 'stay': stay, 'booking': booking, 'mix': mix, 'detail': detail, 'forecast': forecast,
+ALL = {'dashboard': dashboard, 'stay': stay, 'booking': booking, 'mix': mix, 'booking_insights': booking_insights, 'forecast': forecast,
        'mappings': mappings, 'data': data_health, 'access': access, 'insights': insights, 'ai_chat': ai_chat,
        'ai_pace': lambda: ai_chat()['pace'], 'ai_segments': lambda: ai_chat()['segments'],
        'ai_focus': lambda: ai_chat()['focus'], 'ai_forecast': lambda: ai_chat()['forecast'],

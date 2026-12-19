@@ -944,3 +944,13 @@ class BackgroundMailTests(TransactionTestCase):
         with mock.patch('apps.leads.background.threading.Thread.start', side_effect=RuntimeError("can't start new thread")):
             self.assertIsNone(background.run('x', done.append, 1))
         self.assertEqual(done, [1])
+
+
+class NoGuestDetailTests(TestCase):
+    def test_reports_show_booking_insights_not_reservations(self):
+        """The site never shows single reservations: no confirmation numbers or guest names, only totals."""
+        for lang in ('', '/ar'):
+            html = self.client.get(f'{lang}/reports/').content.decode()
+            self.assertIn('Booking Insights', html)
+            for words in ('Reservation Detail', '<th>Conf.</th>', '<th>Guest</th>', '48213'):
+                self.assertNotIn(words, html)

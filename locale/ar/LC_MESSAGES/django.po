@@ -3275,12 +3275,12 @@ msgid "Segments, rate codes, sources and markets on standard codes, so every hot
 msgstr "الشرائح ورموز الأسعار والمصادر والأسواق على رموز موحّدة، ليُقرأ كل فندق بالطريقة نفسها."
 
 #: apps/web/copy.py
-msgid "Reservation detail"
-msgstr "تفاصيل الحجوزات"
+msgid "Booking insights"
+msgstr "رؤى الحجوزات"
 
 #: apps/web/copy.py
-msgid "The reservations behind any figure, with dates, room, rate, segment and revenue."
-msgstr "الحجوزات وراء أي رقم، مع التواريخ والغرفة والسعر والشريحة والإيرادات."
+msgid "How each segment and channel books: room nights, length of stay, lead time, ADR and revenue. Totals only, never single guests."
+msgstr "كيف يحجز كل قطاع وكل قناة: الليالي الفندقية، ومدة الإقامة، والمدة المسبقة للحجز، ومتوسط السعر اليومي، والإيرادات. إجماليات فقط، ولا تظهر بيانات أي ضيف."
 
 #: apps/web/copy.py
 msgid "Hotels"
@@ -3867,16 +3867,12 @@ msgid "What does each rate code really earn?"
 msgstr "ما الذي يحققه كل رمز سعر فعلًا؟"
 
 #: apps/web/copy.py
-msgid "Which bookings make up this number?"
-msgstr "ما الحجوزات التي يتكوّن منها هذا الرقم؟"
+msgid "Which segment books furthest ahead?"
+msgstr "أي قطاع يحجز قبل غيره بأطول مدة؟"
 
 #: apps/web/copy.py
-msgid "What is arriving this week?"
-msgstr "من يصل هذا الأسبوع؟"
-
-#: apps/web/copy.py
-msgid "Which groups are on the books?"
-msgstr "ما المجموعات المحجوزة؟"
+msgid "Which channel brings the best rate?"
+msgstr "أي قناة تأتي بأفضل سعر؟"
 
 #: apps/web/copy.py
 msgid "A dashboard ready before your first meeting"

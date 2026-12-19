@@ -207,9 +207,9 @@ REPORTS = [
     {'id': 'mix', 'visual': 'mix', 'title': _('Mix & sources'),
      'text': _('Segments, rate codes, sources and markets on standard codes, so every hotel is read the same way.'),
      'questions': [_('Which segments drive ADR?'), _('Is wholesale crowding out direct?'), _('What does each rate code really earn?')]},
-    {'id': 'detail', 'visual': 'detail', 'title': _('Reservation detail'),
-     'text': _('The reservations behind any figure, with dates, room, rate, segment and revenue.'),
-     'questions': [_('Which bookings make up this number?'), _('What is arriving this week?'), _('Which groups are on the books?')]},
+    {'id': 'booking-insights', 'visual': 'booking_insights', 'title': _('Booking insights'),
+     'text': _('How each segment and channel books: room nights, length of stay, lead time, ADR and revenue. Totals only, never single guests.'),
+     'questions': [_('Which segment books furthest ahead?'), _('Are stays getting shorter?'), _('Which channel brings the best rate?')]},
 ]
 
 SOLUTIONS = [

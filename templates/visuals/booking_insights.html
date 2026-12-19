@@ -1,0 +1,15 @@
+{% load site_tags %}{% demo 'booking_insights' as d %}
+{# Booking insights, drawn in HTML: totals by segment and channel. Never single reservations, guest names or confirmation numbers. Fictional figures. #}
+<div class="frame" dir="ltr" lang="en" role="img" aria-label="Booking insights report: room nights, length of stay, lead time, ADR and revenue by segment and channel (sample data)">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="font-semibold">Booking Insights</span><span class="frame-url">BI report · stays in December</span></div>
+  <div class="frame-body">
+    <div class="mb-2 flex flex-wrap gap-1.5 text-[10px]"><span class="ui-pill bg-brand-700 text-white">Marina Bay Hotel</span><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">By segment</span><span class="ui-pill bg-white ring-1 ring-[rgb(1_40_75/.1)]">{{ d.nights }} room nights</span></div>
+    <div class="ui-card overflow-x-auto">
+      <table class="ui-table min-w-[460px]">
+        <thead><tr><th>Segment</th><th>Main channel</th><th>Room nights</th><th class="text-right">Avg stay</th><th class="text-right">Lead time</th><th class="text-right">ADR</th><th class="text-right">Revenue</th></tr></thead>
+        <tbody>{% for r in d.rows %}<tr class="pv-in" style="--d:{{ forloop.counter0 }}20ms"><td class="font-semibold">{{ r.segment }}</td><td><span class="ui-pill bg-brand-50 text-brand-800">{{ r.channel }}</span></td><td><div class="flex items-center gap-2"><span class="w-10 text-right font-mono">{{ r.nights }}</span><span class="h-1.5 w-16 overflow-hidden rounded-full bg-brand-50"><span class="pv-growx block h-full rounded-full bg-brand-700" style="width:{{ r.bar }}%;--d:{{ forloop.counter0 }}40ms"></span></span><span class="text-ink-3">{{ r.share }}%</span></div></td><td class="text-right font-mono">{{ r.los }} n</td><td class="text-right font-mono">{{ r.lead }} d</td><td class="text-right font-mono">{{ r.adr }}</td><td class="text-right font-semibold">{{ r.revenue }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-[10px] text-ink-3">Totals by segment and channel. No guest names or confirmation numbers.</p>
+  </div>
+</div>
