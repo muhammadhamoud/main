@@ -13,6 +13,6 @@
   <div class="mt-auto flex items-center justify-between gap-3 pt-6">
     {% if a.source %}<span class="source-chip source-extra" title="{% translate 'Also needs a feed from another system' %}">PMS + {{ a.source }}</span>
     {% else %}<span class="source-chip source-pms">{% translate "From your PMS data" %}</span>{% endif %}
-    <a href="{% url 'web:report_area' a.slug %}" class="link-arrow min-h-6 text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+    <a href="{% url 'web:report_area' a.slug %}" class="link-arrow min-h-6 shrink-0 whitespace-nowrap text-sm" aria-label="{% translate 'See all reports' %}: {{ a.name }}">{% translate "See all" %} {% icon 'arrow' 'h-4 w-4' %}</a>
   </div>
 </article>

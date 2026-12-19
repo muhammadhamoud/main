@@ -337,9 +337,9 @@
   .area-card::before { content: ""; @apply absolute inset-x-6 top-0 h-[3px] rounded-b-full; background: var(--tone); }
   .area-card:hover { transform: translateY(-3px); box-shadow: var(--highlight), var(--shadow-card-hover); }
   .area-icon { @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl; background: var(--soft); color: var(--tone); }
-  .source-chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[.75rem] font-semibold; }
+  .source-chip { @apply inline-flex min-w-0 items-center gap-1 truncate whitespace-nowrap rounded-full px-2.5 py-1 text-[.75rem] font-semibold; }
   .source-pms { @apply bg-brand-50 text-brand-800; }
-  .source-extra { @apply border border-dashed border-brand-400 bg-transparent text-brand-800 dark:border-brand-300; }
+  .source-extra { @apply bg-brand-50 text-brand-800; }   /* same look as the PMS chip (owner, 2026-12-20); the text says which extra feed */
   .area-block { @apply rounded-2xl transition; background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--highlight); scroll-margin-top: 6rem; }
   .area-block[open] { box-shadow: var(--highlight), var(--shadow-card); }
   .area-block > summary { @apply flex cursor-pointer list-none items-start gap-4 p-5 sm:p-6; }
