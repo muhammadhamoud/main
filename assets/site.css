@@ -61,6 +61,9 @@
   --shadow-card-hover: 0 1px 2px rgb(16 42 52 / .05), 0 22px 44px -22px rgb(16 42 52 / .4);
   --highlight: inset 0 1px 0 rgb(255 255 255 / .9);
   --header-bg: rgb(244 248 251 / .78);
+  --accent: #01579B;                             /* home "night glow": buttons, icons, particles */
+  --accent-glow: rgb(30 136 229 / .20);
+  --accent-glow-2: rgb(64 196 255 / .16);
   --grad-head: linear-gradient(100deg, #013F72 0%, #01579B 32%, #0277BD 64%, #1E9BD7 100%);
   --grad-band: radial-gradient(60rem 26rem at 90% -20%, rgb(129 212 250 / .22), transparent 60%),
                linear-gradient(120deg, #011E36 0%, #013F72 55%, #01579B 100%);
@@ -90,6 +93,9 @@
   --shadow-card-hover: 0 26px 50px -24px rgb(0 0 0 / .95);
   --highlight: inset 0 1px 0 rgb(255 255 255 / .05);
   --header-bg: rgb(6 19 30 / .74);
+  --accent: #3EA6FF;
+  --accent-glow: rgb(30 136 229 / .5);
+  --accent-glow-2: rgb(64 196 255 / .28);
   --grad-head: linear-gradient(100deg, #CBE8FB 0%, #81D4FA 50%, #4FB3EE 100%);   /* blue only */
   --grad-band: radial-gradient(60rem 26rem at 90% -20%, rgb(129 212 250 / .12), transparent 60%),
                linear-gradient(120deg, #030C14 0%, #06192A 55%, #0A2A45 100%);
@@ -167,10 +173,8 @@
   [dir="rtl"] .h2 { @apply text-[2rem] sm:text-4xl lg:text-[2.9rem]; }
   .h3 { @apply text-lg font-semibold tracking-tight text-ink; }
   .lead { @apply text-lg leading-relaxed text-ink-2 sm:text-xl; }
-  /* section label: a soft chip tinted from its own text colour, so it works on light, dark and blue bands */
-  /* section label: plain text with a short rule. Page heroes add .eyebrow-pill for the soft chip. */
+  /* section label: plain text, no rule in front (the user asked for no dashes). Page heroes add .eyebrow-pill for the soft chip. */
   .eyebrow { @apply inline-flex w-fit items-center gap-2.5 text-[.75rem] font-semibold uppercase tracking-[.16em] text-brand-700; }
-  .eyebrow::before { content: ""; @apply h-px w-5 shrink-0 bg-current opacity-60; }
   [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .85rem; }
   .eyebrow-pill { @apply gap-2 rounded-full py-1 ps-2.5 pe-3 tracking-[.14em];
     background: linear-gradient(135deg, color-mix(in srgb, currentColor 12%, transparent), color-mix(in srgb, #81D4FA 14%, transparent));
@@ -179,7 +183,6 @@
   .eyebrow-pill::before { @apply size-1.5 rounded-full opacity-100; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
   .dark .eyebrow-pill { box-shadow: 0 6px 16px -10px color-mix(in srgb, currentColor 60%, transparent); }
   .eyebrow-sm { @apply gap-1.5 text-[.75rem] tracking-[.12em]; }
-  .eyebrow-sm::before { @apply w-3; }
   .eyebrow-plain::before { display: none; }
   .index { @apply font-mono text-xs text-ink-3 tabular-nums; }
 
@@ -256,13 +259,47 @@
 
   /* product tour tabs (home) */
   .tour-tab { @apply relative block w-full rounded-xl px-5 py-4 text-start transition; }
-  .tour-tab::before { content: ""; @apply absolute inset-y-3 start-0 w-[3px] rounded-full bg-transparent transition; }
+  .tour-tab { border: 1px solid transparent; }
   .tour-tab:hover { @apply bg-card/60; }
-  .tour-tab[aria-selected="true"] { @apply bg-card ring-1 ring-line shadow-[0_12px_30px_-20px_rgb(7_26_43/.35)]; }
-  .tour-tab[aria-selected="true"]::before { @apply bg-brand-700; }
+  .tour-tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
+  .tour-tab .ico { @apply mt-0.5; }
   .tour-title { @apply block text-[1.05rem] font-semibold text-ink; }
   .tour-desc { @apply mt-1 hidden text-[.93rem] leading-relaxed text-ink-2; }
   .tour-tab[aria-selected="true"] .tour-desc { @apply block; }
+
+  /* ---- home "night glow" (approved on the design canvas 2026-12-20) */
+  .btn-glow { @apply text-white; background: var(--accent); box-shadow: 0 0 36px var(--accent-glow); }
+  .btn-glow:hover { background: color-mix(in srgb, var(--accent) 86%, #fff); }
+  .dark .btn-glow { color: #fff; }
+  .btn-glass { @apply text-ink; background: var(--surface); border: 1px solid var(--surface-border); backdrop-filter: blur(14px); }
+  .btn-glass:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .ico { @apply grid size-11 shrink-0 place-items-center rounded-[14px]; color: var(--accent); border: 1px solid var(--surface-border);
+    background: radial-gradient(circle at 30% 20%, var(--accent-glow-2), transparent 70%), var(--surface); box-shadow: 0 0 22px var(--accent-glow); }
+  .ico svg { @apply size-[22px]; }
+  .glow-card { @apply relative overflow-hidden rounded-[20px] p-7 sm:p-8; background: var(--surface); border: 1px solid var(--surface-border); backdrop-filter: blur(14px); }
+  .glow-card::after { content: ""; @apply pointer-events-none absolute -end-14 -top-14 size-36 opacity-50; background: radial-gradient(closest-side, var(--accent-glow), transparent); }
+  a.glow-card:hover::after { @apply opacity-100; }
+  a.glow-card { transition: border-color .3s, transform .45s var(--ease-out-soft); }
+  a.glow-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .h-plain em { background: none; color: inherit; -webkit-text-fill-color: currentColor; padding: 0; }
+  .h1-hero { @apply text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem] xl:text-[4.75rem]; line-height: 1.02; }
+  [dir="rtl"] .h1-hero { @apply text-[2.5rem] sm:text-5xl lg:text-[4.2rem]; line-height: 1.2; }
+  .hero-glow { @apply pointer-events-none absolute start-1/2 -top-64 h-[44rem] w-[70rem] max-w-none -translate-x-1/2;
+    background: radial-gradient(closest-side, var(--accent-glow), transparent); }
+  [dir="rtl"] .hero-glow { @apply translate-x-1/2; }
+  .hero-particles { @apply pointer-events-none absolute inset-0 h-full w-full;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+  .status-pill { @apply inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full py-2 ps-3 pe-4 text-[.83rem] text-ink-2;
+    background: var(--surface); border: 1px solid var(--surface-border); backdrop-filter: blur(14px); }
+  .status-dot { @apply size-2 rounded-full; background: #3DDC97; box-shadow: 0 0 12px #3DDC97; }
+  .hero-chip { @apply absolute z-[3] hidden max-w-[15rem] items-center gap-3 rounded-[14px] px-4 py-3 text-[.82rem] leading-snug xl:flex;
+    background: var(--surface); border: 1px solid var(--surface-border); backdrop-filter: blur(14px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / .5); }
+  .hero-chip svg { @apply size-[22px] shrink-0; color: var(--accent); }
+  .glow-behind { @apply pointer-events-none absolute; background: radial-gradient(closest-side, var(--accent-glow), transparent); }
+  .glow-num { color: var(--accent); text-shadow: 0 0 40px var(--accent-glow), 0 0 90px var(--accent-glow); }
+  .dawn-arc { @apply pointer-events-none absolute -inset-x-[10%] rounded-[50%]; border-top: 1.5px solid var(--accent);
+    box-shadow: 0 -20px 80px var(--accent-glow), inset 0 30px 60px var(--accent-glow); animation: dawn 7s ease-in-out infinite; }
+  .accent { color: var(--accent); }
 
   /* forms */
   .field label { @apply mb-1.5 block text-sm font-medium text-ink; }
@@ -433,3 +470,7 @@
    Arabic letters join, so any tracking (eyebrows, uppercase labels, tight headings) breaks the word apart.
    Unlayered so it beats the tracking utilities. Product pictures carry lang="en" and keep their spacing. */
 :where(:lang(ar)) { letter-spacing: normal; }
+
+/* home "night glow": the horizon line breathes; still for reduced motion */
+@keyframes dawn { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dawn-arc { animation: none; } }

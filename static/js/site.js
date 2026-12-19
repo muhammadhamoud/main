@@ -1,6 +1,6 @@
 /* ROInsight website: the only script (loaded with defer, no libraries).
    Header shadow, mega menus, mobile drawer, product-tour tabs (panels after the first are <template>s,
-   inserted on first open), reveal on scroll, report-area carousel, catalogue search, campaign fields and the Turnstile check on lead forms. */
+   inserted on first open), reveal on scroll, hero particles, report-area carousel, catalogue search, campaign fields and the Turnstile check on lead forms. */
 (function () {
   'use strict';
   var d = document;
@@ -111,6 +111,76 @@
     tpl.parentNode.insertBefore(marker, tpl);
     lazyIo.observe(marker);
   });
+
+  /* home hero: drifting dots joined by lines, in the accent colour. Moves away from the pointer, a click adds a few.
+     Runs only while the hero is on screen and the tab is visible; still for reduced motion. */
+  var pc = d.querySelector('canvas[data-particles]');
+  if (pc && pc.getContext) {
+    var hero = pc.parentNode, cx = pc.getContext('2d'), dots = [], W = 0, H = 0, raf = 0, seen = true, tick = 0;
+    var mouse = { x: -9999, y: -9999 }, rgb = '1,87,155';
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var colour = function () {
+      var m = /#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(getComputedStyle(pc).getPropertyValue('--accent'));
+      if (m) rgb = [1, 2, 3].map(function (i) { return parseInt(m[i], 16); }).join(',');
+    };
+    var make = function (x, y) {
+      var a = Math.random() * Math.PI * 2, v = 0.2 + Math.random() * 0.5;
+      return { x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + Math.random() * 2 };
+    };
+    var size = function () {
+      var r = pc.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; pc.width = W * dpr; pc.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var want = Math.round(Math.min(W < 640 ? 45 : 120, W * H / 12000));
+      while (dots.length < want) dots.push(make(Math.random() * W, Math.random() * H));
+      dots.length = want;
+      if (still) draw();
+    };
+    var draw = function () {
+      if (tick++ % 60 === 0) colour();
+      cx.clearRect(0, 0, W, H);
+      var i, j, a, b, dx, dy, q;
+      for (i = 0; i < dots.length; i++) {
+        a = dots[i];
+        if (!still) {
+          dx = a.x - mouse.x; dy = a.y - mouse.y; q = Math.sqrt(dx * dx + dy * dy);
+          if (q > 0 && q < 130) { q = (130 - q) / 130 * 3 / q; a.x += dx * q; a.y += dy * q; }
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < -10) a.x = W + 10; else if (a.x > W + 10) a.x = -10;
+          if (a.y < -10) a.y = H + 10; else if (a.y > H + 10) a.y = -10;
+        }
+      }
+      cx.lineWidth = 1;
+      for (i = 0; i < dots.length; i++) {
+        a = dots[i];
+        for (j = i + 1; j < dots.length; j++) {
+          b = dots[j]; dx = a.x - b.x; dy = a.y - b.y; q = dx * dx + dy * dy;
+          if (q < 21025) {
+            cx.strokeStyle = 'rgba(' + rgb + ',' + (0.32 * (1 - Math.sqrt(q) / 145)).toFixed(3) + ')';
+            cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+          }
+        }
+      }
+      cx.fillStyle = 'rgba(' + rgb + ',.7)';
+      for (i = 0; i < dots.length; i++) { a = dots[i]; cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.2832); cx.fill(); }
+    };
+    var loop = function () { raf = 0; if (!seen || d.hidden) return; draw(); raf = requestAnimationFrame(loop); };
+    var go = function () { if (!still && !raf && seen && !d.hidden) raf = requestAnimationFrame(loop); };
+    size(); colour(); draw();
+    window.addEventListener('resize', size);
+    d.addEventListener('visibilitychange', go);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }).observe(hero);
+    hero.addEventListener('pointermove', function (e) { var r = pc.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+    hero.addEventListener('pointerdown', function (e) {
+      if (still || e.target.closest('a,button')) return;
+      var r = pc.getBoundingClientRect();
+      for (var k = 0; k < 4; k++) dots.push(make(e.clientX - r.left, e.clientY - r.top));
+      if (dots.length > 160) dots.splice(0, dots.length - 160);
+    });
+    /* the theme button changes --accent: repaint at once */
+    new MutationObserver(function () { colour(); if (still) draw(); }).observe(d.documentElement, { attributes: true, attributeFilter: ['class'] });
+    go();
+  }
 
   /* tabs (product tour): lazy panels, arrow keys */
   d.querySelectorAll('[data-tabs]').forEach(function (box) {

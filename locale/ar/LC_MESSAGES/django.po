@@ -751,8 +751,12 @@ msgid "More of the platform"
 msgstr "المزيد من المنصة"
 
 #: templates/pages/home.html
-msgid "Hospitality intelligence, on any PMS"
-msgstr "ذكاء الضيافة، على أي نظام لإدارة الفنادق"
+msgid "Refreshed today, before 7:00"
+msgstr "حُدّثت اليوم قبل الساعة 7:00"
+
+#: templates/pages/home.html
+msgid "3 of 3 properties loaded"
+msgstr "تم تحميل 3 من 3 فنادق"
 
 #: templates/pages/home.html
 msgid "Hospitality performance,"
@@ -783,16 +787,28 @@ msgid "30-day money-back guarantee"
 msgstr "ضمان استرداد المال خلال 30 يومًا"
 
 #: templates/pages/home.html
-msgid "Refreshed"
-msgstr "آخر تحديث"
+msgid "on budget"
+msgstr "فوق الميزانية"
 
 #: templates/pages/home.html
-msgid "Today, before 7:00"
-msgstr "اليوم، قبل 7:00"
+msgid "Room revenue, this month"
+msgstr "إيرادات الغرف، هذا الشهر"
 
 #: templates/pages/home.html
-msgid "3 of 3 properties loaded"
-msgstr "تم تحميل 3 من 3 فنادق"
+msgid "Learns every night"
+msgstr "يتعلّم كل ليلة"
+
+#: templates/pages/home.html
+msgid "AI forecast for the year ahead"
+msgstr "توقعات بالذكاء الاصطناعي للعام المقبل"
+
+#: templates/pages/home.html
+msgid "Any hotel PMS"
+msgstr "أي نظام لإدارة الفنادق"
+
+#: templates/pages/home.html
+msgid "Read-only, cleaned, kept"
+msgstr "قراءة فقط، منقّاة ومحفوظة"
 
 #: templates/pages/home.html
 msgid "Trusted by"
@@ -801,10 +817,6 @@ msgstr "يثق بنا"
 #: templates/pages/home.html
 msgid "Works with what you already run"
 msgstr "يعمل مع ما تستخدمه بالفعل"
-
-#: templates/pages/home.html
-msgid "Any hotel PMS"
-msgstr "أي نظام لإدارة الفنادق"
 
 #: templates/pages/home.html
 msgid "Restaurant POS"
@@ -849,26 +861,6 @@ msgstr "من عقار واحد إلى المجموعة"
 #: templates/pages/home.html
 msgid "Switch between a property, a cluster, a portfolio or everything you manage, in one click."
 msgstr "انتقل بين فندق أو مجموعة فنادق أو محفظة أو كل ما تديره، بنقرة واحدة."
-
-#: templates/pages/home.html
-msgid "The commercial setup,"
-msgstr "المنظومة التجارية،"
-
-#: templates/pages/home.html
-msgid "already built."
-msgstr "جاهزة مسبقًا."
-
-#: templates/pages/home.html
-msgid "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, 143 reports and a forecast, ready for one property or an enterprise."
-msgstr "أدوات ذكاء الأعمال العامة تبدأ معك بمشروع فارغ. أما ROInsight فيأتي ببيانات نظيفة، ومجموعة رموز واحدة، و143 تقريرًا، وتوقّعات، جاهزة لعقار واحد أو لمؤسسة كاملة."
-
-#: templates/pages/home.html
-msgid "Why we built ROInsight"
-msgstr "لماذا بنينا ROInsight"
-
-#: templates/pages/home.html
-msgid "Inside the platform"
-msgstr "داخل المنصة"
 
 #: templates/pages/home.html
 msgid "Built for the daily revenue meeting."
@@ -923,44 +915,32 @@ msgid "Everything the platform does"
 msgstr "كل ما تقدّمه المنصة"
 
 #: templates/pages/home.html
+msgid "New in ROInsight"
+msgstr "جديد في ROInsight"
+
+#: templates/pages/home.html
+msgid "From the question"
+msgstr "من السؤال"
+
+#: templates/pages/home.html
+msgid "to the action."
+msgstr "إلى التنفيذ."
+
+#: templates/pages/home.html
+msgid "Ask the AI Agent about your figures, put the answer in front of the team, then follow what the meeting decided until it is done."
+msgstr "اسأل وكيل الذكاء الاصطناعي عن أرقامك، واعرض الإجابة على الفريق، ثم تابع ما قرره الاجتماع حتى يُنجَز."
+
+#: templates/pages/home.html
+msgid "Ask your data in plain words. Answers come with the figures."
+msgstr "اسأل بياناتك بكلمات بسيطة. تأتي الإجابات مع الأرقام."
+
+#: templates/pages/home.html
 msgid "Revenue, sales, finance and operations each get their own reports, built on the same numbers."
 msgstr "لكل من الإيرادات والمبيعات والمالية والعمليات تقاريره الخاصة، مبنية على الأرقام نفسها."
 
 #: templates/pages/home.html
 msgid "Browse the full catalogue"
 msgstr "تصفّح الدليل كاملًا"
-
-#: templates/pages/home.html
-msgid "AI and machine learning"
-msgstr "الذكاء الاصطناعي والتعلّم الآلي"
-
-#: templates/pages/home.html
-msgid "A forecast that"
-msgstr "توقّعات"
-
-#: templates/pages/home.html
-msgid "learns every night."
-msgstr "تتعلّم كل ليلة."
-
-#: templates/pages/home.html
-msgid "Machine-learning models read your booking history, pace and events, then forecast every night of the year ahead. Your team adds its own view on top."
-msgstr "تقرأ نماذج التعلّم الآلي سجل حجوزاتك ووتيرتها والفعاليات، ثم تتوقّع كل ليلة من العام المقبل. ويضيف فريقك رؤيته فوقها."
-
-#: templates/pages/home.html
-msgid "Retrained every day on the latest bookings"
-msgstr "يُعاد تدريبها كل يوم على أحدث الحجوزات"
-
-#: templates/pages/home.html
-msgid "Tested on your own history, accuracy shown"
-msgstr "مختبرة على سجلك أنت، مع إظهار الدقة"
-
-#: templates/pages/home.html
-msgid "Your forecast versions and budget alongside"
-msgstr "نسخ توقّعاتك والميزانية إلى جانبها"
-
-#: templates/pages/home.html
-msgid "How the AI forecast works"
-msgstr "كيف تعمل توقّعات الذكاء الاصطناعي"
 
 #: templates/pages/home.html
 msgid "Insights & alerts"
@@ -995,44 +975,52 @@ msgid "See the questions it answers"
 msgstr "اطّلع على الأسئلة التي يجيب عنها"
 
 #: templates/pages/home.html
-msgid "New in ROInsight"
-msgstr "جديد في ROInsight"
+msgid "AI and machine learning"
+msgstr "الذكاء الاصطناعي والتعلّم الآلي"
 
 #: templates/pages/home.html
-msgid "From the question"
-msgstr "من السؤال"
+msgid "A forecast that"
+msgstr "توقّعات"
 
 #: templates/pages/home.html
-msgid "to the action."
-msgstr "إلى التنفيذ."
+msgid "learns every night."
+msgstr "تتعلّم كل ليلة."
 
 #: templates/pages/home.html
-msgid "Ask the AI Agent about your figures, put the answer in front of the team, then follow what the meeting decided until it is done."
-msgstr "اسأل وكيل الذكاء الاصطناعي عن أرقامك، واعرض الإجابة على الفريق، ثم تابع ما قرره الاجتماع حتى يُنجَز."
+msgid "Machine-learning models read your booking history, pace and events, then forecast every night of the year ahead. Your team adds its own view on top."
+msgstr "تقرأ نماذج التعلّم الآلي سجل حجوزاتك ووتيرتها والفعاليات، ثم تتوقّع كل ليلة من العام المقبل. ويضيف فريقك رؤيته فوقها."
 
 #: templates/pages/home.html
-msgid "Ask your data in plain words. Answers come with the figures."
-msgstr "اسأل بياناتك بكلمات بسيطة. تأتي الإجابات مع الأرقام."
+msgid "Retrained every day on the latest bookings"
+msgstr "يُعاد تدريبها كل يوم على أحدث الحجوزات"
 
 #: templates/pages/home.html
-msgid "How it works"
-msgstr "كيف تعمل"
+msgid "Tested on your own history, accuracy shown"
+msgstr "مختبرة على سجلك أنت، مع إظهار الدقة"
 
 #: templates/pages/home.html
-msgid "Connected in one day."
-msgstr "ربط في يوم واحد."
+msgid "Your forecast versions and budget alongside"
+msgstr "نسخ توقّعاتك والميزانية إلى جانبها"
 
 #: templates/pages/home.html
-msgid "No project."
-msgstr "بلا مشروع."
+msgid "How the AI forecast works"
+msgstr "كيف تعمل توقّعات الذكاء الاصطناعي"
 
 #: templates/pages/home.html
-msgid "Your systems already hold the data. We collect it read-only, clean it and keep it, so your team can work with it."
-msgstr "أنظمتك تملك البيانات بالفعل. نجمعها للقراءة فقط، وننظّفها ونحفظها، ليعمل بها فريقك."
+msgid "The commercial setup,"
+msgstr "المنظومة التجارية،"
 
 #: templates/pages/home.html
-msgid "See integrations"
-msgstr "اطّلع على التكاملات"
+msgid "already built."
+msgstr "جاهزة مسبقًا."
+
+#: templates/pages/home.html
+msgid "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, 143 reports and a forecast, ready for one property or an enterprise."
+msgstr "أدوات ذكاء الأعمال العامة تبدأ معك بمشروع فارغ. أما ROInsight فيأتي ببيانات نظيفة، ومجموعة رموز واحدة، و143 تقريرًا، وتوقّعات، جاهزة لعقار واحد أو لمؤسسة كاملة."
+
+#: templates/pages/home.html
+msgid "Why we built ROInsight"
+msgstr "لماذا بنينا ROInsight"
 
 #: templates/pages/home.html
 msgid "The platform"
@@ -1133,6 +1121,22 @@ msgstr "من المدونة"
 #: templates/pages/home.html
 msgid "Notes on revenue and data"
 msgstr "ملاحظات عن الإيرادات والبيانات"
+
+#: templates/pages/home.html
+msgid "Connected in one day."
+msgstr "ربط في يوم واحد."
+
+#: templates/pages/home.html
+msgid "No project."
+msgstr "بلا مشروع."
+
+#: templates/pages/home.html
+msgid "Your systems already hold the data. We collect it read-only, clean it and keep it, so your team can work with it."
+msgstr "أنظمتك تملك البيانات بالفعل. نجمعها للقراءة فقط، وننظّفها ونحفظها، ليعمل بها فريقك."
+
+#: templates/pages/home.html
+msgid "See integrations"
+msgstr "اطّلع على التكاملات"
 
 #: templates/pages/integrations.html
 msgid "Integrations"
