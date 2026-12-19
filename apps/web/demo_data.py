@@ -172,13 +172,15 @@ def forecast():
     actual = [occ(i) for i in range(t0)]
     fc = [occ(i, noise=False) for i in range(t0, n)]
     dots = ''.join('M%s %sh0' % (x(i), y(v)) for i, v in enumerate(actual))
-    line = 'M' + ' L'.join('%s %s' % (x(t0 + k), y(v)) for k, v in enumerate(fc))   # every night: the weekly pattern shows
+    jitter = random.Random(9)                                                      # small night-to-night difference, so the dots don't line up in rows
+    fc_dots = ''.join('M%s %sh0' % (x(t0 + k), y(v + jitter.gauss(0, 1.6))) for k, v in enumerate(fc))   # one dot per night, like the actuals
     smooth = [sum(fc[max(0, k - 3):k + 4]) / len(fc[max(0, k - 3):k + 4]) for k in range(len(fc))]  # 7-night average for the range
     step = list(range(0, len(fc), 4)) + [len(fc) - 1]
     width = [9 + 5 * k / len(fc) for k in range(len(fc))]                    # the range widens further out
     upper = ['%s %s' % (x(t0 + k), y(min(100, smooth[k] + width[k]))) for k in step]
     lower = ['%s %s' % (x(t0 + k), y(max(0, smooth[k] - width[k]))) for k in reversed(step)]
     band = 'M' + ' L'.join(upper + lower) + ' Z'
+    upper_line, lower_line = 'M' + ' L'.join(upper), 'M' + ' L'.join(lower)
     trend = 'M0 %s L%s %s' % (y(66 + 0), W, y(66 + 3 * (n - 1) / 365.25 + 0))
     event_x = [x((dt.date(yr, mo, dd) - first).days) for yr in (2025, 2026, 2027) for mo, dd in ((2, 12), (12, 31))]
     ticks = [(round((dt.date(yr, mo, 1) - first).days / (n - 1) * 100, 2), '%s %s' % (dt.date(yr, mo, 1).strftime('%b'), yr))
@@ -191,7 +193,7 @@ def forecast():
     lo, hi = min(avg), max(avg)
     days = [{'d': names[k], 'v': round(v), 'h': round(30 + 70 * (v - lo) / (hi - lo)), 'top': v == hi, 'dl': k * 60} for k, v in enumerate(avg)]
     grid = [('%d%%' % g, round(y(g) / H * 100, 1)) for g in (25, 50, 75, 100)]
-    return {'grid': grid, 'dots': dots, 'line': line, 'band': band, 'trend': trend, 'events': event_x, 'ticks': ticks,
+    return {'grid': grid, 'dots': dots, 'fc_dots': fc_dots, 'upper': upper_line, 'lower': lower_line, 'band': band, 'trend': trend, 'events': event_x, 'ticks': ticks,
             'today': round(t0 / (n - 1) * 100, 2), 'days': days, 'busiest': names[avg.index(hi)],
             'weekend_lift': round(hi - lo)}
 
