@@ -605,6 +605,39 @@ class TurnstileTests(TestCase):
             self._post(**{'cf-turnstile-response': 't'}, email='b@example.com')
         self.assertEqual(Lead.objects.count(), 2)  # Cloudflare unreachable: accepted, other checks still apply
 
+    @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret', LEADS_NOTIFY=['sales@example.com'])
+    def test_second_click_with_used_token_gets_thanks(self):
+        import io
+        import json
+
+        def cloudflare(body):
+            return mock.patch('apps.leads.turnstile.urllib.request.urlopen',
+                              side_effect=lambda *a, **k: io.BytesIO(json.dumps(body).encode()))
+        with cloudflare({'success': True, 'action': 'contact'}):
+            self.assertRedirects(self._post(**{'cf-turnstile-response': 't'}), '/thanks/', fetch_redirect_response=False)
+        used = {'success': False, 'error-codes': ['timeout-or-duplicate']}
+        with cloudflare(used):   # the same token again (double click): no error, no second lead or e-mail
+            self.assertRedirects(self._post(**{'cf-turnstile-response': 't'}), '/thanks/', fetch_redirect_response=False)
+        self.assertEqual(Lead.objects.count(), 1)
+        self.assertEqual(len(mail.outbox), 1)
+        with cloudflare(used), mock.patch('apps.leads.views.time.sleep'):   # expired token, nothing saved for this address
+            r = self._post(**{'cf-turnstile-response': 't'}, email='other@example.com')
+        self.assertContains(r, 'We could not confirm that you are a person.')
+
+    @override_settings(LEADS_MAIL_IN_BACKGROUND=True, LEADS_NOTIFY=['sales@example.com'],
+                       TURNSTILE_SITE_KEY='', TURNSTILE_SECRET_KEY='')
+    def test_mail_sent_in_background_thread(self):
+        import threading
+        from apps.leads import background
+        threads, real_run = [], background.run
+        with mock.patch('apps.leads.views.background.run', side_effect=lambda *a, **k: threads.append(real_run(*a, **k))):
+            self._post()
+        self.assertEqual(Lead.objects.count(), 1)   # saved in the request
+        self.assertIsInstance(threads[0], threading.Thread)
+        threads[0].join(5)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('Contact message from Rana', mail.outbox[0].body)
+
     @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret')
     def test_demo_and_careers_forms_protected(self):
         self.assertIn('data-turnstile-action="demo"', self.client.get('/demo/').content.decode())

@@ -240,6 +240,27 @@
     put('source_page', sessionStorage.getItem('zy-landing') || location.pathname);
     put('referrer', sessionStorage.getItem('zy-ref') || d.referrer);
   }
+  /* one send per lead form: once it is on its way the button stays off, so a second click cannot send it again
+     (with Turnstile, a second send reuses a token Cloudflare accepts only once). Back/forward cache: unlocked again. */
+  function lockForm(f) {
+    f.setAttribute('data-sending', '');
+    f.setAttribute('aria-busy', 'true');
+    var b = f.querySelector('button[type=submit]');
+    if (b) b.disabled = true;
+  }
+  d.querySelectorAll('form[data-lead-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      if (f.hasAttribute('data-sending')) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    d.querySelectorAll('form[data-sending]').forEach(function (f) {
+      f.removeAttribute('data-sending'); f.removeAttribute('aria-busy');
+      var b = f.querySelector('button[type=submit]');
+      if (b) b.disabled = false;
+    });
+  });
   /* Cloudflare Turnstile (only when a site key is set): Cloudflare's script loads when the visitor first touches a
      form and the check runs in the background (managed widget, shown only if Cloudflare needs a click). The form is
      sent as soon as a token exists. If the script cannot load, the form is sent after 8 s without a token and the
@@ -260,7 +281,7 @@
     var box = f.querySelector('[data-turnstile-box]'), widget = null, pending = false;
     var button = f.querySelector('button[type=submit]');
     var token = function () { var i = f.querySelector('input[name="cf-turnstile-response"]'); return i ? i.value : ''; };
-    var send = function () { if (!pending) return; pending = false; f.submit(); };
+    var send = function () { if (!pending) return; pending = false; lockForm(f); f.submit(); };
     var start = function () {
       if (widget !== null || !box) return;
       widget = false;
@@ -288,6 +309,10 @@
         if (button) button.disabled = false;         // a click is needed in the box; callback sends the form
       }, 8000);
     });
+  });
+  /* runs after the Turnstile handler: lock the forms that are really being sent now */
+  d.querySelectorAll('form[data-lead-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) { if (!e.defaultPrevented) lockForm(f); });
   });
   /* remember where the visit started, so the demo form knows which page brought the visitor */
   try {

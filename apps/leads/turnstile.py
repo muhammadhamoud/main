@@ -17,15 +17,19 @@ def enabled():
     return bool(settings.TURNSTILE_SITE_KEY and settings.TURNSTILE_SECRET_KEY)
 
 
-def passes(request, action, ip=None):
-    """True when Cloudflare confirms the token (and it was made for this form's action), or when Turnstile is off.
-    If Cloudflare cannot be reached the form is accepted: the other checks still apply, and an outage never loses a lead.
-    A token is single use and valid for 5 minutes; the widget renews it on the page by itself."""
+DUPLICATE = 'timeout-or-duplicate'   # Cloudflare's code for a token already used (double click) or older than 5 minutes
+
+
+def check(request, action, ip=None):
+    """Returns (ok, error_codes). ok is True when Cloudflare confirms the token (made for this form's action), or when
+    Turnstile is off. If Cloudflare cannot be reached the form is accepted: the other checks still apply, and an
+    outage never loses a lead. A token is single use and valid for 5 minutes; the widget renews it on the page."""
     if not enabled():
-        return True
+        return True, []
     token = request.POST.get(FIELD, '')
     if not token or len(token) > 2048:
-        return False
+        log.warning('Turnstile: %s form sent without a token', action)
+        return False, ['missing-input-response']
     data = urllib.parse.urlencode({'secret': settings.TURNSTILE_SECRET_KEY, 'response': token,
                                    **({'remoteip': ip} if ip else {})}).encode()
     try:
@@ -33,8 +37,16 @@ def passes(request, action, ip=None):
             result = json.load(resp)
     except Exception:
         log.warning('Turnstile check could not reach Cloudflare; form accepted', exc_info=True)
-        return True
+        return True, []
+    codes = list(result.get('error-codes') or [])
     if not result.get('success'):
-        log.info('Turnstile refused a %s form: %s', action, result.get('error-codes'))
-        return False
-    return result.get('action') in (None, '', action)
+        log.warning('Turnstile refused a %s form: %s (hostname %s)', action, codes, result.get('hostname'))
+        return False, codes
+    if result.get('action') not in (None, '', action):
+        log.warning('Turnstile token was made for the %s form, not %s', result.get('action'), action)
+        return False, ['action-mismatch']
+    return True, []
+
+
+def passes(request, action, ip=None):
+    return check(request, action, ip)[0]

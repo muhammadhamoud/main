@@ -9,13 +9,13 @@ from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
-from apps.leads import turnstile
-from apps.leads.views import robot_error, _ip, _over_limit
+from apps.leads import background, turnstile
+from apps.leads.views import already_saved, robot_error, _ip, _over_limit
 from apps.web.models import SiteSettings
 from apps.web.views import render_page
 
 from .forms import ApplicationForm
-from .models import JobOpening
+from .models import Application, JobOpening
 
 log = logging.getLogger(__name__)
 
@@ -31,11 +31,17 @@ def _notify(app):
     if app.message:
         lines += ['', app.message]
     lines += ['', f'{settings.SITE_URL}/{settings.ADMIN_PATH}careers/application/{app.pk}/change/']
+    # the application is saved; the e-mail goes in the background and a mail problem is only logged
+    background.run(f'application-{app.pk}-mail', _send, app.pk,
+                   f'[ROInsight careers] {app.job_title or "Open application"}: {app.name}', '\n'.join(lines),
+                   [s.careers_email or s.contact_email])
+
+
+def _send(app_pk, subject, body, to):
     try:
-        send_mail(f'[ROInsight careers] {app.job_title or "Open application"}: {app.name}', '\n'.join(lines),
-                  settings.DEFAULT_FROM_EMAIL, [s.careers_email or s.contact_email], fail_silently=False)
-    except Exception:  # the application is saved; a mail problem must not lose it
-        log.exception('Application %s saved but the notification e-mail failed', app.pk)
+        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [a for a in to if a], fail_silently=False)
+    except Exception:
+        log.exception('Application %s saved but the notification e-mail failed', app_pk)
 
 
 def _apply(request, job):
@@ -48,7 +54,11 @@ def _apply(request, job):
         return form, redirect(reverse('careers:thanks'))
     if _over_limit(ip):
         form.add_error(None, _('Too many messages from your network. Please try again in an hour or e-mail us.'))
-    elif not turnstile.passes(request, 'apply', ip):
+        return form, None
+    ok, codes = turnstile.check(request, 'apply', ip)
+    if not ok and turnstile.DUPLICATE in codes and already_saved(Application.objects.all(), request.POST.get('email')):
+        return form, redirect(reverse('careers:thanks'))   # a second click on the same form
+    if not ok:
         form.add_error(None, robot_error())
     elif form.is_valid():
         app = form.save(commit=False)

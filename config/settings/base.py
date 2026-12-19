@@ -1,5 +1,6 @@
 """Settings shared by every environment. Values come from .env (see .env.example); nothing secret lives here."""
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -141,6 +142,9 @@ EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', 'ROInsight <support@roinsight.com>')
 LEADS_NOTIFY = env_list('LEADS_NOTIFY')
 LEADS_RATE_LIMIT = int(env('LEADS_RATE_LIMIT', '5') or 5)   # forms per IP per hour
+# The notification e-mail after a form is sent in a thread, so the visitor's page does not wait for the mail server
+# (apps/leads/background.py). Off under `manage.py test`, so tests see the e-mail at once.
+LEADS_MAIL_IN_BACKGROUND = env_bool('LEADS_MAIL_IN_BACKGROUND', sys.argv[1:2] != ['test'])
 # Cloudflare Turnstile on the demo, contact and job application forms. Both keys empty = off (development, tests).
 # Keys: Cloudflare dashboard > Turnstile (marketing/accounts/cloudflare_turnstile.md).
 TURNSTILE_SITE_KEY = env('TURNSTILE_SITE_KEY', '').strip()
