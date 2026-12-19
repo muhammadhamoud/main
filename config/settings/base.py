@@ -138,7 +138,10 @@ EMAIL_HOST = env('EMAIL_HOST', '')
 EMAIL_PORT = int(env('EMAIL_PORT', '587') or 587)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', '')
-EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
+# Port 587: EMAIL_USE_TLS=True (STARTTLS). Port 465: EMAIL_USE_SSL=True and EMAIL_USE_TLS=False. Never both.
+EMAIL_USE_SSL = env_bool('EMAIL_USE_SSL', False)
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', not EMAIL_USE_SSL) and not EMAIL_USE_SSL
+EMAIL_TIMEOUT = int(env('EMAIL_TIMEOUT', '20') or 20)   # seconds; without it a stuck mail server holds the connection open
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', 'ROInsight <support@roinsight.com>')
 LEADS_NOTIFY = env_list('LEADS_NOTIFY')
 LEADS_RATE_LIMIT = int(env('LEADS_RATE_LIMIT', '5') or 5)   # forms per IP per hour
