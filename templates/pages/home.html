@@ -6,9 +6,8 @@
 <section class="relative overflow-hidden" data-hero>
   <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap relative pt-10 text-center sm:pt-16">
-    <p class="status-pill reveal"><span class="status-dot" aria-hidden="true"></span><b class="font-semibold text-ink">{% translate "Refreshed today, before 7:00" %}</b><span>{% translate "3 of 3 properties loaded" %}</span></p>
-    <h1 class="h1 h1-hero h-plain reveal mx-auto mt-7 max-w-[13em]" style="--d:60ms">{% translate "Hospitality performance," %} <em>{% translate "clear every day." %}</em></h1>
+  <div class="wrap relative pt-12 text-center sm:pt-20">
+    <h1 class="h1 h1-hero h-plain reveal mx-auto max-w-[13em]" style="--d:60ms">{% translate "Hospitality performance," %} <em>{% translate "clear every day." %}</em></h1>
     <p class="lead reveal mx-auto mt-6 max-w-[36em]" style="--d:120ms">{% translate "Your hotel, restaurant and finance data in one place. Dashboards, AI forecasts and business intelligence reports, for one property or the whole portfolio." %}</p>
     <div class="reveal mt-9 flex flex-wrap justify-center gap-3" style="--d:180ms">
       <a class="btn btn-lg btn-glow rounded-full" href="{% url 'leads:demo' %}">{% translate "Book a demo" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
@@ -27,6 +26,11 @@
     <div class="hero-chip -end-52 bottom-36" aria-hidden="true">{% icon 'shield' %}<span><b class="block font-semibold text-ink">{% translate "No guest PII" %}</b><span class="text-ink-2">{% translate "Read-only, cleaned, kept" %}</span></span></div>
     <div class="glow-behind inset-x-[6%] top-[12%] bottom-0 blur-md" aria-hidden="true"></div>
     <div class="float-soft relative z-[2]">{% include 'visuals/dashboard.html' %}</div>
+    <div class="card absolute -bottom-10 start-0 z-[3] hidden w-56 !bg-card p-4 text-start sm:block" aria-hidden="true">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{% translate "Refreshed" %}</p>
+      <p class="mt-1 flex items-center gap-2 text-sm font-semibold"><span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-good opacity-50 motion-reduce:hidden"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-good"></span></span>{% translate "Today, before 7:00" %}</p>
+      <p class="mt-1 text-xs text-ink-2">{% translate "3 of 3 properties loaded" %}</p>
+    </div>
   </div>
   <div class="relative -mt-14 h-36" aria-hidden="true"><div class="dawn-arc top-12 h-[400px]"></div></div>
 </section>

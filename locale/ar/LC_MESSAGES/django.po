@@ -751,14 +751,6 @@ msgid "More of the platform"
 msgstr "المزيد من المنصة"
 
 #: templates/pages/home.html
-msgid "Refreshed today, before 7:00"
-msgstr "حُدّثت اليوم قبل الساعة 7:00"
-
-#: templates/pages/home.html
-msgid "3 of 3 properties loaded"
-msgstr "تم تحميل 3 من 3 فنادق"
-
-#: templates/pages/home.html
 msgid "Hospitality performance,"
 msgstr "أداء الضيافة،"
 
@@ -809,6 +801,18 @@ msgstr "أي نظام لإدارة الفنادق"
 #: templates/pages/home.html
 msgid "Read-only, cleaned, kept"
 msgstr "قراءة فقط، منقّاة ومحفوظة"
+
+#: templates/pages/home.html
+msgid "Refreshed"
+msgstr "آخر تحديث"
+
+#: templates/pages/home.html
+msgid "Today, before 7:00"
+msgstr "اليوم، قبل 7:00"
+
+#: templates/pages/home.html
+msgid "3 of 3 properties loaded"
+msgstr "تم تحميل 3 من 3 فنادق"
 
 #: templates/pages/home.html
 msgid "Trusted by"
