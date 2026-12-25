@@ -212,7 +212,7 @@ Verified on 2026-12-09 with prod settings: `collectstatic` copied 145 files (405
 | Looping animation in every product picture, paused off screen; calm opacity-only version for reduced motion | Done (2026-12-18) |
 | AI assistant page and Presentations, Meetings & activities, Strategies pages | Done (2026-12-18). Before launch: one live AI Insights answer in the portal (it has only run against a fake model, no API credit yet) |
 | AI roadmap items on /ai/ (answers as they are written, daily summary per property, comments and files on actions) | Planned in the portal; update `copy.AI['next']` and post in Product news when each ships |
-| Analysis pages with worked examples (`/analysis/`), home showcase, four plans and plan comparison (2026-12-26) | Done. On the server: `python manage.py migrate`, `python manage.py seed_site --refresh-plans --refresh-faq-page pricing`, then set the Professional price in the admin (Starter and Essentials keep theirs). Confirm the plan split with the owner. Arabic analysis pages done (2026-12-26) |
+| Analysis pages with worked examples (`/analysis/`), home showcase, four plans and plan comparison (2026-12-26) | Done. On the server: `python manage.py migrate`, `python manage.py seed_site --refresh-plans --refresh-faq-page pricing`, then set the Professional price in the admin (Starter and Essentials keep theirs). Plan split confirmed by the owner (2026-12-26). Arabic analysis pages done (2026-12-26) |
 | Home page "night glow" design (2026-12-20); other pages in the same style (glow cards, no uppercase labels, one-colour headlines) | Done on every page (2026-12-20) |
 
 ## 9. Changelog
