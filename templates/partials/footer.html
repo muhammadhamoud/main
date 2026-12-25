@@ -33,6 +33,7 @@
           <p class="text-sm font-semibold text-white">{% translate "Solutions" %}</p>
           <ul class="mt-4 space-y-2.5 text-[.93rem] text-white/60">
             {% for it in menus.solutions %}<li><a class="hover:text-white" href="{{ it.url }}">{{ it.label }}</a></li>{% endfor %}
+            <li><a class="hover:text-white" href="{% url 'web:analyses' %}">{% translate "Analysis" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'web:reports' %}">{% translate "Report catalogue" %}</a></li>
             <li><a class="hover:text-white" href="{% url 'web:pricing' %}">{% translate "Pricing" %}</a></li>
           </ul>

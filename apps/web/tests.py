@@ -1,3 +1,4 @@
+import io
 import time
 from unittest import mock
 
@@ -954,3 +955,76 @@ class NoGuestDetailTests(TestCase):
             self.assertIn('Booking Insights', html)
             for words in ('Reservation Detail', '<th>Conf.</th>', '<th>Guest</th>', '48213'):
                 self.assertNotIn(words, html)
+
+
+class AnalysisPagesTests(TestCase):
+    """/analysis/: the portal's analyses with worked examples (apps/web/analyses.py), and the four plans on /pricing/."""
+
+    def test_content_is_complete(self):
+        from apps.web import analyses
+        self.assertEqual(analyses.problems(), [])
+        self.assertEqual(len({a['slug'] for a in analyses.ANALYSES}), len(analyses.ANALYSES))
+        for a in analyses.ANALYSES:
+            with self.subTest(a=a['slug']):
+                self.assertLessEqual(len(a['title']), 60)
+                self.assertLessEqual(len(a['description']), 200)
+                self.assertGreaterEqual(len(a['questions']), 4)
+                self.assertGreaterEqual(len(a['example']['paragraphs']), 2)
+                self.assertTrue(a['example']['actions'] and a['views'] and a['measures'] and a['faqs'])
+
+    def test_every_analysis_page_in_both_languages(self):
+        from apps.web import analyses
+        for prefix in ('', '/ar'):
+            self.assertEqual(self.client.get(f'{prefix}/analysis/').status_code, 200)
+            for a in analyses.ANALYSES:
+                with self.subTest(path=f"{prefix}/analysis/{a['slug']}/"):
+                    r = self.client.get(f"{prefix}/analysis/{a['slug']}/")
+                    self.assertEqual(r.status_code, 200)
+                    self.assertContains(r, a['example']['title'])
+                    self.assertContains(r, '"@type": "FAQPage"')
+        ar = self.client.get('/ar/analysis/cancellations/').content.decode()
+        self.assertIn('<link rel="canonical" href="https://roinsight.com/analysis/cancellations/">', ar)
+        self.assertIn('صفحة هذا التحليل متاحة بالإنجليزية حاليًا.', ar)
+        self.assertEqual(self.client.get('/analysis/nope/').status_code, 404)
+
+    def test_menus_home_sitemap_and_llms(self):
+        home = self.client.get('/').content.decode()
+        self.assertIn('href="/analysis/"', home)
+        self.assertIn('href="/analysis/groups-blocks/"', home)  # mega menu and showcase
+        self.assertIn('id="showp-cancellations"', home)
+        sitemap = self.client.get('/sitemap.xml').content.decode()
+        self.assertIn('https://roinsight.com/analysis/', sitemap)
+        self.assertIn('https://roinsight.com/analysis/events-catering/', sitemap)
+        self.assertNotIn('https://roinsight.com/ar/analysis/events-catering/', sitemap)  # English only, like the guides
+        self.assertIn('/analysis/ancillary-packages/', self.client.get('/llms.txt').content.decode())
+        self.assertIn('Break-even rate', self.client.get('/llms-full.txt').content.decode())
+
+    def test_pictures_show_totals_only(self):
+        from apps.web import analyses
+        html = ''.join(self.client.get(f"/analysis/{a['slug']}/").content.decode() for a in analyses.ANALYSES)
+        for word in ('Confirmation', 'Conf. no', 'Guest name', 'Mr.', 'Mrs.'):
+            self.assertNotIn(word, html)
+        self.assertNotIn('Power BI', html)
+
+    def test_four_plans_and_the_comparison_table(self):
+        from django.core.management import call_command
+        from apps.web.models import Plan
+        Plan.objects.create(slug='starter', name='Old name', order=1, price=99, currency='EUR', price_unit='per property')
+        call_command('seed_site', '--refresh-plans', stdout=io.StringIO())
+        plans = list(Plan.objects.order_by('order'))
+        self.assertEqual([p.slug for p in plans], ['starter', 'essentials', 'professional', 'enterprise'])
+        starter = plans[0]
+        self.assertEqual((starter.name, starter.price, starter.currency, starter.price_unit), ('Starter', 99, 'EUR', 'per property'))
+        self.assertTrue(Plan.objects.get(slug='professional').highlighted)
+        html = self.client.get('/pricing/').content.decode()
+        self.assertIn('id="compare"', html)
+        self.assertIn('Add-on', html)
+        self.assertIn('Recommended', html)
+        self.assertNotIn('Most popular', html)
+        self.assertIn('Cancellations &amp; No-Shows, with cancellation forecast', html)
+        self.assertIn('قارن بين الخطط', self.client.get('/ar/pricing/').content.decode())
+
+    def test_comparison_table_hidden_without_known_plans(self):
+        from apps.web.models import Plan
+        Plan.objects.create(slug='custom', name='Custom', order=1)
+        self.assertNotContains(self.client.get('/pricing/'), 'id="compare"')

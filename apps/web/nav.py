@@ -3,7 +3,7 @@
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from . import copy
+from . import analyses, copy
 
 
 def _item(label, url_name, desc='', icon='', args=None):
@@ -12,6 +12,8 @@ def _item(label, url_name, desc='', icon='', args=None):
 
 PLATFORM = ([_item(_('AI Agent'), 'web:ai', _('Ask your data in plain words. Answers come with the figures.'), 'sparkle')]
             + [_item(f['label'], 'web:feature', f['short'], f['icon'], [f['slug']]) for f in copy.FEATURES])
+
+ANALYSIS = [_item(a['label'], 'web:analysis', a['short'], a['icon'], [a['slug']]) for a in analyses.ANALYSES]
 
 SOLUTIONS = [_item(s['label'], 'web:solution', s['short'], s['icon'], [s['slug']]) for s in copy.SOLUTIONS]
 
@@ -27,7 +29,7 @@ RESOURCES = [
 
 # The main sections, in order: header links and the sitelinks hint (SiteNavigationElement).
 MAIN = [
-    _item(_('Platform'), 'web:platform'), _item(_('AI'), 'web:ai'), _item(_('Reports'), 'web:reports'), _item(_('Solutions'), 'web:solutions'),
+    _item(_('Platform'), 'web:platform'), _item(_('Analysis'), 'web:analyses'), _item(_('AI'), 'web:ai'), _item(_('Reports'), 'web:reports'), _item(_('Solutions'), 'web:solutions'),
     _item(_('Integrations'), 'web:integrations'), _item(_('Pricing'), 'web:pricing'), _item(_('Blog'), 'blog:list'),
     _item(_('Book a demo'), 'leads:demo'),
 ]
@@ -40,6 +42,7 @@ def resolve(items):
 def menus():
     return {
         'platform': resolve(PLATFORM),
+        'analysis': resolve(ANALYSIS),
         'solutions': resolve(SOLUTIONS),
         'resources': resolve(RESOURCES),
         'main': resolve(MAIN),

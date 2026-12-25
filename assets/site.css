@@ -216,7 +216,7 @@
     background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--glow) 70%, transparent), transparent); }
   .theme-btn .i-moon, .dark .theme-btn .i-sun { display: none; }
   .dark .theme-btn .i-moon { display: block; }
-  .nav-link { @apply inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[.94rem] font-medium text-ink/80 transition hover:text-ink hover:bg-ink/[.04]; }
+  .nav-link { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 text-[.94rem] font-medium text-ink/80 transition hover:text-ink hover:bg-ink/[.04]; }
   .nav-link[aria-expanded="true"] { @apply text-ink bg-ink/[.05]; }
   .nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
   .mega { @apply invisible absolute inset-x-0 top-full pt-2 opacity-0 transition duration-200; transform: translateY(-4px); }
@@ -263,6 +263,10 @@
   .tour-tab:hover { @apply bg-card/60; }
   .tour-tab[aria-selected="true"] { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
   .tour-tab .ico { @apply mt-0.5; }
+  /* home page analysis showcase: a row of pill tabs (same selected look as the tour tabs) */
+  .show-tab { @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-ink-2 ring-1 ring-line transition; }
+  .show-tab:hover { @apply text-ink; }
+  .show-tab[aria-selected="true"] { color: var(--color-ink); background: var(--surface); box-shadow: 0 0 0 1px var(--accent), 0 0 24px var(--accent-glow); }
   .tour-title { @apply block text-[1.05rem] font-semibold text-ink; }
   .tour-desc { @apply mt-1 hidden text-[.93rem] leading-relaxed text-ink-2; }
   .tour-tab[aria-selected="true"] .tour-desc { @apply block; }

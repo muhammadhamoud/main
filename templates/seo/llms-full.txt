@@ -2,6 +2,33 @@
 
 ---
 
+# Analysis (full text)
+{% for a in analyses %}
+## {{ a.label }}
+
+URL: {{ SITE_URL }}/analysis/{{ a.slug }}/
+Included from the {{ a.plan|capfirst }} plan; can be added to any plan.
+
+{{ a.lead }}
+
+Questions it answers:
+{% for q in a.questions %}- {{ q }}
+{% endfor %}
+What is inside:
+{% for name, text in a.views %}- {{ name }}: {{ text }}
+{% endfor %}
+Measures:
+{% for term, text in a.measures %}- {{ term }}: {{ text }}
+{% endfor %}
+Worked example (sample hotel, fictional figures): {{ a.example.title }}
+{% for para in a.example.paragraphs %}
+{{ para }}
+{% endfor %}
+What the team did next:
+{% for step in a.example.actions %}- {{ step }}
+{% endfor %}{% endfor %}
+---
+
 # Articles (full text)
 {% for p in posts %}
 ## {{ p.title }}

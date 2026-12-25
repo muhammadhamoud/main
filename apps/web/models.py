@@ -74,7 +74,7 @@ class SiteSettings(models.Model):
 class Faq(models.Model):
     PAGES = [('home', 'Home'), ('platform', 'Platform'), ('reports', 'Reports'), ('solutions', 'Solutions'),
              ('integrations', 'Integrations'), ('pricing', 'Pricing'), ('data', 'Data we collect'), ('security', 'Security'),
-             ('about', 'About'), ('ai', 'AI'), ('careers', 'Careers'), ('demo', 'Book a demo'), ('contact', 'Contact'),
+             ('about', 'About'), ('ai', 'AI'), ('analysis', 'Analysis'), ('careers', 'Careers'), ('demo', 'Book a demo'), ('contact', 'Contact'),
              *[(f'platform-{s}', f'Platform: {s}') for s in ('dashboard', 'insights', 'bi-reporting', 'ai-forecasting', 'code-mappings',
                                                               'data-health', 'users-access', 'presentations',
                                                               'meetings', 'strategy')],

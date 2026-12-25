@@ -36,8 +36,8 @@ def robots_txt(request):
 
 
 def _facts():
-    from . import catalog, copy
-    return {'features': copy.FEATURES, 'solutions': copy.SOLUTIONS, 'areas': catalog.areas(),
+    from . import analyses, catalog, copy
+    return {'analyses': analyses.ANALYSES, 'features': copy.FEATURES, 'solutions': copy.SOLUTIONS, 'areas': catalog.areas(),
             'report_count': catalog.report_count(), 'datasets': copy.DATASETS, 'not_collected': copy.NOT_COLLECTED}
 
 

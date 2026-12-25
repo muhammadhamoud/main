@@ -12,14 +12,17 @@ Key facts:
 - Forecast: machine-learning models retrained daily on booking history, pace and events, forecasting every night of the year ahead, back-tested on past months; user forecast versions and budget alongside.
 - Code mappings: market, source, rate, package and other codes mapped per property to short standard codes based on USALI.
 - Access: organisations, clusters and portfolios; roles Owner, Admin, Manager, Operator, Viewer; usage report.
-- Pricing: plans (Starter, Essentials, Enterprise) as a starting point; any report area or data feed can be added to any plan; 30-day money-back guarantee. {{ SITE_URL }}/pricing/
+- Analysis: {{ analyses|length }} ready analyses in the platform: {% for a in analyses %}{{ a.label }}{% if not forloop.last %}, {% endif %}{% endfor %}. Each has its own page with a worked example on a sample hotel. Totals only, never single guests or reservations. {{ SITE_URL }}/analysis/
+- Pricing: four plans. Starter (everyday analysis: dashboard, Executive Overview, Booking Pace & Pickup, Business Mix, Distribution), Essentials (adds Accounts & Partners, Guest Insights, Rooms & Inventory, budgets, presentations and meetings), Professional (adds the AI forecast, recommendations and alerts, the AI Agent, Groups & Blocks, Events & Catering, Cancellations & No-Shows, Ancillary & Packages), Enterprise (adds extra data feeds, custom report groups, owner reporting, onboarding; quoted). Any analysis, report area or data feed can be added to any plan; 30-day money-back guarantee. {{ SITE_URL }}/pricing/
 - Languages of the website: English, Arabic.
 - Contact: {{ site.sales_email }} or {{ SITE_URL }}/demo/
 
 ## Pages
 - [Home]({{ SITE_URL }}/): what ROInsight does, in one page
 - [Platform]({{ SITE_URL }}/platform/): every part of the platform
-- [AI Agent]({{ SITE_URL }}/ai/): ask about your hotels in plain words; the AI Agent reads your checked data through tools ROInsight controls and answers with figures, tables and charts. Access is checked on every request; only totals are sent to the model.
+- [Analysis]({{ SITE_URL }}/analysis/): the {{ analyses|length }} analyses, with worked examples
+{% for a in analyses %}- [{{ a.label }}]({{ SITE_URL }}/analysis/{{ a.slug }}/): {{ a.description }}
+{% endfor %}- [AI Agent]({{ SITE_URL }}/ai/): ask about your hotels in plain words; the AI Agent reads your checked data through tools ROInsight controls and answers with figures, tables and charts. Access is checked on every request; only totals are sent to the model.
 {% for f in features %}- [{{ f.label }}]({{ SITE_URL }}/platform/{{ f.slug }}/): {{ f.description }}
 {% endfor %}- [Report catalogue]({{ SITE_URL }}/reports/): {{ report_count }} reports in {{ areas|length }} areas
 {% for a in areas %}- [{{ a.name }} reports]({{ SITE_URL }}/reports/{{ a.slug }}/): {{ a.description }} Reports: {% for r in a.reports %}{{ r.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.

@@ -1,0 +1,60 @@
+{% load site_tags %}{# One analysis from the portal, drawn from apps/web/analyses.py `pic`. Fictional figures, totals only. #}
+<div class="frame pv" dir="ltr" lang="en" role="img" aria-label="{{ pic.title }}: animated picture with sample data">
+  <div class="frame-bar"><span class="logo-mark h-4 w-4 text-white"></span><span class="truncate font-semibold">{{ pic.title }}</span><span class="frame-url hidden sm:inline">{{ pic.context }}</span></div>
+  <div class="frame-body">
+    <div class="mb-2.5 flex flex-wrap gap-1.5 text-[10px]">{% for p in pic.pills %}<span class="ui-pill {% if forloop.first %}bg-brand-700 text-white{% else %}bg-white ring-1 ring-[rgb(1_40_75/.1)]{% endif %}">{{ p }}</span>{% endfor %}</div>
+    <div class="mb-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      {% for k in pic.kpis %}
+      <div class="ui-card pv-in" style="--d:{{ forloop.counter0 }}20ms">
+        <p class="ui-label truncate">{{ k.label }}</p>
+        <p class="mt-1 truncate text-[15px] font-bold tracking-tight num sm:text-[17px]">{{ k.value }}</p>
+        <p class="text-[10px]"><span class="{{ k.cls }}">{{ k.arrow }} {{ k.delta }}</span> <span class="text-ink-3">{{ k.vs }}</span></p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="grid gap-2.5 {% if pic.charts|length > 1 %}md:grid-cols-2{% endif %}">
+    {% for c in pic.charts %}
+      <div class="ui-card relative">
+        {% if c.kind == 'bars' %}
+          <div class="flex items-center justify-between"><p class="ui-label">{{ c.label }}</p>
+            <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-500"></i>{{ c.legend.0 }}</span><span class="flex items-center gap-1"><i class="h-0.5 w-3 bg-brand-900"></i>{{ c.legend.1 }}</span></p></div>
+          <div class="pv-plot relative mt-3 flex h-32 items-end gap-[3px] sm:h-40">
+            {% for b in c.bars %}
+            <span class="relative flex h-full flex-1 items-end">
+              <span class="pv-grow w-full rounded-t-[3px] {% if forloop.counter0 == c.tip_i %}bg-brand-700{% else %}bg-brand-400{% endif %}" style="height:{{ b.h }}%;--d:{{ b.d }}ms"></span>
+              {% if b.t is not None %}<span class="pv-fade absolute inset-x-0 h-0.5 bg-brand-900" style="bottom:{{ b.t }}%;--d:900ms"></span>{% endif %}
+              {% if forloop.counter0 == c.tip_i %}<span class="pv-tip" style="left:50%;bottom:calc({{ b.h }}% + 8px);top:auto">{{ c.tip }}</span><span class="pv-cursor" style="left:50%;bottom:{{ b.h }}%;top:auto">{% include 'visuals/_cursor.svg' %}</span>{% endif %}
+            </span>
+            {% endfor %}
+          </div>
+          <div class="mt-1 flex justify-between text-[9px] text-ink-3">{% for m in c.x %}<span class="flex-1 text-center">{{ m }}</span>{% endfor %}</div>
+
+        {% elif c.kind == 'hbars' %}
+          <div class="flex items-center justify-between"><p class="ui-label">{{ c.label }}</p>
+            <p class="flex items-center gap-3 text-[10px] text-ink-3"><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-600"></i>{{ c.legend.0 }}</span><span class="flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-brand-200"></i>{{ c.legend.1 }}</span></p></div>
+          <ul class="mt-2.5 space-y-2">
+            {% for r in c.rows %}
+            <li class="pv-in grid grid-cols-[6.5rem_1fr_2.5rem] items-center gap-2" style="--d:{{ forloop.counter0 }}40ms">
+              <span class="truncate text-ink-2">{{ r.name }}</span>
+              <span class="grid gap-[3px]"><span class="block h-2 overflow-hidden rounded-full bg-brand-50"><span class="pv-growx block h-full rounded-full bg-brand-600" style="width:{{ r.a }}%;--d:{{ forloop.counter0 }}60ms"></span></span><span class="block h-1 overflow-hidden rounded-full"><span class="pv-growx block h-full rounded-full bg-brand-200" style="width:{{ r.b }}%;--d:{{ forloop.counter0 }}80ms"></span></span></span>
+              <span class="text-right font-semibold num">{{ r.text }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+
+        {% else %}
+          <p class="ui-label">{{ c.label }}</p>
+          <div class="overflow-x-auto">
+            <table class="ui-table mt-1">
+              <thead><tr>{% for h in c.cols %}<th class="{% if not forloop.first %}text-right{% endif %}">{{ h }}</th>{% endfor %}</tr></thead>
+              <tbody>{% for row in c.rows %}<tr class="pv-in{% if forloop.last and c.note %} font-semibold{% endif %}" style="--d:{{ forloop.counter0 }}30ms">{% for cell in row %}<td class="{% if forloop.first %}font-semibold{% else %}text-right{% endif %} {{ cell.c }}">{% if cell.bar is not None %}<span class="inline-flex items-center gap-2"><span class="hidden h-1.5 w-12 overflow-hidden rounded-full bg-brand-50 sm:block"><span class="pv-growx block h-full rounded-full bg-brand-700" style="width:{{ cell.bar }}%"></span></span><span class="font-mono">{{ cell.t }}</span></span>{% else %}{{ cell.t }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+            </table>
+          </div>
+          {% if c.note %}<p class="mt-2 rounded-lg bg-brand-50 px-2.5 py-1.5 text-[10.5px] font-semibold text-brand-800">{{ c.note }}</p>{% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    {% if pic.note %}<p class="mt-2 text-[10px] text-ink-3">{{ pic.note }}</p>{% endif %}
+  </div>
+</div>

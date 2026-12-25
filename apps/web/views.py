@@ -10,7 +10,7 @@ from django.views.decorators.http import require_GET
 
 from apps.blog.models import Post
 
-from . import catalog, copy, guides
+from . import analyses, catalog, copy, guides
 from .models import CustomerLogo, Faq, Office, Page, Partner, Plan, SiteSettings, TeamMember, Testimonial
 
 public = cache_control(public=True, max_age=300)
@@ -54,6 +54,8 @@ def home(request):
         logos=list(CustomerLogo.objects.filter(is_active=True)),
         one_day=copy.ONE_DAY,
         new_features=[f for f in copy.FEATURES if f['slug'] in ('presentations', 'meetings', 'strategy')],
+        showcase=[analyses.find(s) for s in ('booking-pace-pickup', 'groups-blocks', 'events-catering', 'cancellations',
+                                             'ancillary-packages', 'guest-insights')],
         **_catalog(),
     )
 
@@ -80,6 +82,39 @@ def ai(request):
                       'with figures, tables and charts.'),
         faq_page='ai', crumbs=[(_('AI'), None)], ai=copy.AI,
         related=[f for f in copy.FEATURES if f['slug'] in ('insights', 'presentations', 'meetings', 'strategy')],
+    )
+
+
+@require_GET
+@public
+def analysis_list(request):
+    return render_page(
+        request, 'pages/analyses.html',
+        title=_('Hotel analysis: pace, groups, events, cancellations and more'),
+        description=_('Eleven ready analyses for hotels: executive overview, booking pace, mix, channels, accounts, guests, '
+                      'rooms, groups, events, cancellations and ancillary revenue, with worked examples.'),
+        faq_page='analysis', crumbs=[(_('Analysis'), None)], groups=analyses.by_group(),
+        featured=analyses.find('groups-blocks'),
+    )
+
+
+@require_GET
+@public
+def analysis_detail(request, slug):
+    """One analysis. Like the report guides, the body is in English: under /ar/ the page keeps the site's navigation
+    in Arabic, shows the analysis in English, and points its canonical URL at the English page."""
+    a = analyses.find(slug)
+    if a is None:
+        raise Http404
+    english = (translation.get_language() or 'en').split('-')[0] == 'en'
+    with translation.override('en'):
+        canonical = settings.SITE_URL + reverse('web:analysis', args=[slug])
+    return render_page(
+        request, 'pages/analysis.html', title=a['title'], description=a['description'],
+        crumbs=[(_('Analysis'), 'web:analyses'), (a['label'], None)],
+        extra_faqs=[_Faq(q, ans) for q, ans in a['faqs']],
+        a=a, in_plans=analyses.plans_for(a), related=[analyses.find(r) for r in a['related']],
+        english=english, canonical_url=canonical, content_langs=['en'],
     )
 
 
@@ -230,13 +265,14 @@ def integrations(request):
 @require_GET
 @public
 def pricing(request):
+    plans = list(Plan.objects.filter(is_active=True))
     return render_page(
         request, 'pages/pricing.html',
         title=_('Pricing: plans for hotels, groups and owners'),
-        description=_('Simple plans for one property or a whole portfolio. Pay for what you need, add any report '
-                      'area to any plan, with a 30-day money-back guarantee.'),
+        description=_('Four plans, from one hotel to a portfolio: everyday analysis, commercial depth, AI and '
+                      'specialist analysis. Add any analysis to any plan. 30-day money-back guarantee.'),
         faq_page='pricing', crumbs=[(_('Pricing'), None)],
-        plans=list(Plan.objects.filter(is_active=True)), points=copy.PRICING_POINTS,
+        plans=plans, points=copy.PRICING_POINTS, matrix=copy.plan_matrix(plans),
     )
 
 

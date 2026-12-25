@@ -542,6 +542,122 @@ msgstr "أخبار المنتج"
 msgid "From the answer to the action"
 msgstr "من الإجابة إلى التنفيذ"
 
+#: templates/pages/analyses.html
+msgid "Analysis"
+msgstr "التحليلات"
+
+#: templates/pages/analyses.html
+msgid "Eleven analyses. <em>Each one ready on day one.</em>"
+msgstr "أحد عشر تحليلًا. <em>كلها جاهزة من اليوم الأول.</em>"
+
+#: templates/pages/analyses.html
+msgid "Not empty dashboards to build. Ready pages for the questions hotels ask every week: pace, mix, accounts, guests, rooms, groups, events, cancellations and spend beyond the room, on your own data."
+msgstr "ليست لوحات فارغة عليك بناؤها، بل صفحات جاهزة للأسئلة التي تطرحها الفنادق كل أسبوع: وتيرة الحجوزات، مزيج الأعمال، الحسابات، النزلاء، الغرف، المجموعات، الفعاليات، الإلغاءات والإنفاق خارج الغرفة، على بياناتك أنت."
+
+#: templates/pages/analyses.html
+msgid "See the analysis"
+msgstr "اطّلع على التحليل"
+
+#: templates/pages/analyses.html
+msgid "Example"
+msgstr "مثال"
+
+#: templates/pages/analyses.html
+msgid "Is this group worth taking?"
+msgstr "هل تستحق هذه المجموعة القبول؟"
+
+#: templates/pages/analyses.html
+msgid "A conference asks for 120 rooms for 3 nights at 175. After commission, room costs and the transient guests it pushes out, it is worth 2,940 to the hotel. The break-even rate is 166. On Sunday to Tuesday the same group is worth about 38,000."
+msgstr "مؤتمر يطلب 120 غرفة لثلاث ليالٍ بسعر 175. بعد العمولة وتكلفة الغرف والنزلاء الأفراد الذين يزيحهم، لا يربح الفندق منه سوى 2,940. سعر التعادل 166. أما من الأحد إلى الثلاثاء فالمجموعة نفسها تساوي نحو 38,000."
+
+#: templates/pages/analyses.html
+msgid "Read the full example"
+msgstr "اقرأ المثال كاملًا"
+
+#: templates/pages/analyses.html
+msgid "What every analysis has in common"
+msgstr "ما تشترك فيه كل التحليلات"
+
+#: templates/pages/analyses.html
+msgid "Same time last year"
+msgstr "الفترة نفسها من العام الماضي"
+
+#: templates/pages/analyses.html
+msgid "Every figure against STLY, last year, budget and forecast, like for like, on the same calendar date a year back."
+msgstr "كل رقم مقارنةً بالفترة نفسها من العام الماضي والعام الماضي والميزانية والتوقّعات، بمقارنة متكافئة وفي التاريخ نفسه قبل عام."
+
+#: templates/pages/analyses.html
+msgid "Your codes, one standard"
+msgstr "رموزك، بمعيار واحد"
+
+#: templates/pages/analyses.html
+msgid "Segments, channels, room types, packages and statuses come from your mappings, so every hotel reads the same way."
+msgstr "الشرائح والقنوات وأنواع الغرف والباقات والحالات تأتي من ربط الرموز لديك، فتُقرأ كل الفنادق بالطريقة نفسها."
+
+#: templates/pages/analyses.html
+msgid "Excel and slides"
+msgstr "Excel والعروض"
+
+#: templates/pages/analyses.html
+msgid "Every table exports to Excel. Key figures, written insights and top tables go into Presentations and PowerPoint."
+msgstr "كل جدول يُصدَّر إلى Excel. والأرقام الرئيسية والملاحظات المكتوبة وأهم الجداول تنتقل إلى العروض التقديمية وPowerPoint."
+
+#: templates/pages/analyses.html
+msgid "Totals only"
+msgstr "إجماليات فقط"
+
+#: templates/pages/analyses.html
+msgid "No guest names, no single reservations. Each person sees only the properties they have access to."
+msgstr "لا أسماء نزلاء ولا حجوزات فردية. ولا يرى كل شخص إلا العقارات المسموح له بها."
+
+#: templates/pages/analyses.html
+msgid "Start with what you need."
+msgstr "ابدأ بما تحتاجه."
+
+#: templates/pages/analyses.html
+msgid "Add the rest later."
+msgstr "وأضف الباقي لاحقًا."
+
+#: templates/pages/analyses.html
+msgid "The everyday analyses come with every plan. Commercial depth starts in Essentials; groups, events, cancellations, ancillary, AI and recommendations in Professional. Any analysis can be added to any plan."
+msgstr "التحليلات اليومية مشمولة في كل الخطط. التحليلات التجارية المعمّقة تبدأ من Essentials، والمجموعات والفعاليات والإلغاءات والإيرادات الإضافية والذكاء الاصطناعي والتوصيات من Professional. ويمكن إضافة أي تحليل إلى أي خطة."
+
+#: templates/pages/analyses.html
+msgid "Compare plans"
+msgstr "قارن الخطط"
+
+#: templates/pages/analyses.html
+msgid "See the reports"
+msgstr "شاهد التقارير"
+
+#: templates/pages/analysis.html
+msgid "Included in"
+msgstr "مشمول في"
+
+#: templates/pages/analysis.html
+msgid "or add it to any plan"
+msgstr "أو أضفه إلى أي خطة"
+
+#: templates/pages/analysis.html
+msgid "This analysis page is in English for now."
+msgstr "صفحة هذا التحليل متاحة بالإنجليزية حاليًا."
+
+#: templates/pages/analysis.html
+msgid "Sample hotel and fictional figures. Totals only: the platform never shows guest names."
+msgstr "فندق نموذجي وأرقام افتراضية. إجماليات فقط: المنصة لا تعرض أسماء النزلاء أبدًا."
+
+#: templates/pages/analysis.html
+msgid "What we collect"
+msgstr "ما نجمعه"
+
+#: templates/pages/analysis.html
+msgid "Related analysis"
+msgstr "تحليلات ذات صلة"
+
+#: templates/pages/analysis.html
+msgid "All analysis"
+msgstr "كل التحليلات"
+
 #: templates/pages/contact.html
 msgid "Contact"
 msgstr "تواصل معنا"
@@ -593,10 +709,6 @@ msgstr "لا نجمع أبدًا"
 #: templates/pages/data.html
 msgid "Guests appear only as internal profile numbers. If your policy needs it, any field can be removed from the export before go-live."
 msgstr "يظهر النزلاء كأرقام ملفات داخلية فقط. وإذا تطلّبت سياستك، يمكن حذف أي حقل من التصدير قبل التشغيل."
-
-#: templates/pages/data.html
-msgid "What we collect"
-msgstr "ما نجمعه"
 
 #: templates/pages/data.html
 msgid "From your PMS, once a day, read-only:"
@@ -763,10 +875,6 @@ msgid "Your hotel, restaurant and finance data in one place. Dashboards, AI fore
 msgstr "بيانات فندقك ومطاعمك وأنظمتك المالية في مكان واحد. لوحات متابعة وتوقّعات بالذكاء الاصطناعي وتقارير ذكاء أعمال، لعقار واحد أو للمحفظة كاملة."
 
 #: templates/pages/home.html
-msgid "See the reports"
-msgstr "شاهد التقارير"
-
-#: templates/pages/home.html
 msgid "Connected in one day"
 msgstr "ربط في يوم واحد"
 
@@ -919,6 +1027,34 @@ msgid "Everything the platform does"
 msgstr "كل ما تقدّمه المنصة"
 
 #: templates/pages/home.html
+msgid "Real questions,"
+msgstr "أسئلة حقيقية،"
+
+#: templates/pages/home.html
+msgid "answered on your data."
+msgstr "تُجاب من بياناتك."
+
+#: templates/pages/home.html
+msgid "Eleven analyses come ready: from pickup and mix to groups, events, cancellations and spend beyond the room. Here is what a few of them show on a sample hotel."
+msgstr "أحد عشر تحليلًا جاهزًا: من الالتقاط ومزيج الأعمال إلى المجموعات والفعاليات والإلغاءات والإنفاق خارج الغرفة. إليك ما يعرضه بعضها على فندق نموذجي."
+
+#: templates/pages/home.html
+msgid "Analysis examples"
+msgstr "أمثلة على التحليلات"
+
+#: templates/pages/home.html
+msgid "On the sample hotel"
+msgstr "على الفندق النموذجي"
+
+#: templates/pages/home.html
+msgid "Read the worked example"
+msgstr "اقرأ المثال التطبيقي"
+
+#: templates/pages/home.html
+msgid "All eleven analyses"
+msgstr "كل التحليلات الأحد عشر"
+
+#: templates/pages/home.html
 msgid "New in ROInsight"
 msgstr "جديد في ROInsight"
 
@@ -1019,8 +1155,8 @@ msgid "already built."
 msgstr "جاهزة مسبقًا."
 
 #: templates/pages/home.html
-msgid "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, 143 reports and a forecast, ready for one property or an enterprise."
-msgstr "أدوات ذكاء الأعمال العامة تبدأ معك بمشروع فارغ. أما ROInsight فيأتي ببيانات نظيفة، ومجموعة رموز واحدة، و143 تقريرًا، وتوقّعات، جاهزة لعقار واحد أو لمؤسسة كاملة."
+msgid "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, eleven analyses, 143 reports and a forecast, ready for one property or an enterprise."
+msgstr "أدوات ذكاء الأعمال العامة تبدأ معك بمشروع فارغ. أما ROInsight فيأتيك ببيانات نظيفة ومجموعة رموز واحدة وأحد عشر تحليلًا و143 تقريرًا وتوقّعات، جاهزة لعقار واحد أو لمؤسسة كاملة."
 
 #: templates/pages/home.html
 msgid "Why we built ROInsight"
@@ -1055,8 +1191,8 @@ msgid "Add more any time."
 msgstr "أضف المزيد في أي وقت."
 
 #: templates/pages/home.html
-msgid "Start with a plan, then add any report area or data feed. You are never boxed into a package."
-msgstr "ابدأ بخطة، ثم أضف أي مجال تقارير أو مصدر بيانات. لن تُحصر في باقة أبدًا."
+msgid "Four plans, from Starter to Enterprise. AI, recommendations and the specialist analyses come with Professional, and any of them can be added to any plan."
+msgstr "أربع خطط، من Starter إلى Enterprise. الذكاء الاصطناعي والتوصيات والتحليلات المتخصصة مشمولة في Professional، ويمكن إضافة أي منها إلى أي خطة."
 
 #: templates/pages/home.html
 msgid "See pricing"
@@ -1219,12 +1355,12 @@ msgid "Pay for what you need. <em>Add more any time.</em>"
 msgstr "ادفع مقابل ما تحتاجه. <em>أضف المزيد في أي وقت.</em>"
 
 #: templates/pages/pricing.html
-msgid "Pick a plan to start. Add any report area or data feed whenever you need it. 30-day money-back guarantee."
-msgstr "اختر خطة للبدء. أضف أي مجال تقارير أو مصدر بيانات متى احتجت. ضمان استرداد المال خلال 30 يومًا."
+msgid "Four plans, from one hotel to a portfolio. Start with the one that fits, add any analysis or data feed whenever you need it. 30-day money-back guarantee."
+msgstr "أربع خطط، من فندق واحد إلى محفظة كاملة. ابدأ بالخطة المناسبة، وأضف أي تحليل أو مصدر بيانات متى احتجت. ضمان استرداد المال خلال 30 يومًا."
 
 #: templates/pages/pricing.html
-msgid "Most popular"
-msgstr "الأكثر طلبًا"
+msgid "Recommended"
+msgstr "الخطة المقترحة"
 
 #: templates/pages/pricing.html
 msgid "Starting at"
@@ -1237,6 +1373,38 @@ msgstr "يعتمد السعر على العقارات والتقارير الت�
 #: templates/pages/pricing.html
 msgid "Get a quote"
 msgstr "اطلب عرض سعر"
+
+#: templates/pages/pricing.html
+msgid "Compare the plans"
+msgstr "قارن بين الخطط"
+
+#: templates/pages/pricing.html
+msgid "Add-on means you can add it to that plan without moving up. You pay for what you use."
+msgstr "«إضافة» تعني أنه يمكنك إضافتها إلى تلك الخطة دون الانتقال إلى خطة أعلى. تدفع مقابل ما تستخدمه."
+
+#: templates/pages/pricing.html
+msgid "Feature"
+msgstr "الميزة"
+
+#: templates/pages/pricing.html
+msgid "Included"
+msgstr "مشمول"
+
+#: templates/pages/pricing.html
+msgid "Add-on"
+msgstr "إضافة"
+
+#: templates/pages/pricing.html
+msgid "Not offered"
+msgstr "غير متاح"
+
+#: templates/pages/pricing.html
+msgid "Every analysis is described with a worked example:"
+msgstr "كل تحليل موصوف مع مثال تطبيقي:"
+
+#: templates/pages/pricing.html
+msgid "see the analysis"
+msgstr "اطّلع على التحليلات"
 
 #: templates/pages/report_area.html
 msgid "Reports"
@@ -1755,6 +1923,14 @@ msgid "Finance and ERP"
 msgstr "المالية وتخطيط الموارد"
 
 #: templates/partials/header.html
+msgid "Worked examples"
+msgstr "أمثلة تطبيقية"
+
+#: templates/partials/header.html
+msgid "Each analysis with a real-life example: what the figures showed and what the team did next."
+msgstr "كل تحليل مع مثال من الواقع: ماذا أظهرت الأرقام، وماذا فعل الفريق بعدها."
+
+#: templates/partials/header.html
 msgid "143 reports for revenue, sales, finance and operations."
 msgstr "143 تقريرًا للإيرادات والمبيعات والمالية والعمليات."
 
@@ -1970,6 +2146,162 @@ msgstr "أسئلة عن ROInsight أو الشراكات أو الصحافة. ن�
 msgid "Thank you"
 msgstr "شكرًا لك"
 
+#: apps/web/analyses.py
+msgid "Executive Overview"
+msgstr "النظرة التنفيذية"
+
+#: apps/web/analyses.py
+msgid "Every key figure of a property on one page, with pickup, top breakdowns and open actions."
+msgstr "كل الأرقام الرئيسية لعقار في صفحة واحدة، مع الالتقاط وأهم التفاصيل والإجراءات المفتوحة."
+
+#: apps/web/analyses.py
+msgid "March is 6.3% ahead on RevPAR, but the last 7 days picked up 24 nights fewer than last year. One page shows both, and where the gap is."
+msgstr "مارس متقدّم بنسبة 6.3% في الإيراد لكل غرفة متاحة، لكن آخر 7 أيام التقطت 24 ليلة أقل من العام الماضي. صفحة واحدة تُظهر الأمرين، وأين تكمن الفجوة."
+
+#: apps/web/analyses.py
+msgid "Booking Pace & Pickup"
+msgstr "وتيرة الحجوزات والالتقاط"
+
+#: apps/web/analyses.py
+msgid "Pickup, pace against last year, an on-the-books matrix, pricing by rate band and lead time."
+msgstr "الالتقاط، والوتيرة مقارنةً بالعام الماضي، ومصفوفة الحجوزات المؤكدة، والتسعير حسب شرائح الأسعار، ومهلة الحجز."
+
+#: apps/web/analyses.py
+msgid "Pickup is 7% behind last year in total, yet Friday and Saturday picked up three times more. The chart shows the two nights to price up and the four to help."
+msgstr "الالتقاط متأخر 7% عن العام الماضي إجمالًا، لكن الجمعة والسبت التقطا ثلاثة أضعاف. يُظهر الرسم الليلتين اللتين ترفع سعرهما والليالي الأربع التي تحتاج دعمًا."
+
+#: apps/web/analyses.py
+msgid "Business Mix"
+msgstr "مزيج الأعمال"
+
+#: apps/web/analyses.py
+msgid "Room nights, ADR and revenue by segment, against last year, at any mapping level."
+msgstr "ليالي الغرف ومتوسط السعر اليومي والإيرادات حسب الشريحة، مقارنةً بالعام الماضي، وعلى أي مستوى ربط."
+
+#: apps/web/analyses.py
+msgid "Wholesale grew 22% while its ADR fell 9%. The mix table shows what that growth cost in rate."
+msgstr "نما قطاع الجملة 22% بينما انخفض متوسط سعره 9%. يُظهر جدول المزيج كم كلّف هذا النمو من السعر."
+
+#: apps/web/analyses.py
+msgid "Distribution"
+msgstr "قنوات التوزيع"
+
+#: apps/web/analyses.py
+msgid "Channels and booking sources: direct, OTA, GDS and wholesale, with their rates and lead times."
+msgstr "القنوات ومصادر الحجز: المباشر ووكالات السفر الإلكترونية وأنظمة التوزيع العالمية والجملة، مع أسعارها ومهل حجزها."
+
+#: apps/web/analyses.py
+msgid "Direct share is up 2.2 points, but static wholesale grew faster. The channel table shows which contracts to look at."
+msgstr "ارتفعت حصة الحجز المباشر 2.2 نقطة، لكن الجملة بالأسعار الثابتة نمت أسرع. يُظهر جدول القنوات العقود التي تستحق المراجعة."
+
+#: apps/web/analyses.py
+msgid "Accounts & Partners"
+msgstr "الحسابات والشركاء"
+
+#: apps/web/analyses.py
+msgid "Companies, travel agents and sources: who brings the nights, at what discount, and who is slipping."
+msgstr "الشركات ووكلاء السفر والمصادر: من يجلب الليالي، وبأي خصم، ومن يتراجع."
+
+#: apps/web/analyses.py
+msgid "12 accounts make 80% of corporate nights. One of them is 31% behind last year, and the table shows it before the quarterly review."
+msgstr "12 حسابًا تصنع 80% من ليالي الشركات. أحدها متأخر 31% عن العام الماضي، والجدول يُظهر ذلك قبل المراجعة الفصلية."
+
+#: apps/web/analyses.py
+msgid "Guest Insights & Source Markets"
+msgstr "رؤى النزلاء والأسواق المصدّرة"
+
+#: apps/web/analyses.py
+msgid "Countries, nationalities, loyalty levels, party types, lead time and returning guests. Totals only."
+msgstr "الدول والجنسيات ومستويات الولاء وأنواع المرافقين ومهلة الحجز والنزلاء العائدون. إجماليات فقط."
+
+#: apps/web/analyses.py
+msgid "Germany is up 41% in nights and books 74 days ahead; India is growing through OTAs at 12 days. Two markets, two different plans."
+msgstr "ألمانيا ارتفعت 41% في الليالي وتحجز قبل 74 يومًا، والهند تنمو عبر وكالات السفر الإلكترونية بمهلة 12 يومًا. سوقان، وخطتان مختلفتان."
+
+#: apps/web/analyses.py
+msgid "Rooms & Inventory"
+msgstr "الغرف والمخزون"
+
+#: apps/web/analyses.py
+msgid "Room types booked and stayed, free and paid upgrades, and the value of rooms out of order."
+msgstr "أنواع الغرف المحجوزة والمُقام فيها، والترقيات المجانية والمدفوعة، وقيمة الغرف خارج الخدمة."
+
+#: apps/web/analyses.py
+msgid "40% of Club nights at the weekend are free upgrades. The rooms table shows the paid upgrades the hotel is giving away."
+msgstr "40% من ليالي غرف Club في عطلة نهاية الأسبوع ترقيات مجانية. يُظهر جدول الغرف الترقيات المدفوعة التي يتنازل عنها الفندق."
+
+#: apps/web/analyses.py
+msgid "Groups & Blocks"
+msgstr "المجموعات والحصص"
+
+#: apps/web/analyses.py
+msgid "Group pace by status, block pickup, cut-offs, conversion, and displacement with a break-even rate."
+msgstr "وتيرة المجموعات حسب الحالة، والتقاط الحجوزات الجماعية، ومواعيد الإفراج، ونسبة التحويل، وتحليل الإزاحة مع سعر التعادل."
+
+#: apps/web/analyses.py
+msgid "A 120-room group at 175 looks good. Displacement shows the break-even rate is 166, so it is worth 2,940 to the hotel on those nights, or more on others."
+msgstr "مجموعة من 120 غرفة بسعر 175 تبدو جيدة. يُظهر تحليل الإزاحة أن سعر التعادل 166، فلا تساوي للفندق سوى 2,940 في تلك الليالي، وأكثر بكثير في ليالٍ أخرى."
+
+#: apps/web/analyses.py
+msgid "Events & Catering"
+msgstr "الفعاليات والتموين"
+
+#: apps/web/analyses.py
+msgid "Event pace and pickup, function space use, revenue per attendee, tentatives to chase and budget."
+msgstr "وتيرة الفعاليات والتقاطها، واستخدام قاعات الفعاليات، والإيراد لكل حاضر، والحجوزات المبدئية التي تحتاج متابعة، والميزانية."
+
+#: apps/web/analyses.py
+msgid "Six tentative events worth 58,000 start within 14 days and are still not definite. The Needs attention tab lists them before the space is lost."
+msgstr "ست فعاليات مبدئية بقيمة 58,000 تبدأ خلال 14 يومًا ولم تتأكد بعد. تبويب «تحتاج انتباهًا» يسردها قبل أن تضيع القاعة."
+
+#: apps/web/analyses.py
+msgid "Cancellations & No-Shows"
+msgstr "الإلغاءات وعدم الحضور"
+
+#: apps/web/analyses.py
+msgid "Who cancels, how close to arrival, what it costs, and a forecast of how much of the books will cancel."
+msgstr "من يلغي، وكم قبل الوصول، وكم يكلّف ذلك، وتوقّع لحجم ما سيُلغى من الحجوزات المؤكدة."
+
+#: apps/web/analyses.py
+msgid "Of 6,520 nights on the books for March, the cancellation forecast expects 790 to cancel. That is the number to sell against, not 6,520."
+msgstr "من أصل 6,520 ليلة محجوزة لشهر مارس، يتوقّع نموذج الإلغاءات أن تُلغى 790. هذا هو الرقم الذي تبيع على أساسه، وليس 6,520."
+
+#: apps/web/analyses.py
+msgid "Ancillary & Packages"
+msgstr "الخدمات الإضافية والباقات"
+
+#: apps/web/analyses.py
+msgid "F&B and other revenue per guest, in packages and on top, meal plans, outlets and who spends."
+msgstr "إيرادات الطعام والشراب وغيرها لكل نزيل، ضمن الباقات وفوقها، وخطط الوجبات، والمنافذ، ومن ينفق أكثر."
+
+#: apps/web/analyses.py
+msgid "Wholesale guests spend 6 a night on top of their package; corporate guests spend 21. The ancillary view shows where an F&B offer pays."
+msgstr "نزلاء الجملة ينفقون 6 في الليلة فوق باقتهم، ونزلاء الشركات 21. يُظهر تحليل الإيرادات الإضافية أين يُجدي عرض للطعام والشراب."
+
+#: apps/web/analyses.py
+msgid "Every day"
+msgstr "كل يوم"
+
+#: apps/web/analyses.py
+msgid "The figures a revenue meeting starts with: performance, pickup, pace, mix and channels."
+msgstr "الأرقام التي يبدأ بها اجتماع الإيرادات: الأداء والالتقاط والوتيرة ومزيج الأعمال والقنوات."
+
+#: apps/web/analyses.py
+msgid "Commercial depth"
+msgstr "عمق تجاري"
+
+#: apps/web/analyses.py
+msgid "Who books, who pays what, and what each room type earns."
+msgstr "من يحجز، ومن يدفع كم، وما يربحه كل نوع غرفة."
+
+#: apps/web/analyses.py
+msgid "Specialist analysis"
+msgstr "تحليلات متخصصة"
+
+#: apps/web/analyses.py
+msgid "Groups, events, cancellations and spend beyond the room, each on its own page."
+msgstr "المجموعات والفعاليات والإلغاءات والإنفاق خارج الغرفة، كلٌّ في صفحته الخاصة."
+
 #: apps/web/catalog.py
 msgid "benchmark data"
 msgstr "بيانات المقارنة المعيارية"
@@ -2023,10 +2355,6 @@ msgid "Operations"
 msgstr "العمليات"
 
 #: apps/web/catalog.py
-msgid "Executive Overview"
-msgstr "النظرة التنفيذية"
-
-#: apps/web/catalog.py
 msgid "The whole business on one page: where you stand, where you are heading and what needs you today."
 msgstr "العمل كله في صفحة واحدة: أين تقف، وإلى أين تتجه، وما الذي يحتاجك اليوم."
 
@@ -2063,10 +2391,6 @@ msgid "How you perform against your competitors and the market, from the industr
 msgstr "كيف تؤدي مقارنة بمنافسيك والسوق، من مصادر المقارنة المعيارية في القطاع، وهل تحصل على حصتك العادلة."
 
 #: apps/web/catalog.py
-msgid "Booking Pace & Pickup"
-msgstr "وتيرة الحجوزات والالتقاط"
-
-#: apps/web/catalog.py
 msgid "Watch demand build night by night and act while there is still time to change the outcome."
 msgstr "راقب نمو الطلب ليلة بليلة وتصرّف ما دام هناك وقت لتغيير النتيجة."
 
@@ -2095,10 +2419,6 @@ msgid "Turn revenue into cash: who owes you, how long they take and where money 
 msgstr "حوّل الإيرادات إلى نقد: من يدين لك، وكم يستغرق السداد، وأين الأموال معرّضة للخطر."
 
 #: apps/web/catalog.py
-msgid "Business Mix"
-msgstr "مزيج الأعمال"
-
-#: apps/web/catalog.py
 msgid "The mix behind the numbers: who is staying, at what price, and what that mix is worth."
 msgstr "المزيج خلف الأرقام: من يقيم، وبأي سعر، وكم يساوي هذا المزيج."
 
@@ -2117,10 +2437,6 @@ msgstr "التسويق والقنوات الرقمية"
 #: apps/web/catalog.py
 msgid "Prove what marketing earns: which campaigns, offers and digital channels turn attention into stays."
 msgstr "أثبت ما يحققه التسويق: أي الحملات والعروض والقنوات الرقمية تحوّل الاهتمام إلى إقامات."
-
-#: apps/web/catalog.py
-msgid "Accounts & Partners"
-msgstr "الحسابات والشركاء"
 
 #: apps/web/catalog.py
 msgid "Account production for your next negotiation: who produces, who is slipping and who deserves a better deal."
@@ -2167,10 +2483,6 @@ msgid "Know where your guests come from today and where the next ones will."
 msgstr "اعرف من أين يأتي نزلاؤك اليوم ومن أين سيأتي القادمون."
 
 #: apps/web/catalog.py
-msgid "Rooms & Inventory"
-msgstr "الغرف والمخزون"
-
-#: apps/web/catalog.py
 msgid "Keep every sellable room working: availability, upgrades, occupancy and rooms out of service."
 msgstr "اجعل كل غرفة قابلة للبيع تعمل: التوفّر والترقيات والإشغال والغرف خارج الخدمة."
 
@@ -2199,32 +2511,16 @@ msgid "Price every night with evidence: recommendations, parity and how guests r
 msgstr "سعِّر كل ليلة بالأدلة: التوصيات والتكافؤ وكيف يتفاعل النزلاء مع كل تغيير."
 
 #: apps/web/catalog.py
-msgid "Groups & Blocks"
-msgstr "المجموعات والحصص"
-
-#: apps/web/catalog.py
 msgid "Every group block under control: what is contracted, what is picked up and what will come back."
 msgstr "كل حصة مجموعة تحت السيطرة: ما تم التعاقد عليه، وما تم التقاطه، وما سيعود."
-
-#: apps/web/catalog.py
-msgid "Events & Catering"
-msgstr "الفعاليات والتموين"
 
 #: apps/web/catalog.py
 msgid "Meetings, weddings and banquets in one view: the pipeline, the space and the total value each event brings."
 msgstr "الاجتماعات والأعراس والولائم في عرض واحد: الفرص والمساحات والقيمة الكاملة لكل فعالية."
 
 #: apps/web/catalog.py
-msgid "Cancellations & No-Shows"
-msgstr "الإلغاءات وعدم الحضور"
-
-#: apps/web/catalog.py
 msgid "Cancellations and no-shows: who cancels, when, why and what it costs."
 msgstr "الإلغاءات وعدم الحضور: من يلغي، ومتى، ولماذا، وكم يكلّف ذلك."
-
-#: apps/web/catalog.py
-msgid "Ancillary & Packages"
-msgstr "الخدمات الإضافية والباقات"
 
 #: apps/web/catalog.py
 msgid "Grow the spend beyond the room: dining, packages and every extra a guest buys."
@@ -3527,8 +3823,8 @@ msgid "Pay for what you need"
 msgstr "ادفع مقابل ما تحتاجه"
 
 #: apps/web/copy.py
-msgid "Plans are a starting point. Add any report area or data feed to any plan. You are not locked into a package."
-msgstr "الخطط نقطة بداية. أضف أي مجال تقارير أو مصدر بيانات إلى أي خطة. لست مقيّدًا بباقة."
+msgid "Plans are a starting point. Add any analysis, report area or data feed to any plan. You are not locked into a package."
+msgstr "الخطط نقطة بداية. أضف أي تحليل أو مجال تقارير أو مصدر بيانات إلى أي خطة. لست مقيّدًا بباقة."
 
 #: apps/web/copy.py
 msgid "One property or hundreds"
@@ -3537,6 +3833,26 @@ msgstr "عقار واحد أو مئات"
 #: apps/web/copy.py
 msgid "The same platform for a single hotel and a full portfolio. Grow without switching tools."
 msgstr "المنصة نفسها لفندق واحد ولمحفظة كاملة. انمُ دون تغيير الأدوات."
+
+#: apps/web/copy.py
+msgid "Data and setup"
+msgstr "البيانات والإعداد"
+
+#: apps/web/copy.py
+msgid "Everyday analysis"
+msgstr "التحليلات اليومية"
+
+#: apps/web/copy.py
+msgid "Planning and team"
+msgstr "التخطيط والفريق"
+
+#: apps/web/copy.py
+msgid "AI and recommendations"
+msgstr "الذكاء الاصطناعي والتوصيات"
+
+#: apps/web/copy.py
+msgid "Groups and owners"
+msgstr "المجموعات والملاك"
 
 #: apps/web/copy.py
 msgid "Straight numbers"
@@ -4262,6 +4578,90 @@ msgstr "موسومة مثل المحاضر"
 msgid "The same segment, channel and account tags as the meeting minutes, so plans and actions line up."
 msgstr "وسوم الشرائح والقنوات والحسابات نفسها المستخدمة في محاضر الاجتماعات، فتتوافق الخطط مع الإجراءات."
 
+#: apps/web/copy.py
+msgid "Daily load from your PMS, with data health"
+msgstr "تحميل يومي من نظام إدارة الفندق، مع مراقبة سلامة البيانات"
+
+#: apps/web/copy.py
+msgid "Standard code mappings"
+msgstr "ربط الرموز الموحّدة"
+
+#: apps/web/copy.py
+msgid "Users and roles by property"
+msgstr "المستخدمون والأدوار حسب العقار"
+
+#: apps/web/copy.py
+msgid "Excel export on every table"
+msgstr "تصدير كل جدول إلى Excel"
+
+#: apps/web/copy.py
+msgid "Booking Pace & Pickup: pickup, pace, matrix, pricing, lead time"
+msgstr "وتيرة الحجوزات والالتقاط: الالتقاط، الوتيرة، المصفوفة، التسعير، مهلة الحجز"
+
+#: apps/web/copy.py
+msgid "Business Mix and Distribution"
+msgstr "مزيج الأعمال وقنوات التوزيع"
+
+#: apps/web/copy.py
+msgid "Guest Insights, Loyalty and Source Markets"
+msgstr "رؤى النزلاء والولاء والأسواق المصدّرة"
+
+#: apps/web/copy.py
+msgid "Business intelligence reports on PMS data"
+msgstr "تقارير ذكاء الأعمال على بيانات نظام إدارة الفندق"
+
+#: apps/web/copy.py
+msgid "Budget and forecast versions"
+msgstr "الميزانية ونسخ التوقّعات"
+
+#: apps/web/copy.py
+msgid "Presentations and PowerPoint"
+msgstr "العروض التقديمية وPowerPoint"
+
+#: apps/web/copy.py
+msgid "Meeting minutes, activities and strategies"
+msgstr "محاضر الاجتماعات والمهام والاستراتيجيات"
+
+#: apps/web/copy.py
+msgid "Portfolio and cluster comparison"
+msgstr "مقارنة المحافظ والمجموعات"
+
+#: apps/web/copy.py
+msgid "AI and machine learning forecast"
+msgstr "توقّعات بالذكاء الاصطناعي والتعلّم الآلي"
+
+#: apps/web/copy.py
+msgid "Recommendations and alerts after every load"
+msgstr "توصيات وتنبيهات بعد كل تحميل"
+
+#: apps/web/copy.py
+msgid "Groups & Blocks, with displacement"
+msgstr "المجموعات والحجوزات الجماعية، مع تحليل الإزاحة"
+
+#: apps/web/copy.py
+msgid "Cancellations & No-Shows, with cancellation forecast"
+msgstr "الإلغاءات وعدم الحضور، مع توقّع الإلغاءات"
+
+#: apps/web/copy.py
+msgid "Property attributes as report dimensions"
+msgstr "سمات العقارات كأبعاد في التقارير"
+
+#: apps/web/copy.py
+msgid "Extra data feeds: POS, finance, payroll, benchmark"
+msgstr "مصادر بيانات إضافية: نقاط البيع، المالية، الرواتب، المقارنة المعيارية"
+
+#: apps/web/copy.py
+msgid "Custom report groups"
+msgstr "مجموعات تقارير مخصّصة"
+
+#: apps/web/copy.py
+msgid "Owner and asset reporting"
+msgstr "تقارير الملاك والأصول"
+
+#: apps/web/copy.py
+msgid "Onboarding with your team"
+msgstr "الإعداد مع فريقك"
+
 #: apps/web/models.py
 msgid "Systems"
 msgstr "الأنظمة"
@@ -4355,6 +4755,14 @@ msgid "Ask about your hotels in plain words. The AI Agent reads your checked dat
 msgstr "اسأل عن فنادقك بكلمات بسيطة. يقرأ وكيل الذكاء الاصطناعي بياناتك المدققة عبر أدوات آمنة ويجيب بالأرقام والجداول والرسوم البيانية."
 
 #: apps/web/views.py
+msgid "Hotel analysis: pace, groups, events, cancellations and more"
+msgstr "تحليلات الفنادق: الوتيرة والمجموعات والفعاليات والإلغاءات وأكثر"
+
+#: apps/web/views.py
+msgid "Eleven ready analyses for hotels: executive overview, booking pace, mix, channels, accounts, guests, rooms, groups, events, cancellations and ancillary revenue, with worked examples."
+msgstr "أحد عشر تحليلًا جاهزًا للفنادق: النظرة التنفيذية، وتيرة الحجوزات، المزيج، القنوات، الحسابات، النزلاء، الغرف، المجموعات، الفعاليات، الإلغاءات والإيرادات الإضافية، مع أمثلة تطبيقية."
+
+#: apps/web/views.py
 msgid "143 hotel reports: revenue, pace, forecast and more"
 msgstr "143 تقريرًا فندقيًا: الإيرادات والوتيرة والتوقعات وغيرها"
 
@@ -4387,8 +4795,8 @@ msgid "Pricing: plans for hotels, groups and owners"
 msgstr "الأسعار: باقات للفنادق والمجموعات والملاك"
 
 #: apps/web/views.py
-msgid "Simple plans for one property or a whole portfolio. Pay for what you need, add any report area to any plan, with a 30-day money-back guarantee."
-msgstr "خطط بسيطة لعقار واحد أو لمحفظة كاملة. ادفع مقابل ما تحتاجه، وأضف أي مجال تقارير إلى أي خطة، مع ضمان استرداد المال خلال 30 يومًا."
+msgid "Four plans, from one hotel to a portfolio: everyday analysis, commercial depth, AI and specialist analysis. Add any analysis to any plan. 30-day money-back guarantee."
+msgstr "أربع خطط، من فندق واحد إلى محفظة: تحليلات يومية، وعمق تجاري، وذكاء اصطناعي، وتحليلات متخصصة. أضف أي تحليل إلى أي خطة. ضمان استرداد المال خلال 30 يومًا."
 
 #: apps/web/views.py
 msgid "What hotel data we collect (no guest PII)"

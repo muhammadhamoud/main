@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-{% translate "Pricing" as eyebrow %}{% translate "Pay for what you need. <em>Add more any time.</em>" as heading %}{% translate "Pick a plan to start. Add any report area or data feed whenever you need it. 30-day money-back guarantee." as lead %}
+{% translate "Pricing" as eyebrow %}{% translate "Pay for what you need. <em>Add more any time.</em>" as heading %}{% translate "Four plans, from one hotel to a portfolio. Start with the one that fits, add any analysis or data feed whenever you need it. 30-day money-back guarantee." as lead %}
 {% include 'partials/page_hero.html' %}
 
 <section class="section !pt-16">
   <div class="wrap">
     {% if plans %}
-    <div class="grid gap-6 lg:grid-cols-{{ plans|length|default:3 }}" data-stagger>
+    <div class="grid gap-6 {% if plans|length >= 4 %}md:grid-cols-2 xl:grid-cols-4{% else %}lg:grid-cols-{{ plans|length|default:3 }}{% endif %}" data-stagger>
       {% for p in plans %}
-      <article class="reveal card relative flex flex-col p-8 {% if p.highlighted %}ring-2 ring-brand-600 lg:-my-3 lg:py-11{% endif %}">
-        {% if p.highlighted %}<span class="absolute -top-3 start-8 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white dark:text-night">{% translate "Most popular" %}</span>{% endif %}
+      <article class="reveal card relative flex flex-col p-8 {% if p.highlighted %}ring-2 ring-brand-600 xl:-my-3 xl:py-11{% endif %}">
+        {% if p.highlighted %}<span class="absolute -top-3 start-8 rounded-full bg-brand-700 px-3 py-1 text-xs font-semibold text-white dark:text-night">{% translate "Recommended" %}</span>{% endif %}
         <h2 class="text-xl font-semibold tracking-tight">{{ p.label }}</h2>
         <p class="mt-2 min-h-[3rem] text-ink-2">{{ p.tagline_text }}</p>
         <div class="mt-6 flex min-h-[3rem] items-end">{# same height on every card, so the buttons line up #}
@@ -39,6 +39,39 @@
     {% endif %}
   </div>
 </section>
+
+{% if matrix.plans %}
+<section class="section border-t border-line" id="compare">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <h2 class="h2 reveal lg:col-span-6">{% translate "Compare the plans" %}</h2>
+      <p class="lead reveal lg:col-span-5 lg:col-start-8">{% translate "Add-on means you can add it to that plan without moving up. You pay for what you use." %}</p>
+    </div>
+    <div class="reveal mt-12 overflow-x-auto rounded-[22px] bg-card ring-1 ring-line">
+      <table class="w-full min-w-[720px] text-start text-[.95rem]">
+        <thead class="sticky top-0 bg-card">
+          <tr class="border-b border-line">
+            <th class="w-[38%] px-6 py-5 text-start font-semibold"><span class="sr-only">{% translate "Feature" %}</span></th>
+            {% for p in matrix.plans %}<th scope="col" class="px-4 py-5 text-center"><span class="block text-lg font-semibold tracking-tight {% if p.highlighted %}accent{% endif %}">{{ p.label }}</span></th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for group, rows in matrix.groups %}
+          <tr><th colspan="{{ matrix.plans|length|add:1 }}" scope="colgroup" class="bg-paper-2/60 px-6 py-3 text-start text-sm font-semibold text-ink">{{ group }}</th></tr>
+          {% for label, cells in rows %}
+          <tr class="border-t border-line">
+            <th scope="row" class="px-6 py-3.5 text-start font-normal text-ink-2">{{ label }}</th>
+            {% for c in cells %}<td class="px-4 py-3.5 text-center">{% if c == 'in' %}<span class="inline-grid h-7 w-7 place-items-center rounded-full bg-brand-50 text-brand-700 dark:bg-white/10">{% icon 'check' 'h-4 w-4' '2.2' %}</span><span class="sr-only">{% translate "Included" %}</span>{% elif c == 'add' %}<span class="text-sm text-ink-3">{% translate "Add-on" %}</span>{% else %}<span class="text-ink-3" aria-label="{% translate 'Not offered' %}">—</span>{% endif %}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal mt-5 text-sm text-ink-2">{% translate "Every analysis is described with a worked example:" %} <a class="link-arrow inline-flex" href="{% url 'web:analyses' %}">{% translate "see the analysis" %} {% icon 'arrow' 'h-4 w-4' %}</a></p>
+  </div>
+</section>
+{% endif %}
 
 <section class="section border-y border-line bg-paper-2/40">
   <div class="wrap grid gap-6 md:grid-cols-3" data-stagger>

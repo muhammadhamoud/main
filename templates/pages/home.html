@@ -122,6 +122,41 @@
   </div>
 </section>
 
+{# ================================================================ analysis showcase: worked examples from apps/web/analyses.py #}
+<section class="section border-t border-line" id="analysis">
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="reveal text-sm font-semibold accent">{% translate "Analysis" %}</p>
+        <h2 class="h2 h-plain reveal mt-4">{% translate "Real questions," %} <em>{% translate "answered on your data." %}</em></h2>
+      </div>
+      <p class="lead reveal lg:col-span-5" style="--d:80ms">{% translate "Eleven analyses come ready: from pickup and mix to groups, events, cancellations and spend beyond the room. Here is what a few of them show on a sample hotel." %}</p>
+    </div>
+    <div class="mt-12" data-tabs>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="{% translate 'Analysis examples' %}">
+        {% for a in showcase %}
+        <button type="button" role="tab" id="show-{{ a.slug }}" aria-controls="showp-{{ a.slug }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% if not forloop.first %}tabindex="-1"{% endif %} class="show-tab" data-tab>{% icon a.icon 'h-4 w-4 accent' %} {{ a.label }}</button>
+        {% endfor %}
+      </div>
+      {% for a in showcase %}
+      <div role="tabpanel" id="showp-{{ a.slug }}" aria-labelledby="show-{{ a.slug }}" class="mt-8 grid items-center gap-10 lg:grid-cols-12" data-panel {% if not forloop.first %}hidden{% endif %}>
+        <div class="relative lg:col-span-8">
+          <div class="glow-behind -inset-10 opacity-60" aria-hidden="true"></div>
+          <div class="relative">{% if forloop.first %}<template data-lazy-view>{% include 'visuals/analysis.html' with pic=a.pic %}</template>{% else %}<template data-lazy>{% include 'visuals/analysis.html' with pic=a.pic %}</template>{% endif %}</div>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="h3 text-2xl">{{ a.label }}</h3>
+          <p class="mt-3 leading-relaxed text-ink-2">{{ a.short }}</p>
+          <p class="mt-6 rounded-2xl bg-card p-5 text-[1.02rem] leading-relaxed ring-1 ring-line"><span class="mb-2 block text-xs font-semibold accent">{% translate "On the sample hotel" %}</span>{{ a.home_example }}</p>
+          <a href="{% url 'web:analysis' a.slug %}" class="link-arrow accent mt-6">{% translate "Read the worked example" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'web:analyses' %}" class="link-arrow reveal mt-10">{% translate "All eleven analyses" %} {% icon 'arrow' 'h-4 w-4' %}</a>
+  </div>
+</section>
+
 {# ================================================================ new: AI Agent, presentations, meetings, strategies #}
 <section class="section border-y border-line bg-paper-2/40" id="new">
   <div class="wrap grid items-center gap-14 lg:grid-cols-12">
@@ -209,7 +244,7 @@
       <h2 class="h2 reveal mt-5 text-white">{% translate "The commercial setup," %} <em>{% translate "already built." %}</em></h2>
     </div>
     <div class="reveal lg:col-span-5">
-      <p class="text-lg leading-relaxed text-white/75">{% translate "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, 143 reports and a forecast, ready for one property or an enterprise." %}</p>
+      <p class="text-lg leading-relaxed text-white/75">{% translate "General BI tools start you with an empty project. ROInsight comes with clean data, one set of codes, eleven analyses, 143 reports and a forecast, ready for one property or an enterprise." %}</p>
       <a href="{% url 'web:about' %}" class="link-arrow mt-6 !text-sky">{% translate "Why we built ROInsight" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
   </div>
@@ -241,7 +276,7 @@
     <div class="lg:col-span-5">
       <p class="reveal text-sm font-semibold accent">{% translate "Pricing" %}</p>
       <h2 class="h2 h-plain reveal mt-5">{% translate "Pay for what you need." %} <em>{% translate "Add more any time." %}</em></h2>
-      <p class="lead reveal mt-6">{% translate "Start with a plan, then add any report area or data feed. You are never boxed into a package." %}</p>
+      <p class="lead reveal mt-6">{% translate "Four plans, from Starter to Enterprise. AI, recommendations and the specialist analyses come with Professional, and any of them can be added to any plan." %}</p>
       <a href="{% url 'web:pricing' %}" class="btn btn-glow rounded-full reveal mt-8">{% translate "See pricing" %} {% icon 'arrow' 'arrow h-4 w-4' '2' %}</a>
     </div>
     <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7" data-stagger>

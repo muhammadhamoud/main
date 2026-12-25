@@ -306,10 +306,67 @@ MEASURES = [
 ]
 
 PRICING_POINTS = [
-    ('sliders', _('Pay for what you need'), _('Plans are a starting point. Add any report area or data feed to any plan. You are not locked into a package.')),
+    ('sliders', _('Pay for what you need'), _('Plans are a starting point. Add any analysis, report area or data feed to any plan. You are not locked into a package.')),
     ('shield', _('30-day money-back guarantee'), _('Not happy in the first 30 days? You get your money back.')),
     ('building', _('One property or hundreds'), _('The same platform for a single hotel and a full portfolio. Grow without switching tools.')),
 ]
+
+# /pricing/ comparison table: what each plan includes. Columns are the plan slugs below, shown when a plan with that
+# slug is active. 'in' = included, 'add' = can be added to that plan, 'no' = not offered on that plan.
+PLAN_COLUMNS = ['starter', 'essentials', 'professional', 'enterprise']
+_ALL, _ESS, _PRO = ('in', 'in', 'in', 'in'), ('add', 'in', 'in', 'in'), ('add', 'add', 'in', 'in')
+PLAN_MATRIX = [
+    (_('Data and setup'), [
+        (_('Daily load from your PMS, with data health'), _ALL),
+        (_('Standard code mappings'), _ALL),
+        (_('Users and roles by property'), _ALL),
+        (_('Excel export on every table'), _ALL),
+    ]),
+    (_('Everyday analysis'), [
+        (_('Performance dashboard'), _ALL),
+        (_('Executive Overview'), _ALL),
+        (_('Booking Pace & Pickup: pickup, pace, matrix, pricing, lead time'), _ALL),
+        (_('Business Mix and Distribution'), _ALL),
+    ]),
+    (_('Commercial depth'), [
+        (_('Accounts & Partners'), _ESS),
+        (_('Guest Insights, Loyalty and Source Markets'), _ESS),
+        (_('Rooms & Inventory'), _ESS),
+        (_('Business intelligence reports on PMS data'), _ESS),
+    ]),
+    (_('Planning and team'), [
+        (_('Budget and forecast versions'), _ESS),
+        (_('Presentations and PowerPoint'), _ESS),
+        (_('Meeting minutes, activities and strategies'), _ESS),
+        (_('Portfolio and cluster comparison'), _ESS),
+    ]),
+    (_('AI and recommendations'), [
+        (_('AI and machine learning forecast'), _PRO),
+        (_('Recommendations and alerts after every load'), _PRO),
+        (_('AI Agent'), _PRO),
+    ]),
+    (_('Specialist analysis'), [
+        (_('Groups & Blocks, with displacement'), _PRO),
+        (_('Events & Catering'), _PRO),
+        (_('Cancellations & No-Shows, with cancellation forecast'), _PRO),
+        (_('Ancillary & Packages'), _PRO),
+    ]),
+    (_('Groups and owners'), [
+        (_('Property attributes as report dimensions'), ('add', 'add', 'add', 'in')),
+        (_('Extra data feeds: POS, finance, payroll, benchmark'), ('add', 'add', 'add', 'in')),
+        (_('Custom report groups'), ('add', 'add', 'add', 'in')),
+        (_('Owner and asset reporting'), ('add', 'add', 'add', 'in')),
+        (_('Onboarding with your team'), ('no', 'no', 'no', 'in')),
+    ]),
+]
+
+
+def plan_matrix(plans):
+    """The comparison table for the active plans whose slug is in PLAN_COLUMNS, in their order on the page."""
+    cols = [p for p in plans if p.slug in PLAN_COLUMNS]
+    idx = [PLAN_COLUMNS.index(p.slug) for p in cols]
+    return {'plans': cols, 'groups': [(g, [(label, [cells[i] for i in idx]) for label, cells in rows]) for g, rows in PLAN_MATRIX]}
+
 
 PROMISES = [
     ('check', _('Straight numbers'), _('One set of rules, one answer, for every property.')),
