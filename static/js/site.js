@@ -194,7 +194,7 @@
         if (!panel) return;
         if (on) {
           var tpl = panel.querySelector('template[data-lazy]');
-          if (tpl) { panel.appendChild(tpl.content.cloneNode(true)); tpl.remove(); watch(panel); }
+          if (tpl) { tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl); tpl.remove(); watch(panel); }   /* in place: the template may sit deep in the panel's layout */
         }
         panel.hidden = !on;
       });

@@ -101,20 +101,16 @@ def analysis_list(request):
 @require_GET
 @public
 def analysis_detail(request, slug):
-    """One analysis. Like the report guides, the body is in English: under /ar/ the page keeps the site's navigation
-    in Arabic, shows the analysis in English, and points its canonical URL at the English page."""
-    a = analyses.find(slug)
-    if a is None:
+    """One analysis, in English or Arabic (analyses_ar.py); the picture stays in English like every product picture."""
+    found = analyses.find(slug)
+    if found is None:
         raise Http404
-    english = (translation.get_language() or 'en').split('-')[0] == 'en'
-    with translation.override('en'):
-        canonical = settings.SITE_URL + reverse('web:analysis', args=[slug])
+    a = analyses.localized(found)
     return render_page(
         request, 'pages/analysis.html', title=a['title'], description=a['description'],
         crumbs=[(_('Analysis'), 'web:analyses'), (a['label'], None)],
         extra_faqs=[_Faq(q, ans) for q, ans in a['faqs']],
         a=a, in_plans=analyses.plans_for(a), related=[analyses.find(r) for r in a['related']],
-        english=english, canonical_url=canonical, content_langs=['en'],
     )
 
 

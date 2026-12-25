@@ -256,6 +256,7 @@
   .ui-table th { @apply py-1.5 text-[9.5px] font-semibold uppercase tracking-wider text-ink-3; }
   .ui-table td { @apply border-t border-[rgb(1_40_75/.06)] py-1.5; }
   [dir="rtl"] .ui-table { text-align: right; }
+  .frame[dir="ltr"] .ui-table { text-align: left; }   /* pictures stay English and left to right on Arabic pages */
 
   /* product tour tabs (home) */
   .tour-tab { @apply relative block w-full rounded-xl px-5 py-4 text-start transition; }

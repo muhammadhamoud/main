@@ -4,8 +4,8 @@ Each analysis here is a page that exists in the portal (Analysis menu): what it 
 and a worked example on the fictional Marina Bay Hotel (250 rooms, USD), with an animated picture drawn from `pic`.
 Every figure is fictional. Pictures and examples show totals only: no guest names, no single reservations.
 
-Like the report guides, the body is written in English: label and short are translated (menus, overview, home), the
-rest shows in English under /ar/ with the canonical URL on the English page. Plans: 'starter', 'essentials',
+label and short are translated with gettext (menus, overview, home); the page body in Arabic is in analyses_ar.py,
+merged by localized(). The pictures stay in English, like every product picture. Plans: 'starter', 'essentials',
 'professional' (the plan an analysis is first included in; Enterprise includes everything, and any analysis can be
 added to any plan).
 """
@@ -796,6 +796,18 @@ GROUPS = [
 ]
 
 
+LOCALIZED_KEYS = ['title', 'description', 'h1', 'lead', 'questions', 'views', 'measures', 'example', 'who', 'faqs']
+
+
+def localized(a):
+    """The analysis in the visitor's language: Arabic text from analyses_ar.AR over the English (pictures stay English)."""
+    from django.utils import translation
+    from .analyses_ar import AR
+    if (translation.get_language() or 'en').split('-')[0] != 'ar' or a['slug'] not in AR:
+        return a
+    return {**a, **{k: v for k, v in AR[a['slug']].items() if k in LOCALIZED_KEYS}}
+
+
 def find(slug):
     for a in ANALYSES:
         if a['slug'] == slug:
@@ -813,9 +825,11 @@ def plans_for(a):
 
 
 def problems():
-    """What is wrong in ANALYSES (tested): unknown related slugs, plans or groups, missing pictures."""
+    """What is wrong in ANALYSES (tested): unknown related slugs, plans or groups, missing pictures, Arabic text missing
+    or not shaped like the English."""
+    from .analyses_ar import AR
     slugs = {a['slug'] for a in ANALYSES}
-    out = []
+    out = [f"analyses_ar: unknown slug '{k}'" for k in AR if k not in slugs]
     for a in ANALYSES:
         out += [f"{a['slug']}: related '{r}' unknown" for r in a['related'] if r not in slugs]
         if a['plan'] not in PLAN_ORDER:
@@ -824,4 +838,12 @@ def problems():
             out.append(f"{a['slug']}: group '{a['group']}' unknown")
         if not a['pic']['charts']:
             out.append(f"{a['slug']}: no chart")
+        ar = AR.get(a['slug'], {})
+        for k in LOCALIZED_KEYS:
+            if k not in ar:
+                out.append(f"{a['slug']}: Arabic '{k}' missing")
+            elif isinstance(a[k], list) and len(ar[k]) != len(a[k]):
+                out.append(f"{a['slug']}: Arabic '{k}' has {len(ar[k])} items, English {len(a[k])}")
+        if 'example' in ar and any(len(ar['example'][x]) != len(a['example'][x]) for x in ('paragraphs', 'actions')):
+            out.append(f"{a['slug']}: Arabic example not shaped like the English")
     return out

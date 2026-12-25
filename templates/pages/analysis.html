@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n site_tags %}
 {% block content %}
-{# One analysis (apps/web/analyses.py). The body is English; under /ar/ the chrome is Arabic and a note says so. #}
+{# One analysis (apps/web/analyses.py, Arabic text in analyses_ar.py). The picture stays in English. #}
 <section class="relative overflow-hidden border-b border-line" data-hero>
   <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
   <div class="hero-glow opacity-80" aria-hidden="true"></div>
@@ -10,10 +10,10 @@
     <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <p class="reveal text-sm font-semibold accent">{{ a.label }}</p>
-        <h1 class="h1 h-plain reveal mt-4" style="--d:60ms" lang="en" dir="ltr">{{ a.h1|safe }}</h1>
+        <h1 class="h1 h-plain reveal mt-4" style="--d:60ms">{{ a.h1|safe }}</h1>
       </div>
       <div class="lg:col-span-5">
-        <p class="lead reveal" style="--d:120ms" lang="en" dir="ltr">{{ a.lead }}</p>
+        <p class="lead reveal" style="--d:120ms">{{ a.lead }}</p>
         <p class="reveal mt-5 flex flex-wrap items-center gap-2 text-sm text-ink-2" style="--d:160ms">
           <span class="font-semibold text-ink">{% translate "Included in" %}</span>
           {% for p in in_plans %}<a href="{% url 'web:pricing' %}" class="chip">{{ p }}</a>{% endfor %}
@@ -26,7 +26,6 @@
 
 <section class="section !pt-16">
   <div class="wrap">
-    {% if not english %}<p class="mx-auto mb-8 max-w-5xl rounded-2xl bg-card px-5 py-4 text-sm text-ink-2 ring-1 ring-line">{% translate "This analysis page is in English for now." %}</p>{% endif %}
     <div class="reveal relative mx-auto max-w-5xl">
       <div class="glow-behind -inset-10 opacity-70" aria-hidden="true"></div>
       <div class="relative">{% include 'visuals/analysis.html' with pic=a.pic %}</div>
@@ -35,11 +34,11 @@
   </div>
 </section>
 
-<section class="section border-t border-line" lang="en" dir="ltr">
+<section class="section border-t border-line">
   <div class="wrap grid gap-12 lg:grid-cols-12">
     <div class="lg:col-span-4">
-      <h2 class="h2 reveal">Questions it answers</h2>
-      <p class="lead reveal mt-5">The questions a team asks about this part of the business, answered from the same daily data as everything else.</p>
+      <h2 class="h2 reveal">{% translate "Questions it answers" %}</h2>
+      <p class="lead reveal mt-5">{% translate "The questions a team asks about this part of the business, answered from the same daily data as everything else." %}</p>
     </div>
     <ol class="grid gap-3 lg:col-span-8" data-stagger>
       {% for q in a.questions %}
@@ -50,11 +49,11 @@
 </section>
 
 {# ------------------------------------------------------------------ worked example #}
-<section class="section dark-band relative overflow-hidden" lang="en" dir="ltr">
+<section class="section dark-band relative overflow-hidden">
   <div class="pointer-events-none absolute -end-32 -top-32 h-[460px] w-[460px] opacity-[.05]" aria-hidden="true">{% include 'partials/logo.html' with size='h-full w-full' color='text-white' %}</div>
   <div class="wrap relative grid gap-12 lg:grid-cols-12">
     <div class="lg:col-span-7">
-      <p class="reveal text-sm font-semibold !text-sky">Worked example</p>
+      <p class="reveal text-sm font-semibold !text-sky">{% translate "Worked example" %}</p>
       <h2 class="h2 reveal mt-4 text-white">{{ a.example.title }}</h2>
       <div class="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-white/80">
         {% for para in a.example.paragraphs %}<p class="reveal">{{ para }}</p>{% endfor %}
@@ -62,22 +61,22 @@
     </div>
     <div class="lg:col-span-5">
       <div class="reveal rounded-[22px] bg-white/[.06] p-7 ring-1 ring-white/10 lg:mt-16">
-        <p class="text-sm font-semibold text-white">What the team did next</p>
+        <p class="text-sm font-semibold text-white">{% translate "What the team did next" %}</p>
         <ol class="mt-5 space-y-4">
           {% for step in a.example.actions %}
           <li class="flex gap-3 text-white/80"><span class="num grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/10 text-sm font-semibold text-sky">{{ forloop.counter }}</span><span class="leading-relaxed">{{ step }}</span></li>
           {% endfor %}
         </ol>
-        <p class="mt-6 border-t border-white/10 pt-4 text-xs text-white/50">Marina Bay Hotel is a sample property with 250 rooms. Every figure is fictional.</p>
+        <p class="mt-6 border-t border-white/10 pt-4 text-xs text-white/50">{% translate "Marina Bay Hotel is a sample property with 250 rooms. Every figure is fictional." %}</p>
       </div>
     </div>
   </div>
 </section>
 
 {# ------------------------------------------------------------------ views / tabs #}
-<section class="section" lang="en" dir="ltr">
+<section class="section">
   <div class="wrap">
-    <h2 class="h2 reveal max-w-3xl">What is inside</h2>
+    <h2 class="h2 reveal max-w-3xl">{% translate "What is inside" %}</h2>
     <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
       {% for name, text in a.views %}
       <div class="reveal glow-card">
@@ -88,18 +87,18 @@
       {% endfor %}
     </div>
     <ul class="reveal mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-2">
-      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} Excel export on every table</li>
-      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} STLY, last year, budget and forecast</li>
-      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} Standard codes for every property</li>
-      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} Key figures go into Presentations</li>
+      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} {% translate "Excel export on every table" %}</li>
+      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} {% translate "STLY, last year, budget and forecast" %}</li>
+      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} {% translate "Standard codes for every property" %}</li>
+      <li class="flex items-center gap-2">{% icon 'check' 'h-4 w-4 accent' '2' %} {% translate "Key figures go into Presentations" %}</li>
     </ul>
   </div>
 </section>
 
-<section class="section border-t border-line bg-paper-2/40" lang="en" dir="ltr">
+<section class="section border-t border-line bg-paper-2/40">
   <div class="wrap grid gap-12 lg:grid-cols-12">
     <div class="lg:col-span-7">
-      <h2 class="h2 reveal">Measures, in plain words</h2>
+      <h2 class="h2 reveal">{% translate "Measures, in plain words" %}</h2>
       <dl class="mt-10 divide-y divide-line border-y border-line">
         {% for term, text in a.measures %}
         <div class="reveal grid gap-2 py-5 sm:grid-cols-3 sm:gap-6"><dt class="font-semibold">{{ term }}</dt><dd class="leading-relaxed text-ink-2 sm:col-span-2">{{ text }}</dd></div>
@@ -107,10 +106,10 @@
       </dl>
     </div>
     <div class="lg:col-span-4 lg:col-start-9">
-      <h2 class="h3 reveal text-xl">Who uses it</h2>
+      <h2 class="h3 reveal text-xl">{% translate "Who uses it" %}</h2>
       <ul class="reveal mt-5 flex flex-wrap gap-2">{% for w in a.who %}<li class="chip">{{ w }}</li>{% endfor %}</ul>
-      <h2 class="h3 reveal mt-10 text-xl">Data it needs</h2>
-      <p class="reveal mt-3 leading-relaxed text-ink-2">Your daily PMS extract and your code mappings. Nothing to install, and no guest names, e-mails or phone numbers.</p>
+      <h2 class="h3 reveal mt-10 text-xl">{% translate "Data it needs" %}</h2>
+      <p class="reveal mt-3 leading-relaxed text-ink-2">{% translate "Your daily PMS extract and your code mappings. Nothing to install, and no guest names, e-mails or phone numbers." %}</p>
       <a href="{% url 'web:data' %}" class="link-arrow reveal mt-4 text-sm">{% translate "What we collect" %} {% icon 'arrow' 'h-4 w-4' %}</a>
     </div>
   </div>

@@ -980,11 +980,17 @@ class AnalysisPagesTests(TestCase):
                 with self.subTest(path=f"{prefix}/analysis/{a['slug']}/"):
                     r = self.client.get(f"{prefix}/analysis/{a['slug']}/")
                     self.assertEqual(r.status_code, 200)
-                    self.assertContains(r, a['example']['title'])
+                    if not prefix:
+                        self.assertContains(r, a['example']['title'])
                     self.assertContains(r, '"@type": "FAQPage"')
+        from apps.web.analyses_ar import AR
         ar = self.client.get('/ar/analysis/cancellations/').content.decode()
-        self.assertIn('<link rel="canonical" href="https://roinsight.com/analysis/cancellations/">', ar)
-        self.assertIn('صفحة هذا التحليل متاحة بالإنجليزية حاليًا.', ar)
+        self.assertIn('<link rel="canonical" href="https://roinsight.com/ar/analysis/cancellations/">', ar)
+        self.assertIn(AR['cancellations']['example']['title'], ar)
+        self.assertIn(AR['cancellations']['questions'][0], ar)
+        self.assertIn('ماذا فعل الفريق بعدها', ar)
+        self.assertNotIn('What the team did next', ar)
+        self.assertIn('lang="en"', ar)  # the picture stays in English
         self.assertEqual(self.client.get('/analysis/nope/').status_code, 404)
 
     def test_menus_home_sitemap_and_llms(self):
@@ -995,7 +1001,7 @@ class AnalysisPagesTests(TestCase):
         sitemap = self.client.get('/sitemap.xml').content.decode()
         self.assertIn('https://roinsight.com/analysis/', sitemap)
         self.assertIn('https://roinsight.com/analysis/events-catering/', sitemap)
-        self.assertNotIn('https://roinsight.com/ar/analysis/events-catering/', sitemap)  # English only, like the guides
+        self.assertIn('https://roinsight.com/ar/analysis/events-catering/', sitemap)
         self.assertIn('/analysis/ancillary-packages/', self.client.get('/llms.txt').content.decode())
         self.assertIn('Break-even rate', self.client.get('/llms-full.txt').content.decode())
 

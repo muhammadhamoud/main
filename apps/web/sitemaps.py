@@ -26,14 +26,15 @@ class StaticSitemap(Sitemap):
     x_default = True
     changefreq = 'weekly'
     PRIORITY = {'web:home': 1.0, 'web:platform': 0.9, 'web:ai': 0.9, 'web:reports': 0.9, 'web:pricing': 0.9, 'web:analyses': 0.9, 'leads:demo': 0.8,
-                'web:feature': 0.8, 'web:solution': 0.8, 'web:report_area': 0.7}
+                'web:feature': 0.8, 'web:analysis': 0.8, 'web:solution': 0.8, 'web:report_area': 0.7}
 
     def items(self):
-        from . import catalog, copy
+        from . import analyses, catalog, copy
         names = ['web:home', 'web:platform', 'web:analyses', 'web:ai', 'web:reports', 'web:solutions', 'web:integrations', 'web:pricing',
                  'web:data', 'web:security', 'web:about', 'careers:list', 'leads:demo', 'leads:contact', 'blog:list']
         return ([(n, None) for n in names]
                 + [('web:feature', f['slug']) for f in copy.FEATURES]
+                + [('web:analysis', a['slug']) for a in analyses.ANALYSES]
                 + [('web:solution', s['slug']) for s in copy.SOLUTIONS]
                 + [('web:report_area', g['slug']) for g in catalog.GROUPS])
 
@@ -98,21 +99,6 @@ class GuideSitemap(Sitemap):
             return reverse('web:report_guide', args=list(item))
 
 
-class AnalysisSitemap(Sitemap):
-    """One page per analysis. English only, like the guides: the AR page points its canonical URL at the English page."""
-    changefreq = 'monthly'
-    priority = 0.8
-
-    def items(self):
-        from . import analyses
-        return [a['slug'] for a in analyses.ANALYSES]
-
-    def location(self, item):
-        from django.utils import translation
-        with translation.override('en'):
-            return reverse('web:analysis', args=[item])
-
-
 class JobSitemap(Sitemap):
     """Open roles, in every language (the role text falls back to English where no translation was entered)."""
     i18n = True
@@ -131,4 +117,4 @@ class JobSitemap(Sitemap):
         return obj.updated_at
 
 
-SITEMAPS = {'pages': StaticSitemap, 'analysis': AnalysisSitemap, 'guides': GuideSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap, 'jobs': JobSitemap}
+SITEMAPS = {'pages': StaticSitemap, 'guides': GuideSitemap, 'blog': PostSitemap, 'categories': CategorySitemap, 'legal': PageSitemap, 'jobs': JobSitemap}

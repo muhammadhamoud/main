@@ -639,12 +639,64 @@ msgid "or add it to any plan"
 msgstr "أو أضفه إلى أي خطة"
 
 #: templates/pages/analysis.html
-msgid "This analysis page is in English for now."
-msgstr "صفحة هذا التحليل متاحة بالإنجليزية حاليًا."
-
-#: templates/pages/analysis.html
 msgid "Sample hotel and fictional figures. Totals only: the platform never shows guest names."
 msgstr "فندق نموذجي وأرقام افتراضية. إجماليات فقط: المنصة لا تعرض أسماء النزلاء أبدًا."
+
+#: templates/pages/analysis.html
+msgid "Questions it answers"
+msgstr "الأسئلة التي يجيب عنها"
+
+#: templates/pages/analysis.html
+msgid "The questions a team asks about this part of the business, answered from the same daily data as everything else."
+msgstr "الأسئلة التي يطرحها الفريق عن هذا الجانب من العمل، مُجابة من البيانات اليومية نفسها التي يقوم عليها كل شيء آخر."
+
+#: templates/pages/analysis.html
+msgid "Worked example"
+msgstr "مثال تطبيقي"
+
+#: templates/pages/analysis.html
+msgid "What the team did next"
+msgstr "ماذا فعل الفريق بعدها"
+
+#: templates/pages/analysis.html
+msgid "Marina Bay Hotel is a sample property with 250 rooms. Every figure is fictional."
+msgstr "فندق Marina Bay عقار نموذجي من 250 غرفة. كل الأرقام افتراضية."
+
+#: templates/pages/analysis.html
+msgid "What is inside"
+msgstr "ماذا يتضمّن"
+
+#: templates/pages/analysis.html
+msgid "Excel export on every table"
+msgstr "تصدير كل جدول إلى Excel"
+
+#: templates/pages/analysis.html
+msgid "STLY, last year, budget and forecast"
+msgstr "STLY والعام الماضي والميزانية والتوقّعات"
+
+#: templates/pages/analysis.html
+msgid "Standard codes for every property"
+msgstr "رموز موحّدة لكل عقار"
+
+#: templates/pages/analysis.html
+msgid "Key figures go into Presentations"
+msgstr "الأرقام الرئيسية تنتقل إلى العروض التقديمية"
+
+#: templates/pages/analysis.html
+msgid "Measures, in plain words"
+msgstr "المقاييس بكلمات بسيطة"
+
+#: templates/pages/analysis.html
+msgid "Who uses it"
+msgstr "من يستخدمه"
+
+#: templates/pages/analysis.html
+msgid "Data it needs"
+msgstr "البيانات التي يحتاجها"
+
+#: templates/pages/analysis.html
+msgid "Your daily PMS extract and your code mappings. Nothing to install, and no guest names, e-mails or phone numbers."
+msgstr "الملف اليومي من نظام إدارة الفندق وربط الرموز لديك. لا شيء يُثبَّت، ولا أسماء نزلاء ولا بريد إلكتروني ولا أرقام هواتف."
 
 #: templates/pages/analysis.html
 msgid "What we collect"
@@ -4589,10 +4641,6 @@ msgstr "ربط الرموز الموحّدة"
 #: apps/web/copy.py
 msgid "Users and roles by property"
 msgstr "المستخدمون والأدوار حسب العقار"
-
-#: apps/web/copy.py
-msgid "Excel export on every table"
-msgstr "تصدير كل جدول إلى Excel"
 
 #: apps/web/copy.py
 msgid "Booking Pace & Pickup: pickup, pace, matrix, pricing, lead time"
